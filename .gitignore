@@ -12,7 +12,7 @@ __pycache__/
 venv/
 
 # Local scratch. The verbatim downloads listed in data/catalog are the committed
-# exceptions; dol_oflc is too large for git, so only its manifest is committed.
+# exceptions.
 data/raw/*
 !data/raw/uscis/
 !data/raw/ohss_yearbook/
@@ -20,6 +20,7 @@ data/raw/*
 !data/raw/ice/
 !data/raw/cbp/
 !data/raw/eoir/
+!data/raw/dol_oflc/
 !data/raw/orr/
 !data/raw/rpc/
 !data/raw/ohss/

@@ -26,8 +26,9 @@ data/raw/<collection>/  committed exceptions — files downloaded verbatim by
                       tools/download_pages.py, one folder per source; never edit:
                       uscis_reports, ice, cbp, eoir, ohss, orr, rpc, sevis,
                       dhs_overstay, census_migration, ussc, bjs
-data/raw/dol_oflc/    NOT committed (about 1 GB, plus 6.6 GB of larger files the
-                      tool lists but does not fetch); only its manifest is kept
+data/raw/dol_oflc/    committed — DOL foreign labor certification disclosure files
+                      under 50 MB (443 files); the 65 larger ones (6.6 GB) are
+                      listed in the manifest as too_large and not stored
 data/catalog/         one manifest per download: URL, status, size, SHA-256
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)
