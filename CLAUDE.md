@@ -41,6 +41,11 @@ data/raw/state_visas/hand_saved/  committed — 18 State Department immigrant vi
                       birth and visa class, Oct 2024–Feb 2026, and a 2015–2024
                       summary); never edit. travel.state.gov refuses the download
                       tool, so the rest of the collection is not yet held
+data/raw/cbo/         committed — 9 CBO files saved through a browser (cbo.gov
+                      refuses the download tool): The Demographic Outlook: 2026 to
+                      2056 with its figure data, and every edition of the
+                      Demographic Projections (2021–2026); never edit. CBO's other
+                      immigration reports are not yet held
 data/catalog/         one manifest per download: URL, status, size, SHA-256
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)

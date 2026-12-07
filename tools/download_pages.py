@@ -183,8 +183,11 @@ COLLECTIONS = {
         "file_filter": r"(?i)^/content/dam/visas/",
         "keep_pages": r"/visa-bulletin/\d{4}/visa-bulletin-for-",
     },
-    # CBO publications on immigration. The site refuses cloud machines; run
-    # this from a personal computer. Not yet run against the live site.
+    # CBO publications on immigration. The site refuses this tool from cloud
+    # machines and, on 2026-12-07, from the author's own computer too (403,
+    # DataDome challenge), so these patterns are untested. The 9 files in
+    # data/raw/cbo were saved through a browser and listed by hand in
+    # data/catalog/cbo_manifest_2026-12-07.csv.
     "cbo": {
         "site": "https://www.cbo.gov",
         "start": ["/topics/immigration"],
