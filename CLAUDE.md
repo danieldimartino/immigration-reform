@@ -17,6 +17,7 @@ data/acs_areas.csv    generated once per ACS vintage — foreign-born measures b
 data/microdata/       committed aggregates from IPUMS microdata (never the
                       microdata itself): group profiles, group areas, CPS trend
 data/meta.json        generated — row counts, update date, coverage, provenance
+data/catalog/         manifests of source files to download (USCIS Data Library)
 data/raw/             gitignored scratch space for downloads
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)
@@ -32,6 +33,8 @@ templates/map.html    the immigrant map (Leaflet + Census TIGERweb boundaries)
 templates/groups.html immigrant profiles by country of birth
 tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
 tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run)
+tools/download_uscis.py  downloads the files in a data/catalog manifest into
+                      data/raw/uscis (run on your own computer; not part of the daily run)
 site/                 generated output — DO NOT EDIT BY HAND
 ```
 
