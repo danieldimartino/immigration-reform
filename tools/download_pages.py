@@ -36,8 +36,9 @@ RETRIES = 3
 MAX_MB = 95                     # GitHub refuses files of 100 MB or more
 FILE = re.compile(r"\.(pdf|xlsx?|xlsm|csv|zip|docx?|pptx?|json|txt)$", re.I)
 ZIP, OLE = (b"PK",), (b"\xd0\xcf\x11\xe0", b"PK")
+DOC = OLE + (b"{\\rtf",)         # some old .doc files are really RTF
 SIGNATURES = {"pdf": (b"%PDF",), "zip": ZIP, "xlsx": ZIP, "xlsm": ZIP, "docx": ZIP,
-              "pptx": ZIP, "xls": OLE, "doc": OLE,
+              "pptx": ZIP, "xls": OLE, "doc": DOC,
               "ppt": OLE}
 FIELDS = ["title", "url", "filename", "ext", "local_path", "source_page",
           "pages_linking", "status", "size_bytes", "sha256"]

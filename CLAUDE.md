@@ -22,10 +22,13 @@ data/raw/uscis/       committed exception — the USCIS Data Library, downloaded
                       verbatim (2,022 files); never edit; see download_log.csv
 data/raw/ohss_yearbook/  committed exception — every Yearbook of Immigration
                       Statistics file (1994–2024), verbatim, by edition; never edit
-data/raw/uscis_reports/, data/raw/ice/, data/raw/cbp/  committed exceptions —
-                      files linked from USCIS Reports and Studies, ICE statistics
-                      and CBP Stats and Summaries, verbatim; never edit
-data/catalog/         manifests of those downloads: URL, size, SHA-256 per file
+data/raw/<collection>/  committed exceptions — files downloaded verbatim by
+                      tools/download_pages.py, one folder per source; never edit:
+                      uscis_reports, ice, cbp, eoir, ohss, orr, rpc, sevis,
+                      dhs_overstay, census_migration, ussc, bjs
+data/raw/dol_oflc/    NOT committed (about 1 GB, plus 6.6 GB of larger files the
+                      tool lists but does not fetch); only its manifest is kept
+data/catalog/         one manifest per download: URL, status, size, SHA-256
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)
 pipeline/ohss.py      reader for the OHSS workbook layout, used by step 2
@@ -42,7 +45,7 @@ tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
 tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run)
 tools/download_uscis.py  one-time download of the manifest into data/raw/uscis
 tools/download_ohss_yearbook.py  lists and downloads the Yearbook files into data/raw/ohss_yearbook
-tools/download_pages.py  same for the uscis_reports, ice and cbp collections
+tools/download_pages.py  same for every data/raw/<collection> folder above
 site/                 generated output — DO NOT EDIT BY HAND
 ```
 
