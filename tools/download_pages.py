@@ -170,8 +170,10 @@ COLLECTIONS = {
     },
     # State Department visa statistics: Report of the Visa Office, monthly
     # immigrant and nonimmigrant issuances, waiting list, and the Visa Bulletin
-    # (kept as pages). The site refuses cloud machines; run this from a
-    # personal computer. Not yet run against the live site.
+    # (kept as pages). The site refuses this tool from cloud machines and, on
+    # 2026-12-07, from the author's own computer too (403, Cloudflare
+    # challenge), so these patterns are untested. data/raw/state_visas/hand_saved
+    # holds 18 files the author saved by hand.
     "state_visas": {
         "site": "https://travel.state.gov",
         "start": ["/content/travel/en/legal/visa-law0/visa-statistics.html",

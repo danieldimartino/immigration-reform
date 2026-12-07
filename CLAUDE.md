@@ -36,6 +36,11 @@ data/raw/bls_foreign_born/fred/  committed — BLS labor series by nativity (138
 data/raw/uscis_processing_times/  committed — the two USCIS historical processing-times
                       pages, printed to PDF by the author (the site refuses cloud
                       machines); never edit
+data/raw/state_visas/hand_saved/  committed — 18 State Department immigrant visa
+                      PDFs the author saved by hand (monthly issuances by place of
+                      birth and visa class, Oct 2024–Feb 2026, and a 2015–2024
+                      summary); never edit. travel.state.gov refuses the download
+                      tool, so the rest of the collection is not yet held
 data/catalog/         one manifest per download: URL, status, size, SHA-256
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)
