@@ -18,6 +18,9 @@ data/microdata/       committed aggregates from IPUMS microdata (never the
                       microdata itself): group profiles, group areas, CPS trend
 data/meta.json        generated — row counts, update date, coverage, provenance
 data/raw/             gitignored scratch space for downloads
+data/raw/uscis/       committed exception — the USCIS Data Library, downloaded
+                      verbatim (2,022 files); never edit; see download_log.csv
+data/catalog/         manifest of the USCIS Data Library files and their URLs
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)
 pipeline/ohss.py      reader for the OHSS workbook layout, used by step 2
@@ -32,6 +35,7 @@ templates/map.html    the immigrant map (Leaflet + Census TIGERweb boundaries)
 templates/groups.html immigrant profiles by country of birth
 tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
 tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run)
+tools/download_uscis.py  one-time download of the manifest into data/raw/uscis
 site/                 generated output — DO NOT EDIT BY HAND
 ```
 
