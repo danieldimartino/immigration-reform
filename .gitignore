@@ -11,10 +11,13 @@ __pycache__/
 .venv/
 venv/
 
-# Local scratch (the USCIS Data Library and OHSS Yearbook downloads are the committed exceptions)
+# Local scratch (the verbatim USCIS, OHSS Yearbook, ICE and CBP downloads are the committed exceptions)
 data/raw/*
 !data/raw/uscis/
 !data/raw/ohss_yearbook/
+!data/raw/uscis_reports/
+!data/raw/ice/
+!data/raw/cbp/
 *.local.*
 .DS_Store
 
