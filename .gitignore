@@ -29,6 +29,7 @@ data/raw/*
 !data/raw/dhs_overstay/
 !data/raw/ussc/
 !data/raw/bjs/
+!data/raw/bls_foreign_born/
 *.local.*
 .DS_Store
 

@@ -29,6 +29,9 @@ data/raw/<collection>/  committed exceptions — files downloaded verbatim by
 data/raw/dol_oflc/    committed — DOL foreign labor certification disclosure files
                       under 50 MB (443 files); the 65 larger ones (6.6 GB) are
                       listed in the manifest as too_large and not stored
+data/raw/bls_foreign_born/fred/  committed — BLS labor series by nativity (138),
+                      one CSV per series as FRED serves it; bls.gov refuses cloud
+                      machines; refreshed, not appended, by tools/download_fred.py
 data/catalog/         one manifest per download: URL, status, size, SHA-256
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)
@@ -47,6 +50,7 @@ tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run
 tools/download_uscis.py  one-time download of the manifest into data/raw/uscis
 tools/download_ohss_yearbook.py  lists and downloads the Yearbook files into data/raw/ohss_yearbook
 tools/download_pages.py  same for every data/raw/<collection> folder above
+tools/download_fred.py  downloads the BLS nativity series from FRED
 site/                 generated output — DO NOT EDIT BY HAND
 ```
 
