@@ -11,8 +11,9 @@ __pycache__/
 .venv/
 venv/
 
-# Local scratch
-data/raw/
+# Local scratch (the USCIS Data Library download is the one committed exception)
+data/raw/*
+!data/raw/uscis/
 *.local.*
 .DS_Store
 
@@ -22,3 +23,5 @@ data/raw/
 # Microdata (IPUMS ACS/CPS) lives in OneDrive and is never committed
 *.dta
 *.dta.gz
+# Half-written downloads
+*.part
