@@ -1,0 +1,58 @@
+﻿"Number of Form I-140, Immigrant Petition for Alien Worker Petitions Received and Current Status for Brazil",,,,,,,,,,,,
+By Fiscal Year Received and Current Status,,,,,,,,,,,,
+Fiscal Years 2013 to 2023 (Q1-Q2),,,,,,,,,,,,
+, Fiscal Year Received ,,,,,,,,,,,
+Petitions by Employment Preference,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023, TOTAL 
+TOTAL,852,"1,015","1,324","2,059","2,640","3,416","4,271","4,583","5,439","7,177","4,890","37,666"
+Approved,751,894,"1,201","1,872","2,323","2,727","3,300","3,605","4,294","5,193","2,270","28,430"
+Denied,92,110,110,177,297,662,945,892,903,"1,023",116,"5,327"
+"Pending, Other1",9,11,13,10,20,27,26,86,242,961,"2,504","3,909"
+First Preference (EB1),,,,,,,,,,,,
+Total Petitions,451,497,751,"1,033","1,346","1,303","1,019","1,080","1,066","1,177",653,"10,376"
+Approved,387,430,683,916,"1,150","1,057",849,904,875,949,379,"8,579"
+Denied,62,67,67,117,196,242,168,170,150,111,29,"1,379"
+"Pending, Other1",2, -   ,1, -   , -   ,4,2,6,41,117,245,418
+Approvals by Category,,,,,,,,,,,,
+Aliens with Extraordinary Ability (E11),59,98,150,226,325,351,194,217,241,329,105,"2,295"
+Outstanding Professors or Researchers (E12),22,25,24,21,41,31,35,39,29,58,30,355
+Multinational Executives or Managers (E13),306,307,509,669,784,675,620,648,605,562,244,"5,929"
+Second Preference (EB2),,,,,,,,,,,,
+Total Petitions,267,361,356,577,644,"1,262","2,035","2,306","2,871","4,199","3,241","18,119"
+Approved,254,338,340,555,572,894,"1,330","1,583","2,000","2,547","1,108","11,521"
+Denied,12,23,16,22,72,364,694,653,686,839,64,"3,445"
+"Pending, Other1",1, -   , -   , -   , -   ,4,11,70,185,813,"2,069","3,153"
+Approvals by Category,,,,,,,,,,,,
+Professionals with Advanced Degrees (E21)2,199,282,288,472,353,444,406,385,490,453,176,"3,948"
+Third Preference (EB3),,,,,,,,,,,,
+Total Petitions,127,142,202,427,625,821,"1,202","1,182","1,490","1,786",931,"8,935"
+Approved,110,126,178,401,601,774,"1,121","1,118","1,419","1,697",745,"8,290"
+Denied,17,16,24,26,24,45,80,64,66,72,21,455
+"Pending, Other1", -   , -   , -   , -   , -   ,2,1, -   ,5,17,165,190
+Approvals by Category,,,,,,,,,,,,
+Skilled Workers (E31),48,39,62,133,202,242,339,320,440,409,177,"2,411"
+Professionals with Baccalaureate Degrees (E32),58,84,108,251,348,426,603,429,414,367,172,"3,260"
+Needed Unskilled Workers (EW3),4,3,8,17,51,106,179,369,565,921,397,"2,620"
+Other and Unknown3, -   , -   , -   , -   , -   ,2, -   , -   , -   , -   ,58,60
+Approved, -   , -   , -   , -   , -   ,2, -   , -   , -   , -   ,38,40
+Denied, -   , -   , -   , -   , -   , -   , -   , -   , -   , -   ,2,2
+"Pending, Other1", -   , -   , -   , -   , -   , -   , -   , -   , -   , -   ,18,18
+Table Key:,,,,,,,,,,,,
+- Represents zero or rounds to 0.0,,,,,,,,,,,,
+References:,,,,,,,,,,,,
+1 Includes a small number of cases updated as an administrative closure.  The number of applications awaiting a decision as of the end of the reporting period. ,,,,,,,,,,,,
+Some actions taken on cases are not reflected in this report such as administrative closures and transfers between offices;  thus the total pending counts cannot be calculated using data from previous reporting periods.,,,,,,,,,,,,
+2 Includes National Interest Waiver petitions.,,,,,,,,,,,,
+3 Includes any I-140 that had no reason for filing listed in the system. ,,,,,,,,,,,,
+Notes:,,,,,,,,,,,,
+1) Petitions received in one reporting period may be approved or denied in subsequent reporting periods.,,,,,,,,,,,,
+2) This report reflects the most up-to-date estimate available at the time the database is queried.,,,,,,,,,,,,
+3) Counts may differ from previous periods due to system updates and post-adjudicative outcomes.,,,,,,,,,,,,
+4) Data is not limited by priority date for approvals.,,,,,,,,,,,,
+"5) Top five countries are determined by total number of receipts in FY2023 and they are India, China, the Philippines, Brazil, and South Korea.",,,,,,,,,,,,
+"6) This report is based on the fiscal year in which the petition was submitted to USCIS, not the fiscal year in which the petition was adjudicated.  A petition may be adjudicated in a later fiscal year than it was filed.  ",,,,,,,,,,,,
+"   Therefore, this report is different from other reports that are based on the fiscal year in which the petition was adjudicated.",,,,,,,,,,,,
+"7) Since petitioners are able to files more than one application, this report includes all filed petition; therefore, it could contain multiple petitions for a single individual. ",,,,,,,,,,,,
+"8) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms",,,,,,,,,,,,
+Source:,,,,,,,,,,,,
+"Department of Homeland Security, U.S. Citizenship and Immigration Services, Office of Performance and Quality",,,,,,,,,,,,
+"CLAIMS3, queried 05/2023, TRK 11862",,,,,,,,,,,,

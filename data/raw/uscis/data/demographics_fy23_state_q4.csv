@@ -1,0 +1,51 @@
+﻿"Count of Active DACA Recipients
+",,,
+By State or Territory,,,
+"As of September 30, 2023",,,
+State or Territory of Residence,Count (Rounded)1,State or Territory of Residence,Count (Rounded)1
+TOTAL,,,"544,690"
+California,"154,160",Texas,"90,030"
+Illinois,"28,610",New York,"21,830"
+Florida,"21,600",North Carolina,"21,010"
+Arizona,"20,750",Georgia,"17,910"
+Washington,"13,410",New Jersey,"13,200"
+Colorado,"12,080",Nevada,"10,730"
+Virginia,"7,990",Oregon,"7,860"
+Indiana,"7,710",Utah,"7,230"
+Maryland,"6,700",Tennessee,"6,560"
+Wisconsin,"5,480",Oklahoma,"5,410"
+South Carolina,"4,980",New Mexico,"4,570"
+Kansas,"4,530",Massachusetts,"4,500"
+Michigan,"4,390",Minnesota,"4,260"
+Pennsylvania,"3,880",Arkansas,"3,790"
+Alabama,"3,520",Ohio,"3,380"
+Connecticut,"2,920",Missouri,"2,620"
+Nebraska,"2,460",Idaho,"2,330"
+Kentucky,"2,290",Iowa,"2,070"
+Louisiana,"1,440",Mississippi,"1,170"
+Delaware,"1,150",Rhode Island,740
+District Of Columbia,490,Wyoming,410
+Hawaii,330,New Hampshire,230
+South Dakota,190,North Dakota,130
+West Virginia,110,Montana,70
+Alaska,70,Puerto Rico,60
+Maine,60,Vermont,40
+Armed Forces Americas (except Canada),30,Virgin Islands,20
+Guam,10,American Samoa,10
+Federated States Of Micronesia,10,Northern Mariana Islands,10
+Palau,D,"Armed Forces Africa, Canada, Europe, Middle East",D
+Marshall Islands,D,Armed Forces Pacific,D
+Not available,"1,180",,
+Table Key:,,,
+D Disclosure standards not met,,,
+Reference:,,,
+1 Totals may not sum due to rounding.,,,
+Notes:,,,
+1) The report reflects the most up-to-date estimate available at the time the database is queried.,,,
+2) Counts may differ from previous periods due to system updates and post-adjudicative outcomes.,,,
+"3) This report reflects the number of individuals with DACA expiration on or after Sep. 30, 2023 as of Sep. 30, 2023.",,,
+4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are excluded.,,,
+"5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms",,,
+Source:,,,
+"Department of Homeland Security, U.S. Citizenship and Immigration Services, Office of Performance and Quality",,,
+"ELIS, CLAIMS3, queried 12/2023, TRK 13219",,,

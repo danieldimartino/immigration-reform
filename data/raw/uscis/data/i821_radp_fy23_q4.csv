@@ -1,0 +1,43 @@
+﻿"Number of Form I-821, Application for Temporary Protected Status",,,,,,,,,,,,,,,,,,,,
+"By Country of Designation, Quarter, and Case Status",,,,,,,,,,,,,,,,,,,,
+"October 1, 2022 - September 30, 2023",,,,,,,,,,,,,,,,,,,,
+,1st Quarter,,,,2nd Quarter,,,,3rd Quarter,,,,4th Quarter,,,,Fiscal Year Total,,,
+Country of Designation,Received1,Approved2,Denied3,Pending4,Received1,Approved2,Denied3,Pending4,Received1,Approved2,Denied3,Pending4,Received1,Approved2,Denied3,Pending4,Received1,Approved2,Denied3,Pending4
+,,,,,,,,,,,,,,,,,,,,
+TOTAL,"124,223","58,842","1,288","311,206","144,305","63,775","2,731","383,018","33,968","70,707","3,982","349,691","169,957","68,863","6,786","442,486","472,453","262,187","14,787","442,486"
+,,,,,,,,,,,,,,,,,,,,
+Afghanistan,"2,052",565,D,"3,727","4,500","1,054",D,"7,068","7,179",816,39,"13,657","1,851","1,648",43,"13,973","15,582","4,083",91,"13,973"
+Burma,"1,258",113,17,"1,377",276,"1,265",18,394,212,347,26,219,155,170,64,144,"1,901","1,895",125,144
+Cameroon,656,827,D,"1,339",371,182,10,"1,538",248,466,32,"1,297",254,459,42,"1,038","1,529","1,934",H,"1,038"
+El Salvador,"1,805",395,105,"2,781","1,715","1,275",155,"3,170",666,"1,128",159,"2,668","130,798","8,113",122,"125,560","134,984","10,911",541,"125,560"
+Ethiopia,660,-,-,583,947,918,D,683,417,694,11,395,259,292,29,354,"2,283","1,904",H,354
+Haiti,"3,315","26,915",369,"42,196","129,283","26,497",819,"137,534","22,461","35,751","1,478","129,623","7,437","31,769","3,143","102,833","162,496","120,932","5,809","102,833"
+Honduras,"1,687",261,144,"1,911","1,193",559,173,"2,512",394,"1,849",207,926,589,75,106,"1,340","3,863","2,744",630,"1,340"
+Nepal,140,292,20,715,158,531,32,315,61,109,67,207,48,35,98,117,407,967,217,117
+Nicaragua,79,D,D,159,106,55,67,146,76,27,126,67,73,D,D,132,334,84,210,132
+Somalia,12,86,D,151,156,37,D,247,248,118,D,386,97,126,D,350,513,367,24,350
+South Sudan,10,D,-,70,10,20,-,61,11,29,D,43,25,15,D,45,56,H,D,45
+Sudan,83,127,-,178,61,75,D,161,78,80,D,156,592,41,10,681,814,323,27,681
+Syria,309,"1,491",30,"1,241",107,353,29,954,88,350,56,641,74,160,37,520,578,"2,354",152,520
+Ukraine,"3,714","9,225",277,"13,696","3,331","8,083",789,"8,273","1,137","3,527","1,086","4,819","25,220",556,"2,159","25,014","33,402","21,391","4,311","25,014"
+Venezuela,"108,396","18,439",292,"240,636","1,108","22,808",603,"218,607",595,"24,669",661,"193,895","2,395","25,050",890,"169,968","112,494","90,966","2,446","169,968"
+Yemen,47,98,15,446,983,63,12,"1,355",97,747,20,692,90,353,22,417,"1,217","1,261",69,417
+Table Key:,,,,,,,,,,,,,,,,,,,,
+D Disclosure standards not met,,,,,,,,,,,,,,,,,,,,
+H Replaces the value from which one could deduce the value of D,,,,,,,,,,,,,,,,,,,,
+- Represents zero or rounds to 0.0,,,,,,,,,,,,,,,,,,,,
+References:,,,,,,,,,,,,,,,,,,,,
+1 The number of new applications received and entered into a case-tracking system during the reporting period.,,,,,,,,,,,,,,,,,,,,
+2 The number of applications approved during the reporting period.,,,,,,,,,,,,,,,,,,,,
+3 The number of applications denied during the reporting period.,,,,,,,,,,,,,,,,,,,,
+4 The number of applications awaiting a decision as of the end of the reporting period. Some actions taken on cases are not reflected in this report such as administrative closures and transfers between offices;,,,,,,,,,,,,,,,,,,,,
+ thus the total pending counts cannot be calculated using data from previous reporting periods.,,,,,,,,,,,,,,,,,,,,
+Notes:,,,,,,,,,,,,,,,,,,,,
+"1) Some applications approved, denied, or pending a decision may have been received in previous reporting periods.",,,,,,,,,,,,,,,,,,,,
+2) The report reflects the most up-to-date estimate available at the time the database is queried.,,,,,,,,,,,,,,,,,,,,
+3) Counts may differ from previous periods due to system updates and post-adjudicative outcomes.,,,,,,,,,,,,,,,,,,,,
+5) Country of Designation is based on Country of Citizenship or Country of Birth at the time the application was filed.,,,,,,,,,,,,,,,,,,,,
+"4) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms",,,,,,,,,,,,,,,,,,,,
+Source:,,,,,,,,,,,,,,,,,,,,
+"Department of Homeland Security, U.S. Citizenship and Immigration Services, Office of Performance and Quality",,,,,,,,,,,,,,,,,,,,
+"NPD, queried 11/2023, TRK 13223.",,,,,,,,,,,,,,,,,,,,

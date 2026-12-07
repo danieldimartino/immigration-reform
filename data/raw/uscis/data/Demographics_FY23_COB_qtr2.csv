@@ -1,0 +1,120 @@
+﻿"Count of Active DACA Recipients
+",,,
+By Country of Birth,,,
+"As of March 31, 2023",,,
+Country of Birth1,Count (Rounded)2,Country of Birth1,Count (Rounded)2
+TOTAL,,,"578,680"
+Mexico,"468,000",El Salvador,"22,560"
+Guatemala,"15,340",Honduras,"14,120"
+Peru,"5,380","Korea, South","5,320"
+Brazil,"4,380",Ecuador,"4,100"
+Colombia,"3,540",Argentina,"2,870"
+Philippines,"2,790",Jamaica,"1,950"
+India,"1,850",Venezuela,"1,800"
+Dominican Republic,"1,630",Uruguay,"1,450"
+Trinidad and Tobago,"1,230",Bolivia,"1,220"
+Nicaragua,"1,130",Costa Rica,"1,120"
+Chile,"1,030",Poland,960
+Pakistan,940,Nigeria,810
+Guyana,710,Belize,590
+Indonesia,570,Canada,550
+Kenya,510,China,490
+Bangladesh,380,United Kingdom,380
+Portugal,360,Ghana,360
+Mongolia,360,Panama,310
+Italy,270,Israel,250
+"Bahamas, The",230,Albania,210
+Saint Lucia,170,Taiwan,170
+Jordan,170,Paraguay,160
+Germany,160,Zambia,150
+Thailand,140,Turkey,140
+South Africa,140,Saudi Arabia,140
+Egypt,130,United Arab Emirates,130
+Armenia,130,Hong Kong,130
+Haiti,120,Malaysia,120
+France,110,Senegal,110
+Ukraine,110,Lithuania,100
+Sri Lanka,100,Russia,100
+Cameroon,100,Japan,100
+Guinea,90,Zimbabwe,90
+Morocco,90,"Gambia, The",90
+Greece,90,Grenada,90
+Saint Vincent and the Grenadines,80,Côte D'Ivoire,80
+Romania,80,Spain,80
+Suriname,80,Lebanon,80
+Sierra Leone,70,Barbados,70
+Fiji,70,Malawi,70
+Dominica,70,Tanzania,60
+Hungary,60,Czech Republic,60
+Macedonia,60,Uganda,60
+Antigua and Barbuda,50,New Zealand,50
+Bulgaria,50,Iran,50
+Cabo Verde,40,Nepal,40
+Kuwait,40,Tonga,40
+Vietnam,40,Angola,40
+Australia,40,Montenegro,40
+Mali,40,Cambodia,40
+Netherlands,40,Democratic Republic of Congo,30
+Singapore,30,Samoa,30
+Ethiopia,30,Liberia,30
+Uzbekistan,30,Qatar,30
+Turks and Caicos Islands,30,Saint Kitts and Nevis,30
+Slovakia,30,"Virgin Islands, British",30
+Belgium,20,Gabon,20
+Netherlands Antilles,20,Serbia,20
+Sweden,20,Yemen,20
+Bahrain,20,Togo,20
+Estonia,20,Yugoslavia,20
+Austria,20,Bermuda,20
+Congo,20,Botswana,20
+Ireland,20,Kosovo,20
+Cayman Islands,10,Syria,10
+Algeria,10,Laos,10
+Montserrat,10,Niger,10
+Azerbaijan,10,Belarus,10
+Benin,10,Denmark,10
+Oman,10,Switzerland,10
+USSR,10,Croatia,10
+Libya,10,Madagascar,10
+Burkina Faso,10,Georgia,10
+Iraq,10,Kazakhstan,10
+Namibia,10,Slovenia,10
+Somalia,10,Afghanistan,10
+French Guiana,10,Guadeloupe,10
+Kyrgyzstan,10,Macau,10
+Moldova,10,Burundi,10
+Latvia,10,Chad,10
+Lesotho,10,Luxembourg,10
+Norway,10,Bosnia and Herzegovina,D
+Brunei,D,Guinea-Bissau,D
+Mauritania,D,Mauritius,D
+Palestine,D,Rwanda,D
+Aruba,D,Central African Republic,D
+Cyprus,D,Martinique,D
+"Micronesia, Federated States of",D,Tunisia,D
+Tuvalu,D,Western Samoa,D
+Zaire,D,Bhutan,D
+Equatorial Guinea,D,Marshall Islands,D
+Palau,D,Sudan,D
+Swaziland,D,Andorra,D
+Anguilla,D,Burma,D
+Cuba,D,Eritrea,D
+Finland,D,French Polynesia,D
+"Korea, North",D,Malta,D
+Mozambique,D,New Caledonia,D
+Northern Ireland,D,Tajikistan,D
+Turkmenistan,D,Not available,210
+Table Key:,,,
+D Disclosure standards not met,,,
+References,,,
+1 Country of birth reflects the country of birth reported on form I-821D.,,,
+2 Totals may not sum due to rounding.,,,
+Notes:,,,
+1) The report reflects the most up-to-date estimate available at the time the database is queried.,,,
+2) Counts may differ from previous periods due to system updates and post-adjudicative outcomes.,,,
+"3) This report reflects the number of individuals with DACA expiration on or after Mar. 31, 2023 as of Mar. 31, 2023.",,,
+4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are excluded.,,,
+"5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms",,,
+Source:,,,
+"Department of Homeland Security, U.S. Citizenship and Immigration Services, Office of Performance and Quality",,,
+"ELIS, CLAIMS3, queried 04/2023, TRK 11857",,,
