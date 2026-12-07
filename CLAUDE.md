@@ -8,7 +8,8 @@ the MI data-site template and lives in the author's own GitHub account.
 
 ```
 config.json           every setting a person edits by hand
-data/history/         committed one-time extraction of CBP's historical PDFs
+data/history/         committed one-time extractions from PDFs: CBP's historical
+                      Border Patrol figures; USCIS historical processing times
 data/border_*.csv     generated — border encounters, monthly / by sector / annual
 data/legal_*.csv      generated — green cards, classes, countries, regions,
                       nonimmigrant admissions, long-run annual series
@@ -32,6 +33,9 @@ data/raw/dol_oflc/    committed — DOL foreign labor certification disclosure f
 data/raw/bls_foreign_born/fred/  committed — BLS labor series by nativity (138),
                       one CSV per series as FRED serves it; bls.gov refuses cloud
                       machines; refreshed, not appended, by tools/download_fred.py
+data/raw/uscis_processing_times/  committed — the two USCIS historical processing-times
+                      pages, printed to PDF by the author (the site refuses cloud
+                      machines); never edit
 data/catalog/         one manifest per download: URL, status, size, SHA-256
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)
@@ -47,6 +51,7 @@ templates/map.html    the immigrant map (Leaflet + Census TIGERweb boundaries)
 templates/groups.html immigrant profiles by country of birth
 tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
 tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run)
+tools/extract_uscis_processing_times.py  same, for the printed USCIS pages
 tools/download_uscis.py  one-time download of the manifest into data/raw/uscis
 tools/download_ohss_yearbook.py  lists and downloads the Yearbook files into data/raw/ohss_yearbook
 tools/download_pages.py  same for every data/raw/<collection> folder above
