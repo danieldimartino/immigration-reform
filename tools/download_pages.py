@@ -1,7 +1,7 @@
 """Download every file linked from a set of official statistics pages.
 
 Usage:  python tools/download_pages.py COLLECTION [--dry-run [--sizes]]
-                                       [--manifest FILE] [--out FILE]
+                [--manifest FILE] [--out FILE] [--max-mb N] [--raw DIR]
 
 COLLECTION is one of the names in COLLECTIONS below. The tool reads the
 collection's start pages, follows the links that match its "follow" pattern
@@ -15,13 +15,15 @@ A file larger than the collection's "max_mb" is listed with its size and the
 status too_large but not stored: GitHub refuses files of 100 MB or more, and
 the repository is not the place for multi-gigabyte case files.
 
---manifest FILE skips reading the pages and downloads the files a manifest
-already lists. --dry-run lists without downloading (--sizes also asks each
+--max-mb N overrides that cap and --raw DIR saves under DIR/<collection>
+instead of data/raw, which is how the large files are fetched to a place
+outside git. --manifest FILE skips reading the pages and downloads the files a
+manifest already lists. --dry-run lists without downloading (--sizes also asks each
 file's size); --out FILE writes the list somewhere else. Safe to re-run: it
 skips files already present. The files are U.S. government publications in
 the public domain; never edit them.
 """
-import csv, re, sys, time, glob, hashlib, pathlib, datetime, urllib.parse
+import csv, os, re, sys, time, glob, hashlib, pathlib, datetime, urllib.parse
 from html.parser import HTMLParser
 
 import requests
@@ -31,6 +33,10 @@ RAW = ROOT / "data" / "raw"
 CATALOG = ROOT / "data" / "catalog"
 # Same identification as pipeline/fetch.py.
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; public-data-site; +https://github.com)"}
+# BLS asks automated clients to say who they are. Set DOWNLOAD_CONTACT_EMAIL in
+# the environment to add an address; never write one into this file.
+if os.environ.get("DOWNLOAD_CONTACT_EMAIL"):
+    HEADERS["User-Agent"] += " contact: " + os.environ["DOWNLOAD_CONTACT_EMAIL"]
 DELAY = 0.5                     # seconds between requests; be polite
 RETRIES = 3
 MAX_MB = 95                     # GitHub refuses files of 100 MB or more
@@ -161,6 +167,39 @@ COLLECTIONS = {
         "follow": r"^/research/(quick-facts/(illegal-reentry|alien-smuggling)|research-reports/[^/]*(immigra|reentry|alien)[^/]*$)",
         "depth": 1,
         "file_filter": r"(?i)research-and-publications/.*(immigra|reentry|smuggl|alien|non-?citizen)",
+    },
+    # State Department visa statistics: Report of the Visa Office, monthly
+    # immigrant and nonimmigrant issuances, waiting list, and the Visa Bulletin
+    # (kept as pages). The site refuses cloud machines; run this from a
+    # personal computer. Not yet run against the live site.
+    "state_visas": {
+        "site": "https://travel.state.gov",
+        "start": ["/content/travel/en/legal/visa-law0/visa-statistics.html",
+                  "/content/travel/en/legal/visa-law0/visa-bulletin.html"],
+        "follow": r"^/content/travel/en/legal/visa-law0/(visa-statistics|visa-bulletin)/",
+        "depth": 4,
+        "file_filter": r"(?i)^/content/dam/visas/",
+        "keep_pages": r"/visa-bulletin/\d{4}/visa-bulletin-for-",
+    },
+    # CBO publications on immigration. The site refuses cloud machines; run
+    # this from a personal computer. Not yet run against the live site.
+    "cbo": {
+        "site": "https://www.cbo.gov",
+        "start": ["/topics/immigration"],
+        "follow": r"^/topics/immigration$|^/publication/\d+$",
+        "depth": 2,
+        "file_filter": r"^/system/files/",
+    },
+    # BLS: Labor Force Characteristics of Foreign-born Workers, the current
+    # release and its archive. The tables are web pages, so they are kept.
+    # BLS refuses clients that give no contact address (see HEADERS above).
+    "bls_foreign_born": {
+        "site": "https://www.bls.gov",
+        "start": ["/news.release/forbrn.toc.htm", "/bls/news-release/forbrn.htm"],
+        "follow": r"^/news\.release/(forbrn\.(nr0|t\d+)\.htm|archives/forbrn_\d+\.htm)$",
+        "depth": 1,
+        "file_filter": r"forbrn",
+        "keep_pages": r"^/news\.release/(forbrn\.|archives/forbrn_)",
     },
     # Bureau of Justice Statistics: immigration in the federal justice system.
     "bjs": {
@@ -378,7 +417,8 @@ def main():
     if not args or args[0] not in COLLECTIONS:
         sys.exit(__doc__)
     name, dry = args[0], "--dry-run" in args
-    cap = COLLECTIONS[name].get("max_mb", MAX_MB) * 1024 * 1024
+    value = lambda flag: args[args.index(flag) + 1] if flag in args else None
+    cap = int(value("--max-mb") or COLLECTIONS[name].get("max_mb", MAX_MB)) * 1024 * 1024
     if "--manifest" in args:
         with open(args[args.index("--manifest") + 1], encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
@@ -389,7 +429,7 @@ def main():
                 r["filename"] = r["ext"] = ""
     else:
         rows = crawl(COLLECTIONS[name])
-    out = RAW / name
+    out = pathlib.Path(value("--raw")) / name if value("--raw") else RAW / name
     counts = {}
     if not dry:
         out.mkdir(parents=True, exist_ok=True)
