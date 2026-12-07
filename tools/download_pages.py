@@ -187,7 +187,8 @@ COLLECTIONS = {
     # machines and, on 2026-12-07, from the author's own computer too (403,
     # DataDome challenge), so these patterns are untested. The 9 files in
     # data/raw/cbo were saved through a browser and listed by hand in
-    # data/catalog/cbo_manifest_2026-12-07.csv.
+    # data/catalog/cbo_manifest_2026-12-07.csv. The author wants no other
+    # CBO files, so this collection is not meant to be run.
     "cbo": {
         "site": "https://www.cbo.gov",
         "start": ["/topics/immigration"],

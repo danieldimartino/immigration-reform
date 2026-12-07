@@ -44,8 +44,8 @@ data/raw/state_visas/hand_saved/  committed — 18 State Department immigrant vi
 data/raw/cbo/         committed — 9 CBO files saved through a browser (cbo.gov
                       refuses the download tool): The Demographic Outlook: 2026 to
                       2056 with its figure data, and every edition of the
-                      Demographic Projections (2021–2026); never edit. CBO's other
-                      immigration reports are not yet held
+                      Demographic Projections (2021–2026); never edit. The author
+                      chose these; no other CBO files are wanted
 data/catalog/         one manifest per download: URL, status, size, SHA-256
 pipeline/fetch.py     step 1 — download CBP CSVs and OHSS Excel workbooks
 pipeline/transform.py step 2 — clean and shape it (most work happens here)
