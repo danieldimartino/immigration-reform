@@ -201,6 +201,17 @@ COLLECTIONS = {
         "file_filter": r"forbrn",
         "keep_pages": r"^/news\.release/(forbrn\.|archives/forbrn_)",
     },
+    # USCIS historical national median processing times, by form and fiscal
+    # year. The figures are tables on the page, so the pages are kept. The
+    # site refuses cloud machines; run this from a personal computer. Not yet
+    # run against the live site.
+    "uscis_processing_times": {
+        "site": "https://egov.uscis.gov",
+        "start": ["/processing-times/historic-pt"],
+        "follow": r"^/processing-times/histor",
+        "depth": 1,
+        "keep_pages": r"^/processing-times/histor",
+    },
     # Bureau of Justice Statistics: immigration in the federal justice system.
     "bjs": {
         "site": "https://bjs.ojp.gov",
