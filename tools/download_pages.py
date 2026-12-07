@@ -1,19 +1,25 @@
 """Download every file linked from a set of official statistics pages.
 
-Usage:  python tools/download_pages.py COLLECTION [--dry-run] [--manifest FILE] [--out FILE]
+Usage:  python tools/download_pages.py COLLECTION [--dry-run [--sizes]]
+                                       [--manifest FILE] [--out FILE]
 
-COLLECTION is one of the names in COLLECTIONS below (uscis_reports, ice, cbp).
-The tool reads the collection's start pages, follows the links that match its
-"follow" pattern (same site only, to a fixed depth), and collects every PDF,
-workbook, CSV and zip those pages link. It saves each file verbatim to
+COLLECTION is one of the names in COLLECTIONS below. The tool reads the
+collection's start pages, follows the links that match its "follow" pattern
+(same site only, to a fixed depth), and collects every PDF, workbook, CSV and
+zip those pages link. It saves each file verbatim to
 data/raw/<collection>/<path on the site>, appends a status line per file to
 data/raw/<collection>/download_log.csv, and writes the list, with each file's
-size and SHA-256, to data/catalog/<collection>_manifest_<today>.csv.
+status, size and SHA-256, to data/catalog/<collection>_manifest_<today>.csv.
+
+A file larger than the collection's "max_mb" is listed with its size and the
+status too_large but not stored: GitHub refuses files of 100 MB or more, and
+the repository is not the place for multi-gigabyte case files.
 
 --manifest FILE skips reading the pages and downloads the files a manifest
-already lists. --dry-run lists without downloading; --out FILE writes the list
-somewhere else. Safe to re-run: it skips files already present. The files are U.S. government publications in the
-public domain; never edit them.
+already lists. --dry-run lists without downloading (--sizes also asks each
+file's size); --out FILE writes the list somewhere else. Safe to re-run: it
+skips files already present. The files are U.S. government publications in
+the public domain; never edit them.
 """
 import csv, re, sys, time, glob, hashlib, pathlib, datetime, urllib.parse
 from html.parser import HTMLParser
@@ -27,13 +33,17 @@ CATALOG = ROOT / "data" / "catalog"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; public-data-site; +https://github.com)"}
 DELAY = 0.5                     # seconds between requests; be polite
 RETRIES = 3
-MAX_BYTES = 95 * 1024 * 1024    # GitHub refuses files of 100 MB or more
+MAX_MB = 95                     # GitHub refuses files of 100 MB or more
 FILE = re.compile(r"\.(pdf|xlsx?|xlsm|csv|zip|docx?|pptx?|json|txt)$", re.I)
 ZIP, OLE = (b"PK",), (b"\xd0\xcf\x11\xe0", b"PK")
 SIGNATURES = {"pdf": (b"%PDF",), "zip": ZIP, "xlsx": ZIP, "xlsm": ZIP, "docx": ZIP,
-              "pptx": ZIP, "xls": OLE, "doc": OLE, "ppt": OLE}
+              "pptx": ZIP, "xls": OLE, "doc": OLE,
+              "ppt": OLE}
 FIELDS = ["title", "url", "filename", "ext", "local_path", "source_page",
-          "pages_linking", "size_bytes", "sha256"]
+          "pages_linking", "status", "size_bytes", "sha256"]
+CONTENT_TYPES = {"application/pdf": "pdf", "text/csv": "csv", "application/zip": "zip",
+                 "application/vnd.ms-excel": "xls",
+                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx"}
 
 COLLECTIONS = {
     # USCIS Reports and Studies. The Immigration and Citizenship Data library
@@ -64,6 +74,102 @@ COLLECTIONS = {
         "start": ["/newsroom/stats"],
         "follow": r"^/newsroom/stats/|^/document/stats/",
         "depth": 3,
+    },
+    # EOIR (immigration courts): workload and adjudication statistics and the
+    # statistics yearbooks. Its links end in /dl, not in a file name.
+    "eoir": {
+        "site": "https://www.justice.gov",
+        "start": ["/eoir/workload-and-adjudication-statistics", "/eoir/statistics-and-reports"],
+        "follow": r"^/eoir/(statistical-year-book|statspub/)",
+        "depth": 2,
+        "file_pattern": r"^/eoir/(media|page/file|file)/\d+/(dl|download)$",
+        "file_filter": r"^/eoir/|^/sites/default/files/eoir/",
+    },
+    # Department of Labor, Office of Foreign Labor Certification: case-level
+    # PERM, LCA (H-1B), H-2A, H-2B, CW-1 and prevailing wage disclosure data.
+    "dol_oflc": {
+        "site": "https://www.dol.gov",
+        "start": ["/agencies/eta/foreign-labor/performance"],
+        "follow": r"^$",
+        "depth": 0,
+        "file_filter": r"(?i)/oflc/",
+        "max_mb": 50,
+    },
+    # HHS Office of Refugee Resettlement: unaccompanied children and refugee
+    # data. Several series exist only as tables on the page, so those pages
+    # are kept too.
+    "orr": {
+        "site": "https://acf.gov",
+        "start": ["/orr/research-data", "/orr/about/ucs/facts-and-data"],
+        "follow": r"^/orr/(research-data|data|uac)/",
+        "depth": 3,
+        "file_filter": r"(?i)/orr/",
+        "keep_pages": r"^/orr/(about/ucs/facts-and-data|research-data/uac|data/|uac/)",
+    },
+    # State Department Refugee Processing Center: admissions and arrivals.
+    "rpc": {
+        "site": "https://www.rpc.state.gov",
+        "start": ["/admissions-and-arrivals/", "/archives/"],
+        "follow": r"^/(admissions-and-arrivals|archives)",
+        "depth": 2,
+    },
+    # Everything else OHSS publishes on immigration: monthly enforcement and
+    # legal-process tables, population estimates, flow reports, state data.
+    # The Yearbook is already held in data/raw/ohss_yearbook.
+    "ohss": {
+        "site": "https://ohss.dhs.gov",
+        "start": ["/topics/immigration", "/khsm"],
+        "follow": r"^/topics/immigration/|^/khsm/",
+        "skip_pages": r"^/topics/immigration/yearbook",
+        "depth": 4,
+        "already_held": "ohss_yearbook_manifest_*.csv",
+    },
+    # Census Bureau: 2023 national projections (with the high, low and zero
+    # immigration scenarios) and the population estimates totals, whose
+    # components of change include net international migration.
+    "census_migration": {
+        "site": "https://www2.census.gov",
+        "start": ["/programs-surveys/popproj/datasets/2023/2023-popproj/",
+                  "/programs-surveys/popest/datasets/"],
+        "follow": (r"^/programs-surveys/popest/datasets/(2000-2010|2010-2019|2010-2020|2020-20\d\d)/"
+                   r"((national|state|counties)/(totals/)?)?$"),
+        "depth": 3,
+    },
+    # SEVIS by the Numbers: international students by country, field, school.
+    "sevis": {
+        "site": "https://www.dhs.gov",
+        "start": ["/hsi/sevp/sevis-by-the-numbers"],
+        "follow": r"^$",
+        "depth": 0,
+        "file_sites": ["https://www.ice.gov"],
+        "file_filter": r"^/doclib/sevis/btn/",
+    },
+    # DHS Entry/Exit Overstay Reports.
+    "dhs_overstay": {
+        "site": "https://www.dhs.gov",
+        "start": ["/publication/entryexit-overstay-report"],
+        "follow": r"^$",
+        "depth": 0,
+        "file_filter": r"(?i)overstay",
+    },
+    # U.S. Sentencing Commission: immigration offence Quick Facts and reports.
+    "ussc": {
+        "site": "https://www.ussc.gov",
+        "start": ["/research/quick-facts/illegal-reentry", "/research/quick-facts/alien-smuggling",
+                  "/topic/immigration"],
+        "follow": r"^/research/(quick-facts/(illegal-reentry|alien-smuggling)|research-reports/[^/]*(immigra|reentry|alien)[^/]*$)",
+        "depth": 1,
+        "file_filter": r"(?i)research-and-publications/.*(immigra|reentry|smuggl|alien|non-?citizen)",
+    },
+    # Bureau of Justice Statistics: immigration in the federal justice system.
+    "bjs": {
+        "site": "https://bjs.ojp.gov",
+        "start": ["/library/publications/immigration-citizenship-and-federal-justice-system-1998-2018",
+                  "/library/publications/immigration-offenders-federal-justice-system-2010",
+                  "/library/publications/noncitizens-federal-criminal-justice-system-1984-94"],
+        "follow": r"^$",
+        "depth": 0,
+        "file_filter": r"^/content/pub/",
     },
 }
 
@@ -105,20 +211,20 @@ def get(url, stream=False):
     return err
 
 
-def page_links(url):
-    """(absolute url, text) for each link on a page; None if it did not load."""
+def read_page(url):
+    """(links, html) for a page, links as (absolute url, text); (None, "") if it did not load."""
     r = get(url)
     time.sleep(DELAY)
     if not isinstance(r, requests.Response) or r.status_code != 200:
         print(f"  page not read ({getattr(r, 'status_code', r)}): {url}", flush=True)
-        return None
+        return None, ""
     parser = Links()
     parser.feed(r.text)
     out = []
     for href, text in parser.links:
         if href and not href.startswith(("#", "mailto:", "tel:", "javascript:")):
-            out.append((urllib.parse.urljoin(url, href.strip()).split("#")[0], text))
-    return out
+            out.append((urllib.parse.urljoin(r.url, href.strip()).split("#")[0], text))
+    return out, r.text
 
 
 def local_path(url_path):
@@ -127,15 +233,17 @@ def local_path(url_path):
     for _ in range(2):
         path = urllib.parse.unquote(path)
     path = re.sub(r"^/(sites/default/files|system/files)/", "/", path)
-    parts = [re.sub(r"\s+", "_", p.strip()) for p in path.split("/") if p not in ("", ".", "..")]
+    parts = [re.sub(r"[\s,]+", "_", p.strip()) for p in path.split("/") if p not in ("", ".", "..")]
     return "/".join(parts)
 
 
 def crawl(c):
     """One row per distinct file URL, in the order the pages list them."""
     site = c["site"]
+    file_sites = [site] + c.get("file_sites", [])
     follow = re.compile(c["follow"])
-    skip = re.compile(c["skip_pages"]) if c.get("skip_pages") else None
+    opt = lambda k: re.compile(c[k]) if c.get(k) else None
+    skip, pattern, wanted, keep = opt("skip_pages"), opt("file_pattern"), opt("file_filter"), opt("keep_pages")
     held = set()
     for m in glob.glob(str(CATALOG / c.get("already_held", "-"))):
         with open(m, encoding="utf-8-sig", newline="") as f:
@@ -144,25 +252,31 @@ def crawl(c):
     seen_pages, files, n_held = set(c["start"]), {}, set()
     while queue:
         page, depth = queue.pop(0)
-        links = page_links(site + page)
+        links, _ = read_page(site + page)
         if links is None:
             continue
+        if keep and keep.search(page):
+            files[site + page] = {"title": "(page) " + page, "page": site + page,
+                                  "pages": {page}, "html": True}
         for url, text in links:
             for alias in c.get("aliases", []):
                 if url.startswith(alias + "/"):
                     url = site + url[len(alias):]
             parts = urllib.parse.urlsplit(url)
-            if f"{parts.scheme}://{parts.netloc}" != site:
-                continue
-            if FILE.search(parts.path):
-                url = site + parts.path
+            origin = f"{parts.scheme}://{parts.netloc}"
+            named = bool(FILE.search(parts.path))
+            if origin in file_sites and (named or (pattern and pattern.search(parts.path))):
+                if wanted and not wanted.search(parts.path):
+                    continue
+                url = requests.utils.requote_uri(origin + parts.path)
                 if url in held:
                     n_held.add(url)
                     continue
-                rec = files.setdefault(url, {"title": text, "page": site + page, "pages": set()})
+                rec = files.setdefault(url, {"title": text, "page": site + page, "pages": set(),
+                                             "named": named})
                 rec["title"] = rec["title"] or text
                 rec["pages"].add(page)
-            elif depth < c["depth"] and follow.search(parts.path) \
+            elif origin == site and depth < c["depth"] and follow.search(parts.path) \
                     and not (skip and skip.search(parts.path)):
                 # Listings are paged with ?page=N; other query strings are filters.
                 q = urllib.parse.parse_qs(parts.query)
@@ -173,11 +287,18 @@ def crawl(c):
         print(f"read {page}  ({len(seen_pages)} pages known, {len(files)} files)", flush=True)
     rows = []
     for url, rec in files.items():
-        path = local_path(urllib.parse.urlsplit(url).path)
-        rows.append({"title": rec["title"], "url": url, "filename": path.rsplit("/", 1)[-1],
-                     "ext": path.rsplit(".", 1)[-1].lower(), "local_path": path,
+        url_path = urllib.parse.urlsplit(url).path
+        if rec.get("html"):
+            path = "pages/" + (local_path(url_path) or "index") + ".html"
+        elif rec["named"]:
+            path = local_path(url_path)
+        else:                       # named by the server when it is downloaded
+            path = local_path(re.sub(r"/(dl|download)$", "", url_path)) + "/"
+        name = path.rsplit("/", 1)[-1]
+        rows.append({"title": rec["title"], "url": url, "filename": name,
+                     "ext": name.rsplit(".", 1)[-1].lower() if name else "", "local_path": path,
                      "source_page": rec["page"], "pages_linking": len(rec["pages"]),
-                     "size_bytes": "", "sha256": ""})
+                     "status": "", "size_bytes": "", "sha256": ""})
     paths = [r["local_path"].lower() for r in rows]
     clash = sorted({p for p in paths if paths.count(p) > 1})
     if clash:
@@ -187,28 +308,68 @@ def crawl(c):
     return rows
 
 
-def fetch(url, dest, ext):
+def served_name(r, url):
+    """The file name the server gives for a link that does not end in one."""
+    cd = r.headers.get("content-disposition", "")
+    m = re.search(r"filename\*=(?:UTF-8\'\')?([^;]+)", cd, re.I) or re.search(r'filename="?([^";]+)"?', cd, re.I)
+    name = urllib.parse.unquote(m[1]).strip() if m else ""
+    name = re.sub(r"[\s,]+", "_", re.sub(r'[\\/:*?"<>|]', "", name))
+    if not FILE.search(name):
+        ext = CONTENT_TYPES.get(r.headers.get("content-type", "").split(";")[0].strip().lower())
+        if not ext:
+            return ""
+        name = (name or "file") + "." + ext
+    return name
+
+
+def fetch(url, row, out, cap):
+    """Download one file; returns (status, bytes) and fills in a served name."""
     r = get(url, stream=True)
     if not isinstance(r, requests.Response):
         return type(r).__name__, 0
     with r:
         if r.status_code != 200:
             return f"http_{r.status_code}", 0
-        if int(r.headers.get("content-length") or 0) > MAX_BYTES:
+        if int(r.headers.get("content-length") or 0) > cap:
             return "too_large", int(r.headers["content-length"])
-        data = b""
+        if not row["filename"]:
+            name = served_name(r, url)
+            if not name:
+                return "no_file_name", 0
+            row["filename"], row["ext"] = name, name.rsplit(".", 1)[-1].lower()
+            row["local_path"] += name
+        chunks, n = [], 0
         for chunk in r.iter_content(1 << 20):
-            data += chunk
-            if len(data) > MAX_BYTES:
-                return "too_large", len(data)
-    if data[:300].lower().lstrip().startswith((b"<!doctype html", b"<html")):
+            chunks.append(chunk)
+            n += len(chunk)
+            if n > cap:
+                return "too_large", n
+    data = b"".join(chunks)
+    ext = row["ext"]
+    if ext != "html" and data[:300].lower().lstrip().startswith((b"<!doctype html", b"<html")):
         return "blocked_or_html", len(data)       # got a web page, not the file
     if not data.startswith(SIGNATURES.get(ext, (b"",))):
         return "bad_signature", len(data)
+    dest = out / row["local_path"]
+    dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
     tmp.write_bytes(data)
     tmp.replace(dest)
     return "ok", len(data)
+
+
+def present(row, out):
+    """The file already on disk for a row, if any (fills in a served name)."""
+    dest = out / row["local_path"]
+    if not row["filename"]:
+        found = sorted(p for p in dest.glob("*") if p.is_file() and p.suffix != ".part") \
+            if dest.is_dir() else []
+        if not found:
+            return None
+        dest = found[0]
+        row["filename"], row["ext"] = dest.name, dest.suffix.lstrip(".").lower()
+        row["local_path"] += dest.name
+    return dest if dest.is_file() and dest.stat().st_size > 0 else None
 
 
 def main():
@@ -216,9 +377,15 @@ def main():
     if not args or args[0] not in COLLECTIONS:
         sys.exit(__doc__)
     name, dry = args[0], "--dry-run" in args
+    cap = COLLECTIONS[name].get("max_mb", MAX_MB) * 1024 * 1024
     if "--manifest" in args:
         with open(args[args.index("--manifest") + 1], encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
+        for r in rows:              # a served name is worked out again from disk
+            if r["filename"] and r["local_path"].endswith("/" + r["filename"]) and r.get("status") != "ok" \
+                    and not FILE.search(urllib.parse.urlsplit(r["url"]).path) and r["ext"] != "html":
+                r["local_path"] = r["local_path"][:-len(r["filename"])]
+                r["filename"] = r["ext"] = ""
     else:
         rows = crawl(COLLECTIONS[name])
     out = RAW / name
@@ -227,23 +394,29 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
     log_file = open(out / "download_log.csv", "a", encoding="utf-8", newline="") if not dry else None
     for i, r in enumerate(rows, 1):
-        dest = out / r["local_path"]
-        if dest.exists() and dest.stat().st_size > 0:
+        dest = present(r, out)
+        if dest:
             status, n = "skipped_exists", dest.stat().st_size
         elif dry:
             status, n = "dry_run", 0
+            if "--sizes" in args:
+                h = requests.head(r["url"], headers=HEADERS, timeout=60, allow_redirects=True)
+                r["size_bytes"] = h.headers.get("content-length", "")
+                time.sleep(0.1)
         else:
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            status, n = fetch(r["url"], dest, r["ext"])
+            status, n = fetch(r["url"], r, out, cap)
             time.sleep(DELAY)
         counts[status] = counts.get(status, 0) + 1
         if log_file:
             csv.writer(log_file).writerow(
                 [time.strftime("%Y-%m-%dT%H:%M:%S"), status, n, r["url"], r["local_path"]])
             log_file.flush()
-        if dest.exists():
+        dest = present(r, out)
+        if dest:
             data = dest.read_bytes()
-            r["size_bytes"], r["sha256"] = len(data), hashlib.sha256(data).hexdigest()
+            r["status"], r["size_bytes"], r["sha256"] = "ok", len(data), hashlib.sha256(data).hexdigest()
+        elif not dry:
+            r["status"], r["size_bytes"] = status, n or ""
         if i % 50 == 0 or status not in ("ok", "skipped_exists", "dry_run"):
             print(f"[{i}/{len(rows)}] {status:16} {r['local_path']}", flush=True)
     if log_file:
@@ -261,7 +434,7 @@ def main():
             w.writerows(rows)
         print("Manifest:", manifest)
     print("Done:", counts)
-    if any(k not in ("ok", "skipped_exists", "dry_run") for k in counts):
+    if any(k not in ("ok", "skipped_exists", "dry_run", "too_large") for k in counts):
         sys.exit(1)
 
 
