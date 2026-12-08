@@ -225,6 +225,7 @@ COLLECTIONS = {
     # so the pages are kept. Read with the bulletins in data/raw/state_visas.
     "uscis_filing_charts": {
         "site": "https://www.uscis.gov",
+        "aliases": ["https://edit.uscis.gov"],      # one month is linked through the editing host
         "start": ["/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/"
                   "adjustment-of-status-filing-charts-from-the-visa-bulletin"],
         "follow": r"^/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/when-to-file-",

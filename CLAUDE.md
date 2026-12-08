@@ -39,7 +39,7 @@ data/raw/uscis_processing_times/  committed — the two USCIS historical process
 data/raw/state_visas/ committed — State Department visa data, read from travel.state.gov
                       through the author's browser (the site refuses the download
                       tool) and saved verbatim; never edit. pages/ holds every Visa
-                      Bulletin page, 2002–2027 (297; from October 2015 each has both
+                      Bulletin page, December 2001 to December 2026 (304 pages; from October 2015 each has both
                       the Final Action Dates and Dates for Filing charts).
                       content/dam/visas/ holds 1,610 files: Report of the Visa Office
                       FY2000–FY2024, monthly immigrant and nonimmigrant issuances,
@@ -50,6 +50,11 @@ data/raw/state_visas/ committed — State Department visa data, read from travel
 data/raw/uscis_filing_charts/  committed — USCIS "Adjustment of Status Filing Charts"
                       pages, one per month since 2016: which bulletin chart USCIS
                       accepted for filing adjustment that month; never edit
+data/history/visa_bulletin_dates.csv, uscis_filing_chart_choice.csv,
+  adjustment_filing_dates.csv  committed — extracted from the two collections above
+                      by tools/extract_visa_bulletin.py: every cut-off date in every
+                      bulletin, the chart USCIS accepted each month, and the two
+                      joined into the cut-off that governed filing for adjustment
 data/raw/cbo/         committed — 9 CBO files saved through a browser (cbo.gov
                       refuses the download tool): The Demographic Outlook: 2026 to
                       2056 with its figure data, and every edition of the
@@ -71,6 +76,8 @@ templates/groups.html immigrant profiles by country of birth
 tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
 tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run)
 tools/extract_uscis_processing_times.py  same, for the printed USCIS pages
+tools/extract_visa_bulletin.py  one-time extraction of Visa Bulletin cut-off dates and
+                      USCIS chart choices into data/history (stdlib only)
 tools/download_uscis.py  one-time download of the manifest into data/raw/uscis
 tools/download_ohss_yearbook.py  lists and downloads the Yearbook files into data/raw/ohss_yearbook
 tools/download_pages.py  same for every data/raw/<collection> folder above
