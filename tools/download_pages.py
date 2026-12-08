@@ -170,10 +170,10 @@ COLLECTIONS = {
     },
     # State Department visa statistics: Report of the Visa Office, monthly
     # immigrant and nonimmigrant issuances, waiting list, and the Visa Bulletin
-    # (kept as pages). The site refuses this tool from cloud machines and, on
-    # 2026-12-07, from the author's own computer too (403, Cloudflare
-    # challenge), so these patterns are untested. data/raw/state_visas/hand_saved
-    # holds 18 files the author saved by hand.
+    # (kept as pages). The site refuses this tool from cloud machines and from
+    # the author's own computer (403, Cloudflare challenge), so these patterns
+    # are untested. On 2026-12-08 the collection was instead read through the
+    # author's browser: see the three state_visas manifests in data/catalog.
     "state_visas": {
         "site": "https://travel.state.gov",
         "start": ["/content/travel/en/legal/visa-law0/visa-statistics.html",
@@ -217,6 +217,21 @@ COLLECTIONS = {
         "follow": r"^/processing-times/histor",
         "depth": 1,
         "keep_pages": r"^/processing-times/histor",
+    },
+    # USCIS "Adjustment of Status Filing Charts from the Visa Bulletin": for
+    # each month since October 2015, whether USCIS accepts adjustment
+    # applications under the bulletin's Dates for Filing chart or its Final
+    # Action Dates chart. The answer is text on the page, one page per month,
+    # so the pages are kept. Read with the bulletins in data/raw/state_visas.
+    "uscis_filing_charts": {
+        "site": "https://www.uscis.gov",
+        "start": ["/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/"
+                  "adjustment-of-status-filing-charts-from-the-visa-bulletin"],
+        "follow": r"^/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/when-to-file-",
+        "depth": 1,
+        "file_filter": r"^$",
+        "keep_pages": r"/visa-availability-priority-dates/(adjustment-of-status-filing-charts|when-to-file-)",
+        "local_strip": r"^green-card/green-card-processes-and-procedures/visa-availability-priority-dates/",
     },
     # Bureau of Justice Statistics: immigration in the federal justice system.
     "bjs": {
@@ -346,7 +361,9 @@ def crawl(c):
     for url, rec in files.items():
         url_path = urllib.parse.urlsplit(url).path
         if rec.get("html"):
-            path = "pages/" + (local_path(url_path) or "index") + ".html"
+            # "local_strip" drops a long common folder so paths fit Windows' 260 characters.
+            short = re.sub(c.get("local_strip", "^$"), "", local_path(url_path))
+            path = "pages/" + (short or "index") + ".html"
         elif rec["named"]:
             path = local_path(url_path)
         else:                       # named by the server when it is downloaded

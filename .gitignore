@@ -32,6 +32,7 @@ data/raw/*
 !data/raw/bls_foreign_born/
 !data/raw/state_visas/
 !data/raw/cbo/
+!data/raw/uscis_filing_charts/
 !data/raw/uscis_processing_times/
 *.local.*
 .DS_Store
