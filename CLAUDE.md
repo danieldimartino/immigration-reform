@@ -33,6 +33,8 @@ data/raw/dol_oflc/    committed — DOL foreign labor certification disclosure f
 data/raw/bls_foreign_born/fred/  committed — BLS labor series by nativity (138),
                       one CSV per series as FRED serves it; bls.gov refuses cloud
                       machines; refreshed, not appended, by tools/download_fred.py
+data/raw/bls_foreign_born/hand_saved/  committed — the 2025 foreign-born workers news
+                      release, printed to PDF from bls.gov by the author; never edit
 data/raw/uscis_processing_times/  committed — the two USCIS historical processing-times
                       pages, printed to PDF by the author (the site refuses cloud
                       machines); never edit
@@ -55,6 +57,12 @@ data/history/visa_bulletin_dates.csv, uscis_filing_chart_choice.csv,
                       by tools/extract_visa_bulletin.py: every cut-off date in every
                       bulletin, the chart USCIS accepted each month, and the two
                       joined into the cut-off that governed filing for adjustment
+                      (October 1991 on; October to December 2015 use the chart
+                      USCIS announced then, as AILA reprinted it)
+data/history/visa_final_action_history.csv  committed — State's eleven final action
+                      date history PDFs (FY1992 to FY2023) read by
+                      tools/extract_visa_history.py and checked against the
+                      bulletins; the only source held before December 2001
 data/raw/cbo/         committed — 9 CBO files saved through a browser (cbo.gov
                       refuses the download tool): The Demographic Outlook: 2026 to
                       2056 with its figure data, and every edition of the
@@ -78,6 +86,8 @@ tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run
 tools/extract_uscis_processing_times.py  same, for the printed USCIS pages
 tools/extract_visa_bulletin.py  one-time extraction of Visa Bulletin cut-off dates and
                       USCIS chart choices into data/history (stdlib only)
+tools/extract_visa_history.py  same, for State's final action date history PDFs
+                      (needs pdfplumber); run it before extract_visa_bulletin.py
 tools/download_uscis.py  one-time download of the manifest into data/raw/uscis
 tools/download_ohss_yearbook.py  lists and downloads the Yearbook files into data/raw/ohss_yearbook
 tools/download_pages.py  same for every data/raw/<collection> folder above

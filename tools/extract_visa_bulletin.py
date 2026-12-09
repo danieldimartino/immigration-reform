@@ -29,9 +29,13 @@ adjustment_filing_dates.csv
     and filing_value / filing_cutoff_date, the cut-off that governed filing
     an adjustment application that month. An applicant could file if their
     priority date was EARLIER than filing_cutoff_date, or the value was C.
-    Before October 2015 there was one chart, so it governs. Where no USCIS
-    page is held for a month that has two charts, uscis_chart is empty and so
-    is the filing cut-off. In the few cells where USCIS printed a different
+    Before October 2015 there was one chart, so it governs. USCIS's page
+    list starts in January 2016; for October to December 2015 the choice is
+    the one USCIS announced at the time, as AILA reprinted it (EARLY_CHOICE
+    below). Months before December 2001, which State's site no longer
+    carries as bulletins, come from State's final action date histories
+    (visa_final_action_history.csv, written by extract_visa_history.py;
+    those files have no plain fifth-preference column). In the few cells where USCIS printed a different
     value than the bulletin's chart, uscis_differs is "yes" and the filing
     cut-off is the USCIS value, since USCIS decides when it accepts a filing.
 
@@ -345,6 +349,35 @@ def uscis_rows(bulletin):
     return out, checked, differ
 
 
+# USCIS announcements for the three months before its page list starts, as
+# reprinted by AILA: Doc. No. 15101668 (October 2015, all filings), 15101670
+# (November 2015, all filings), 15111331 (December 2015: family may use the
+# filing chart, employment must use final action dates).
+EARLY_CHOICE = {("2015-10", "family"): "dates_for_filing", ("2015-10", "employment"): "dates_for_filing",
+                ("2015-11", "family"): "dates_for_filing", ("2015-11", "employment"): "dates_for_filing",
+                ("2015-12", "family"): "dates_for_filing", ("2015-12", "employment"): "final_action"}
+
+
+def history_rows(first_bulletin):
+    """Months before the first bulletin held, from State's final action date histories."""
+    path = OUT / "visa_final_action_history.csv"
+    if not path.exists():
+        print("visa_final_action_history.csv not found: run tools/extract_visa_history.py for the months before", first_bulletin)
+        return []
+    out = []
+    with open(path, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["month"] < first_bulletin:
+                out.append({"month": r["month"], "preference": r["preference"], "category": r["category"],
+                            "category_label": r["category_label"], "chargeability": r["chargeability"],
+                            "final_action_value": r["value"], "final_action_date": r["cutoff_date"],
+                            "dates_for_filing_value": "", "dates_for_filing_date": "",
+                            "uscis_chart": "final_action", "basis": "only chart published (State's history file)",
+                            "uscis_value": "", "uscis_differs": "",
+                            "filing_value": r["value"], "filing_cutoff_date": r["cutoff_date"]})
+    return out
+
+
 def joined(bulletin, choices):
     pick = {(c["month"], c["preference"], c["category"], c["chargeability"]): (c["chart"], c["uscis_value"])
             for c in choices}
@@ -373,6 +406,8 @@ def joined(bulletin, choices):
             chart, basis = next(iter(general[(month, pref)])), "USCIS chart for the other categories that month"
         elif month in held:
             basis = "not shown on the USCIS page"
+        elif (month, pref) in EARLY_CHOICE:
+            chart, basis = EARLY_CHOICE[(month, pref)], "USCIS announcement as reprinted by AILA"
         else:
             basis = "no USCIS page held"
         if chart == "either":       # USCIS reprinted a chart that is identical in both
@@ -387,7 +422,7 @@ def joined(bulletin, choices):
                     "dates_for_filing_value": df[0], "dates_for_filing_date": df[1],
                     "uscis_chart": chart, "basis": basis, "uscis_value": shown, "uscis_differs": differs,
                     "filing_value": use[0], "filing_cutoff_date": use[1]})
-    return out
+    return history_rows(min(r["bulletin_month"] for r in bulletin)) + out
 
 
 def write(name, rows):
