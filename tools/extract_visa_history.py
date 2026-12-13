@@ -19,7 +19,9 @@ category and chargeability area. value is the cell as printed (a date such as
 1-Jan-89, C for current, U for unavailable); cutoff_date is the date in ISO
 form. A "-" in the PDF means the category was not listed in that month's
 bulletin; those cells are left out. Where a printed date would fall after the
-bulletin month (a misprint), value is kept and cutoff_date is empty.
+bulletin month (a misprint), value is kept and cutoff_date is empty, unless
+the cell is in CORRECTIONS below: then value is the corrected date and note
+says what the PDF printed.
 
 State's own disclaimer says the files are "for informational purposes only".
 So the script compares every cell with the monthly bulletins in
@@ -65,6 +67,11 @@ CODES = {
     "5th Set Aside: High Unemp.": "EB5_SET_ASIDE_HIGH_UNEMPLOYMENT",
     "5th Set Aside: Infrastructure": "EB5_SET_ASIDE_INFRASTRUCTURE",
     "Afghan and Iraqi Translators (SI)": "IRAQI_AFGHAN_TRANSLATORS",
+}
+# Misprints in State's files that the author has corrected: (file, month,
+# column) -> (cell as printed, corrected cell). The PDFs are never edited.
+CORRECTIONS = {
+    ("Employment_Worldwide_Philippines_FY23.pdf", "1992-04", "2nd"): ("1-Jul-97", "1-Jul-89"),
 }
 MONTHS = {"Oct.": 10, "Nov.": 11, "Dec.": 12, "Jan.": 1, "Feb.": 2, "Mar.": 3, "Apr.": 4, "May": 5,
           "June": 6, "July": 7, "Aug.": 8, "Sept.": 9, "Sep.": 9}
@@ -126,6 +133,12 @@ def read(folder, name, pref, area):
                     value = parts.pop()
                     if value == "-":
                         continue
+                    note = ""
+                    if (name, month, label) in CORRECTIONS:
+                        printed, right = CORRECTIONS[(name, month, label)]
+                        if value != printed:
+                            sys.exit(f"FAIL: {name} {month} {label}: expected the misprint {printed}, found {value}")
+                        value, note = right, f"printed as {printed}; corrected by the author"
                     key = (month, CODES[label])
                     if key in seen:
                         sys.exit(f"FAIL: {name}: {key} appears twice")
@@ -133,7 +146,7 @@ def read(folder, name, pref, area):
                     rows.append({"month": month, "preference": pref, "category": CODES[label],
                                  "category_label": label, "chargeability": area, "value": value,
                                  "cutoff_date": cutoff(value, month, f"{name} {month} {label}"),
-                                 "source_file": f"{folder}/{name}"})
+                                 "note": note, "source_file": f"{folder}/{name}"})
     months = {r["month"] for r in rows}
     first, last = min(months), max(months)
     span = (int(last[:4]) - int(first[:4])) * 12 + int(last[5:]) - int(first[5:]) + 1

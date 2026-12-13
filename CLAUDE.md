@@ -47,6 +47,11 @@ data/raw/state_visas/ committed — State Department visa data, read from travel
                       FY2000–FY2024, monthly immigrant and nonimmigrant issuances,
                       nonimmigrant detail, workload, refusal-rate and waiver tables,
                       PDF bulletins, and final action date histories FY1992–FY2023.
+                      third_party_cis/ holds 12 annual immigrant visa waiting list
+                      reports (2009-2018, 2020, 2021) as copies kept by cis.org, and
+                      third_party_archive_org/ holds Report of the Visa Office scans
+                      (1986-1989, 1992-1999) from the Internet Archive: State's site
+                      no longer carries either; each has its own manifest.
                       hand_saved/ holds 18 PDFs the author saved earlier. Three
                       manifests: state_visas, state_visas_bulletin, state_visas_bulletin_files
 data/raw/uscis_filing_charts/  committed — USCIS "Adjustment of Status Filing Charts"
