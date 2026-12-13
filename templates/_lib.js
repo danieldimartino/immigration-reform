@@ -58,13 +58,13 @@ function yearStep(n, W) {
   return [1, 2, 5, 10, 20, 25, 50].find(s => n / s <= fit) || 50;
 }
 
-function tipRows(tip, title, evLabel, rows, total) {
+function tipRows(tip, title, evLabel, rows, total, format = fmt) {
   tip.replaceChildren(el("div", { class: "t" }, title));
   if (evLabel) tip.append(el("div", { class: "ev" }, evLabel));
   for (const r of rows) {
     const row = el("div", { class: "r" });
     const k = el("span", { class: "key" }); k.style.background = r.color;
-    row.append(k, el("b", {}, r.value == null ? "—" : fmt(r.value)), el("span", {}, r.name));
+    row.append(k, el("b", {}, r.value == null ? "—" : format(r.value)), el("span", {}, r.name));
     tip.append(row);
   }
   if (total) {
@@ -245,7 +245,7 @@ function lineChart(o) {
       if (v != null) { c.setAttribute("cx", x(i)); c.setAttribute("cy", y(v)); }
     });
     const ev = events.find(e => e.index === i);
-    tipRows(tip, P[i].long, ev && ev.label, S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] })));
+    tipRows(tip, P[i].long, ev && ev.label, S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] })), null, o.format);
     placeTip(tip, svg, W, x(i), m.t);
   });
 }

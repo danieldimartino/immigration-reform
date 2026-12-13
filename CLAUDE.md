@@ -52,6 +52,10 @@ data/raw/state_visas/ committed — State Department visa data, read from travel
                       third_party_archive_org/ holds Report of the Visa Office scans
                       (1992-1999) from the Internet Archive: State's site
                       no longer carries either; each has its own manifest.
+                      third_party_hathitrust/ holds HathiTrust's machine-read text of
+                      scanned 1990s Visa Bulletins (so far October 1991 to April 1995);
+                      tools/extract_visa_bulletin_scans.py reads the tables from it into
+                      data/history/visa_bulletin_scan_dates.csv
                       hand_saved/ holds 18 PDFs the author saved earlier. Three
                       manifests: state_visas, state_visas_bulletin, state_visas_bulletin_files
 data/raw/uscis_filing_charts/  committed — USCIS "Adjustment of Status Filing Charts"
@@ -86,6 +90,7 @@ templates/index.html  the legal-immigration page
 templates/border.html the border-encounters page
 templates/map.html    the immigrant map (Leaflet + Census TIGERweb boundaries)
 templates/groups.html immigrant profiles by country of birth
+templates/waits.html  visa waits: years to the filing cut-off, from data/history
 tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
 tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run)
 tools/extract_uscis_processing_times.py  same, for the printed USCIS pages

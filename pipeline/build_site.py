@@ -220,6 +220,54 @@ def map_extras():
     return {"groupAreas": layers, "cps": cps}
 
 
+WAIT_CATS = [("F1", "F1: unmarried adult children of citizens"), ("F2A", "F2A: spouses and children of residents"),
+             ("F2B", "F2B: unmarried adult children of residents"), ("F3", "F3: married children of citizens"),
+             ("F4", "F4: siblings of citizens"), ("EB1", "EB-1: priority workers"),
+             ("EB2", "EB-2: advanced degrees"), ("EB3", "EB-3: skilled workers and professionals"),
+             ("EB3_OTHER_WORKERS", "EB-3: other workers"), ("EB4", "EB-4: special immigrants")]
+WAIT_AREAS = [("ALL OTHER", "Rest of the world"), ("CHINA", "China"), ("INDIA", "India"),
+              ("MEXICO", "Mexico"), ("PHILIPPINES", "Philippines")]
+
+
+def waits_payload():
+    """Years between each bulletin month and the cut-off date that governed filing for adjustment."""
+    df = pd.read_csv(DATA / "history" / "adjustment_filing_dates.csv", dtype=str).fillna("")
+    df = df[df["category"].isin([c for c, _ in WAIT_CATS]) & df["chargeability"].isin([a for a, _ in WAIT_AREAS])]
+    months = sorted(df["month"].unique())
+    start = pd.to_datetime(df["month"] + "-01")
+    cut = pd.to_datetime(df["filing_cutoff_date"], errors="coerce")
+    wait = ((start - cut).dt.days / 365.25).clip(lower=0).round(2)
+    wait[df["filing_value"] == "C"] = 0.0
+    df = df.assign(wait=wait)
+    ix = {m: i for i, m in enumerate(months)}
+    waits, printed, chart = {}, {}, {}
+    for (c, a), g in df.groupby(["category", "chargeability"]):
+        w, p, ch = [None] * len(months), [""] * len(months), ["-"] * len(months)
+        for r in g.itertuples():
+            i = ix[r.month]
+            w[i] = None if pd.isna(r.wait) else float(r.wait)
+            p[i] = r.filing_value
+            ch[i] = {"final_action": "A", "dates_for_filing": "F", "either": "E"}.get(r.uscis_chart, "-")
+        waits.setdefault(c, {})[a] = w
+        printed.setdefault(c, {})[a] = p
+        chart.setdefault(c, {})[a] = "".join(ch)
+    latest = months[-1]
+    now = df[(df["month"] == latest) & df["wait"].notna()]
+    longest = now.sort_values("wait", ascending=False).iloc[0]
+    names, cats = dict(WAIT_AREAS), dict(WAIT_CATS)
+    india = now[(now["category"] == "EB2") & (now["chargeability"] == "INDIA")]["wait"]
+    stats = {
+        "latest": month_label(latest), "first": month_label(months[0]), "months": len(months),
+        "longest": round(float(longest["wait"]), 1), "longest_cat": cats[longest["category"]].split(":")[0],
+        "longest_area": names[longest["chargeability"]],
+        "india_eb2": None if india.empty else round(float(india.iloc[0]), 1),
+        "current": int((now["wait"] == 0).sum()), "cells": int(len(now)),
+    }
+    payload = {"months": months, "cats": WAIT_CATS, "areas": WAIT_AREAS, "waits": waits, "printed": printed,
+               "chart": chart}
+    return payload, stats
+
+
 def render(env, template, out, **ctx):
     html = env.get_template(template).render(**ctx)
     (SITE / out).write_text(html, encoding="utf-8")
@@ -256,6 +304,12 @@ def build():
     n4 = render(env, "groups.html", "groups.html", page=cfg["groups"], info=meta.get("acs", {}),
                 stats=groups_stats, data=groups_data, **common)
 
+    waits, waits_stats = waits_payload()
+    n5 = render(env, "waits.html", "waits.html", page=cfg["waits"], info={}, stats=waits_stats, data=waits, **common)
+    for name in ("adjustment_filing_dates.csv", "visa_bulletin_dates.csv", "uscis_filing_chart_choice.csv",
+                 "visa_final_action_history.csv"):
+        shutil.copy(DATA / "history" / name, SITE / "data" / name)
+
     for name in DOWNLOADS:
         shutil.copy(DATA / name, SITE / "data" / name)
     for name in ("acs_groups.csv", "acs_group_areas.csv", "cps_annual.csv"):
@@ -266,7 +320,8 @@ def build():
             shutil.copy(src, SITE / asset)
 
     print(f"built site/index.html ({n1 / 1e6:.2f} MB), site/border.html ({n2 / 1e6:.2f} MB), "
-          f"site/map.html ({n3 / 1e6:.2f} MB) and site/groups.html ({n4 / 1e6:.2f} MB)")
+          f"site/map.html ({n3 / 1e6:.2f} MB), site/groups.html ({n4 / 1e6:.2f} MB) "
+          f"and site/waits.html ({n5 / 1e6:.2f} MB)")
 
 
 if __name__ == "__main__":

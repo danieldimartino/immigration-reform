@@ -149,5 +149,13 @@
     "lpr_page_url": "https://ohss.dhs.gov/topics/immigration/lawful-permanent-residents/lprs-country-birth-and-major-classes-admission",
     "yearbook_url": "https://ohss.dhs.gov/topics/immigration/yearbook",
     "max_years_stale": 3
+  },
+
+  "waits": {
+    "headline": "How long the line is before you can file for a green card",
+    "description": "Every month since October 1991, the State Department's Visa Bulletin has set a cut-off date for each family and employment category. This page turns those dates into years of waiting, using the chart USCIS accepted for filing each month.",
+    "source_name": "U.S. Department of State, Visa Bulletin, and USCIS, Adjustment of Status Filing Charts",
+    "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+    "method_note": "The wait is the time between the first day of the bulletin month and the cut-off date that governed filing an adjustment application that month: an applicant could file if their priority date was earlier than the cut-off. Zero means the category was current. From October 2015 the bulletin prints two charts, and the cut-off shown is from the one USCIS accepted that month. Months before December 2001 come from the State Department's final action date history files, which contain some misprints. The wait describes people reaching the front of the line that month; it is not a forecast for someone applying today."
   }
 }

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} — Visa waits{% endblock %}
+{% block path %}waits.html{% endblock %}
+{% block kicker %}Green card queues{% endblock %}
+
+{% block content %}
+  <div class="tiles" id="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Longest wait, {{ stats.latest }}</div><div class="v">{{ stats.longest }} years</div>
+      <div class="d">{{ stats.longest_cat }}, {{ stats.longest_area }}</div></div>
+    <div class="tile"><div class="k">India, EB-2</div><div class="v">{% if stats.india_eb2 is not none %}{{ stats.india_eb2 }} years{% else %}—{% endif %}</div>
+      <div class="d">advanced-degree workers, {{ stats.latest }}</div></div>
+    <div class="tile"><div class="k">Current in {{ stats.latest }}</div><div class="v">{{ stats.current }} of {{ stats.cells }}</div>
+      <div class="d">category and country lines with no wait</div></div>
+    <div class="tile"><div class="k">Months covered</div><div class="v">{{ stats.months }}</div>
+      <div class="d">{{ stats.first }} – {{ stats.latest }}</div></div>
+  </div>
+
+  <h2>The wait, month by month</h2>
+  <p class="sub">Years between the bulletin month and the cut-off date that governed filing for adjustment of status.
+    Zero means the category was current; a gap means it was unavailable or the cell could not be read.</p>
+
+  <div class="filters" role="group" aria-label="Choose what to show">
+    <label>Category<select id="cat"></select></label>
+    <label>From<select id="from" class="yr"></select></label>
+    <label>To<select id="to" class="yr"></select></label>
+    <button type="button" class="reset" id="reset">Reset</button>
+  </div>
+
+  <section class="card" aria-labelledby="w-title">
+    <div class="chart-head"><p class="chart-title" id="w-title">Years of wait</p></div>
+    <ul class="legend" id="w-legend"></ul>
+    <div class="plot">
+      <svg id="w-chart" role="img" tabindex="0" aria-labelledby="w-title w-desc"></svg>
+      <div class="tip" id="w-tip" role="status"></div>
+    </div>
+    <p class="note" id="w-desc"></p>
+    <details><summary>Show these numbers as a table</summary>
+      <div class="scroll"><table id="w-table"></table></div></details>
+  </section>
+
+  <h2 id="now-h">Every line in {{ stats.latest }}</h2>
+  <p class="sub">The cut-off date for each category and country, and the wait it implies. “Filing” marks cells where
+    USCIS accepted the Dates for Filing chart that month.</p>
+  <div class="scroll"><table id="now-table"></table></div>
+{% endblock %}
+
+{% block coverage %}{{ stats.months }} monthly bulletins, {{ stats.first }} to {{ stats.latest }}.{% endblock %}
+{% block sources %}
+  <p>Cut-off dates were read from the bulletin pages and the State Department's history files by
+    <code>tools/extract_visa_bulletin.py</code> and <code>tools/extract_visa_history.py</code>; the chart USCIS accepted each
+    month comes from its <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin">filing charts pages</a>.</p>
+{% endblock %}
+{% block downloads %}
+  <a class="dl" href="data/adjustment_filing_dates.csv" download>Filing cut-off by month, category and country (CSV)</a>
+  <a class="dl" href="data/visa_bulletin_dates.csv" download>Every bulletin cut-off date, both charts (CSV)</a>
+  <a class="dl" href="data/uscis_filing_chart_choice.csv" download>Chart USCIS accepted each month (CSV)</a>
+  <a class="dl" href="data/visa_final_action_history.csv" download>State's final action date histories (CSV)</a>
+{% endblock %}
+
+{% block script %}
+{% raw %}
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent);
+const M = D.months, N = M.length;
+const $ = id => document.getElementById(id);
+const years = [...new Set(M.map(m => +m.slice(0, 4)))];
+const live = Object.fromEntries(D.areas.map(([a]) => [a, true]));
+const series = D.areas.map(([a, name], i) => ({ key: a, name, color: SLOT(i) }));
+const monthLong = m => new Date(m + "-15").toLocaleString("en-US", { month: "long", year: "numeric" });
+const yrs = v => v === 0 ? "current" : v.toFixed(1) + " yrs";
+
+fillSelect($("cat"), D.cats.map(([c, label]) => [c, label]));
+[$("from"), $("to")].forEach(s => years.forEach(y => s.append(el("option", { value: y }, String(y)))));
+const reset = () => { $("cat").value = "EB2"; $("from").value = years[0]; $("to").value = years[years.length - 1]; };
+
+function draw() {
+  const cat = $("cat").value, W = D.waits[cat] || {};
+  const lo = Math.min(+$("from").value, +$("to").value), hi = Math.max(+$("from").value, +$("to").value);
+  const idx = M.map((m, i) => i).filter(i => +M[i].slice(0, 4) >= lo && +M[i].slice(0, 4) <= hi);
+  const shown = series.filter(s => live[s.key]);
+  const periods = idx.map(i => ({ key: M[i], label: M[i].slice(0, 4), long: monthLong(M[i]) }));
+  const values = idx.map(i => shown.map(s => (W[s.key] || [])[i] ?? null));
+  const span = hi - lo + 1, step = span > 24 ? 5 : span > 10 ? 2 : 1;
+  lineChart({
+    svg: $("w-chart"), tip: $("w-tip"), periods, series: shown, values, format: yrs,
+    xLabel: (i, p) => p.key.endsWith("-01") && (+p.label % step === 0) ? p.label : null,
+  });
+  renderLegend($("w-legend"), series, null, {
+    line: true, toggled: s => live[s.key], title: s => (live[s.key] ? "Hide " : "Show ") + s.name,
+    onPick: s => { live[s.key] = !live[s.key]; if (!series.some(t => live[t.key])) live[s.key] = true; draw(); },
+  });
+  const label = D.cats.find(([c]) => c === cat)[1];
+  $("w-title").textContent = "Years of wait to file — " + label;
+  const last = idx[idx.length - 1];
+  $("w-desc").textContent = "In " + monthLong(M[last]) + ": " + shown.map(s => {
+    const v = (W[s.key] || [])[last]; return s.name + " " + (v == null ? "unavailable" : yrs(v)); }).join("; ") + ".";
+
+  const t = $("w-table"); t.replaceChildren();
+  const head = el("tr"); head.append(el("th", {}, "October"), ...series.map(s => el("th", { class: "num" }, s.name)));
+  t.append(head);
+  idx.filter(i => M[i].endsWith("-10")).forEach(i => {
+    const tr = el("tr"); tr.append(el("td", {}, M[i].slice(0, 4)));
+    series.forEach(s => { const v = (W[s.key] || [])[i]; tr.append(el("td", { class: "num" }, v == null ? "—" : yrs(v))); });
+    t.append(tr);
+  });
+}
+
+function nowTable() {
+  const t = $("now-table"), i = N - 1;
+  const head = el("tr"); head.append(el("th", {}, "Category"), ...D.areas.map(([, name]) => el("th", { class: "num" }, name)));
+  t.append(head);
+  D.cats.forEach(([c, label]) => {
+    const tr = el("tr"); tr.append(el("td", {}, label));
+    D.areas.forEach(([a]) => {
+      const v = ((D.waits[c] || {})[a] || [])[i], p = ((D.printed[c] || {})[a] || [])[i] || "";
+      const filing = ((D.chart[c] || {})[a] || "")[i] === "F";
+      const text = v == null ? (p || "—") : v === 0 ? "current" : p + " · " + v.toFixed(1) + " yrs";
+      tr.append(el("td", { class: "num" }, text + (filing ? " · filing" : "")));
+    });
+    t.append(tr);
+  });
+}
+
+["cat", "from", "to"].forEach(id => $(id).addEventListener("change", draw));
+$("reset").addEventListener("click", () => { reset(); D.areas.forEach(([a]) => live[a] = true); draw(); });
+reset(); draw(); nowTable();
+onResize($("w-chart").parentElement, draw);
+})();
+{% endraw %}
+{% endblock %}
