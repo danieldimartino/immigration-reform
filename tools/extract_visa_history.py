@@ -72,6 +72,8 @@ CODES = {
 # column) -> (cell as printed, corrected cell). The PDFs are never edited.
 CORRECTIONS = {
     ("Employment_Worldwide_Philippines_FY23.pdf", "1992-04", "2nd"): ("1-Jul-97", "1-Jul-89"),
+    # read by the author from the August 1993 bulletin itself (HathiTrust mdp.39015076202921)
+    ("Cut-off_Dates_India_Online_FY23.pdf", "1993-08", "F2B"): ("22-Nov-88", "15-Oct-89"),
 }
 MONTHS = {"Oct.": 10, "Nov.": 11, "Dec.": 12, "Jan.": 1, "Feb.": 2, "Mar.": 3, "Apr.": 4, "May": 5,
           "June": 6, "July": 7, "Aug.": 8, "Sept.": 9, "Sep.": 9}
