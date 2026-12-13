@@ -157,5 +157,21 @@
     "source_name": "U.S. Department of State, Visa Bulletin, and USCIS, Adjustment of Status Filing Charts",
     "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
     "method_note": "The wait is the time between the first day of the bulletin month and the cut-off date that governed filing an adjustment application that month: an applicant could file if their priority date was earlier than the cut-off. Zero means the category was current. From October 2015 the bulletin prints two charts, and the cut-off shown is from the one USCIS accepted that month. Months before December 2001 come from the State Department's final action date history files, which contain some misprints. The wait describes people reaching the front of the line that month; it is not a forecast for someone applying today."
+  },
+
+  "work": {
+    "headline": "Immigrants in the American workforce",
+    "description": "Employment, unemployment, labor-force participation and earnings for foreign-born and native-born workers, side by side, from the Current Population Survey.",
+    "source_name": "U.S. Bureau of Labor Statistics, Current Population Survey, as served by FRED",
+    "source_url": "https://www.bls.gov/news.release/forbrn.toc.htm",
+    "method_note": "The foreign born are people living in the United States who were not U.S. citizens at birth, whatever their legal status. Monthly figures are not seasonally adjusted, so compare a month with the same month a year earlier. The October 2025 survey was not collected because of the federal government shutdown. Each series is kept exactly as the Federal Reserve Bank of St. Louis's FRED service publishes the Bureau's figures."
+  },
+
+  "library": {
+    "headline": "The data library: every official file behind this site",
+    "description": "A searchable index of the official immigration data collected for this project, from more than a dozen federal sources, with links back to where each file was published, and USCIS's historical processing times by form.",
+    "source_name": "USCIS, the State Department, the Labor Department, DHS and other federal agencies",
+    "source_url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+    "method_note": "Each entry is a file saved unchanged from the agency's own site, or from a named third-party copy where the agency no longer publishes it. Links go to the address the file was fetched from; agencies move and remove files, so some links will have gone stale. Processing times are USCIS's published national medians, in months, by fiscal year."
   }
 }

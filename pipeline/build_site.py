@@ -268,6 +268,110 @@ def waits_payload():
     return payload, stats
 
 
+CATALOG = DATA / "catalog"
+COLLECTIONS = {     # manifest name prefix -> (source shown on the Data library page, what it holds)
+    "uscis_data_library": ("USCIS", "Immigration and citizenship data: quarterly form receipts, approvals and backlogs"),
+    "uscis_reports": ("USCIS", "Reports and studies"),
+    "uscis_processing_times": ("USCIS", "Historical processing times"),
+    "uscis_filing_charts": ("USCIS", "Adjustment of status filing charts"),
+    "state_visas": ("State Department", "Visa statistics: Report of the Visa Office, monthly issuances, refusal rates"),
+    "state_visas_bulletin": ("State Department", "Visa Bulletin pages"),
+    "state_visas_bulletin_files": ("State Department", "Visa Bulletin PDFs and cut-off date histories"),
+    "state_visas_hand_saved": ("State Department", "Immigrant visa tables saved by hand"),
+    "state_visas_hathitrust": ("State Department", "1990s Visa Bulletins, scanned (HathiTrust)"),
+    "state_visas_report_archive_org": ("State Department", "Report of the Visa Office 1992-1999, scanned (Internet Archive)"),
+    "state_visas_waiting_list_cis": ("State Department", "Immigrant visa waiting list reports (copies kept by cis.org)"),
+    "dol_oflc": ("Labor Department", "Foreign labor certification disclosure data"),
+    "bls_foreign_born_fred": ("Bureau of Labor Statistics", "Labor force series by nativity (via FRED)"),
+    "bls_foreign_born_hand_saved": ("Bureau of Labor Statistics", "Foreign-born workers news release"),
+    "ohss": ("DHS statistics office", "Immigration statistics reports and tables"),
+    "ohss_yearbook": ("DHS statistics office", "Yearbook of Immigration Statistics"),
+    "cbp": ("Customs and Border Protection", "Encounters and enforcement statistics"),
+    "ice": ("Immigration and Customs Enforcement", "Enforcement and removal statistics"),
+    "eoir": ("Immigration courts (EOIR)", "Adjudication statistics"),
+    "dhs_overstay": ("DHS", "Entry/exit overstay reports"),
+    "orr": ("Office of Refugee Resettlement", "Refugee and unaccompanied children data"),
+    "rpc": ("Refugee Processing Center", "Refugee admissions reports"),
+    "sevis": ("ICE student program (SEVIS)", "International student data"),
+    "census_migration": ("Census Bureau", "Migration and foreign-born tables"),
+    "cbo": ("Congressional Budget Office", "Demographic outlook"),
+    "ussc": ("Sentencing Commission", "Immigration offense reports"),
+    "bjs": ("Bureau of Justice Statistics", "Immigration-related justice statistics"),
+}
+
+
+def work_payload():
+    """BLS labor-force series by nativity, paired so each measure shows foreign born beside native born."""
+    import re
+    man = sorted(CATALOG.glob("bls_foreign_born_fred_manifest_*.csv"))[-1]
+    m = pd.read_csv(man, dtype=str).fillna("")
+    measures = {}
+    for r in m[m["status"] == "ok"].itertuples():
+        title, _, unit = r.title.rpartition(" (")
+        unit = unit.rstrip(")")
+        who = "Foreign born" if re.search(r"foreign born", title, re.I) and "percent of native" not in title.lower() \
+            else "Native born" if re.search(r"native born", title, re.I) and "percent of native" not in title.lower() \
+            else "Foreign born as % of native born"
+        name = re.sub(r"\s*[-:]\s*(Foreign|Native) Born(?=\s*(,|:|$))", "", title, flags=re.I).strip()
+        name = re.sub(r"^(.*?), (Men|Women)$", r"\1: \2", name)
+        if who.startswith("Foreign born as"):
+            name = re.sub(r"Earnings of foreign born as percent of native born:\s*", "", name) + ": foreign-born earnings as % of native-born"
+        s = pd.read_csv(DATA / "raw" / "bls_foreign_born" / r.local_path)
+        s.columns = ["date", "value"]
+        s = s.dropna()
+        freq = "Monthly" if "Monthly" in unit else "Annual"
+        key = name + " | " + unit
+        measures.setdefault(key, {"name": name, "unit": unit.split(",")[0], "freq": freq, "series": {}})
+        measures[key]["series"][who] = [[d[:7] if freq == "Monthly" else d[:4], float(v)] for d, v in s.values]
+    out = sorted(measures.values(), key=lambda x: (x["freq"] != "Monthly", x["name"]))
+    fb = next(x for x in out if x["name"].startswith("Unemployment Rate"))
+    lf = next(x for x in out if x["name"].startswith("Civilian Labor Force Level"))
+    last_u = {k: v[-1] for k, v in fb["series"].items()}
+    last_l = {k: v[-1] for k, v in lf["series"].items()}
+    share = last_l["Foreign born"][1] / (last_l["Foreign born"][1] + last_l["Native born"][1]) * 100
+    stats = {"measures": len(out), "series": int((m["status"] == "ok").sum()),
+             "month": month_label(last_u["Foreign born"][0]),
+             "unemp_fb": last_u["Foreign born"][1], "unemp_nb": last_u["Native born"][1],
+             "lf_fb": round(last_l["Foreign born"][1] / 1000, 1), "lf_share": round(share, 1)}
+    return {"measures": out}, stats
+
+
+def library_payload():
+    """Every file in the archive, from the manifests, and USCIS's historical processing times."""
+    files, counts = [], {}
+    for path in sorted(CATALOG.glob("*_manifest_*.csv")):
+        key = path.name.split("_manifest_")[0]
+        source, what = COLLECTIONS.get(key, (key, ""))
+        m = pd.read_csv(path, dtype=str, encoding="utf-8-sig").fillna("")
+        if "size_bytes" not in m.columns and "size_bytes_approx" in m.columns:
+            m["size_bytes"] = m["size_bytes_approx"]
+        for col in ("title", "url", "filename", "ext", "source_page", "size_bytes"):
+            if col not in m.columns:
+                m[col] = ""
+        if "status" in m.columns:
+            m = m[m["status"].isin(["ok", "too_large"])]
+        m = m[m["ext"] != "html"]
+        for r in m.itertuples():
+            size = int(r.size_bytes) if r.size_bytes.isdigit() else 0
+            ext = r.ext or (r.filename.rsplit(".", 1)[-1].lower() if "." in r.filename else "")
+            files.append([key, (r.title or r.filename)[:160], ext, size, r.url or r.source_page])
+        counts[key] = [source, what, int(len(m))]
+    keys = sorted(counts)
+    kix = {k: i for i, k in enumerate(keys)}
+    for f in files:
+        f[0] = kix[f[0]]
+    p = pd.read_csv(DATA / "history" / "uscis_processing_times.csv", dtype=str).fillna("")
+    times = {}
+    for r in p.itertuples():
+        label = f"{r.form}: {r.form_description}"
+        times.setdefault(label, {}).setdefault(r.classification, []).append(
+            [int(r.fiscal_year), float(r.median_months) if r.median_months else None])
+    sources = sorted({v[0] for v in counts.values()})
+    stats = {"files": len(files), "collections": len(keys), "sources": len(sources),
+             "gb": round(sum(f[3] for f in files) / 1e9, 1), "forms": len(times)}
+    return {"collections": [[k, *counts[k]] for k in keys], "files": files, "times": times}, stats
+
+
 def render(env, template, out, **ctx):
     html = env.get_template(template).render(**ctx)
     (SITE / out).write_text(html, encoding="utf-8")
@@ -309,6 +413,14 @@ def build():
     for name in ("adjustment_filing_dates.csv", "visa_bulletin_dates.csv", "uscis_filing_chart_choice.csv",
                  "visa_final_action_history.csv"):
         shutil.copy(DATA / "history" / name, SITE / "data" / name)
+
+    work, work_stats = work_payload()
+    n6 = render(env, "work.html", "work.html", page=cfg["work"], info={}, stats=work_stats, data=work, **common)
+    library, library_stats = library_payload()
+    n7 = render(env, "library.html", "library.html", page=cfg["library"], info={}, stats=library_stats,
+                data=library, **common)
+    shutil.copy(DATA / "history" / "uscis_processing_times.csv", SITE / "data" / "uscis_processing_times.csv")
+    print(f"built site/work.html ({n6 / 1e6:.2f} MB) and site/library.html ({n7 / 1e6:.2f} MB)")
 
     for name in DOWNLOADS:
         shutil.copy(DATA / name, SITE / "data" / name)

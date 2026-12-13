@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} — Work{% endblock %}
+{% block path %}work.html{% endblock %}
+{% block kicker %}Foreign-born workers{% endblock %}
+
+{% block content %}
+  <div class="tiles" id="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Foreign-born unemployment, {{ stats.month }}</div><div class="v">{{ stats.unemp_fb }}%</div>
+      <div class="d">native-born: {{ stats.unemp_nb }}%</div></div>
+    <div class="tile"><div class="k">Foreign-born labor force</div><div class="v">{{ stats.lf_fb }} million</div>
+      <div class="d">{{ stats.month }}</div></div>
+    <div class="tile"><div class="k">Share of the labor force</div><div class="v">{{ stats.lf_share }}%</div>
+      <div class="d">foreign-born, {{ stats.month }}</div></div>
+    <div class="tile"><div class="k">Measures to explore</div><div class="v">{{ stats.measures }}</div>
+      <div class="d">from {{ stats.series }} official series</div></div>
+  </div>
+
+  <h2>Foreign-born and native-born, side by side</h2>
+  <p class="sub">Pick a measure. Monthly series start in 2007 and are not seasonally adjusted; annual series cover
+    full-time wage and salary workers and their earnings.</p>
+
+  <div class="filters" role="group" aria-label="Choose what to show">
+    <label>Frequency<select id="freq"><option>Monthly</option><option>Annual</option></select></label>
+    <label>Measure<select id="measure"></select></label>
+    <label class="check"><input type="checkbox" id="smooth"> 12-month average</label>
+    <button type="button" class="reset" id="reset">Reset</button>
+  </div>
+
+  <section class="card" aria-labelledby="k-title">
+    <div class="chart-head"><p class="chart-title" id="k-title"></p></div>
+    <ul class="legend" id="k-legend"></ul>
+    <div class="plot">
+      <svg id="k-chart" role="img" tabindex="0" aria-labelledby="k-title k-desc"></svg>
+      <div class="tip" id="k-tip" role="status"></div>
+    </div>
+    <p class="note" id="k-desc"></p>
+    <details><summary>Show these numbers as a table</summary>
+      <div class="scroll"><table id="k-table"></table></div></details>
+  </section>
+{% endblock %}
+
+{% block coverage %}{{ stats.series }} series; the latest monthly figure is for {{ stats.month }}.{% endblock %}
+{% block sources %}
+  <p>Series were downloaded one file each by <code>tools/download_fred.py</code> and are kept unchanged in
+    <code>data/raw/bls_foreign_born/fred/</code>.</p>
+{% endblock %}
+{% block downloads %}{% endblock %}
+
+{% block script %}
+{% raw %}
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const WHO = ["Foreign born", "Native born", "Foreign born as % of native born"];
+const num = (v, unit) => /Percent/.test(unit) ? v.toFixed(1) + "%" : /Dollars/.test(unit) ? "$" + fmt(v)
+  : /Thousands/.test(unit) ? (v >= 1000 ? (v / 1000).toFixed(1) + " million" : fmt(v) + " thousand") : fmt(v);
+const long = k => k.length === 7 ? new Date(k + "-15").toLocaleString("en-US", { month: "long", year: "numeric" }) : k;
+
+function measures() { return D.measures.filter(m => m.freq === $("freq").value); }
+function fill() {
+  const ms = measures();
+  fillSelect($("measure"), ms.map((m, i) => [String(i), m.name + (ms.filter(x => x.name === m.name).length > 1 ? " (" + m.unit + ")" : "")]));
+  const pick = ms.findIndex(m => /^Unemployment Rate/.test(m.name));
+  $("measure").value = String(pick < 0 ? 0 : pick);
+  $("smooth").parentElement.style.display = $("freq").value === "Monthly" ? "" : "none";
+}
+function draw() {
+  const m = measures()[+$("measure").value]; if (!m) return;
+  const who = WHO.filter(w => m.series[w]);
+  const keys = [...new Set(who.flatMap(w => m.series[w].map(p => p[0])))].sort();
+  const ix = Object.fromEntries(keys.map((k, i) => [k, i]));
+  const smooth = $("smooth").checked && m.freq === "Monthly";
+  const cols = who.map(w => {
+    const a = new Array(keys.length).fill(null);
+    m.series[w].forEach(([k, v]) => a[ix[k]] = v);
+    if (!smooth) return a;
+    return a.map((_, i) => { const win = a.slice(Math.max(0, i - 11), i + 1).filter(v => v != null);
+      return i >= 11 && win.length >= 10 ? win.reduce((x, y) => x + y, 0) / win.length : null; });
+  });
+  const series = who.map(w => ({ name: w, color: SLOT(WHO.indexOf(w)) }));
+  const periods = keys.map(k => ({ key: k, label: k.slice(0, 4), long: long(k) }));
+  const span = +keys[keys.length - 1].slice(0, 4) - +keys[0].slice(0, 4) + 1, step = span > 24 ? 5 : span > 10 ? 2 : 1;
+  lineChart({ svg: $("k-chart"), tip: $("k-tip"), periods, series, values: keys.map((_, i) => cols.map(c => c[i])),
+    format: v => num(v, m.unit),
+    xLabel: (i, p) => (m.freq === "Annual" || p.key.endsWith("-01")) && (+p.label % step === 0) ? p.label : null });
+  renderLegend($("k-legend"), series, null, { line: true });
+  $("k-title").textContent = m.name + " — " + m.unit.toLowerCase() + (smooth ? ", 12-month average" : "");
+  const last = keys.length - 1;
+  $("k-desc").textContent = "In " + long(keys[last]) + ": " + who.map((w, k) => w + " " + (cols[k][last] == null ? "—" : num(cols[k][last], m.unit))).join("; ") + ".";
+  const t = $("k-table"); t.replaceChildren();
+  const head = el("tr"); head.append(el("th", {}, m.freq === "Monthly" ? "Month" : "Year"), ...who.map(w => el("th", { class: "num" }, w)));
+  t.append(head);
+  for (let i = keys.length - 1; i >= 0; i--) {
+    const tr = el("tr"); tr.append(el("td", {}, long(keys[i])));
+    cols.forEach(c => tr.append(el("td", { class: "num" }, c[i] == null ? "—" : num(c[i], m.unit))));
+    t.append(tr);
+  }
+}
+$("freq").addEventListener("change", () => { fill(); draw(); });
+["measure", "smooth"].forEach(id => $(id).addEventListener("change", draw));
+$("reset").addEventListener("click", () => { $("freq").value = "Monthly"; $("smooth").checked = false; fill(); draw(); });
+fill(); draw();
+onResize($("k-chart").parentElement, draw);
+})();
+{% endraw %}
+{% endblock %}

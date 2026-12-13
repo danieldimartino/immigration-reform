@@ -91,6 +91,8 @@ templates/border.html the border-encounters page
 templates/map.html    the immigrant map (Leaflet + Census TIGERweb boundaries)
 templates/groups.html immigrant profiles by country of birth
 templates/waits.html  visa waits: years to the filing cut-off, from data/history
+templates/work.html   foreign-born and native-born workers (BLS series)
+templates/library.html USCIS processing times and a searchable index of every archived file
 tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
 tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run)
 tools/extract_uscis_processing_times.py  same, for the printed USCIS pages
