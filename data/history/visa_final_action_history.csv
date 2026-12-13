@@ -368,7 +368,7 @@ month,preference,category,category_label,chargeability,value,cutoff_date,note,so
 1992-04,employment,EB2,2nd,CHINA,C,,,employment-cut-off-dates/Employment_Worldwide_China_FY23_updated.pdf
 1992-04,employment,EB2,2nd,INDIA,C,,,employment-cut-off-dates/Employment_Worldwide_India_FY23.pdf
 1992-04,employment,EB2,2nd,MEXICO,C,,,employment-cut-off-dates/Employment_Worldwide_Mexico_FY23.pdf
-1992-04,employment,EB2,2nd,PHILIPPINES,1-Jul-89,1989-07-01,printed as 1-Jul-97; corrected by the author,employment-cut-off-dates/Employment_Worldwide_Philippines_FY23.pdf
+1992-04,employment,EB2,2nd,PHILIPPINES,1-Jul-91,1991-07-01,printed as 1-Jul-97 in the history file; bulletin scan (coo.31924077382186 page 59) used,employment-cut-off-dates/Employment_Worldwide_Philippines_FY23.pdf
 1992-04,employment,EB3,3rd,ALL OTHER,C,,,employment-cut-off-dates/Employment_Worldwide_Online_FY23.pdf
 1992-04,employment,EB3,3rd,CHINA,C,,,employment-cut-off-dates/Employment_Worldwide_China_FY23_updated.pdf
 1992-04,employment,EB3,3rd,INDIA,C,,,employment-cut-off-dates/Employment_Worldwide_India_FY23.pdf
@@ -493,7 +493,7 @@ month,preference,category,category_label,chargeability,value,cutoff_date,note,so
 1992-06,employment,EB3,3rd,CHINA,C,,,employment-cut-off-dates/Employment_Worldwide_China_FY23_updated.pdf
 1992-06,employment,EB3,3rd,INDIA,C,,,employment-cut-off-dates/Employment_Worldwide_India_FY23.pdf
 1992-06,employment,EB3,3rd,MEXICO,C,,,employment-cut-off-dates/Employment_Worldwide_Mexico_FY23.pdf
-1992-06,employment,EB3,3rd,PHILIPPINES,1-Mar-87,1987-03-01,,employment-cut-off-dates/Employment_Worldwide_Philippines_FY23.pdf
+1992-06,employment,EB3,3rd,PHILIPPINES,15-Mar-87,1987-03-15,printed as 1-Mar-87 in the history file; bulletin scan (coo.31924077382186 page 95) used,employment-cut-off-dates/Employment_Worldwide_Philippines_FY23.pdf
 1992-06,employment,EB3_OTHER_WORKERS,3rd (Other Workers),ALL OTHER,1-Sep-87,1987-09-01,,employment-cut-off-dates/Employment_Worldwide_Online_FY23.pdf
 1992-06,employment,EB3_OTHER_WORKERS,3rd (Other Workers),CHINA,1-Sep-87,1987-09-01,,employment-cut-off-dates/Employment_Worldwide_China_FY23_updated.pdf
 1992-06,employment,EB3_OTHER_WORKERS,3rd (Other Workers),INDIA,1-Sep-87,1987-09-01,,employment-cut-off-dates/Employment_Worldwide_India_FY23.pdf
@@ -546,7 +546,7 @@ month,preference,category,category_label,chargeability,value,cutoff_date,note,so
 1992-07,employment,EB1,1st,PHILIPPINES,C,,,employment-cut-off-dates/Employment_Worldwide_Philippines_FY23.pdf
 1992-07,employment,EB2,2nd,ALL OTHER,C,,,employment-cut-off-dates/Employment_Worldwide_Online_FY23.pdf
 1992-07,employment,EB2,2nd,CHINA,1-May-90,1990-05-01,,employment-cut-off-dates/Employment_Worldwide_China_FY23_updated.pdf
-1992-07,employment,EB2,2nd,INDIA,2-Mar-91,1991-03-02,,employment-cut-off-dates/Employment_Worldwide_India_FY23.pdf
+1992-07,employment,EB2,2nd,INDIA,22-Mar-91,1991-03-22,printed as 2-Mar-91 in the history file; bulletin scan (coo.31924077382186 page 103) used,employment-cut-off-dates/Employment_Worldwide_India_FY23.pdf
 1992-07,employment,EB2,2nd,MEXICO,C,,,employment-cut-off-dates/Employment_Worldwide_Mexico_FY23.pdf
 1992-07,employment,EB2,2nd,PHILIPPINES,1-May-91,1991-05-01,,employment-cut-off-dates/Employment_Worldwide_Philippines_FY23.pdf
 1992-07,employment,EB3,3rd,ALL OTHER,C,,,employment-cut-off-dates/Employment_Worldwide_Online_FY23.pdf

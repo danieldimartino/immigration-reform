@@ -187,6 +187,46 @@ def compare(rows):
         sys.exit("FAIL: more than 2% of cells disagree with the bulletins")
 
 
+def scans(rows):
+    """Where a scanned bulletin (extract_visa_bulletin_scans.py) gives another date, the bulletin wins.
+
+    The author chose this: the bulletin is the original, the history file a later compilation. Only
+    months before the first bulletin held from State's site are touched. Family 2A is left alone where
+    the scan says U: the bulletins then printed two 2A lines (exempt from and subject to the country
+    limit) and the history keeps the exempt one.
+    """
+    path = OUT / "visa_bulletin_scan_dates.csv"
+    if not path.exists():
+        return
+    with open(path, encoding="utf-8", newline="") as f:
+        scan = {(r["month"], r["category"], r["chargeability"]): r for r in csv.DictReader(f)}
+    months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+    seen = same = 0
+    for r in rows:
+        s = scan.get((r["month"], r["category"], r["chargeability"]))
+        if not s or r["month"] >= "2001-12":
+            continue
+        seen += 1
+        v = s["value"]
+        if v in ("C", "U"):
+            agree = v == r["value"]
+        else:
+            agree = bool(s["cutoff_date"]) and s["cutoff_date"] == r["cutoff_date"]
+        if agree:
+            same += 1
+            continue
+        if s["conflict"] or (v not in ("C", "U") and not s["cutoff_date"]) or (r["category"] == "F2A" and v == "U"):
+            print(f"  scan differs, history kept: {r['month']} {r['category']} {r['chargeability']}: "
+                  f"history {r['value']}, scan {v}")
+            continue
+        was = r["note"].split(";")[0].replace("printed as ", "") if r["note"] else r["value"]
+        new = v if v in ("C", "U") else f"{int(v[:2])}-{v[2:5].title()}-{v[5:]}"
+        print(f"  scan used: {r['month']} {r['category']} {r['chargeability']}: history {was}, bulletin {new}")
+        r["value"], r["cutoff_date"] = new, s["cutoff_date"]
+        r["note"] = f"printed as {was} in the history file; bulletin scan ({s['volume']} page {s['page_seq']}) used"
+    print(f"scanned bulletins: {seen} cells in common before December 2001, {same} agree")
+
+
 def main():
     rows = []
     for spec in FILES:
@@ -194,6 +234,7 @@ def main():
         print(f"{spec[1]}: {len(got)} cells, {min(r['month'] for r in got)} to {max(r['month'] for r in got)}")
         rows += got
     compare(rows)
+    scans(rows)
     rows.sort(key=lambda r: (r["month"], r["preference"], r["category"], r["chargeability"]))
     with open(OUT / "visa_final_action_history.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))

@@ -368,7 +368,7 @@ month,preference,category,category_label,chargeability,final_action_value,final_
 1992-04,employment,EB2,2nd,CHINA,C,,,,final_action,only chart published (State's history file),,,C,
 1992-04,employment,EB2,2nd,INDIA,C,,,,final_action,only chart published (State's history file),,,C,
 1992-04,employment,EB2,2nd,MEXICO,C,,,,final_action,only chart published (State's history file),,,C,
-1992-04,employment,EB2,2nd,PHILIPPINES,1-Jul-89,1989-07-01,,,final_action,only chart published (State's history file),,,1-Jul-89,1989-07-01
+1992-04,employment,EB2,2nd,PHILIPPINES,1-Jul-91,1991-07-01,,,final_action,only chart published (State's history file),,,1-Jul-91,1991-07-01
 1992-04,employment,EB3,3rd,ALL OTHER,C,,,,final_action,only chart published (State's history file),,,C,
 1992-04,employment,EB3,3rd,CHINA,C,,,,final_action,only chart published (State's history file),,,C,
 1992-04,employment,EB3,3rd,INDIA,C,,,,final_action,only chart published (State's history file),,,C,
@@ -493,7 +493,7 @@ month,preference,category,category_label,chargeability,final_action_value,final_
 1992-06,employment,EB3,3rd,CHINA,C,,,,final_action,only chart published (State's history file),,,C,
 1992-06,employment,EB3,3rd,INDIA,C,,,,final_action,only chart published (State's history file),,,C,
 1992-06,employment,EB3,3rd,MEXICO,C,,,,final_action,only chart published (State's history file),,,C,
-1992-06,employment,EB3,3rd,PHILIPPINES,1-Mar-87,1987-03-01,,,final_action,only chart published (State's history file),,,1-Mar-87,1987-03-01
+1992-06,employment,EB3,3rd,PHILIPPINES,15-Mar-87,1987-03-15,,,final_action,only chart published (State's history file),,,15-Mar-87,1987-03-15
 1992-06,employment,EB3_OTHER_WORKERS,3rd (Other Workers),ALL OTHER,1-Sep-87,1987-09-01,,,final_action,only chart published (State's history file),,,1-Sep-87,1987-09-01
 1992-06,employment,EB3_OTHER_WORKERS,3rd (Other Workers),CHINA,1-Sep-87,1987-09-01,,,final_action,only chart published (State's history file),,,1-Sep-87,1987-09-01
 1992-06,employment,EB3_OTHER_WORKERS,3rd (Other Workers),INDIA,1-Sep-87,1987-09-01,,,final_action,only chart published (State's history file),,,1-Sep-87,1987-09-01
@@ -546,7 +546,7 @@ month,preference,category,category_label,chargeability,final_action_value,final_
 1992-07,employment,EB1,1st,PHILIPPINES,C,,,,final_action,only chart published (State's history file),,,C,
 1992-07,employment,EB2,2nd,ALL OTHER,C,,,,final_action,only chart published (State's history file),,,C,
 1992-07,employment,EB2,2nd,CHINA,1-May-90,1990-05-01,,,final_action,only chart published (State's history file),,,1-May-90,1990-05-01
-1992-07,employment,EB2,2nd,INDIA,2-Mar-91,1991-03-02,,,final_action,only chart published (State's history file),,,2-Mar-91,1991-03-02
+1992-07,employment,EB2,2nd,INDIA,22-Mar-91,1991-03-22,,,final_action,only chart published (State's history file),,,22-Mar-91,1991-03-22
 1992-07,employment,EB2,2nd,MEXICO,C,,,,final_action,only chart published (State's history file),,,C,
 1992-07,employment,EB2,2nd,PHILIPPINES,1-May-91,1991-05-01,,,final_action,only chart published (State's history file),,,1-May-91,1991-05-01
 1992-07,employment,EB3,3rd,ALL OTHER,C,,,,final_action,only chart published (State's history file),,,C,
