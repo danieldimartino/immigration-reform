@@ -18,8 +18,10 @@ import shutil
 
 import pandas as pd
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup, escape
 
 import acs
+import visa_queue
 from common import DATA, SITE, TEMPLATES, load_config
 
 BORDER_DIMS = ["agency", "border", "demographic", "nationality", "encounter_type"]
@@ -268,6 +270,15 @@ def waits_payload():
     return payload, stats
 
 
+def glossary_term(cfg):
+    """term("priority date") in a template -> the word with its plain-language explanation attached."""
+    words = cfg["glossary"]
+
+    def term(key, text=None):
+        return Markup('<span class="term" tabindex="0" data-tip="{}">{}</span>').format(words[key], text or key)
+    return term
+
+
 CATALOG = DATA / "catalog"
 COLLECTIONS = {     # manifest name prefix -> (source shown on the Data library page, what it holds)
     "uscis_data_library": ("USCIS", "Immigration and citizenship data: quarterly form receipts, approvals and backlogs"),
@@ -384,6 +395,7 @@ def build():
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=True)
     # "</" cannot appear inside an inline <script>; JSON allows "<\/".
     env.filters["scriptjson"] = lambda obj: json.dumps(obj, separators=(",", ":")).replace("</", "<\\/")
+    env.globals["term"] = glossary_term(cfg)
 
     SITE.mkdir(exist_ok=True)
     (SITE / "data").mkdir(exist_ok=True)
@@ -408,10 +420,25 @@ def build():
     n4 = render(env, "groups.html", "groups.html", page=cfg["groups"], info=meta.get("acs", {}),
                 stats=groups_stats, data=groups_data, **common)
 
+    outlook, outlook_stats, estimates = visa_queue.outlook(cfg)
     waits, waits_stats = waits_payload()
-    n5 = render(env, "waits.html", "waits.html", page=cfg["waits"], info={}, stats=waits_stats, data=waits, **common)
+    waits["outlook"] = outlook
+    waits["nvc"] = visa_queue.waiting_list(cfg)
+    waits["i130"] = visa_queue.family_pending()
+    n5 = render(env, "waits.html", "waits.html", page=cfg["waits"], info={}, stats={**waits_stats, **outlook_stats},
+                data=waits, **common)
+    estimates.to_csv(SITE / "data" / "green_card_wait_estimates.csv", index=False)
+    work_based, work_based_stats = visa_queue.employment_payload(cfg, outlook)
+    n8 = render(env, "employment.html", "employment.html", page=cfg["employment"], info={}, stats=work_based_stats,
+                data=work_based, **common)
+    guide, guide_stats = visa_queue.guide_payload(cfg, outlook_stats)
+    n9 = render(env, "guide.html", "guide.html", page=cfg["guide"], info={}, stats=guide_stats, data=guide, **common)
+    print(f"built site/employment.html ({n8 / 1e6:.2f} MB) and site/guide.html ({n9 / 1e6:.2f} MB)")
     for name in ("adjustment_filing_dates.csv", "visa_bulletin_dates.csv", "uscis_filing_chart_choice.csv",
-                 "visa_final_action_history.csv"):
+                 "visa_final_action_history.csv", "uscis_petitions_awaiting_visa.csv", "uscis_i140_by_year.csv",
+                 "uscis_eb_adjustment_inventory.csv", "visa_numbers_used.csv", "green_cards_by_class_long.csv",
+                 "green_card_dependents.csv", "nvc_waiting_list.csv", "perm_by_year.csv", "perm_by_country.csv",
+                 "uscis_i130_by_quarter.csv"):
         shutil.copy(DATA / "history" / name, SITE / "data" / name)
 
     work, work_stats = work_payload()

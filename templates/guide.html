@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} — Start here{% endblock %}
+{% block path %}guide.html{% endblock %}
+{% block kicker %}Start here{% endblock %}
+
+{% block content %}
+  <section class="explain" aria-labelledby="g-two">
+    <h2 id="g-two">Two kinds of permission</h2>
+    <p><b>Temporary visas</b> let people visit, study or work for a set time: tourists, students, and workers on
+      visas such as the H-1B. They do not lead to citizenship by themselves.</p>
+    <p><b>A {{ term("green card") }}</b> lets a person live and work in the United States permanently. After five
+      years, or three for the spouse of a citizen, a green-card holder can usually apply to become a citizen.
+      When people talk about “legal immigration” they usually mean green cards, and most of this site is about them.</p>
+  </section>
+
+  <h2 id="g-ways">The four ways to get a green card</h2>
+  <p class="sub">In fiscal year {{ stats.fy }}, {{ stats.total }} people became permanent residents. {{ stats.adjust_share }}% of them
+    were already living in the United States, on a temporary visa or in another status, and changed to permanent status.</p>
+
+  <section class="card" aria-labelledby="g-bars-title">
+    <div class="chart-head"><p class="chart-title" id="g-bars-title">Who got a green card in fiscal year {{ stats.fy }}</p></div>
+    <div class="barlist" id="g-bars"></div>
+    <p class="note">Share of all green cards issued that year. Family members who immigrate with a worker count under work.</p>
+    <details><summary>Show these numbers as a table</summary>
+      <div class="scroll"><table id="g-table"></table></div></details>
+  </section>
+
+  <div class="cards">
+    <div class="c"><span class="tag">Family, no yearly limit</span>
+      <h3>Close relatives of U.S. citizens</h3>
+      <p>Spouses, unmarried children under 21, and parents of adult citizens. Called
+        {{ term("immediate relative", "immediate relatives") }}. Congress set no cap, so there is no line, only processing time.</p></div>
+    <div class="c"><span class="tag">Family, limited to {{ stats.family_limit }} a year</span>
+      <h3>Other relatives</h3>
+      <p>Adult children and brothers and sisters of citizens; spouses and children of green-card holders.
+        Demand is far above the limit, so these lines are the longest.</p>
+      <a href="waits.html">See the family lines →</a></div>
+    <div class="c"><span class="tag">Work, limited to {{ stats.employment_limit }} a year</span>
+      <h3>Workers and investors</h3>
+      <p>Usually sponsored by an employer. The limit includes each worker's spouse and children: only about {{ stats.eb_principal_share }}% of these
+        green cards go to the workers themselves.</p>
+      <a href="employment.html">See green cards through work →</a></div>
+    <div class="c"><span class="tag">Humanitarian and lottery</span>
+      <h3>Refugees, asylees and the diversity lottery</h3>
+      <p>Refugees and people granted asylum can apply for a green card after a year. Up to 55,000 more a year go by
+        lottery to people from countries that send few immigrants.</p>
+      <a href="./">See every category →</a></div>
+  </div>
+
+  <h2 id="g-wait">Why some people wait decades</h2>
+  <p class="sub">Four facts produce the lines. The limits were set by Congress in 1990 and have changed little since.</p>
+  <ol class="steps">
+    <li><b>The yearly limits are fixed.</b> {{ stats.family_limit }} for extended family and {{ stats.employment_limit }}
+      for work, no matter how many people qualify or how large the economy grows.</li>
+    <li><b>Every country gets the same share.</b> No more than 7% of the limited green cards can go to people born in
+      any one country. India and China, with 1.4 billion people each, get the same ceiling as Belgium.</li>
+    <li><b>Families count against the limit.</b> A worker's spouse and children each use one of the
+      {{ stats.employment_limit }} work green cards.</li>
+    <li><b>Approval is not the finish.</b> Once a {{ term("petition") }} is approved the person waits, in order of
+      {{ term("priority date") }}, for a {{ term("visa number") }}.
+      <span class="time">{{ stats.waiting_petitions }} approved petitions are waiting</span>
+      <span class="who">about {{ stats.waiting_people }} people with family members, {{ stats.as_of }}</span></li>
+  </ol>
+  <p class="sub" style="margin-top:1rem">The longest line through work is {{ stats.eb_longest_what[0]|lower }}{{ stats.eb_longest_what[1:] }}: giving a green
+    card to everyone already in it would take {{ stats.eb_longest|lower }}. The longest through family is
+    {{ stats.fam_longest_what[0]|lower }}{{ stats.fam_longest_what[1:] }}: {{ stats.fam_longest|lower }}. Yet for {{ stats.no_line }} of the {{ stats.lines }}
+    combinations of category and birthplace there is no line at all. <a href="waits.html">Estimate the wait for any line →</a></p>
+
+  <h2 id="g-steps">What the process looks like</h2>
+  <div class="cards">
+    <div class="c"><h3>Through an employer</h3>
+      <p>1. The employer shows the Labor Department that no qualified U.S. worker was available
+        ({{ term("labor certification") }}).</p>
+      <p>2. The employer files a petition with USCIS (Form I-140).</p>
+      <p>3. The worker waits for a visa number. Depending on the category and the country of birth, that is anything
+        from no wait at all to decades.</p>
+      <p>4. The worker and family apply for the green card: Form I-485 inside the United States
+        ({{ term("adjustment of status") }}), or an interview at a consulate abroad.</p>
+      <a href="employment.html">How long each step takes →</a></div>
+    <div class="c"><h3>Through a relative</h3>
+      <p>1. A U.S. citizen or green-card holder files a petition for the relative (Form I-130).</p>
+      <p>2. Immediate relatives of citizens skip the line. Everyone else waits for a visa number, in order of
+        priority date.</p>
+      <p>3. The relative applies for the green card, in the United States or at a consulate abroad.</p>
+      <a href="waits.html">How long the family lines are →</a></div>
+  </div>
+
+  <h2 id="g-words">Words you will see on this site</h2>
+  <p class="sub">On every page, words with a dotted underline show this explanation when you point at or tap them.</p>
+  <dl class="words">
+    {% for word, meaning in cfg.glossary.items() %}<dt>{{ word[0]|upper }}{{ word[1:] }}</dt><dd>{{ meaning }}</dd>
+    {% endfor %}
+  </dl>
+
+  <h2 id="g-next">Where to go next</h2>
+  <div class="cards">
+    <div class="c"><h3><a href="./">Legal immigration</a></h3><p>Green cards by country and category, naturalizations and refugees, back to 1820.</p></div>
+    <div class="c"><h3><a href="employment.html">Through work</a></h3><p>Green cards for workers since 1986: how many, their share of all immigration, each step and how long it takes, and the backlog.</p></div>
+    <div class="c"><h3><a href="waits.html">Green card waits</a></h3><p>Pick a category and a birthplace to see how many years the line is, and how each line has moved since 1991.</p></div>
+    <div class="c"><h3><a href="border.html">Border encounters</a></h3><p>People stopped at the border each month, by nationality and location, back to 1925.</p></div>
+    <div class="c"><h3><a href="map.html">Immigrant map</a></h3><p>Where immigrants live, down to the neighborhood.</p></div>
+    <div class="c"><h3><a href="groups.html">Immigrant groups</a></h3><p>Education, work, income and citizenship for immigrants from more than 130 countries.</p></div>
+    <div class="c"><h3><a href="work.html">Workforce</a></h3><p>Jobs, unemployment and earnings of foreign-born and native-born workers.</p></div>
+    <div class="c"><h3><a href="library.html">Data library</a></h3><p>Every official file behind this site, searchable, with links to the source.</p></div>
+  </div>
+{% endblock %}
+
+{% block coverage %}Green cards for fiscal year {{ stats.fy }}; backlog counts as of {{ stats.as_of }}.{% endblock %}
+{% block downloads %}
+  <a class="dl" href="data/legal_classes.csv" download>Green cards by category (CSV)</a>
+  <a class="dl" href="data/green_cards_by_class_long.csv" download>Green cards by category since 1986 (CSV)</a>
+  <a class="dl" href="data/green_card_wait_estimates.csv" download>Projected wait for every line (CSV)</a>
+{% endblock %}
+
+{% block script %}
+{% raw %}
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent);
+const list = document.getElementById("g-bars"), table = document.getElementById("g-table");
+const max = Math.max(...D.groups.map(g => g.n));
+const head = el("tr"); head.append(el("th", {}, "Way in"), el("th", {}, "Green cards"), el("th", {}, "Share")); table.append(head);
+D.groups.forEach((g, i) => {
+  const name = el("div", { class: "name" }); name.append(document.createTextNode(g.name), el("small", {}, g.note));
+  const track = el("div", { class: "track" });
+  const bar = el("span", { class: "bar" }); bar.style.width = (g.n / max * 70).toFixed(1) + "%"; bar.style.background = SLOT(i);
+  bar.title = g.name + ": " + fmt(g.n);
+  track.append(bar, el("span", { class: "val" }, fmt(g.n) + " · " + g.share.toFixed(0) + "%"));
+  list.append(name, track);
+  const tr = el("tr"); tr.append(el("td", {}, g.name), el("td", {}, fmt(g.n)), el("td", {}, g.share.toFixed(1) + "%")); table.append(tr);
+});
+})();
+{% endraw %}
+{% endblock %}

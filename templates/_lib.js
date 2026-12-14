@@ -44,7 +44,10 @@ function thinLabels(texts, gap) {
 function placeEventLabels(texts, W, y0) {
   const lineRight = [-Infinity, -Infinity];
   for (const t of texts) {
-    const bb = t.getBBox();
+    let bb = t.getBBox();
+    if (bb.x + bb.width > W) {      // no room to the right of its line: write the label to the left of it
+      t.setAttribute("text-anchor", "end"); t.setAttribute("x", +t.getAttribute("x") - 6); bb = t.getBBox();
+    }
     const line = [0, 1].find(l => bb.x > lineRight[l] + 6 && bb.x + bb.width <= W);
     if (line == null) { t.remove(); continue; }
     t.setAttribute("y", y0 + line * 13);
@@ -103,7 +106,7 @@ function attachHover(svg, tip, n, xOf, show) {
 
 // Stacked bars. o = {svg, tip, periods:[{key,label,long}], series:[{name,color}],
 // values:[[per series]], events:[{index,label}], xLabel(i,p,W) -> text|null,
-// partial:Set(index), height, maxBar, totalName}
+// partial:Set(index), height, maxBar, totalName, rule:{value,label} (a dashed reference line)}
 function stackedBars(o) {
   const svg = o.svg, tip = o.tip, P = o.periods, S = o.series, V = o.values;
   const W = Math.max(280, svg.parentElement.clientWidth), small = W < 560;
@@ -115,7 +118,7 @@ function stackedBars(o) {
   svg.replaceChildren();
 
   const n = P.length, totals = V.map(v => v.reduce((a, b) => a + b, 0));
-  const max = Math.max(0, ...totals);
+  const max = Math.max(0, ...totals, o.rule ? o.rule.value : 0);
   const ticks = niceTicks(max, small ? 3 : 4), top = ticks[ticks.length - 1];
   const y = v => m.t + ph - v / top * ph;
   const band = pw / Math.max(n, 1), gap = band > 14 ? 2 : band > 5 ? 1 : 0;
@@ -155,6 +158,12 @@ function stackedBars(o) {
     });
   });
   svg.append(bars);
+  if (o.rule) {
+    const g = svgEl("g", { class: "event" }), ry = y(o.rule.value);
+    g.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: ry, y2: ry, "stroke-dasharray": "5 4" }));
+    const t = svgEl("text", { x: m.l + 4, y: ry - 5 }); t.textContent = o.rule.label; g.append(t);
+    svg.append(g);
+  }
   svg.append(svgEl("line", { class: "baseline", x1: m.l, x2: W - m.r, y1: m.t + ph, y2: m.t + ph }));
 
   P.forEach((p, i) => {

@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} — Green cards through work{% endblock %}
+{% block path %}employment.html{% endblock %}
+{% block kicker %}Employment-based immigration{% endblock %}
+
+{% block content %}
+  <div class="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Green cards through work, fiscal {{ stats.fy }}</div><div class="v">{{ stats.eb }}</div>
+      <div class="d">{{ stats.eb_share }}% of all green cards that year</div></div>
+    <div class="tile"><div class="k">Went to the workers themselves</div><div class="v">{{ stats.principal_share }}%</div>
+      <div class="d">the rest went to their spouses and children (fiscal {{ stats.dep_years }})</div></div>
+    <div class="tile"><div class="k">Approved, waiting for a visa</div><div class="v">{{ stats.waiting }}</div>
+      <div class="d">workers, {{ stats.as_of }}; about {{ stats.waiting_people }} people counting families</div></div>
+    <div class="tile"><div class="k">Yearly limit, set in 1990</div><div class="v">{{ stats.limit }}</div>
+      <div class="d">workers and family members combined</div></div>
+  </div>
+
+  <section class="explain" aria-labelledby="e-what">
+    <h2 id="e-what">What is an employment-based green card?</h2>
+    <p>It is permanent residence granted because of a person's work or investment. Most need an employer to sponsor
+      them. The law sorts applicants into five {{ term("category", "categories") }}, called EB-1 to EB-5, and gives
+      each a fixed share of {{ stats.limit }} green cards a year. That number includes spouses and children, who use
+      about half of it.</p>
+    <div class="cards" id="e-cats" style="margin-bottom:0"></div>
+  </section>
+
+  <h2 id="e-trend-h">How many people get one</h2>
+  <p class="sub">People who became permanent residents through work each {{ term("fiscal year") }}, by category. The
+    1990 law more than doubled the limit starting in fiscal 1992; it has not changed since.</p>
+  <section class="card" aria-labelledby="t-title">
+    <div class="chart-head"><p class="chart-title" id="t-title">Green cards through work, by category</p></div>
+    <ul class="legend" id="t-legend"></ul>
+    <div class="plot"><svg id="t-chart" role="img" tabindex="0" aria-labelledby="t-title t-desc"></svg>
+      <div class="tip" id="t-tip" role="status"></div></div>
+    <p class="note" id="t-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="t-table"></table></div></details>
+  </section>
+
+  <h2 id="e-share-h">Work as a share of all immigration</h2>
+  <p class="sub">Of everyone who received a green card each year, the percentage who came through each route. Family
+    members of workers are counted under work.</p>
+  <section class="card" aria-labelledby="sh-title">
+    <div class="chart-head"><p class="chart-title" id="sh-title">Share of all green cards, by way in (percent)</p></div>
+    <ul class="legend" id="sh-legend"></ul>
+    <div class="plot"><svg id="sh-chart" role="img" tabindex="0" aria-labelledby="sh-title sh-desc"></svg>
+      <div class="tip" id="sh-tip" role="status"></div></div>
+    <p class="note" id="sh-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="sh-table"></table></div></details>
+  </section>
+
+  <h2 id="e-used-h">Who receives them, by country of birth</h2>
+  <p class="sub">Visas issued abroad plus green cards approved inside the United States, counted against the yearly
+    limit. Because of the {{ term("per-country limit") }}, what a large country receives depends on how many slots
+    other countries leave unused.</p>
+  <div class="controls"><label>Category<select id="u-cat"></select></label></div>
+  <section class="card" aria-labelledby="u-title">
+    <div class="chart-head"><p class="chart-title" id="u-title"></p></div>
+    <ul class="legend" id="u-legend"></ul>
+    <div class="plot"><svg id="u-chart" role="img" tabindex="0" aria-labelledby="u-title u-desc"></svg>
+      <div class="tip" id="u-tip" role="status"></div></div>
+    <p class="note" id="u-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="u-table"></table></div></details>
+  </section>
+
+  <h2 id="e-steps-h">From job offer to green card: the steps, and how long each takes</h2>
+  <p class="sub">Pick a category and a birthplace. Processing times are national {{ term("median", "medians") }} for the
+    latest fiscal year: half of cases finished sooner. The wait for a {{ term("visa number") }} is the estimate from the
+    <a href="waits.html">Green card waits</a> page.</p>
+  <div class="ask" role="group" aria-label="Choose a case">
+    <label>Category<select id="s-cat"></select></label>
+    <label>Where was the worker born?<select id="s-area"></select></label>
+  </div>
+  <section class="result" aria-live="polite">
+    <p class="lead" id="s-lead"></p>
+    <p class="big" id="s-total"></p>
+    <div class="timeline" id="s-bar" role="img" aria-labelledby="s-total"></div>
+    <ol class="steps" id="s-steps"></ol>
+    <p class="small" id="s-note"></p>
+  </section>
+
+  <section class="card" aria-labelledby="p-title" style="margin-top:1rem">
+    <div class="chart-head"><p class="chart-title" id="p-title">How processing times have changed (median months)</p></div>
+    <ul class="legend" id="p-legend"></ul>
+    <div class="plot"><svg id="p-chart" role="img" tabindex="0" aria-labelledby="p-title p-desc"></svg>
+      <div class="tip" id="p-tip" role="status"></div></div>
+    <p class="note" id="p-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="p-table"></table></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="l-title" style="margin-top:1rem">
+    <div class="chart-head"><p class="chart-title" id="l-title">Labor certification decisions each year</p></div>
+    <ul class="legend" id="l-legend"></ul>
+    <div class="plot"><svg id="l-chart" role="img" tabindex="0" aria-labelledby="l-title l-desc"></svg>
+      <div class="tip" id="l-tip" role="status"></div></div>
+    <p class="note" id="l-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="l-table"></table></div></details>
+  </section>
+
+  <h2 id="e-back-h">The backlog: approved workers waiting for a visa</h2>
+  <p class="sub">Workers whose {{ term("petition") }} is approved but who cannot get a green card because the yearly
+    limit for their category and country is used up. USCIS counts the worker only; spouses and children are extra.</p>
+  <div class="controls"><label>Category<select id="k-cat"></select></label></div>
+  <section class="card" aria-labelledby="k-title">
+    <div class="chart-head"><p class="chart-title" id="k-title"></p></div>
+    <ul class="legend" id="k-legend"></ul>
+    <div class="plot"><svg id="k-chart" role="img" tabindex="0" aria-labelledby="k-title k-desc"></svg>
+      <div class="tip" id="k-tip" role="status"></div></div>
+    <p class="note" id="k-desc"></p>
+    <details open><summary>The latest count, by category and country</summary>
+      <div class="scroll"><table id="k-table"></table></div></details>
+  </section>
+
+  <h2 id="e-new-h">New petitions each year</h2>
+  <p class="sub">Petitions employers filed for workers (Form I-140), by the fiscal year USCIS received them. When more
+    are approved each year than there are green cards, the backlog grows.</p>
+  <div class="controls"><label>Workers born in<select id="n-country"></select></label>
+    <label>Show<select id="n-measure"><option value="received">Petitions received</option><option value="approved">Of those, approved so far</option></select></label></div>
+  <section class="card" aria-labelledby="n-title">
+    <div class="chart-head"><p class="chart-title" id="n-title"></p></div>
+    <ul class="legend" id="n-legend"></ul>
+    <div class="plot"><svg id="n-chart" role="img" tabindex="0" aria-labelledby="n-title n-desc"></svg>
+      <div class="tip" id="n-tip" role="status"></div></div>
+    <p class="note" id="n-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="n-table"></table></div></details>
+  </section>
+
+  <h2 id="e-inv-h">Where the line stands: pending green-card applications</h2>
+  <p class="sub">Applications (Form I-485) from workers and family members already in the United States, by the year
+    of their {{ term("priority date") }}. Older years at the left are people who have waited longest. “Visa available”
+    means a slot exists and the case is only waiting to be processed.</p>
+  <div class="controls"><label>Born in<select id="i-area"></select></label><label>Category<select id="i-cat"></select></label></div>
+  <section class="card" aria-labelledby="i-title">
+    <div class="chart-head"><p class="chart-title" id="i-title"></p></div>
+    <ul class="legend" id="i-legend"></ul>
+    <div class="plot"><svg id="i-chart" role="img" tabindex="0" aria-labelledby="i-title i-desc"></svg>
+      <div class="tip" id="i-tip" role="status"></div></div>
+    <p class="note" id="i-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="i-table"></table></div></details>
+  </section>
+{% endblock %}
+
+{% block coverage %}Green cards for fiscal years {{ stats.first_fy }}–{{ stats.fy }}; backlog as of {{ stats.as_of }}; pending applications as of {{ stats.inv_as_of }}.{% endblock %}
+{% block sources %}
+  <p>Green cards by category come from the DHS and INS yearbooks ({{ stats.first_fy }}–{{ stats.fy }}), read by
+    <code>tools/extract_lpr_classes_history.py</code>. Green cards issued by country are the State Department's Report of
+    the Visa Office, Table V, read by <code>tools/extract_visa_numbers.py</code>. Petitions, the backlog and pending
+    applications are from <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">USCIS's
+    data library</a>, read by <code>tools/extract_uscis_backlog.py</code>; processing times from USCIS's historical
+    processing-time tables. Labor-certification counts and times are computed from the Labor Department's
+    <a href="https://www.dol.gov/agencies/eta/foreign-labor/performance">PERM disclosure files</a>, fiscal years
+    {{ stats.perm_first }}–{{ stats.perm_last }}, by <code>tools/extract_perm.py</code>; only yearly totals are kept.</p>
+{% endblock %}
+{% block downloads %}
+  <a class="dl" href="data/green_cards_by_class_long.csv" download>Green cards by category, {{ stats.first_fy }}–{{ stats.fy }} (CSV)</a>
+  <a class="dl" href="data/green_card_dependents.csv" download>Workers, spouses and children by category (CSV)</a>
+  <a class="dl" href="data/visa_numbers_used.csv" download>Green cards used by country and category (CSV)</a>
+  <a class="dl" href="data/uscis_petitions_awaiting_visa.csv" download>Approved petitions awaiting a visa (CSV)</a>
+  <a class="dl" href="data/uscis_i140_by_year.csv" download>I-140 petitions by year, category and country (CSV)</a>
+  <a class="dl" href="data/uscis_eb_adjustment_inventory.csv" download>Pending employment-based applications (CSV)</a>
+  <a class="dl" href="data/perm_by_year.csv" download>Labor certifications by year (CSV)</a>
+  <a class="dl" href="data/uscis_processing_times.csv" download>USCIS processing times (CSV)</a>
+{% endblock %}
+
+{% block script %}
+{% raw %}
+(() => {
+const E = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const O = E.outlook, ROW = "Rest of the World";
+const table = (t, head, rows) => { t.replaceChildren(); const h = el("tr"); head.forEach((x, i) => h.append(el("th", i ? { class: "num" } : {}, x))); t.append(h);
+  rows.forEach(r => { const tr = el("tr"); r.forEach((x, i) => tr.append(el("td", i ? { class: "num" } : {}, x))); t.append(tr); }); };
+const yearPeriods = Y => Y.map(y => ({ key: y, label: String(y), long: "Fiscal year " + y }));
+const everyNth = (Y, W) => { const step = yearStep(Y.length, W); return (i, p) => p.key % step === 0 ? p.label : null; };
+const duration = m => m < 1.5 ? "about a month" : m < 18 ? "about " + fmt(m) + " months" : "about " + (m / 12).toFixed(1).replace(".0", "") + " years";
+
+// ---- the five categories ----
+E.cats.forEach(c => {
+  const d = el("div", { class: "c" }), n = el("p");
+  n.append(el("span", { class: "n" }, fmt(c.latest)), document.createTextNode(" green cards in fiscal " + E.fy.years[E.fy.years.length - 1]));
+  d.append(el("span", { class: "tag" }, c.code + " · " + c.share), el("h3", {}, c.name), el("p", {}, c.who), n);
+  $("e-cats").append(d);
+});
+
+// ---- number over time ----
+function trend() {
+  const Y = E.fy.years, W = $("t-chart").parentElement.clientWidth;
+  const S = E.fy.number.map((s, i) => ({ name: s.name, color: SLOT(i) }));
+  stackedBars({ svg: $("t-chart"), tip: $("t-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => E.fy.number.map(s => s.values[i] || 0)),
+    xLabel: everyNth(Y, W), events: E.fy.events.map(e => ({ index: Y.indexOf(e.year), label: e.label })), totalName: "all work categories",
+    rule: { value: E.fy.limit, label: "Yearly limit since 1992: " + fmt(E.fy.limit) } });
+  renderLegend($("t-legend"), S);
+  const tot = i => E.fy.number.reduce((a, s) => a + (s.values[i] || 0), 0), last = Y.length - 1;
+  let peak = 0; Y.forEach((y, i) => { if (tot(i) > tot(peak)) peak = i; });
+  $("t-desc").textContent = fmt(tot(last)) + " in fiscal " + Y[last] + "; the most was " + fmt(tot(peak)) + " in fiscal " + Y[peak] +
+    ". Totals rise above the limit when slots unused in earlier years, or by family categories, are added. Includes spouses and children. Before fiscal 1992 the limit was 54,000 and the categories were different.";
+  table($("t-table"), ["Fiscal year", ...E.fy.number.map(s => s.name), "Total"], Y.map((y, i) => [y, ...E.fy.number.map(s => fmt(s.values[i] || 0)), fmt(tot(i))]));
+}
+
+// ---- share over time ----
+function share() {
+  const Y = E.fy.years, W = $("sh-chart").parentElement.clientWidth;
+  const S = E.fy.share.map((s, i) => ({ name: s.name, color: SLOT(i) }));
+  lineChart({ svg: $("sh-chart"), tip: $("sh-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => E.fy.share.map(s => s.values[i])),
+    xLabel: everyNth(Y, W), format: v => v.toFixed(1) + "%" });
+  renderLegend($("sh-legend"), S, null, { line: true });
+  const last = Y.length - 1, work = E.fy.share[0].values;
+  let hi = 0, lo = 0; work.forEach((v, i) => { if (v > work[hi]) hi = i; if (v < work[lo]) lo = i; });
+  $("sh-desc").textContent = "Work was " + work[last].toFixed(0) + "% of green cards in fiscal " + Y[last] + ". Its share has ranged from " +
+    work[lo].toFixed(0) + "% (" + Y[lo] + ") to " + work[hi].toFixed(0) + "% (" + Y[hi] + "). The 1989–1992 spike in “Other” is the legalization of about 2.7 million unauthorized immigrants under a 1986 law, which shrinks every other share in those years.";
+  table($("sh-table"), ["Fiscal year", ...E.fy.share.map(s => s.name)], Y.map((y, i) => [y, ...E.fy.share.map(s => s.values[i].toFixed(1) + "%")]));
+}
+
+// ---- green cards used, by country ----
+fillSelect($("u-cat"), E.used.cats);
+function used() {
+  const cat = $("u-cat").value, Y = E.used.years, V = E.used.values[cat], W = $("u-chart").parentElement.clientWidth;
+  const S = E.used.areas.map((a, i) => ({ name: a, color: SLOT(i) }));
+  stackedBars({ svg: $("u-chart"), tip: $("u-tip"), periods: yearPeriods(Y), series: S,
+    values: Y.map((y, i) => E.used.areas.map(a => (V[a] || [])[i] || 0)), xLabel: everyNth(Y, W),
+    totalName: "all countries", rule: { value: E.used.limit[cat], label: "Yearly limit: " + fmt(E.used.limit[cat]) } });
+  renderLegend($("u-legend"), S);
+  const label = E.used.cats.find(([c]) => c === cat)[1], last = Y.length - 1;
+  $("u-title").textContent = "Green cards issued, " + label;
+  const tot = E.used.areas.reduce((a, n) => a + ((V[n] || [])[last] || 0), 0);
+  $("u-desc").textContent = "In fiscal " + Y[last] + ": " + E.used.areas.map(a => a + " " + fmt((V[a] || [])[last] || 0) +
+    " (" + (tot ? ((V[a] || [])[last] || 0) / tot * 100 : 0).toFixed(0) + "%)").join("; ") + ". Includes spouses and children.";
+  table($("u-table"), ["Fiscal year", ...E.used.areas, "Total"], Y.map((y, i) => [y, ...E.used.areas.map(a => fmt((V[a] || [])[i] || 0)),
+    fmt(E.used.areas.reduce((s, a) => s + ((V[a] || [])[i] || 0), 0))]));
+}
+$("u-cat").addEventListener("change", used);
+
+// ---- the path: steps, times and the wait ----
+const eb = O.cats.filter(c => c.kind === "employment");
+fillSelect($("s-cat"), eb.map(c => [c.key, c.code + ": " + c.name]));
+fillSelect($("s-area"), O.areas.map(([a, n]) => [a, a === ROW ? "Any other country" : n]));
+$("s-cat").value = "EB2"; $("s-area").value = "India";
+const STEP_COLOR = { perm: SLOT(3), petition: SLOT(2), wait: SLOT(1), apply: SLOT(0) };
+function path() {
+  const cat = $("s-cat").value, area = $("s-area").value, c = eb.find(x => x.key === cat), T = E.steps;
+  // the wait is the estimate from the Green card waits page (pipeline/visa_queue.py), not recomputed here
+  const people = O.people[cat][area], cap = O.cap[cat][area], pace = O.recent[cat][area], w = O.wait[cat][area];
+  const atLeast = w.basis === "front" && w.high >= 0.75;
+  const steps = E.path[cat].map(k => k === "wait" ? { kind: "wait", name: "Wait for a visa number",
+      what: "Nothing happens until one of the yearly slots is free for the worker's category and country of birth.",
+      low: w.low * 12, high: w.high * 12,
+      time: w.basis === "none" ? "No line right now" : atLeast ? w.text.replace(/^About /, "") + " or more" : w.text,
+      note: w.basis === "none" ? "no approved petitions were waiting in " + O.asOf.employment
+        : w.basis === "front" ? "how long people reaching the front in " + O.behindMonth + " have waited; the count of approved petitions is incomplete for this line"
+        : fmt(people) + " people in line ÷ " + (pace && pace !== cap ? fmt(Math.min(cap, pace)) + " to " + fmt(Math.max(cap, pace)) : fmt(cap)) + " green cards a year" }
+    : { kind: T[k].kind, name: T[k].name, what: T[k].what, low: T[k].months, high: T[k].months, time: duration(T[k].months).replace(/^a/, "A"), note: T[k].note });
+  const list = $("s-steps"); list.replaceChildren();
+  steps.forEach(s => { const li = el("li"); const sw = el("span", { class: "sw" }); sw.style.background = STEP_COLOR[s.kind];
+    li.append(el("b", {}, s.name), document.createTextNode(s.what), el("span", { class: "time" }, ""), el("span", { class: "who" }, s.note));
+    li.querySelector(".time").append(sw, document.createTextNode(s.time)); list.append(li); });
+  const lo = steps.reduce((a, s) => a + s.low, 0), hi = steps.reduce((a, s) => a + s.high, 0);
+  $("s-lead").textContent = c.name + " (" + c.code + "), " + (area === ROW ? "born in any other country" : "born in " + O.areas.find(([a]) => a === area)[1]) + ": start to green card";
+  $("s-total").textContent = (hi - lo < Math.max(12, 0.1 * hi) ? duration(hi).replace(/^a/, "A") : "About " + fmt(lo / 12) + " to " + fmt(hi / 12) + " years") +
+    (atLeast ? " or more" : "");
+  const bar = $("s-bar"); bar.replaceChildren();
+  steps.forEach(s => {
+    const seg = el("span"); seg.style.flexGrow = Math.max(s.low, 0.01); seg.style.background = STEP_COLOR[s.kind]; seg.title = s.name + ": " + s.time; bar.append(seg);
+    if (s.high > s.low) { const more = el("span"); more.style.flexGrow = s.high - s.low; more.title = s.name + ": " + s.time;
+      more.style.background = "color-mix(in srgb, " + STEP_COLOR[s.kind] + " 42%, transparent)"; bar.append(more); }
+  });
+  const waitShare = hi ? steps.filter(s => s.kind === "wait").reduce((a, s) => a + s.high, 0) / hi * 100 : 0;
+  $("s-note").textContent = (waitShare >= 1 ? "Waiting for a visa number is up to " + waitShare.toFixed(0) + "% of the total; the lighter part of the bar is the longer estimate. " : "") +
+    c.who + ". Times are for a case with no complications; steps that an employer or lawyer does before filing, such as recruiting for the job, are not included." +
+    (cat === "EB2" ? " Some EB-2 workers skip the first step by showing their work is in the national interest." : "");
+}
+["s-cat", "s-area"].forEach(id => $(id).addEventListener("change", path));
+
+// ---- processing times ----
+function proc() {
+  const Y = E.proc.years, S = E.proc.series.map((s, i) => ({ name: s.name, color: SLOT(i) }));
+  lineChart({ svg: $("p-chart"), tip: $("p-tip"), periods: yearPeriods(Y), series: S,
+    values: Y.map((y, i) => E.proc.series.map(s => s.values[i])), xLabel: (i, p) => p.key % 2 === 0 ? p.label : null, format: v => v.toFixed(1) + " months" });
+  renderLegend($("p-legend"), S, null, { line: true });
+  $("p-desc").textContent = E.proc.note;
+  table($("p-table"), ["Fiscal year", ...S.map(s => s.name)], Y.map((y, i) => [y, ...E.proc.series.map(s => s.values[i] == null ? "—" : s.values[i].toFixed(1))]));
+}
+
+// ---- labor certifications ----
+function labor() {
+  const Y = E.labor.years, S = E.labor.series.map((s, i) => ({ name: s.name, color: SLOT(i) }));
+  stackedBars({ svg: $("l-chart"), tip: $("l-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => E.labor.series.map(s => s.values[i] || 0)),
+    xLabel: (i, p) => p.key % 2 === 0 ? p.label : null, totalName: "decisions" });
+  renderLegend($("l-legend"), S);
+  const last = Y.length - 1, tot = i => E.labor.series.reduce((a, s) => a + (s.values[i] || 0), 0);
+  $("l-desc").textContent = "In fiscal " + Y[last] + " the Labor Department decided " + fmt(tot(last)) + " applications and approved " + fmt(E.labor.series[0].values[last]) +
+    ". Each is one employer's request for one worker, the first step for most EB-2 and EB-3 cases. Counted from the department's case files, one row per decision. " + E.labor.note;
+  table($("l-table"), ["Fiscal year", ...S.map(s => s.name), "Total"], Y.map((y, i) => [y, ...E.labor.series.map(s => fmt(s.values[i] || 0)), fmt(tot(i))]));
+}
+
+// ---- backlog over time ----
+fillSelect($("k-cat"), E.backlog.cats);
+const monthName = d => new Date(d + "T12:00:00").toLocaleString("en-US", { month: "long", year: "numeric" });
+function backlog() {
+  const cat = $("k-cat").value, Dts = E.backlog.dates, V = E.backlog.values[cat];
+  const S = E.backlog.areas.map((a, i) => ({ name: a, color: SLOT(i) }));
+  lineChart({ svg: $("k-chart"), tip: $("k-tip"), periods: Dts.map(d => ({ key: d, label: d.slice(0, 4), long: monthName(d) })), series: S,
+    values: Dts.map((d, i) => E.backlog.areas.map(a => (V[a] || [])[i] ?? null)),
+    xLabel: (i, p) => i === 0 || Dts[i - 1].slice(0, 4) !== p.label ? p.label : null });
+  renderLegend($("k-legend"), S, null, { line: true });
+  const label = E.backlog.cats.find(([c]) => c === cat)[1], last = Dts.length - 1;
+  $("k-title").textContent = "Approved petitions waiting for a visa, " + label;
+  $("k-desc").textContent = "In " + monthName(Dts[last]) + ": " + E.backlog.areas.map(a => a + " " + fmt((V[a] || [])[last] || 0)).join("; ") +
+    ". A line drops to zero in months when it has no cut-off date, so counts can jump when the State Department moves a date. Reports are irregular before 2022.";
+}
+$("k-cat").addEventListener("change", backlog);
+(() => {
+  const last = E.backlog.dates.length - 1, cats = E.backlog.cats.filter(([c]) => c !== "TOTAL");
+  table($("k-table"), ["Born in", ...cats.map(([, l]) => l), "All categories"],
+    E.backlog.areas.map(a => [a, ...cats.map(([c]) => fmt((E.backlog.values[c][a] || [])[last] || 0)), fmt((E.backlog.values.TOTAL[a] || [])[last] || 0)]));
+})();
+
+// ---- new petitions ----
+fillSelect($("n-country"), E.i140.countries.map(c => [c, c === "All Countries" ? "All countries" : c]));
+function petitions() {
+  const c = $("n-country").value, m = $("n-measure").value, Y = E.i140.years, V = E.i140[m][c];
+  const S = E.i140.prefs.map(([k, l], i) => ({ name: l, color: SLOT(i) }));
+  const part = new Set([Y.indexOf(E.i140.partial)]);
+  stackedBars({ svg: $("n-chart"), tip: $("n-tip"), periods: yearPeriods(Y), series: S,
+    values: Y.map((y, i) => E.i140.prefs.map(([k]) => (V[k] || [])[i] || 0)), xLabel: (i, p) => p.label, partial: part, totalName: "EB-1 to EB-3" });
+  renderLegend($("n-legend"), S);
+  $("n-title").textContent = (m === "received" ? "Petitions received" : "Petitions approved, by year received") + ", " + (c === "All Countries" ? "all countries" : "workers born in " + c);
+  $("n-desc").textContent = "Fiscal " + E.i140.partial + " is shown lighter because it covers only part of the year" +
+    (m === "approved" ? "; recent years will rise as pending petitions are decided." : ".") + " EB-4 and EB-5 use other forms and are not included.";
+  table($("n-table"), ["Fiscal year", ...S.map(s => s.name), "Total"], Y.map((y, i) => [y, ...E.i140.prefs.map(([k]) => fmt((V[k] || [])[i] || 0)),
+    fmt(E.i140.prefs.reduce((a, [k]) => a + ((V[k] || [])[i] || 0), 0))]));
+}
+["n-country", "n-measure"].forEach(id => $(id).addEventListener("change", petitions));
+
+// ---- pending applications by priority-date year ----
+fillSelect($("i-area"), E.inv.areas.map(a => [a, a === ROW ? "Any other country" : a]));
+fillSelect($("i-cat"), E.inv.cats);
+$("i-area").value = "India"; $("i-cat").value = "EB2";
+function inventory() {
+  const a = $("i-area").value, c = $("i-cat").value, Y = E.inv.years, V = (E.inv.data[a] || {})[c] || { a: [], w: [] };
+  const S = [{ name: "Waiting for a visa number", color: SLOT(1) }, { name: "Visa available, waiting to be processed", color: SLOT(0) }];
+  stackedBars({ svg: $("i-chart"), tip: $("i-tip"), periods: Y.map(y => ({ key: y, label: y, long: y === "Earlier" ? "Priority date before " + Y[1] : "Priority date in " + y })),
+    series: S, values: Y.map((y, i) => [V.w[i] || 0, V.a[i] || 0]), xLabel: (i, p) => p.label, totalName: "pending applications" });
+  renderLegend($("i-legend"), S);
+  const label = E.inv.cats.find(([k]) => k === c)[1], tot = Y.reduce((s, y, i) => s + (V.w[i] || 0) + (V.a[i] || 0), 0);
+  $("i-title").textContent = "Pending applications by priority-date year, " + label + ", " + (a === ROW ? "any other country" : "born in " + a);
+  $("i-desc").textContent = fmt(tot) + " pending as of " + E.inv.asOf + ", of " + fmt(E.inv.total) + " in all categories and countries. People not yet allowed to file, or who will apply at a consulate abroad, are not in this count. USCIS hides very small cells, so small totals are understated.";
+  table($("i-table"), ["Priority date", S[0].name, S[1].name], Y.map((y, i) => [y, fmt(V.w[i] || 0), fmt(V.a[i] || 0)]));
+}
+["i-area", "i-cat"].forEach(id => $(id).addEventListener("change", inventory));
+
+const all = () => { trend(); share(); used(); proc(); labor(); backlog(); petitions(); inventory(); };
+path(); all();
+onResize($("t-chart").parentElement, all);
+})();
+{% endraw %}
+{% endblock %}

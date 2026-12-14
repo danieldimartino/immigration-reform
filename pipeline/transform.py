@@ -267,10 +267,11 @@ I94_TOTAL = "Total I-94 admissions"
 
 
 def match_class(label):
-    for prefix, (group, name) in CLASSES.items():
-        if label.startswith(prefix):
-            return group, name
-    return None, None
+    """The class whose prefix starts the label. The longest prefix wins, so
+    "Children born abroad to alien parents" is not filed under "Children"
+    (the children of citizens)."""
+    hits = [prefix for prefix in CLASSES if label.startswith(prefix)]
+    return CLASSES[max(hits, key=len)] if hits else (None, None)
 
 
 def legal_annual():
@@ -293,7 +294,7 @@ def legal_classes():
     path = yearbook_path("lawful_permanent_residents")
     years, rows = ohss.wide_table(ohss.sheet_rows(path, ohss.find_sheet(path, "Type and Major Class")),
                                   "Type and class of admission")
-    out, checks = [], []
+    out, checks, filed = [], [], {}
     section_totals = {"TOTAL": {}, "ADJUSTMENTS OF STATUS": {}, "NEW ARRIVALS": {}}
     for section, label, values in rows:
         if section not in section_totals:
@@ -307,6 +308,11 @@ def legal_classes():
         group, name = match_class(label)
         if not group:
             raise SystemExit(f"FAIL: unfamiliar class of admission in Table 6: {label!r}")
+        # Two printed rows landing on one class means a prefix in CLASSES is
+        # too short; summed, they would overstate that class without a trace.
+        first = filed.setdefault((section, name), label)
+        if first != label:
+            raise SystemExit(f"FAIL: Table 6 rows {first!r} and {label!r} are both filed as {name!r}")
         for y in years:
             out.append((y, section, group, name, values[y]))
     df = pd.DataFrame(out, columns=["fiscal_year", "section", "group", "class", "value"])

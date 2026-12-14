@@ -131,7 +131,6 @@
     "source_url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
     "method_note": "\"Immigrants\" are the foreign-born: everyone who was not a U.S. citizen at birth, whether now naturalized or not, and regardless of legal status. Figures are survey estimates averaged over five years; small areas carry sampling error, so treat differences of a few points with care. Public Use Microdata Areas (PUMAs) are Census-drawn areas of about 100,000 residents on 2020 boundaries. Boundaries are drawn live from the Census Bureau's TIGERweb service."
   },
-
   "groups": {
     "headline": "Who America's immigrants are, country by country",
     "description": "Profiles of immigrants from more than 130 countries of birth: citizenship, arrival, age, education, English, work, income, housing and health coverage, nationally and by state, from Census microdata.",
@@ -139,26 +138,22 @@
     "source_url": "https://usa.ipums.org/",
     "method_note": "Immigrants are the foreign-born, excluding people born abroad to U.S.-citizen parents, regardless of current legal status. Figures are weighted estimates from Census Bureau survey microdata averaged over 2020–2024; groups are shown only where the sample is large enough, and small differences between groups may be within sampling error. Medians are weighted. \"Full-time wage\" covers wage earners working 50 or more weeks and 35 or more hours."
   },
-
   "acs": {
     "vintage": 2024,
     "base_url": "https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF"
   },
-
   "ohss": {
     "lpr_page_url": "https://ohss.dhs.gov/topics/immigration/lawful-permanent-residents/lprs-country-birth-and-major-classes-admission",
     "yearbook_url": "https://ohss.dhs.gov/topics/immigration/yearbook",
     "max_years_stale": 3
   },
-
   "waits": {
-    "headline": "How long the line is before you can file for a green card",
-    "description": "Every month since October 1991, the State Department's Visa Bulletin has set a cut-off date for each family and employment category. This page turns those dates into years of waiting, using the chart USCIS accepted for filing each month.",
-    "source_name": "U.S. Department of State, Visa Bulletin, and USCIS, Adjustment of Status Filing Charts",
-    "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
-    "method_note": "The wait is the time between the first day of the bulletin month and the cut-off date that governed filing an adjustment application that month: an applicant could file if their priority date was earlier than the cut-off. Zero means the category was current. From October 2015 the bulletin prints two charts, and the cut-off shown is from the one USCIS accepted that month. Months before December 2001 come from the State Department's final action date history files, which contain some misprints. The wait describes people reaching the front of the line that month; it is not a forecast for someone applying today."
+    "headline": "How long is the line for a green card?",
+    "description": "For most family and work categories the law caps the number of green cards each year, so approved applicants wait in line. This page estimates how many years it would take to reach everyone in line today, and shows how far each line has moved since 1991.",
+    "source_name": "USCIS, approved petitions awaiting visa availability; U.S. Department of State, Visa Bulletin and Report of the Visa Office; DHS Yearbook of Immigration Statistics",
+    "source_url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+    "method_note": "The projected wait divides the people now in a line by the green cards that line receives each year. People in line are USCIS's count of approved petitions without an available visa, multiplied by the average number of people who immigrate on each petition (the applicant plus spouse and children, from DHS admissions data). Which countries have a line of their own is taken from the Visa Bulletin for the month of the count: a country listed with an earlier cut-off date than the rest of the world has reached its 7 percent limit, and every other country waits in one common line. Green cards per year are measured two ways: the line's share of the Immigration and Nationality Act's limits, and the number the line actually received in the latest fiscal year of the State Department's Report of the Visa Office. The page shows the range between the two. Where people now reaching the front have already waited longer than both, the approved-petition count is incomplete and that wait is shown instead, marked as a minimum. The estimate assumes that everyone in line stays in line and that Congress does not change the limits; it leaves out petitions not yet decided and petitions not yet filed. It describes the size of the backlog; it is not a prediction for any one case and not legal advice. The look-back chart measures something different: the time between each bulletin month and the cut-off date that governed filing an adjustment application that month, using the chart USCIS accepted. Months before December 2001 come from the State Department's history files, corrected against scanned bulletins where those were read."
   },
-
   "work": {
     "headline": "Immigrants in the American workforce",
     "description": "Employment, unemployment, labor-force participation and earnings for foreign-born and native-born workers, side by side, from the Current Population Survey.",
@@ -166,12 +161,65 @@
     "source_url": "https://www.bls.gov/news.release/forbrn.toc.htm",
     "method_note": "The foreign born are people living in the United States who were not U.S. citizens at birth, whatever their legal status. Monthly figures are not seasonally adjusted, so compare a month with the same month a year earlier. The October 2025 survey was not collected because of the federal government shutdown. Each series is kept exactly as the Federal Reserve Bank of St. Louis's FRED service publishes the Bureau's figures."
   },
-
   "library": {
     "headline": "The data library: every official file behind this site",
     "description": "A searchable index of the official immigration data collected for this project, from more than a dozen federal sources, with links back to where each file was published, and USCIS's historical processing times by form.",
     "source_name": "USCIS, the State Department, the Labor Department, DHS and other federal agencies",
     "source_url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
     "method_note": "Each entry is a file saved unchanged from the agency's own site, or from a named third-party copy where the agency no longer publishes it. Links go to the address the file was fetched from; agencies move and remove files, so some links will have gone stale. Processing times are USCIS's published national medians, in months, by fiscal year."
+  },
+  "guide": {
+    "headline": "How legal immigration to the United States works",
+    "description": "A plain-language guide: who can move to the United States permanently, how the yearly limits work, why some people wait decades, and where on this site to see the numbers.",
+    "source_name": "Immigration and Nationality Act limits as stated in the State Department's Visa Bulletin; DHS Yearbook of Immigration Statistics",
+    "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
+    "method_note": "This page summarizes the system for general readers and is not legal advice. Its figures are drawn from the other pages of this site, which give their sources and methods."
+  },
+  "employment": {
+    "headline": "Green cards through work: how many, how long, and who is waiting",
+    "description": "Employment-based immigration since 1986: how many green cards go to workers and their families, what share of all immigration that is, how long each step takes, and how many approved workers are waiting for a visa.",
+    "source_name": "DHS Yearbook of Immigration Statistics; U.S. Department of State, Report of the Visa Office; USCIS, Immigration and Citizenship Data; U.S. Department of Labor, PERM disclosure data",
+    "source_url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+    "method_note": "Green cards by category are DHS counts of people who became lawful permanent residents each fiscal year, including the spouses and children who immigrated with each worker; figures before fiscal 1996 come from the older INS yearbooks, whose categories differ slightly. Visa numbers used are the State Department's counts of visas issued abroad plus adjustments of status in the United States. Petition and backlog figures are USCIS counts of petitions, which cover the worker only; one person can have more than one petition. Processing times are USCIS's national medians: half of cases finished sooner. Labor certification counts and times are computed from the Labor Department's case files, from the day an application was received to the day it was decided; only yearly totals are published here. The start-to-finish timeline adds the latest median for each step to the projected wait for a visa number from the Green card waits page; it is an illustration, not a prediction for any one case. DHS rounds recent figures to the nearest 10."
+  },
+  "visa_limits": {
+    "stated_in": "Visa Bulletin for December 2026",
+    "pace_years": 1,
+    "family_total": 226000,
+    "employment_total": 140000,
+    "per_country_share": 0.07,
+    "family": {
+      "F1": 23400,
+      "F2A": 87934,
+      "F2B": 26266,
+      "F3": 23400,
+      "F4": 65000
+    },
+    "employment": {
+      "EB1": 40040,
+      "EB2": 40040,
+      "EB3": 30190,
+      "EW": 9850,
+      "EB4": 9940,
+      "EB5": 9940
+    }
+  },
+  "glossary": {
+    "green card": "Proof of lawful permanent residence: the right to live and work in the United States permanently. The official term is lawful permanent resident, or LPR.",
+    "petition": "The form a U.S. relative or employer files to sponsor someone for a green card (Form I-130 for relatives, Form I-140 for workers). Approval confirms the person qualifies; it does not by itself give a green card.",
+    "priority date": "A person's place in line: usually the day the petition, or for most workers the labor certification, was filed.",
+    "visa number": "One slot under the yearly legal limit. A green card can be issued only when a visa number is available for the person's category and country.",
+    "category": "The legal group a person applies under, such as spouses of green-card holders (F2A) or advanced-degree workers (EB-2). Each has its own yearly limit and its own line.",
+    "per-country limit": "No country's natives may receive more than 7 percent of the limited green cards in a year, whatever the country's population.",
+    "country": "For the limits, a person counts against the country where they were born, not the country of their passport.",
+    "adjustment of status": "Applying for a green card from inside the United States (Form I-485) instead of at a U.S. consulate abroad.",
+    "Visa Bulletin": "The State Department's monthly notice of which priority dates have reached the front of each line.",
+    "cut-off date": "The date printed in the Visa Bulletin for a category and country. People whose priority date is earlier can move forward that month.",
+    "current": "No line: a visa number is available right away for everyone who qualifies.",
+    "labor certification": "The Labor Department's finding, called PERM, that no qualified U.S. worker was available for the job. It is required before most EB-2 and EB-3 petitions.",
+    "principal": "The person the petition is for. A spouse and unmarried children under 21 can immigrate with the principal, and each of them uses a visa number.",
+    "immediate relative": "Spouses, unmarried children under 21, and parents of adult U.S. citizens. They are not subject to yearly limits, so they do not wait in these lines.",
+    "fiscal year": "The federal budget year, October 1 to September 30. Fiscal year 2026 began on October 1, 2025.",
+    "median": "The middle case: half finished sooner and half took longer."
   }
 }

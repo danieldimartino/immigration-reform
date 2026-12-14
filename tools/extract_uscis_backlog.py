@@ -21,6 +21,13 @@ uscis_eb_adjustment_inventory.csv
     one snapshot per monthly report. USCIS withholds small cells ("D"); those
     are counted in withheld_cells and left out of the sum.
 
+uscis_i130_by_quarter.csv
+    Form I-130 family petitions received, approved and denied in each quarter
+    and pending at its end, for immediate relatives of citizens and for all
+    other relatives (the capped family categories together; USCIS does not
+    split pending petitions by category or country), from the quarterly
+    "Petition for Alien Relative" workbooks, national totals only.
+
 Run:  python tools/extract_uscis_backlog.py
 """
 from __future__ import annotations
@@ -42,16 +49,6 @@ OUT = ROOT / "data" / "history"
 MONTHS = {m.lower(): i for i, m in enumerate(calendar.month_name) if m}
 NUM = r"(?:\d[\d,]*|-|–|—|�|D)"
 ROW = re.compile(rf"^\s*([A-Za-z][A-Za-z .,'()/-]*?)\s+({NUM}(?:\s+{NUM})*)\s*$")
-
-EB_COLS = {
-    7: ["EB1", "EB2", "EB3", "EW", "EB4", "EB5", "TOTAL"],
-    8: ["EB1", "EB2", "EB3", "EW", "EB4", "EB4", "EB5", "TOTAL"],
-    9: ["EB1", "EB2", "EB3", "EW", "EB4", "EB4", "EB5", "EB5", "TOTAL"],
-}
-FAM_COLS = {6: ["F1", "F2A", "F2B", "F3", "F4", "TOTAL"]}
-QUARTER_END = {1: (12, 31, -1), 2: (3, 31, 0), 3: (6, 30, 0), 4: (9, 30, 0)}
-CELL = re.compile(r"^(?:\d[\d,]*|-|–|—|�|D|H)$")
-
 
 EB_COLS = {
     7: ["EB1", "EB2", "EB3", "EW", "EB4", "EB5", "TOTAL"],
@@ -322,6 +319,42 @@ def inventory() -> tuple[list[dict], list[str]]:
     return rows, problems
 
 
+def i130_by_quarter() -> tuple[list[dict], list[str]]:
+    """National totals from each quarterly I-130 workbook: three groups of four numbers on the Grand Total line."""
+    rows, problems = [], []
+    groups = ["Immediate relatives of citizens", "All other relatives", "All petitions"]
+    for path in sorted(RAW.rglob("*.xlsx")):
+        if not re.match(r"i130_performance_?data_fy\d{4}_q", path.name, re.I):
+            continue
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        period = total = None
+        for row in wb.worksheets[0].iter_rows(values_only=True):
+            cells = [str(c).strip() for c in row if c is not None and str(c).strip()]
+            if not cells:
+                continue
+            m = re.search(r"([A-Z][a-z]+) (\d{1,2}), (\d{4})\s*$", cells[0]) if len(cells) == 1 and " - " in cells[0] else None
+            if m and period is None and m.group(1).lower() in MONTHS:
+                period = (cells[0], f"{int(m.group(3))}-{MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}")
+            if cells[0].lower() == "grand total":
+                total = [number(c) for c in cells[1:]]
+                break
+        name = path.relative_to(RAW).as_posix()
+        if period is None or total is None or len(total) != 12:
+            problems.append(f"{name}: no reporting period or no Grand Total line of twelve numbers")
+            continue
+        for i, measure in enumerate(("received", "approved", "denied", "pending")):
+            if total[i] + total[4 + i] != total[8 + i]:
+                problems.append(f"{name}: {measure} {total[i]:,} + {total[4 + i]:,} is not the printed total {total[8 + i]:,}")
+        for g, group in enumerate(groups):
+            rows.append({"quarter_end": period[1], "period": period[0], "relatives": group,
+                         "received": total[4 * g], "approved": total[4 * g + 1], "denied": total[4 * g + 2],
+                         "pending_at_end": total[4 * g + 3], "source_file": name})
+    rows.sort(key=lambda r: (r["quarter_end"], groups.index(r["relatives"])))
+    if len({(r["quarter_end"], r["relatives"]) for r in rows}) != len(rows):
+        problems.append("I-130 workbooks: two files for the same quarter")
+    return rows, problems
+
+
 def write(name: str, rows: list[dict]) -> None:
     with open(OUT / name, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
@@ -334,9 +367,11 @@ def main() -> int:
     eb, p1 = awaiting("employment", re.compile(r"eb_i140_i360_i526", re.I), EB_COLS)
     fam, p2 = awaiting("family", re.compile(r"i130_awaiting", re.I), FAM_COLS)
     inv, p3 = inventory()
+    fam_all, p4 = i130_by_quarter()
     write("uscis_petitions_awaiting_visa.csv", eb + fam)
     write("uscis_i140_by_year.csv", i140_by_year())
     write("uscis_eb_adjustment_inventory.csv", inv)
+    write("uscis_i130_by_quarter.csv", fam_all)
     for kind, rows in (("employment", eb), ("family", fam)):
         totals = {r["as_of"]: r["petitions"] for r in rows
                   if r["country"] == "All countries" and r["category"] == "TOTAL"}
@@ -348,7 +383,11 @@ def main() -> int:
         snaps[r["as_of"]] += r["applications"]
     print(f"\npending employment-based adjustment applications: {len(snaps)} monthly snapshots, "
           f"{min(snaps)} ({snaps[min(snaps)]:,}) to {max(snaps)} ({snaps[max(snaps)]:,})")
-    problems = p1 + p2 + p3
+    print("\nfamily petitions (I-130) pending for relatives other than immediate relatives")
+    for r in fam_all:
+        if r["relatives"] == "All other relatives":
+            print(f"  {r['quarter_end']}  {r['pending_at_end']:>10,}")
+    problems = p1 + p2 + p3 + p4
     for p in problems:
         print("PROBLEM", p)
     return 1 if problems else 0

@@ -13,6 +13,7 @@ from datetime import date
 import pandas as pd
 
 import acs
+import visa_queue
 from common import DATA, load_config
 
 # The categories CBP has used since FY2020. A new one usually means CBP changed
@@ -155,6 +156,22 @@ def check_legal(t, cfg, meta, problems):
             problems.append(f"legal series {series!r} ends in {years[-1]}, not {latest}")
     if date.today().year - latest > cfg["max_years_stale"]:
         problems.append(f"latest Yearbook edition is FY{latest} — DHS may have moved its files")
+
+    # Classes: one row per class and year, each class in one group, and the
+    # same classes every year. A class missing from some years, or doubled,
+    # means two Yearbook rows were filed under one name (the group totals
+    # below allow 0.5 percent, which is enough to hide a small class).
+    if classes.duplicated(["fiscal_year", "class"]).any():
+        problems.append("legal_classes.csv repeats a class within a fiscal year")
+    if (classes.groupby("class")["group"].nunique() > 1).any():
+        problems.append("legal_classes.csv files one class under two groups")
+    every = set(classes["class"])
+    for fy, g in classes.groupby("fiscal_year"):
+        if set(g["class"]) != every:
+            problems.append(f"FY{fy}: classes missing from legal_classes.csv: {sorted(every - set(g['class']))}")
+    if "Children born abroad to residents" not in every:
+        problems.append("legal_classes.csv has no 'Children born abroad to residents' class; "
+                        "it was once filed under the children of citizens")
 
     # Classes: leaves add up to the Yearbook's printed group and grand totals.
     for (fy, group), g in classes.groupby(["fiscal_year", "group"]):
@@ -302,6 +319,69 @@ def check_microdata(problems):
         problems.append("cps_annual.csv: implausible foreign-born share")
 
 
+def check_lines(cfg, problems):
+    """The green-card line tables in data/history and the wait estimate built from them."""
+    v = cfg["visa_limits"]
+    for kind in ("family", "employment"):
+        if sum(v[kind].values()) != v[f"{kind}_total"]:
+            problems.append(f"config visa_limits: {kind} categories sum to {sum(v[kind].values()):,}, "
+                            f"not the {v[f'{kind}_total']:,} total")
+    if not 0 < v["per_country_share"] < 0.2:
+        problems.append("config visa_limits: per_country_share is not a small fraction")
+
+    # USCIS's count: the listed countries cannot exceed the all-country figure, and a
+    # category that vanished from the newest report means the layout changed.
+    waiting = visa_queue.awaiting()
+    for kind, g in waiting.groupby("kind"):
+        newest = g[g["as_of"] == g["as_of"].max()]
+        total = newest[newest["country"] == "All countries"].set_index("category")["petitions"]
+        parts = newest[newest["country"] != "All countries"].groupby("category")["petitions"].sum()
+        for cat in parts.index:
+            if cat in total.index and pd.notna(total[cat]) and parts[cat] > total[cat] + 5:
+                problems.append(f"awaiting visa, {kind} {cat}: countries sum to {parts[cat]:,.0f}, "
+                                f"more than the {total[cat]:,.0f} printed for all countries")
+    if (waiting["petitions"].dropna() < 0).any():
+        problems.append("uscis_petitions_awaiting_visa.csv has a negative count")
+
+    per, _ = visa_queue.people_per_petition()
+    odd = {k: round(x, 2) for k, x in per.items() if not 1 <= x <= 4}
+    if odd:
+        problems.append(f"people per petition outside 1 to 4: {odd}")
+
+    # Table V: a year's employment and family numbers stay near the limits. Far off
+    # means a column was misread, which would bend every "recent pace" estimate.
+    used = visa_queue.visas_used()
+    year = max(used.index.get_level_values(0))
+    for kind in ("family", "employment"):
+        cats = [k for k in v[kind]]
+        n = sum(int(used.loc[(year, k)].sum()) for k in cats if (year, k) in used.index)
+        if not 0.5 * v[f"{kind}_total"] <= n <= 2.2 * v[f"{kind}_total"]:
+            problems.append(f"visa_numbers_used.csv FY{year}: {n:,} {kind} visas against a limit of "
+                            f"{v[f'{kind}_total']:,}")
+
+    try:
+        payload, stats, table = visa_queue.outlook(cfg)
+    except (ValueError, KeyError) as e:
+        problems.append(f"green-card wait estimate could not be computed: {e}")
+        return
+    if len(table) != len(visa_queue.CATS) * len(visa_queue.AREAS):
+        problems.append(f"wait estimates: {len(table)} lines, expected {len(visa_queue.CATS) * len(visa_queue.AREAS)}")
+    for cat, areas in payload["wait"].items():
+        for area, w in areas.items():
+            if not 0 <= w["low"] <= w["high"] < 2000:
+                problems.append(f"wait estimate for {cat} {area} is out of range: {w['low']} to {w['high']}")
+            if payload["cap"][cat][area] <= 0:
+                problems.append(f"no green cards a year for {cat} {area}")
+    for cat in payload["cap"]:
+        # the lines of one category share out exactly its limit (the joined third-preference line aside)
+        own = payload["own"][cat]
+        shared_out = sum(payload["cap"][cat][a] for a in own if a not in payload["joined"] or cat not in ("EB3", "EW"))
+        common = [a for a, _ in visa_queue.AREAS if a not in own]
+        if common and cat not in ("EB3", "EW"):
+            if shared_out + payload["cap"][cat][common[0]] != payload["limit"][cat]:
+                problems.append(f"{cat}: the lines' yearly green cards do not add up to its limit")
+
+
 def validate():
     cfg = load_config()
     problems = []
@@ -324,6 +404,7 @@ def validate():
 
     check_acs(cfg["acs"], problems)
     check_microdata(problems)
+    check_lines(cfg, problems)
 
     if problems:
         print("VALIDATION FAILED:", file=sys.stderr)

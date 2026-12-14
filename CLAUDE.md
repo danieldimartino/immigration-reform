@@ -72,6 +72,26 @@ data/history/visa_final_action_history.csv  committed — State's eleven final a
                       date history PDFs (FY1992 to FY2023) read by
                       tools/extract_visa_history.py and checked against the
                       bulletins; the only source held before December 2001
+data/history/uscis_petitions_awaiting_visa.csv, uscis_i140_by_year.csv,
+  uscis_eb_adjustment_inventory.csv, uscis_i130_by_quarter.csv  committed — USCIS's
+                      backlog reports read from data/raw/uscis by
+                      tools/extract_uscis_backlog.py: approved petitions with no visa
+                      available (workers only, by category and country, every report),
+                      I-140 petitions by year received, pending employment-based
+                      I-485s by priority-date year, and family petitions by quarter
+data/history/visa_numbers_used.csv  committed — green cards counted against the
+                      limits, by country and category, FY2000–2024 (Report of the
+                      Visa Office, Table V), read by tools/extract_visa_numbers.py
+data/history/green_cards_by_class_long.csv, green_card_dependents.csv  committed —
+                      green cards by class since FY1986 and principals / spouses /
+                      children by category since FY2005, read from the yearbooks in
+                      data/raw/ohss_yearbook by tools/extract_lpr_classes_history.py
+data/history/nvc_waiting_list.csv  committed — State's November visa waiting list
+                      (2009–2018, 2020, 2021), read by tools/extract_waiting_list.py
+data/history/perm_by_year.csv, perm_by_country.csv, perm_by_education.csv  committed —
+                      yearly totals from the Labor Department's PERM case files, read
+                      by tools/extract_perm.py. Aggregates only: never write a case,
+                      an employer name or anything that identifies a person
 data/raw/cbo/         committed — 9 CBO files saved through a browser (cbo.gov
                       refuses the download tool): The Demographic Outlook: 2026 to
                       2056 with its figure data, and every edition of the
@@ -84,13 +104,22 @@ pipeline/ohss.py      reader for the OHSS workbook layout, used by step 2
 pipeline/acs.py       ACS tables, rows and measures for the map, used by steps 1–4
 pipeline/validate_data.py  step 3 — refuse to publish something broken
 pipeline/build_site.py     step 4 — render templates/ into site/
+pipeline/visa_queue.py     the green-card line estimate and the data for the Start here,
+                      Through work and Green card waits pages, used by step 4; reads
+                      data/history and the limits in config.json (visa_limits)
 templates/base.html   shared frame, styles, nav and footer — EDIT THESE
 templates/_lib.js     shared chart and table code
 templates/index.html  the legal-immigration page
 templates/border.html the border-encounters page
 templates/map.html    the immigrant map (Leaflet + Census TIGERweb boundaries)
 templates/groups.html immigrant profiles by country of birth
-templates/waits.html  visa waits: years to the filing cut-off, from data/history
+templates/guide.html  "Start here": how legal immigration works, in plain language;
+                      its word list is the glossary block of config.json
+templates/employment.html  green cards through work: numbers, share of all immigration,
+                      steps and processing times, backlog, petitions, pending cases
+templates/waits.html  green card waits: projected years to clear each line (people in
+                      line ÷ green cards a year), State's waiting list, and the
+                      look-back chart of cut-off dates
 templates/work.html   foreign-born and native-born workers (BLS series)
 templates/library.html USCIS processing times and a searchable index of every archived file
 tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
@@ -100,6 +129,12 @@ tools/extract_visa_bulletin.py  one-time extraction of Visa Bulletin cut-off dat
                       USCIS chart choices into data/history (stdlib only)
 tools/extract_visa_history.py  same, for State's final action date history PDFs
                       (needs pdfplumber); run it before extract_visa_bulletin.py
+tools/extract_uscis_backlog.py  one-time reader of USCIS's backlog workbooks (see above)
+tools/extract_visa_numbers.py  same, for Report of the Visa Office Table V (needs pdfplumber)
+tools/extract_lpr_classes_history.py  same, for the yearbooks' class-of-admission tables
+tools/extract_waiting_list.py  same, for State's visa waiting-list reports (needs pdfplumber)
+tools/extract_perm.py  same, for the PERM workbooks; those over 50 MB are read from the
+                      author's OneDrive copy (Immigration Data Project/dol_oflc)
 tools/download_uscis.py  one-time download of the manifest into data/raw/uscis
 tools/download_ohss_yearbook.py  lists and downloads the Yearbook files into data/raw/ohss_yearbook
 tools/download_pages.py  same for every data/raw/<collection> folder above
