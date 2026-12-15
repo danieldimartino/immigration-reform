@@ -119,9 +119,9 @@
     the job, then applies for {{ term("labor certification") }}, also called PERM. Only after it is approved can the
     employer file a petition. At the end of {{ stats.permq_date }}, {{ stats.permq_now }} applications were waiting for a
     decision; the most was {{ stats.permq_peak }} at the end of {{ stats.permq_peak_date }}.
-    {% if cfg.perm_private_count %}{% set p = cfg.perm_private_count %}The department has not printed a later count.
-    <a href="{{ p.url }}">{{ p.source }}</a>, {{ p.what }}, counted about {{ '{:,}'.format(p.waiting) }} still waiting on
-    {{ p.as_of_text }}. That is not an official figure.{% endif %}</p>
+    {% if stats.permq_private %}{% set p = stats.permq_private %}The department has not printed a later count.
+    <a href="{{ p.url }}">{{ p.source }}</a>, {{ p.what }}, counted about {{ p.waiting }} still waiting on
+    {{ p.date }}. That is not an official figure.{% endif %}</p>
   <p class="sub" id="q-transfer"><b>Many of these applications are not for new workers.</b> A worker who moves to
     another employer keeps the place in line, but the new employer must go through labor certification again. Someone
     who waits many years for a green card, as most workers born in India do, can pass through this queue more than
@@ -136,7 +136,8 @@
         <option value="month">Waiting, each month</option>
         <option value="wait">Months from filing to approval</option>
         <option value="flow">Filed and decided each month</option>
-        <option value="review">Days in analyst review</option></select></label></div>
+        <option value="review">Days in analyst review</option>
+        <option value="wage">Wage requests waiting</option></select></label></div>
     <ul class="legend" id="q-legend"></ul>
     <div class="plot"><svg id="q-chart" role="img" tabindex="0" aria-labelledby="q-title q-desc"></svg>
       <div class="tip" id="q-tip" role="status"></div></div>
@@ -210,7 +211,14 @@
     {{ stats.perm_first }}–{{ stats.perm_last }}, by <code>tools/extract_perm.py</code> and
     <code>tools/extract_perm_monthly.py</code>; only yearly and monthly totals are kept, never a case or an employer.
     Applications waiting at the end of each fiscal year are the counts printed in the department's annual reports and
-    PERM Selected Statistics, typed in and checked against each page by <code>tools/extract_perm_pending_reported.py</code>. Prevailing wage times come from its prevailing wage disclosure files, fiscal years
+    PERM Selected Statistics, typed in and checked against each page by <code>tools/extract_perm_pending_reported.py</code>.
+    Days in analyst review and wage requests waiting are the department's
+    <a href="https://flag.dol.gov/processingtimes">processing-times page</a> as the Internet Archive saved it each month,
+    read by <code>tools/extract_dol_processing_times.py</code>.{% if stats.review_private %} {{ stats.review_private }} month{{ 's' if stats.review_private != 1 else '' }}
+    missing from those copies come{{ 's' if stats.review_private == 1 else '' }} from <a href="https://permtracker.app/open-data">PERM Tracker</a>'s open-data
+    file, from U.S. Department of Labor records, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.{% endif %}
+    {% if stats.permq_private %}The count of applications waiting on {{ stats.permq_private.date }} is
+    <a href="{{ stats.permq_private.url }}">{{ stats.permq_private.source }}</a>'s own, a private site's, and is not an official figure.{% endif %} Prevailing wage times come from its prevailing wage disclosure files, fiscal years
     {{ stats.wage_first }}–{{ stats.wage_fy }}, by <code>tools/extract_prevailing_wage.py</code>. EB-4 counts on this page
     leave out special immigrant juveniles (children, counted on the <a href="humanitarian.html">Humanitarian</a> page);
     the category file below is as DHS published it and still counts them under EB-4.</p>
@@ -447,15 +455,32 @@ function queue() {
   const dayLong = d => new Date(d + "T12:00:00").toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric" });
   if (view === "quarter") {
     const R = Q.quarterly, n = R.dates.length - 1, top = Math.max(...R.values), at = R.values.indexOf(top);
-    S = [{ name: "Applications waiting", color: SLOT(0) }];
-    lineChart({ svg, tip, periods: R.dates.map(d => ({ key: d, label: d.slice(0, 4), long: dayLong(d) })), series: S, values: R.values.map(v => [v]),
+    // X: a private tracker's later count, typed into config.json. It is null once the department has printed a later count.
+    const X = Q.private && Q.private.review != null ? Q.private : null;
+    const dates = X ? R.dates.concat([X.asOf]) : R.dates, seen = new Map(X ? X.earlier : []);
+    // only its readings on the department's own dates are drawn, so every step along the chart stays one quarter
+    const rows = dates.map((d, i) => X ? [i < R.dates.length ? R.values[i] : null, d === X.asOf ? X.review : seen.has(d) ? seen.get(d) : null]
+      : [R.values[i]]);
+    S = [{ name: X ? "Applications waiting, Labor Department" : "Applications waiting", color: SLOT(0) }];
+    if (X) S.push({ name: "In analyst review, " + X.source + " (private count, not official)", color: SLOT(1) });
+    lineChart({ svg, tip, periods: dates.map(d => ({ key: d, label: d.slice(0, 4), long: dayLong(d) })), series: S, values: rows,
       xLabel: (i, p) => p.key.slice(5, 7) === "03" ? p.label : null, format: v => fmt(v) });
     title = "Labor certification applications waiting for a decision, end of each quarter";
     desc = "On " + dayLong(R.dates[n]) + ", " + fmt(R.values[n]) + " applications were waiting, " + (at === n ? "the most on record" :
       "down from " + fmt(top) + " on " + dayLong(R.dates[at])) + ". These are the counts the Labor Department printed in each quarterly edition of its PERM statistics." +
       (R.missing.length ? " No edition was found for " + R.missing.map(dayLong).join("; ") + "." : "") +
       (R.repeats.length ? " The figure for " + R.repeats.map(dayLong).join("; ") + " repeats the quarter before, as the department printed it." : "");
-    table($("q-table"), ["Date", "Applications waiting"], R.dates.map((d, i) => [dayLong(d), fmt(R.values[i])]).reverse());
+    if (X) {
+      const same = seen.get(R.dates[n]), list = X.earlier.map(([d, v]) => fmt(v) + " on " + dayLong(d));
+      const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join("; ") + " and " + a[a.length - 1];
+      desc += " The department has printed nothing later. The second line is not official: " + X.source + ", " + X.what + ", counted " + fmt(X.review) +
+        " applications in analyst review on " + dayLong(X.asOf) + (list.length ? ", after " + andList(list) : "") + "." +
+        (X.hold != null && X.appeal != null ? " Adding " + fmt(X.hold) + " on hold or in audit and " + fmt(X.appeal) + " under appeal, it counted " + fmt(X.waiting) + " still waiting." : "") +
+        (same != null ? " Its analyst-review count is narrower than the department's count of every application remaining: on " + dayLong(R.dates[n]) + " it was " +
+          fmt(R.values[n] - same) + " lower." : "");
+    }
+    table($("q-table"), X ? ["Date", "Applications waiting (Labor Department)", "In analyst review (" + X.source + ", not official)"] : ["Date", "Applications waiting"],
+      dates.map((d, i) => [dayLong(d)].concat(rows[i].map(v => v == null ? "—" : fmt(v)))).reverse());
   } else if (view === "review") {
     const R = Q.review, M = R.months, V = R.days, n = M.length - 1, top = Math.max(...V), at = V.indexOf(top);
     S = [{ name: "Average days in analyst review", color: SLOT(0) }];
@@ -465,8 +490,20 @@ function queue() {
       " days, for decisions of " + monthLong(M[at]) + "." + (R.recent ? " The department now prints averages over recent periods instead: as of " + dayLong(R.recent.asOf) + ", " +
         R.recent.d30 + " days over the last 30 days, " + R.recent.d90 + " over the last 90 and " + R.recent.d180 + " over the last 180." : "") +
       " These are the figures on the department's processing-times page, which it overwrites each month; the history comes from copies saved by the Internet Archive, and a few months have no copy." +
-      (R.wageWaiting ? " The same page counted " + fmt(R.wageWaiting.n) + " prevailing wage requests for labor certification still waiting on " + dayLong(R.wageWaiting.asOf) + "." : "");
-    table($("q-table"), ["Decisions made in", "Average days in analyst review"], M.map((m, i) => [monthLong(m), fmt(V[i])]).reverse());
+      (R.fromPrivate.length ? " The figure" + (R.fromPrivate.length > 1 ? "s for " : " for ") + R.fromPrivate.map(monthLong).join(" and ") +
+        (R.fromPrivate.length > 1 ? " come" : " comes") + " from PERM Tracker's open record of the same page, because our own copies lack " + (R.fromPrivate.length > 1 ? "those months." : "that month.") : "");
+    table($("q-table"), ["Decisions made in", "Average days in analyst review", "Read from"],
+      M.map((m, i) => [monthLong(m), fmt(V[i]), R.fromPrivate.includes(m) ? "PERM Tracker's open data" : "Internet Archive copy of the page"]).reverse());
+  } else if (view === "wage") {
+    const R = Q.review.wage, D = R.dates, V = R.values, n = D.length - 1, top = Math.max(...V), at = V.indexOf(top);
+    S = [{ name: "Wage requests waiting", color: SLOT(0) }];
+    lineChart({ svg, tip, periods: D.map(d => ({ key: d, label: d.slice(0, 4), long: dayLong(d) })), series: S, values: V.map(v => [v]),
+      xLabel: (i, p) => i === 0 || p.key.slice(0, 4) !== D[i - 1].slice(0, 4) ? p.label : null, format: v => fmt(v) });
+    title = "Prevailing wage requests for labor certification waiting for an answer";
+    desc = "On " + dayLong(D[n]) + ", " + fmt(V[n]) + " wage requests were waiting" + (at === n ? ", the most on record." : ", down from " + fmt(top) + " on " + dayLong(D[at]) + ".") +
+      " This is the step before labor certification: the employer asks what the job must pay and cannot advertise it until the answer comes." +
+      " The Labor Department prints the count on its processing-times page and overwrites it each month; these are the readings the Internet Archive kept, so the dates are uneven and some months are missing.";
+    table($("q-table"), ["As of", "Wage requests waiting"], D.map((d, i) => [dayLong(d), fmt(V[i])]).reverse());
   } else if (view === "year") {
     const R = Q.reported, yrs = R.dates.map(d => +d.slice(0, 4)), top = Math.max(...R.values), at = R.values.indexOf(top), n = yrs.length - 1;
     S = [{ name: "Applications waiting", color: SLOT(0) }];

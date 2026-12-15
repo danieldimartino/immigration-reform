@@ -129,7 +129,7 @@ flag.dol.gov/processingtimes,2022-01,20220109235136,https://flag.dol.gov/process
 flag.dol.gov/processingtimes,2022-01,20220115025825,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
 flag.dol.gov/processingtimes,2022-02,20220206090633,https://flag.dol.gov/processingtimes,saved,second choice for its month: the last capture of the month could not be read
 flag.dol.gov/processingtimes,2022-02,20220223095449,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
-flag.dol.gov/processingtimes,2022-03,20220309040449,https://flag.dol.gov/processingtimes,not fetched,the Archive answered 429 (too many requests) on 2026-12-15 before this capture was asked for; second choice for its month: the last capture of the month could not be read
+flag.dol.gov/processingtimes,2022-03,20220309040449,https://flag.dol.gov/processingtimes,saved,"saved on 2026-12-15 in a second, slower run"
 flag.dol.gov/processingtimes,2022-03,20220331112629,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
 flag.dol.gov/processingtimes,2022-04,20220418175411,https://flag.dol.gov/processingtimes,saved,
 flag.dol.gov/processingtimes,2022-05,20220523074028,https://flag.dol.gov/processingtimes,saved,
@@ -150,12 +150,12 @@ flag.dol.gov/processingtimes,2023-07,20230728183031,https://flag.dol.gov/process
 flag.dol.gov/processingtimes,2023-08,20230830173014,https://flag.dol.gov/processingtimes,saved,
 flag.dol.gov/processingtimes,2023-09,20230929173005,https://flag.dol.gov/processingtimes,saved,
 flag.dol.gov/processingtimes,2023-10,20231030173006,https://flag.dol.gov/processingtimes,saved,
-flag.dol.gov/processingtimes,2023-11,20231129142318,https://flag.dol.gov/processingtimes,not fetched,the Archive answered 429 (too many requests) on 2026-12-15 before this capture was asked for; second choice for its month: the last capture of the month could not be read
+flag.dol.gov/processingtimes,2023-11,20231129142318,https://flag.dol.gov/processingtimes,saved,"saved on 2026-12-15 in a second, slower run"
 flag.dol.gov/processingtimes,2023-11,20231129173006,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
-flag.dol.gov/processingtimes,2023-12,20231227173007,https://flag.dol.gov/processingtimes,not fetched,the Archive answered 429 (too many requests) on 2026-12-15 before this capture was asked for; second choice for its month: the last capture of the month could not be read
+flag.dol.gov/processingtimes,2023-12,20231227173007,https://flag.dol.gov/processingtimes,saved,"saved on 2026-12-15 in a second, slower run"
 flag.dol.gov/processingtimes,2023-12,20231230112808,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
 flag.dol.gov/processingtimes,2024-01,20240103173005,https://flag.dol.gov/processingtimes,saved,"an earlier capture of its month, saved as a sample before the main run"
-flag.dol.gov/processingtimes,2024-01,20240123023032,https://flag.dol.gov/processingtimes,not fetched,the Archive answered 429 (too many requests) on 2026-12-15 before this capture was asked for; second choice for its month: the last capture of the month could not be read
+flag.dol.gov/processingtimes,2024-01,20240123023032,https://flag.dol.gov/processingtimes,saved,"saved on 2026-12-15 in a second, slower run"
 flag.dol.gov/processingtimes,2024-01,20240131173006,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
 flag.dol.gov/processingtimes,2024-02,20240226182144,https://flag.dol.gov/processingtimes,saved,
 flag.dol.gov/processingtimes,2024-03,20240327173007,https://flag.dol.gov/processingtimes,saved,
@@ -177,12 +177,12 @@ flag.dol.gov/processingtimes,2025-06,20250630203006,https://flag.dol.gov/process
 flag.dol.gov/processingtimes,2025-07,20250731203007,https://flag.dol.gov/processingtimes,saved,
 flag.dol.gov/processingtimes,2025-08,20250831203016,https://flag.dol.gov/processingtimes,saved,
 flag.dol.gov/processingtimes,2025-09,20250923203006,https://flag.dol.gov/processingtimes,saved,
-flag.dol.gov/processingtimes,2025-11,20251129203020,https://flag.dol.gov/processingtimes,not fetched,the Archive answered 429 (too many requests) on 2026-12-15 before this capture was asked for; second choice for its month: the last capture of the month could not be read
+flag.dol.gov/processingtimes,2025-11,20251129203020,https://flag.dol.gov/processingtimes,not fetched,"the Archive answered 429 (too many requests) again on 2026-12-15, in a second run 30 seconds apart, before this capture was served"
 flag.dol.gov/processingtimes,2025-11,20251130203118,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
-flag.dol.gov/processingtimes,2025-12,20251230203006,https://flag.dol.gov/processingtimes,not fetched,the Archive answered 429 (too many requests) on 2026-12-15 before this capture was asked for; second choice for its month: the last capture of the month could not be read
+flag.dol.gov/processingtimes,2025-12,20251230203006,https://flag.dol.gov/processingtimes,not fetched,"the Archive answered 429 (too many requests) again on 2026-12-15, in a second run 30 seconds apart, before this capture was served"
 flag.dol.gov/processingtimes,2025-12,20251231203206,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
 flag.dol.gov/processingtimes,2026-01,20260101203033,https://flag.dol.gov/processingtimes,saved,"an earlier capture of its month, saved as a sample before the main run"
-flag.dol.gov/processingtimes,2026-01,20260130202857,https://flag.dol.gov/processingtimes,not fetched,the Archive answered 429 (too many requests) on 2026-12-15 before this capture was asked for; second choice for its month: the last capture of the month could not be read
+flag.dol.gov/processingtimes,2026-01,20260130202857,https://flag.dol.gov/processingtimes,not fetched,"the Archive answered 429 (too many requests) again on 2026-12-15, in a second run 30 seconds apart, before this capture was served"
 flag.dol.gov/processingtimes,2026-01,20260131202944,https://flag.dol.gov/processingtimes,not readable,three tries on 2026-12-15 met a refused connection; another capture of the month is listed
 flag.dol.gov/processingtimes,2026-02,20260228203000,https://flag.dol.gov/processingtimes,saved,
 flag.dol.gov/processingtimes,2026-03,20260331202859,https://flag.dol.gov/processingtimes,saved,

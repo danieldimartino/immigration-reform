@@ -801,12 +801,56 @@ def check_humanitarian(cfg, problems):
         problems.append("uscis_sij_pending_detail.csv: the time-waited groups do not add up to the total pending")
 
 
+def check_private_perm(cfg, problems):
+    """A private tracker's figures typed into config.json, and its open-data file against our own copies of the same page."""
+    p = cfg.get("perm_private_count")
+    if p:
+        name = "config.json perm_private_count"
+        try:
+            day = date.fromisoformat(p["as_of"])
+            parts = [p.get(k) for k in ("in_analyst_review", "on_hold_or_in_audit", "under_appeal")]
+            earlier = sorted(p.get("in_analyst_review_earlier", {}).items())
+            if day > date.today():
+                problems.append(f"{name}: as_of {p['as_of']} is in the future")
+            if not str(p["url"]).startswith("https://") or not p["source"] or not p["what"]:
+                problems.append(f"{name}: source, what and an https url are all needed; a private figure is never shown without its origin")
+            if not 10000 <= int(p["waiting"]) <= 400000:
+                problems.append(f"{name}: waiting {p['waiting']} is outside 10,000 to 400,000")
+            if all(v is not None for v in parts) and sum(parts) != p["waiting"]:
+                problems.append(f"{name}: analyst review, on hold and under appeal do not add up to waiting")
+            if parts[0] is not None and not 0 < parts[0] <= p["waiting"]:
+                problems.append(f"{name}: in_analyst_review is not between zero and waiting")
+            if any(date.fromisoformat(d) >= day for d, _ in earlier) or any(not 10000 <= int(n) <= 400000 for _, n in earlier):
+                problems.append(f"{name}: an earlier reading is dated on or after as_of, or is implausible")
+        except (KeyError, ValueError, TypeError) as e:
+            problems.append(f"{name}: {type(e).__name__}: {e}")
+
+    name = "data/private/permtracker/dol-processing-times.csv"
+    theirs = visa_queue.review_days_permtracker()
+    if len(theirs):
+        if not (DATA / "private" / "README.md").is_file():
+            problems.append(f"{name}: data/private/README.md, which carries the file's licence and credit, is missing")
+        _, ours = visa_queue.review_days_saved()
+        both = ours.index.intersection(theirs.index)
+        if len(both) < 24:
+            problems.append(f"{name}: fewer than 24 months in common with our own copies of the department's page")
+        # the department revises a month's figure by a day or two between readings; more than that is a misreading
+        apart = (ours[both] - theirs[both]).abs()
+        if (apart > 5).any():
+            problems.append(f"{name}: days in analyst review differ from our own copies by more than 5 for {list(apart[apart > 5].index)}")
+        if ((theirs < 30) | (theirs > 900)).any() or not theirs.index.str.fullmatch(r"\d{4}-\d{2}").all():
+            problems.append(f"{name}: a figure is outside 30 to 900 days, or a month is not written YYYY-MM")
+
+
 def check_processing_times(problems):
     """The Labor Department's processing-times page as the Internet Archive saved it each month."""
     name = "dol_processing_times_monthly.csv"
     t = pd.read_csv(HISTORY / name)
     if list(t["capture_month"]) != sorted(t["capture_month"]) or t["capture_month"].duplicated().any():
         problems.append(f"{name}: capture months are out of order or repeated")
+    wage = t["pwd_perm_remaining_requests"].dropna()
+    if ((wage < 1000) | (wage > 300000)).any():
+        problems.append(f"{name}: a count of wage requests waiting is outside 1,000 to 300,000")
     for col in ("perm_as_of", "pwd_as_of", "perm_avg_days_as_of"):
         late = t[col].notna() & (t[col].str.slice(0, 7) > t["capture_month"])
         if late.any():
@@ -999,6 +1043,7 @@ def validate():
     check_diversity(problems)
     check_humanitarian(cfg, problems)
     check_processing_times(problems)
+    check_private_perm(cfg, problems)
     check_labor_queue(problems)
     check_lines(cfg, problems)
 

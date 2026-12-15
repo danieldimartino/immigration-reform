@@ -5,10 +5,11 @@ Archive's captures of earlier months.
         fetch https://flag.dol.gov/processingtimes once and save it as
         live/flag_live_<UTC time>.html
 
-    python tools/download_dol_processing_times.py --archive [--limit N] [--gap SECONDS]
+    python tools/download_dol_processing_times.py --archive [--limit N] [--gap SECONDS] [--page NAME]
         fetch captures listed in the newest
         data/catalog/dol_processing_times_wayback_captures_*.csv that are not
-        yet in the raw folder (at most N of them, default 40)
+        yet in the raw folder (at most N of them, default 40). --page keeps
+        only captures of one page, for example flag.dol.gov
 
 Either way it then writes data/catalog/dol_processing_times_wayback_manifest_<today>.csv,
 which lists every snapshot in data/raw/dol_processing_times_wayback/ with its
@@ -68,12 +69,12 @@ def fetch_live():
     return {dest.relative_to(RAW).as_posix(): (LIVE_URL, LIVE_URL, f"DOL processing times, the live page as fetched {stamp(ts)} UTC")}
 
 
-def fetch_archive(limit, gap):
+def fetch_archive(limit, gap, page=None):
     lists = sorted(CATALOG.glob("dol_processing_times_wayback_captures_*.csv"))
     if not lists:
         sys.exit("no dol_processing_times_wayback_captures_*.csv in data/catalog")
     with lists[-1].open(encoding="utf-8-sig", newline="") as fh:
-        wanted = [r for r in csv.DictReader(fh) if r["state"] == "not fetched"]
+        wanted = [r for r in csv.DictReader(fh) if r["state"] == "not fetched" and (not page or page in r["page"])]
     have = {re.search(r"(\d{14})", p.name).group(1) for p in RAW.rglob("*.html") if re.search(r"\d{14}", p.name)}
     todo = [r for r in wanted if r["timestamp"] not in have][:limit]
     print(f"{lists[-1].name}: {len(wanted)} captures marked not fetched, {len(todo)} to ask for in this run")
@@ -147,7 +148,7 @@ def main():
     if "--live" in sys.argv:
         new.update(fetch_live())
     if "--archive" in sys.argv:
-        new.update(fetch_archive(int(option("--limit", 40)), float(option("--gap", 20))))
+        new.update(fetch_archive(int(option("--limit", 40)), float(option("--gap", 20)), option("--page")))
     write_manifest(new)
 
 

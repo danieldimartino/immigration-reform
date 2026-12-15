@@ -514,13 +514,21 @@ def parse_snapshot(raw, notes):
         # The months run in order, one row a month. Where a row breaks the run
         # only in its year (DOL has typed "January 2022" after December 2022),
         # or has no year at all, the year is read from the run and a note says so.
-        body = []
+        # A row printed a second time, month, year and figures all the same, is
+        # a slip of the page (the capture of January 2024 repeats its first two
+        # rows at the foot of the table); the repeat is left out and noted.
+        body, printed_rows = [], set()
         for r in rows[head_at + 1:]:
             month, num, _ = month_in(r[0])
             if num is None:
                 if r[0].strip():
                     notes.append(f'wage requests by receipt month: row "{r[0]}" not read')
                 continue
+            as_printed = tuple(c.strip() for c in r)
+            if month and as_printed in printed_rows:
+                notes.append(f'wage requests by receipt month: row "{r[0].strip()}" is printed twice with the same figures; the repeat is left out')
+                continue
+            printed_rows.add(as_printed)
             body.append((r, int(month[:4]) if month else None, num))
         offsets = [y * 12 + n - i for i, (_, y, n) in enumerate(body) if y is not None]
         run = max(set(offsets), key=offsets.count) if offsets else None

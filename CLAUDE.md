@@ -18,6 +18,12 @@ data/acs_areas.csv    generated once per ACS vintage — foreign-born measures b
 data/microdata/       committed aggregates from IPUMS microdata (never the
                       microdata itself): group profiles, group areas, CPS trend,
                       prime-age employment by nativity and sex
+data/private/         the only files not from a government agency: openly licensed
+                      files from private compilers, each with its licence and credit
+                      in data/private/README.md (PERM Tracker's record of the Labor
+                      Department's processing-times page, CC BY-NC 4.0). A private
+                      site's own figures are never stored: the few quoted on a page
+                      are typed into config.json (perm_private_count) with a link
 data/meta.json        generated — row counts, update date, coverage, provenance
 data/raw/             gitignored scratch space for downloads
 data/raw/uscis/       committed exception — the USCIS Data Library, downloaded

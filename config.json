@@ -253,8 +253,17 @@
     "source": "PERM Tracker",
     "url": "https://permtracker.app/perm-queue",
     "what": "a private site that checks the Labor Department's public case-status records every day",
-    "waiting": 77200,
-    "as_of_text": "December 15, 2026"
+    "as_of": "2026-12-15",
+    "waiting": 77150,
+    "in_analyst_review": 69919,
+    "on_hold_or_in_audit": 3818,
+    "under_appeal": 3413,
+    "in_analyst_review_earlier": {
+      "2026-09-30": 86374,
+      "2026-10-31": 80221,
+      "2026-11-30": 73190
+    },
+    "how_to_update": "Read the figures from the page at url, type them here with the date, and rebuild. The page drops this count by itself once the Labor Department prints a later one. Delete the whole block to remove it."
   },
   "glossary": {
     "green card": "Proof of lawful permanent residence: the right to live and work in the United States permanently. The official term is lawful permanent resident, or LPR.",

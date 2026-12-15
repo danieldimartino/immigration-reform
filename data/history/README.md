@@ -447,13 +447,25 @@ Things to know:
   overwrites the page, so its history exists only in the Archive's captures,
   saved under `data/raw/dol_processing_times_wayback/` and listed with their
   hashes in `data/catalog/dol_processing_times_wayback_manifest_*.csv`.
-- 78 months have a row: 72 of the 80 months from May 2020 to December 2026,
+- 81 months have a row: 75 of the 80 months from May 2020 to December 2026,
   and six months of the earlier site (April and May 2009, June 2010, January
   2012, June 2013, June 2015). On 2026-12-15 the Archive stopped answering
-  (HTTP 429) before the rest were fetched. The captures still to fetch are
+  (HTTP 429) before the rest were fetched; a second run later that day, 30
+  seconds apart, saved four more captures before the same answer. The captures
+  still to fetch (three of the current page, 98 of the earlier site) are
   marked in `data/catalog/dol_processing_times_wayback_captures_2026-12-15.csv`;
-  `tools/download_dol_processing_times.py --archive` fetches them, slowly.
+  `tools/download_dol_processing_times.py --archive` fetches them, slowly, and
+  stops at the first refusal.
   July and August 2021 and October 2025 have no capture that can be read.
+- The capture of January 2024 prints the first two rows of the wage-request
+  table a second time at its foot, with the same figures; the repeat is left
+  out and noted in the row.
+- `data/private/permtracker/dol-processing-times.csv` is a private site's
+  record of the same page (PERM Tracker, CC BY-NC 4.0; see
+  `data/private/README.md`). It is not merged into these files. The
+  Employment-based page takes from it only the months of "average days in
+  analyst review" that our own copies lack, and says which; validation
+  compares the two records month by month.
 - Two capture months can carry the same "as of" date, when the department had
   not yet updated the page; a reading posted and replaced between two captures
   is not in the file.

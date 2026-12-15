@@ -21,11 +21,14 @@ petitions: a country whose cut-off date is earlier than everyone else's has
 reached its 7% limit and waits in a line of its own; every other country waits
 together in one worldwide line, which gets what those countries do not.
 """
+import datetime as dt
+
 import pandas as pd
 
 from common import DATA
 
 HIST = DATA / "history"
+PRIVATE = DATA / "private"      # openly licensed files from private compilers; see data/private/README.md
 
 AREAS = [("Rest of the World", "Rest of the world"), ("China", "China"), ("India", "India"),
          ("Mexico", "Mexico"), ("Philippines", "Philippines")]
@@ -609,25 +612,62 @@ def perm_reported_quarterly():
             "missing": [e for e in ends if e not in have], "repeats": repeats}
 
 
+def review_days_saved():
+    """Average days in analyst review by decision month, from our own saved copies of the department's page."""
+    t = pd.read_csv(HIST / "dol_processing_times_monthly.csv")
+    t = t[t["page"].str.startswith("flag")].sort_values("capture_month")
+    r = t.dropna(subset=["perm_avg_days_month", "perm_avg_days_analyst_review"]).drop_duplicates("perm_avg_days_month", keep="last")
+    return t, r.set_index("perm_avg_days_month")["perm_avg_days_analyst_review"].astype(int)
+
+
+def review_days_permtracker():
+    """The same figure from PERM Tracker's open-data file (CC BY-NC 4.0): a private site's record of the same page."""
+    path = PRIVATE / "permtracker" / "dol-processing-times.csv"
+    if not path.exists():
+        return pd.Series(dtype=int)
+    p = pd.read_csv(path, dtype=str).fillna("")
+    p = p[(p["table"] == "perm_average_days") & (p["row"] == "Analyst Review") & (p["period"] == "") & (p["month"] != "")]
+    p = p.sort_values("as_of").drop_duplicates("month", keep="last")
+    return p.set_index("month")["calendar_days"].astype(int)
+
+
 def perm_review_times():
     """Days in analyst review and wage requests waiting, from the department's processing-times page.
 
     The page is overwritten every month; these are its monthly readings as the
-    Internet Archive saved them (tools/extract_dol_processing_times.py).
+    Internet Archive saved them (tools/extract_dol_processing_times.py). Months
+    those copies lack are taken from PERM Tracker's open-data file and named.
     """
-    t = pd.read_csv(HIST / "dol_processing_times_monthly.csv")
-    t = t[t["page"].str.startswith("flag")].sort_values("capture_month")
-    r = t.dropna(subset=["perm_avg_days_month", "perm_avg_days_analyst_review"]).drop_duplicates("perm_avg_days_month", keep="last")
-    out = {"months": r["perm_avg_days_month"].tolist(), "days": [int(v) for v in r["perm_avg_days_analyst_review"]]}
+    t, ours = review_days_saved()
+    theirs = review_days_permtracker()
+    added = sorted(m for m in theirs.index if m not in ours.index and ours.index.min() < m < ours.index.max())
+    both = pd.concat([ours, theirs[added]]).sort_index()
+    out = {"months": both.index.tolist(), "days": [int(v) for v in both], "fromPrivate": added}
     recent = t.dropna(subset=["perm_avg_days_analyst_last_30"])
     if len(recent):
         last = recent.iloc[-1]
         out["recent"] = {"asOf": last["perm_avg_days_as_of"], "d30": int(last["perm_avg_days_analyst_last_30"]),
                          "d90": int(last["perm_avg_days_analyst_last_90"]), "d180": int(last["perm_avg_days_analyst_last_180"])}
-    wage = t.dropna(subset=["pwd_perm_remaining_requests"])
-    if len(wage):
-        out["wageWaiting"] = {"asOf": wage.iloc[-1]["pwd_as_of"], "n": int(wage.iloc[-1]["pwd_perm_remaining_requests"])}
+    wage = t.dropna(subset=["pwd_perm_remaining_requests", "pwd_as_of"]).drop_duplicates("pwd_as_of", keep="last").sort_values("pwd_as_of")
+    out["wage"] = {"dates": wage["pwd_as_of"].tolist(), "values": [int(v) for v in wage["pwd_perm_remaining_requests"]]}
     return out
+
+
+def perm_private_count(cfg, last_official):
+    """A private tracker's later count of applications waiting, typed into config.json.
+
+    Shown only while it is newer than the Labor Department's last printed
+    count; once the department prints a later one, this returns None and the
+    page drops it.
+    """
+    p = cfg.get("perm_private_count")
+    if not p or p["as_of"] <= last_official:
+        return None
+    day = dt.date.fromisoformat(p["as_of"])
+    return {"source": p["source"], "url": p["url"], "what": p["what"], "asOf": p["as_of"],
+            "date": f"{day:%B} {day.day}, {day.year}", "waiting": int(p["waiting"]),
+            "review": p.get("in_analyst_review"), "hold": p.get("on_hold_or_in_audit"), "appeal": p.get("under_appeal"),
+            "earlier": sorted([d, int(n)] for d, n in p.get("in_analyst_review_earlier", {}).items())}
 
 
 def prevailing_wage():
@@ -784,6 +824,7 @@ def employment_payload(cfg, outlook_payload):
         return values[j], axis[j]
 
     permq = perm_queue()
+    permq["private"] = perm_private_count(cfg, permq["quarterly"]["dates"][-1])
     perm_m, perm_y = last(pseries[0]["values"], pyears)
     i140_m, i140_y = last(pseries[1]["values"], pyears)
     prem_m, _ = last(pseries[2]["values"], pyears)
@@ -812,6 +853,8 @@ def employment_payload(cfg, outlook_payload):
         "permq_peak": f"{max(permq['quarterly']['values']):,}",
         "permq_peak_date": month_year(permq["quarterly"]["dates"][permq["quarterly"]["values"].index(max(permq["quarterly"]["values"]))]),
         "permq_now": f"{permq['quarterly']['values'][-1]:,}", "permq_date": month_year(permq["quarterly"]["dates"][-1]),
+        "permq_private": permq["private"] and {**permq["private"], "waiting": f"{round(permq['private']['waiting'], -2):,}"},
+        "review_private": len(permq["review"]["fromPrivate"]),
     }
     # where the department's own yearly summary differs from its case file, say so on the page
     labor_notes = {2025: "For fiscal 2025 the department's summary counts 148,227 decisions, 1,171 more than its case file holds."}
