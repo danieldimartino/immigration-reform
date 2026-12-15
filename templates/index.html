@@ -62,10 +62,15 @@
       <li><strong>The Cuban Adjustment Act is not named.</strong> DHS counts its green cards among refugees. For people born in Cuba,
         this page moves the Act’s national count of Cubans ({{ '{:,}'.format(stats.cuban_cubans) }} in fiscal {{ stats.fy }}) out of
         Cuba’s refugee-and-asylee figure into its own class. The Act’s {{ '{:,}'.format(stats.cuban_family) }} non-Cuban spouses and
-        children stay with refugees and asylees under their own countries of birth.</li>
-      <li><strong>Refugees and asylees are one class</strong>, and every remaining small class is another. Those small classes are
-        mostly humanitarian: Iraqi and Afghan allies, crime victims, people granted relief from deportation. The few figures
-        DHS withholds appear as “Not broken out by country.”</li>
+        children stay with refugees, under their own countries of birth.</li>
+      <li><strong>Refugees and asylees are separate for the whole country, and one figure by country.</strong> DHS’s national
+        table counts them apart: {{ '{:,}'.format(stats.refugee_cards) }} refugees and {{ '{:,}'.format(stats.asylee_cards) }} asylees
+        in fiscal {{ stats.fy }}. By country or region of birth it has only ever printed one figure for both, so a view by country
+        or region shows “Refugees and asylees” together and says so. The <a href="humanitarian.html">Humanitarian</a> page has
+        what is counted separately by nationality: refugees admitted and asylum granted.</li>
+      <li><strong>Every remaining small class is one line.</strong> Those classes are mostly humanitarian: Iraqi and Afghan
+        allies, crime victims, people granted relief from deportation. The few figures DHS withholds appear as
+        “Not broken out by country.”</li>
     </ul>
   </details>
 
@@ -184,7 +189,11 @@
 const D = JSON.parse(document.getElementById("data").textContent);
 const EVENTS = D.events;
 const YEARS = D.years, FIRST = YEARS[0], LATEST = YEARS[YEARS.length - 1];
-const CDIMS = ["country", "group", "class"], RDIMS = ["region", "group", "class"];
+const CDIMS = ["country", "group", "class"], RDIMS = ["region", "group", "class"], NDIMS = ["group", "class"];
+// Refugees and asylees are two classes only in D.national, the table for the whole country. By country or
+// region of birth DHS prints one figure for both, so a view by place shows them together and says so.
+const TOGETHER = "Refugees and asylees", APART = new Set(["Refugees", "Asylees"]);
+const TOGETHER_NOTE = " DHS counts refugees and asylees apart only for the whole country; by country or region of birth this is its one figure for both.";
 const GROUPS = D.groups, NOT_BY_COUNTRY = "Not broken out by country";
 const FOLD_COUNTRY = new Set(["All other countries", "Unknown"]);
 const LABEL = { group: "Category", class: "Class", country: "Country of birth", region: "Region of birth" };
@@ -277,7 +286,8 @@ function readHash() {
   const p = new URLSearchParams(location.hash.slice(1)), s = { ...DEFAULT };
   for (const k of Object.keys(DEFAULT)) if (p.has(k)) s[k] = p.get(k);
   for (const k of ["from", "to", "a", "b"]) { s[k] = +s[k]; if (!YEARS.includes(s[k])) s[k] = DEFAULT[k]; }
-  for (const d of ["group", "class", "country"]) if (s[d] && !D.countries.dims[d].includes(s[d])) s[d] = "";
+  for (const d of ["group", "class", "country"])
+    if (s[d] && !D.countries.dims[d].includes(s[d]) && !(d === "class" && APART.has(s[d]))) s[d] = "";
   if (!LABEL[s.breakdown]) s.breakdown = "group";
   if (!LABEL[s.cmpDim]) s.cmpDim = "country";
   if (s.from > s.to) [s.from, s.to] = [s.to, s.from];
@@ -290,6 +300,25 @@ function writeHash() {
   history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
 }
 const filters = () => ({ group: S.group, class: S.class, country: S.country });
+// The table that answers a view. With no country chosen, a view by category or class reads the national
+// table; every view by place reads DHS's tables by place of birth.
+function source(dim) {
+  if (dim === "region") return { table: D.regions, dims: RDIMS };
+  if (dim === "country" || S.country || S.class === NOT_BY_COUNTRY) return { table: D.countries, dims: CDIMS };
+  return { table: D.national, dims: NDIMS };
+}
+// The row test for the filters in that table, and whether a filter on refugees or on asylees had to widen to both.
+function matchRows(table, dims) {
+  const f = filters();
+  if (table === D.national) {
+    if (f.class !== TOGETHER) return { ok: packedMatcher(table, dims, { group: f.group, class: f.class }), widened: false };
+    const inGroup = packedMatcher(table, dims, { group: f.group }), ci = dims.indexOf("class") + 1;
+    return { ok: r => inGroup(r) && APART.has(table.dims.class[r[ci]]), widened: false };
+  }
+  const widened = APART.has(f.class);
+  if (widened) f.class = TOGETHER;
+  return { ok: packedMatcher(table, dims, f), widened };
+}
 
 // Series for a breakdown: ranked within the current filter, up to 7 named,
 // the rest folded, and the not-by-country line kept apart in gray.
@@ -315,12 +344,9 @@ function seriesFor(dim, table, dims, ok) {
 }
 
 function renderGreenCards() {
-  let dim = S.breakdown, table = D.countries, dims = CDIMS, note = "";
-  if (dim === "region") {
-    if (S.country) { dim = "group"; note = " Region breakdown is unavailable while a country is selected."; }
-    else { table = D.regions; dims = RDIMS; }
-  }
-  const ok = packedMatcher(table, dims, filters());
+  let dim = S.breakdown, note = "";
+  if (dim === "region" && S.country) { dim = "group"; note = " Region breakdown is unavailable while a country is selected."; }
+  const { table, dims } = source(dim), { ok, widened } = matchRows(table, dims);
   const series = seriesFor(dim, table, dims, ok);
   const di = dims.indexOf(dim) + 1;
   const lookup = new Map();
@@ -335,6 +361,7 @@ function renderGreenCards() {
     if (s >= 0) V[i][s] += r[r.length - 1];
   }
   const live = series.map((s, k) => V.some(v => v[k] > 0));
+  if (widened || (table !== D.national && dim === "class" && series.some((s, k) => s.name === TOGETHER && live[k]))) note += TOGETHER_NOTE;
   const P = years.map(y => ({ key: y, label: "FY" + String(y).slice(2), long: fyLong(y) }));
   stackedBars({
     svg: document.getElementById("gc-chart"), tip: document.getElementById("gc-tip"),
@@ -348,7 +375,9 @@ function renderGreenCards() {
     onPick: s => { S[dim] = s.name; syncControls(); render(); },
   });
   const totals = V.map(v => v.reduce((a, b) => a + b, 0));
-  document.getElementById("gc-title").textContent = "Green cards per fiscal year, by " + LABEL[dim].toLowerCase();
+  // a filter on refugees or on asylees that had to widen to both is named in the title, where it cannot be missed
+  document.getElementById("gc-title").textContent = (widened ? "Refugees and asylees together: green cards" : "Green cards") +
+    " per fiscal year, by " + LABEL[dim].toLowerCase();
   document.getElementById("gc-desc").textContent =
     `${fyLong(years[0])} to ${years[years.length - 1]}: ${fmt(totals.reduce((a, b) => a + b, 0))} green cards in view. ` +
     `Hover or use arrow keys for exact figures.` + note;
@@ -366,12 +395,10 @@ function renderGreenCards() {
 // ---- year comparison ----------------------------------------------------------
 const cmpSort = { col: 2, asc: false };
 function renderCompare() {
-  let dim = S.cmpDim, table = D.countries, dims = CDIMS, note = "";
-  if (dim === "region") {
-    if (S.country) { dim = "country"; note = " (region is unavailable while a country is selected)"; }
-    else { table = D.regions; dims = RDIMS; }
-  }
-  const ok = packedMatcher(table, dims, filters()), di = dims.indexOf(dim) + 1;
+  let dim = S.cmpDim, note = "";
+  if (dim === "region" && S.country) { dim = "country"; note = " (region is unavailable while a country is selected)"; }
+  const { table, dims } = source(dim), { ok, widened } = matchRows(table, dims), di = dims.indexOf(dim) + 1;
+  if (widened) note += ". Refugees and asylees are shown together: DHS does not separate them by country or region of birth";
   const ia = YEARS.indexOf(S.a), ib = YEARS.indexOf(S.b), tot = new Map();
   for (const r of table.rows) {
     if ((r[0] !== ia && r[0] !== ib) || !ok(r)) continue;
@@ -409,10 +436,10 @@ function renderCompare() {
 // ---- new arrivals vs adjustments ------------------------------------------------
 const ADJ = [{ name: "New arrivals (immigrant visa)", color: SLOT(0) }, { name: "Adjustments of status", color: SLOT(1) }];
 function renderAdjust() {
-  // the national table uses the same categories and classes as the country table; the withheld
-  // cells exist only by country, so for them the whole humanitarian category is shown
+  // the national table has this page's categories and classes, with refugees and asylees apart; the
+  // withheld cells exist only by country, so for them the whole humanitarian category is shown
   const withheld = S.class === NOT_BY_COUNTRY, group = withheld ? "Humanitarian" : S.group;
-  const rows = D.classes.filter(r => (!group || r[1] === group) && (!S.class || withheld || r[2] === S.class)
+  const rows = D.classes.filter(r => (!group || r[1] === group) && (!S.class || withheld || r[2] === S.class || (S.class === TOGETHER && APART.has(r[2])))
                                      && r[0] >= S.from && r[0] <= S.to);
   const years = [...new Set(rows.map(r => r[0]))].sort();
   const V = years.map(y => { const g = rows.filter(r => r[0] === y);
@@ -488,17 +515,21 @@ function renderNonimm() {
 
 // ---- controls ----------------------------------------------------------------------
 function initControls() {
-  const classOrder = rankDim(D.countries, CDIMS, "class");
+  // classes as the whole country has them, then the two lines that exist only by country of birth
+  const classOrder = rankDim(D.national, NDIMS, "class").concat([TOGETHER, NOT_BY_COUNTRY].filter(c => D.countries.dims.class.includes(c)));
+  const classGroup = new Map();
+  for (const [t, gi] of [[D.countries, 2], [D.national, 1]])
+    for (const r of t.rows) classGroup.set(t.dims.class[r[gi + 1]], t.dims.group[r[gi]]);
   const countryOrder = D.countries.dims.country.filter(c => c !== NOT_BY_COUNTRY && !FOLD_COUNTRY.has(c)).sort()
     .concat(D.countries.dims.country.filter(c => FOLD_COUNTRY.has(c)));
   fillSelect(document.querySelector("[data-f=group]"), GROUPS.map(g => [g, g]), "All categories");
-  fillSelect(document.querySelector("[data-f=class]"), classOrder.map(c => [c, c]), "All classes");
+  fillSelect(document.querySelector("[data-f=class]"),
+    classOrder.map(c => [c, c === TOGETHER ? TOGETHER + " together (the only figure by country)" : c]), "All classes");
   fillSelect(document.querySelector("[data-f=country]"), countryOrder.map(c => [c, c]), "All countries");
   for (const sel of document.querySelectorAll("[data-f]"))
     sel.addEventListener("change", () => {
       S[sel.dataset.f] = sel.value;
-      if (sel.dataset.f === "group" && S.class && !D.countries.rows.some(r =>
-          D.countries.dims.group[r[2]] === S.group && D.countries.dims.class[r[3]] === S.class)) S.class = "";
+      if (sel.dataset.f === "group" && S.class && classGroup.get(S.class) !== S.group) S.class = "";
       syncControls(); render();
     });
   const yrs = YEARS.map(y => [y, "FY" + y]);

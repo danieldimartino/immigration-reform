@@ -230,6 +230,9 @@ WORK, EB4_MIXED = "Employment-based (EB-1, EB-2, EB-3, EB-5)", "EB-4: workers an
 HUMANITARIAN, OTHER = "Humanitarian", "Other, including the diversity lottery"
 EXPLORER_GROUPS = [FAMILY_1, FAMILY_2, WORK, EB4_MIXED, HUMANITARIAN, OTHER]
 EB4_CLASS, ASYLUM_CLASS, CUBAN_CLASS = "Special immigrants and juveniles (EB-4)", "Refugees and asylees", "Cuban Adjustment Act"
+# Refugees and asylees are two classes only for the whole country. By country or region of birth DHS, and the INS
+# before it, have printed one figure for both in every yearbook since 1989, so ASYLUM_CLASS stays in the tables by place.
+REFUGEE_CLASS, ASYLEE_CLASS = "Refugees", "Asylees"
 SMALL_CLASS, WITHHELD = "Smaller classes, mostly humanitarian", "Not broken out by country"
 BY_COUNTRY = {      # (DHS group, DHS class) in legal_countries.csv -> (category, class) in the explorer
     "Special immigrants (EB-4)": (EB4_MIXED, EB4_CLASS), "Refugees and asylees": (HUMANITARIAN, ASYLUM_CLASS),
@@ -266,8 +269,9 @@ def explorer(countries, regions, classes, cfg):
     """The three green-card tables as the Legal immigration page shows them.
 
     Returns (countries, regions, national), the last one as
-    fiscal_year, group, class, new_arrivals, adjustments, total with the same
-    category and class names as the by-country table, so one filter drives both.
+    fiscal_year, group, class, new_arrivals, adjustments, total with the page's
+    category and class names. Refugees and asylees stay two classes there,
+    because nationally DHS counts them apart.
     """
     by_country, by_region = _regroup(countries, "country"), _regroup(regions, "region")
     d, c = detailed(cfg), cuban()
@@ -281,7 +285,10 @@ def explorer(countries, regions, classes, cfg):
     known = nat["group"].isin(DHS_GROUPS) & (nat["class"] != "Special immigrants (EB-4)")
     nat.loc[known, "group"] = nat.loc[known, "group"].map(DHS_GROUPS)
     nat.loc[nat["class"] == "Special immigrants (EB-4)", ["group", "class"]] = [EB4_MIXED, EB4_CLASS]
-    nat.loc[nat["group"] == "Refugees and asylees", ["group", "class"]] = [HUMANITARIAN, ASYLUM_CLASS]
+    apart = nat["group"] == "Refugees and asylees"
+    if set(nat.loc[apart, "class"]) != {REFUGEE_CLASS, ASYLEE_CLASS}:
+        raise ValueError("legal_classes.csv no longer lists refugees and asylees as two classes")
+    nat.loc[apart, "group"] = HUMANITARIAN
     nat.loc[nat["group"] == "Other classes", ["group", "class"]] = [HUMANITARIAN, SMALL_CLASS]
     nat.loc[nat["group"] == "Diversity lottery", "group"] = OTHER
     if set(nat["group"]) - set(EXPLORER_GROUPS):
@@ -290,16 +297,49 @@ def explorer(countries, regions, classes, cfg):
     # the Act's Cubans move from refugees to their own class; all of them adjust status inside the country
     out = []
     for r in nat.itertuples(index=False):
-        if r[2] != ASYLUM_CLASS:
+        if r[2] != REFUGEE_CLASS:
             out.append(list(r))
             continue
         n = int(c.loc[r.fiscal_year, "cubans_cu6"])
         if n > r.adjustments:
-            raise ValueError(f"FY{r.fiscal_year}: more Cuban Adjustment Act green cards than refugee and asylee adjustments")
-        out.append([r.fiscal_year, r.group, ASYLUM_CLASS, r.new_arrivals, r.adjustments - n, r.total - n])
+            raise ValueError(f"FY{r.fiscal_year}: more Cuban Adjustment Act green cards than refugee adjustments")
+        out.append([r.fiscal_year, r.group, REFUGEE_CLASS, r.new_arrivals, r.adjustments - n, r.total - n])
         out.append([r.fiscal_year, r.group, CUBAN_CLASS, 0, n, n])
     national = pd.DataFrame(out, columns=["fiscal_year", "group", "class", "new_arrivals", "adjustments", "total"])
     return by_country, by_region, national
+
+
+def national_classes(by_country):
+    """Green cards by category and class for the whole country, every year of the by-country table.
+
+    Each class is the sum of the by-country table, so the totals are the same
+    whichever way the page breaks them down. Humanitarian is the exception
+    inside its own total: by country DHS prints refugees and asylees as one
+    figure and withholds a few cells, while its national table of detailed
+    classes counts refugees and asylees apart and withholds nothing. So the
+    by-country lines (refugees and asylees together, the smaller classes, the
+    withheld cells) become refugees, asylees and the smaller classes. Refugees
+    and asylees are the printed national counts, refugees less the Cubans of
+    the Cuban Adjustment Act; the smaller classes are what is left.
+
+    Returns fiscal_year, group, class, green_cards.
+    """
+    t = by_country.groupby(["fiscal_year", "group", "class"], as_index=False)["green_cards"].sum()
+    inside = t["group"] == HUMANITARIAN
+    if set(t.loc[inside, "class"]) - {ASYLUM_CLASS, SMALL_CLASS, WITHHELD, CUBAN_CLASS}:
+        raise ValueError("the by-country table has a humanitarian class the national split does not expect")
+    c = cuban()
+    rows = []
+    for fy, whole in t[inside].groupby("fiscal_year")["green_cards"].sum().items():
+        asylees, act = int(c.loc[fy, "asylees_printed"]), int(c.loc[fy, "cubans_cu6"])
+        refugees = int(c.loc[fy, "refugees_and_asylees_printed"]) - asylees - act
+        small = int(whole) - refugees - asylees - act
+        if min(refugees, asylees, act, small) < 0:
+            raise ValueError(f"FY{fy}: refugees, asylees and the Cuban Adjustment Act do not fit inside the humanitarian total")
+        rows += [[fy, HUMANITARIAN, REFUGEE_CLASS, refugees], [fy, HUMANITARIAN, ASYLEE_CLASS, asylees],
+                 [fy, HUMANITARIAN, CUBAN_CLASS, act], [fy, HUMANITARIAN, SMALL_CLASS, small]]
+    out = pd.concat([t[~inside], pd.DataFrame(rows, columns=list(t.columns))], ignore_index=True)
+    return out.sort_values(["fiscal_year", "group", "class"], ignore_index=True)
 
 
 def eb4_split(cfg, fiscal_year):

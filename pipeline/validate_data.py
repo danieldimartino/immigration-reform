@@ -710,6 +710,28 @@ def check_categories(cfg, problems):
         problems.append("Legal immigration page categories: Cuba's refugee-and-asylee figure is well below the Cuban "
                         "Adjustment Act count in some year, so the Act can no longer be shown by country this way")
 
+    # Refugees and asylees apart, for the whole country. The split must leave every yearly total as the by-country
+    # table has it, and must agree with the national class table where the two overlap.
+    try:
+        apart = categories.national_classes(by_country)
+    except (ValueError, KeyError) as e:
+        problems.append(f"Legal immigration page, refugees and asylees apart: {type(e).__name__}: {e}")
+        return
+    name = "Legal immigration page, refugees and asylees apart"
+    if not apart.groupby("fiscal_year")["green_cards"].sum().equals(by_country.groupby("fiscal_year")["green_cards"].sum()):
+        problems.append(f"{name}: the national split changed a yearly total")
+    wide = apart[apart["group"] == categories.HUMANITARIAN].pivot(index="fiscal_year", columns="class", values="green_cards")
+    printed = classes[classes["group"] == "Refugees and asylees"].pivot(index="fiscal_year", columns="class", values="total")
+    for fy in printed.index.intersection(wide.index):
+        # the class table is rounded to 10 from the start; the Act's Cubans are counted there among refugees
+        refugees = wide.loc[fy, categories.REFUGEE_CLASS] + wide.loc[fy, categories.CUBAN_CLASS]
+        if abs(refugees - printed.loc[fy, "Refugees"]) > 10 or abs(wide.loc[fy, categories.ASYLEE_CLASS] - printed.loc[fy, "Asylees"]) > 10:
+            problems.append(f"{name}: FY{fy} refugees or asylees differ from legal_classes.csv by more than rounding")
+        # what is left for the smaller classes carries the rounding of every by-country cell; 4% is the most seen (2.6%) plus room
+        other = classes[(classes["fiscal_year"] == fy) & (classes["group"] == "Other classes")]["total"].sum()
+        if abs(wide.loc[fy, categories.SMALL_CLASS] - other) > 0.04 * other:
+            problems.append(f"{name}: FY{fy} leaves {wide.loc[fy, categories.SMALL_CLASS]:,} for the smaller classes; legal_classes.csv has {other:,}")
+
 
 def check_diversity(problems):
     """The diversity lottery files behind the Other immigration page."""

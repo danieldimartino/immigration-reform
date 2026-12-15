@@ -31,6 +31,7 @@ BORDER_DIMS = ["agency", "border", "demographic", "nationality", "encounter_type
 SECTOR_DIMS = ["agency", "border", "office", "encounter_type"]
 COUNTRY_DIMS = ["country", "group", "class"]
 REGION_DIMS = ["region", "group", "class"]
+NATIONAL_DIMS = ["group", "class"]
 DOWNLOADS = ["border_monthly.csv", "border_sectors.csv", "border_annual.csv",
              "legal_annual.csv", "legal_classes.csv", "legal_countries.csv",
              "legal_regions.csv", "legal_nonimmigrants.csv", "acs_areas.csv"]
@@ -135,6 +136,9 @@ def legal_payload(cfg, meta, site_cfg):
     latest = int(years[-1])
     # DHS's classes regrouped into this site's categories; the CSV files stay as DHS publishes them.
     countries, regions, classes = categories.explorer(countries, regions, classes, site_cfg)
+    # the whole country by class, where refugees and asylees are counted apart (by country they are one figure)
+    national = categories.national_classes(countries)
+    apart = national[national["fiscal_year"] == latest].set_index("class")["green_cards"]
     ways = categories.ways(site_cfg).loc[latest]
     eb4 = categories.eb4_split(site_cfg, latest)
     cuban = categories.cuban().loc[latest]
@@ -157,6 +161,7 @@ def legal_payload(cfg, meta, site_cfg):
         "eb4_workers": int(eb4["workers"]), "eb4_juveniles": int(eb4["juveniles"]),
         "cuban_act": int(cuban["cuban_adjustment_act"]), "cuban_cubans": int(cuban["cubans_cu6"]),
         "cuban_family": int(cuban["family_not_cuban_cu7"]),
+        "refugee_cards": int(apart[categories.REFUGEE_CLASS]), "asylee_cards": int(apart[categories.ASYLEE_CLASS]),
         "top_country": top.index[0], "top_country_n": int(top.iloc[0]),
         "top_country_share": round(top.iloc[0] / green[latest] * 100, 1),
         "green_peak_year": int(green.idxmax()), "green_peak": int(green.max()),
@@ -170,6 +175,7 @@ def legal_payload(cfg, meta, site_cfg):
         "years": [int(y) for y in years],
         "countries": pack(countries, COUNTRY_DIMS, years, "fiscal_year", "green_cards"),
         "regions": pack(regions, REGION_DIMS, years, "fiscal_year", "green_cards"),
+        "national": pack(national, NATIONAL_DIMS, years, "fiscal_year", "green_cards"),
         "nonimmigrants": [[int(r.fiscal_year), r.category, r.visa, "" if pd.isna(r.code) else r.code,
                            int(r.admissions)] for r in nonimm.itertuples()],
         "events": cfg["events"],
