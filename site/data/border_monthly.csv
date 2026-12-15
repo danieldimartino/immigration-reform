@@ -20344,11 +20344,11 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Cuba,Apprehensions,51
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Ecuador,Apprehensions,9
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,El Salvador,Apprehensions,50
-2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Guatemala,Apprehensions,431
+2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Guatemala,Apprehensions,430
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Haiti,Apprehensions,76
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Honduras,Apprehensions,305
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,India,Apprehensions,2
-2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Mexico,Apprehensions,391
+2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Mexico,Apprehensions,392
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Nicaragua,Apprehensions,71
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Peru,Apprehensions,10
 2026-10,2027,Border Patrol,"Air, sea and other",Single adults,Romania,Apprehensions,1
@@ -20364,7 +20364,7 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Border Patrol,Northern border,Family units,India,Apprehensions,12
 2026-10,2027,Border Patrol,Northern border,Family units,Mexico,Apprehensions,4
 2026-10,2027,Border Patrol,Northern border,Family units,Venezuela,Apprehensions,2
-2026-10,2027,Border Patrol,Northern border,Single adults,All other countries,Apprehensions,37
+2026-10,2027,Border Patrol,Northern border,Single adults,All other countries,Apprehensions,36
 2026-10,2027,Border Patrol,Northern border,Single adults,Brazil,Apprehensions,5
 2026-10,2027,Border Patrol,Northern border,Single adults,Canada,Apprehensions,5
 2026-10,2027,Border Patrol,Northern border,Single adults,China,Apprehensions,2
@@ -20406,16 +20406,15 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Border Patrol,Southwest border,Single adults,China,Apprehensions,40
 2026-10,2027,Border Patrol,Southwest border,Single adults,Colombia,Apprehensions,69
 2026-10,2027,Border Patrol,Southwest border,Single adults,Cuba,Apprehensions,42
-2026-10,2027,Border Patrol,Southwest border,Single adults,Ecuador,Apprehensions,254
+2026-10,2027,Border Patrol,Southwest border,Single adults,Ecuador,Apprehensions,253
 2026-10,2027,Border Patrol,Southwest border,Single adults,El Salvador,Apprehensions,173
 2026-10,2027,Border Patrol,Southwest border,Single adults,Guatemala,Apprehensions,997
 2026-10,2027,Border Patrol,Southwest border,Single adults,Haiti,Apprehensions,10
 2026-10,2027,Border Patrol,Southwest border,Single adults,Honduras,Apprehensions,409
 2026-10,2027,Border Patrol,Southwest border,Single adults,India,Apprehensions,17
-2026-10,2027,Border Patrol,Southwest border,Single adults,Mexico,Apprehensions,5036
-2026-10,2027,Border Patrol,Southwest border,Single adults,Nicaragua,Apprehensions,59
+2026-10,2027,Border Patrol,Southwest border,Single adults,Mexico,Apprehensions,5029
+2026-10,2027,Border Patrol,Southwest border,Single adults,Nicaragua,Apprehensions,57
 2026-10,2027,Border Patrol,Southwest border,Single adults,Peru,Apprehensions,24
-2026-10,2027,Border Patrol,Southwest border,Single adults,Philippines,Apprehensions,1
 2026-10,2027,Border Patrol,Southwest border,Single adults,Romania,Apprehensions,10
 2026-10,2027,Border Patrol,Southwest border,Single adults,Russia,Apprehensions,1
 2026-10,2027,Border Patrol,Southwest border,Single adults,Turkey,Apprehensions,7
@@ -20426,7 +20425,7 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Border Patrol,Southwest border,Unaccompanied children,Colombia,Apprehensions,1
 2026-10,2027,Border Patrol,Southwest border,Unaccompanied children,Ecuador,Apprehensions,9
 2026-10,2027,Border Patrol,Southwest border,Unaccompanied children,El Salvador,Apprehensions,10
-2026-10,2027,Border Patrol,Southwest border,Unaccompanied children,Guatemala,Apprehensions,125
+2026-10,2027,Border Patrol,Southwest border,Unaccompanied children,Guatemala,Apprehensions,126
 2026-10,2027,Border Patrol,Southwest border,Unaccompanied children,Haiti,Apprehensions,6
 2026-10,2027,Border Patrol,Southwest border,Unaccompanied children,Honduras,Apprehensions,34
 2026-10,2027,Border Patrol,Southwest border,Unaccompanied children,India,Apprehensions,1
@@ -20444,9 +20443,9 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Field Operations,"Air, sea and other",Accompanied minors,Romania,Inadmissibles,1
 2026-10,2027,Field Operations,"Air, sea and other",Accompanied minors,Russia,Inadmissibles,2
 2026-10,2027,Field Operations,"Air, sea and other",Accompanied minors,Turkey,Inadmissibles,1
-2026-10,2027,Field Operations,"Air, sea and other",Family units,All other countries,Inadmissibles,77
+2026-10,2027,Field Operations,"Air, sea and other",Family units,All other countries,Inadmissibles,74
 2026-10,2027,Field Operations,"Air, sea and other",Family units,Brazil,Inadmissibles,19
-2026-10,2027,Field Operations,"Air, sea and other",Family units,Canada,Inadmissibles,50
+2026-10,2027,Field Operations,"Air, sea and other",Family units,Canada,Inadmissibles,31
 2026-10,2027,Field Operations,"Air, sea and other",Family units,China,Inadmissibles,35
 2026-10,2027,Field Operations,"Air, sea and other",Family units,Colombia,Inadmissibles,15
 2026-10,2027,Field Operations,"Air, sea and other",Family units,Ecuador,Inadmissibles,6
@@ -20459,30 +20458,30 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Field Operations,"Air, sea and other",Family units,Russia,Inadmissibles,11
 2026-10,2027,Field Operations,"Air, sea and other",Family units,Turkey,Inadmissibles,2
 2026-10,2027,Field Operations,"Air, sea and other",Family units,Venezuela,Inadmissibles,6
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,All other countries,Inadmissibles,3110
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Brazil,Inadmissibles,234
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Canada,Inadmissibles,1054
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,China,Inadmissibles,1433
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Colombia,Inadmissibles,277
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,All other countries,Inadmissibles,3060
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Brazil,Inadmissibles,230
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Canada,Inadmissibles,818
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,China,Inadmissibles,1418
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Colombia,Inadmissibles,275
 2026-10,2027,Field Operations,"Air, sea and other",Single adults,Cuba,Inadmissibles,28
 2026-10,2027,Field Operations,"Air, sea and other",Single adults,Ecuador,Inadmissibles,94
 2026-10,2027,Field Operations,"Air, sea and other",Single adults,El Salvador,Inadmissibles,71
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Guatemala,Inadmissibles,61
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Haiti,Inadmissibles,12
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Honduras,Inadmissibles,115
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,India,Inadmissibles,1181
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Mexico,Inadmissibles,547
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Guatemala,Inadmissibles,60
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Haiti,Inadmissibles,11
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Honduras,Inadmissibles,114
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,India,Inadmissibles,1170
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Mexico,Inadmissibles,539
 2026-10,2027,Field Operations,"Air, sea and other",Single adults,Myanmar,Inadmissibles,253
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Nicaragua,Inadmissibles,26
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Peru,Inadmissibles,60
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Philippines,Inadmissibles,706
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Nicaragua,Inadmissibles,25
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Peru,Inadmissibles,59
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Philippines,Inadmissibles,702
 2026-10,2027,Field Operations,"Air, sea and other",Single adults,Romania,Inadmissibles,25
 2026-10,2027,Field Operations,"Air, sea and other",Single adults,Russia,Inadmissibles,234
 2026-10,2027,Field Operations,"Air, sea and other",Single adults,Turkey,Inadmissibles,95
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Ukraine,Inadmissibles,134
-2026-10,2027,Field Operations,"Air, sea and other",Single adults,Venezuela,Inadmissibles,66
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Ukraine,Inadmissibles,132
+2026-10,2027,Field Operations,"Air, sea and other",Single adults,Venezuela,Inadmissibles,64
 2026-10,2027,Field Operations,"Air, sea and other",Unaccompanied children,All other countries,Inadmissibles,4
-2026-10,2027,Field Operations,"Air, sea and other",Unaccompanied children,Canada,Inadmissibles,5
+2026-10,2027,Field Operations,"Air, sea and other",Unaccompanied children,Canada,Inadmissibles,4
 2026-10,2027,Field Operations,"Air, sea and other",Unaccompanied children,Guatemala,Inadmissibles,1
 2026-10,2027,Field Operations,Northern border,Accompanied minors,All other countries,Inadmissibles,17
 2026-10,2027,Field Operations,Northern border,Accompanied minors,Canada,Inadmissibles,1
@@ -20504,23 +20503,23 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Field Operations,Northern border,Family units,Romania,Inadmissibles,7
 2026-10,2027,Field Operations,Northern border,Family units,Ukraine,Inadmissibles,3
 2026-10,2027,Field Operations,Northern border,Family units,Venezuela,Inadmissibles,4
-2026-10,2027,Field Operations,Northern border,Single adults,All other countries,Inadmissibles,1064
+2026-10,2027,Field Operations,Northern border,Single adults,All other countries,Inadmissibles,1050
 2026-10,2027,Field Operations,Northern border,Single adults,Brazil,Inadmissibles,11
-2026-10,2027,Field Operations,Northern border,Single adults,Canada,Inadmissibles,1482
-2026-10,2027,Field Operations,Northern border,Single adults,China,Inadmissibles,309
+2026-10,2027,Field Operations,Northern border,Single adults,Canada,Inadmissibles,1471
+2026-10,2027,Field Operations,Northern border,Single adults,China,Inadmissibles,307
 2026-10,2027,Field Operations,Northern border,Single adults,Colombia,Inadmissibles,18
 2026-10,2027,Field Operations,Northern border,Single adults,Cuba,Inadmissibles,2
 2026-10,2027,Field Operations,Northern border,Single adults,Ecuador,Inadmissibles,7
 2026-10,2027,Field Operations,Northern border,Single adults,El Salvador,Inadmissibles,2
 2026-10,2027,Field Operations,Northern border,Single adults,Guatemala,Inadmissibles,12
-2026-10,2027,Field Operations,Northern border,Single adults,Haiti,Inadmissibles,17
+2026-10,2027,Field Operations,Northern border,Single adults,Haiti,Inadmissibles,14
 2026-10,2027,Field Operations,Northern border,Single adults,Honduras,Inadmissibles,5
-2026-10,2027,Field Operations,Northern border,Single adults,India,Inadmissibles,293
-2026-10,2027,Field Operations,Northern border,Single adults,Mexico,Inadmissibles,45
+2026-10,2027,Field Operations,Northern border,Single adults,India,Inadmissibles,290
+2026-10,2027,Field Operations,Northern border,Single adults,Mexico,Inadmissibles,34
 2026-10,2027,Field Operations,Northern border,Single adults,Myanmar,Inadmissibles,14
 2026-10,2027,Field Operations,Northern border,Single adults,Nicaragua,Inadmissibles,2
 2026-10,2027,Field Operations,Northern border,Single adults,Peru,Inadmissibles,4
-2026-10,2027,Field Operations,Northern border,Single adults,Philippines,Inadmissibles,58
+2026-10,2027,Field Operations,Northern border,Single adults,Philippines,Inadmissibles,57
 2026-10,2027,Field Operations,Northern border,Single adults,Romania,Inadmissibles,2
 2026-10,2027,Field Operations,Northern border,Single adults,Russia,Inadmissibles,1
 2026-10,2027,Field Operations,Northern border,Single adults,Turkey,Inadmissibles,4
@@ -20532,11 +20531,10 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Field Operations,Northern border,Unaccompanied children,Myanmar,Inadmissibles,1
 2026-10,2027,Field Operations,Northern border,Unaccompanied children,Turkey,Inadmissibles,1
 2026-10,2027,Field Operations,Southwest border,Accompanied minors,All other countries,Inadmissibles,2
-2026-10,2027,Field Operations,Southwest border,Accompanied minors,Mexico,Inadmissibles,47
+2026-10,2027,Field Operations,Southwest border,Accompanied minors,Mexico,Inadmissibles,46
 2026-10,2027,Field Operations,Southwest border,Family units,All other countries,Inadmissibles,7
-2026-10,2027,Field Operations,Southwest border,Family units,Brazil,Inadmissibles,3
 2026-10,2027,Field Operations,Southwest border,Family units,Guatemala,Inadmissibles,2
-2026-10,2027,Field Operations,Southwest border,Family units,Mexico,Inadmissibles,278
+2026-10,2027,Field Operations,Southwest border,Family units,Mexico,Inadmissibles,270
 2026-10,2027,Field Operations,Southwest border,Family units,Russia,Inadmissibles,2
 2026-10,2027,Field Operations,Southwest border,Single adults,All other countries,Inadmissibles,48
 2026-10,2027,Field Operations,Southwest border,Single adults,Brazil,Inadmissibles,2
@@ -20547,10 +20545,10 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Field Operations,Southwest border,Single adults,Ecuador,Inadmissibles,3
 2026-10,2027,Field Operations,Southwest border,Single adults,El Salvador,Inadmissibles,6
 2026-10,2027,Field Operations,Southwest border,Single adults,Guatemala,Inadmissibles,26
-2026-10,2027,Field Operations,Southwest border,Single adults,Haiti,Inadmissibles,2
+2026-10,2027,Field Operations,Southwest border,Single adults,Haiti,Inadmissibles,1
 2026-10,2027,Field Operations,Southwest border,Single adults,Honduras,Inadmissibles,21
 2026-10,2027,Field Operations,Southwest border,Single adults,India,Inadmissibles,2
-2026-10,2027,Field Operations,Southwest border,Single adults,Mexico,Inadmissibles,2511
+2026-10,2027,Field Operations,Southwest border,Single adults,Mexico,Inadmissibles,2406
 2026-10,2027,Field Operations,Southwest border,Single adults,Philippines,Inadmissibles,1
 2026-10,2027,Field Operations,Southwest border,Single adults,Romania,Inadmissibles,2
 2026-10,2027,Field Operations,Southwest border,Single adults,Russia,Inadmissibles,3
@@ -20560,3 +20558,228 @@ month,fiscal_year,agency,border,demographic,nationality,encounter_type,encounter
 2026-10,2027,Field Operations,Southwest border,Unaccompanied children,Guatemala,Inadmissibles,4
 2026-10,2027,Field Operations,Southwest border,Unaccompanied children,Honduras,Inadmissibles,2
 2026-10,2027,Field Operations,Southwest border,Unaccompanied children,Mexico,Inadmissibles,45
+2026-11,2027,Border Patrol,"Air, sea and other",Family units,Guatemala,Apprehensions,6
+2026-11,2027,Border Patrol,"Air, sea and other",Family units,Honduras,Apprehensions,2
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,All other countries,Apprehensions,49
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Brazil,Apprehensions,23
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Canada,Apprehensions,1
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,China,Apprehensions,5
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Colombia,Apprehensions,55
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Cuba,Apprehensions,21
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Ecuador,Apprehensions,5
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,El Salvador,Apprehensions,24
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Guatemala,Apprehensions,332
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Haiti,Apprehensions,61
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Honduras,Apprehensions,218
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,India,Apprehensions,2
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Mexico,Apprehensions,299
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Nicaragua,Apprehensions,57
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Peru,Apprehensions,9
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Philippines,Apprehensions,1
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Russia,Apprehensions,8
+2026-11,2027,Border Patrol,"Air, sea and other",Single adults,Venezuela,Apprehensions,101
+2026-11,2027,Border Patrol,"Air, sea and other",Unaccompanied children,Guatemala,Apprehensions,3
+2026-11,2027,Border Patrol,"Air, sea and other",Unaccompanied children,Mexico,Apprehensions,1
+2026-11,2027,Border Patrol,"Air, sea and other",Unaccompanied children,Venezuela,Apprehensions,1
+2026-11,2027,Border Patrol,Northern border,Family units,Honduras,Apprehensions,2
+2026-11,2027,Border Patrol,Northern border,Family units,India,Apprehensions,6
+2026-11,2027,Border Patrol,Northern border,Family units,Mexico,Apprehensions,13
+2026-11,2027,Border Patrol,Northern border,Family units,Romania,Apprehensions,2
+2026-11,2027,Border Patrol,Northern border,Single adults,All other countries,Apprehensions,43
+2026-11,2027,Border Patrol,Northern border,Single adults,Brazil,Apprehensions,14
+2026-11,2027,Border Patrol,Northern border,Single adults,Canada,Apprehensions,6
+2026-11,2027,Border Patrol,Northern border,Single adults,China,Apprehensions,6
+2026-11,2027,Border Patrol,Northern border,Single adults,Colombia,Apprehensions,7
+2026-11,2027,Border Patrol,Northern border,Single adults,Cuba,Apprehensions,5
+2026-11,2027,Border Patrol,Northern border,Single adults,Ecuador,Apprehensions,36
+2026-11,2027,Border Patrol,Northern border,Single adults,El Salvador,Apprehensions,3
+2026-11,2027,Border Patrol,Northern border,Single adults,Guatemala,Apprehensions,47
+2026-11,2027,Border Patrol,Northern border,Single adults,Haiti,Apprehensions,13
+2026-11,2027,Border Patrol,Northern border,Single adults,Honduras,Apprehensions,33
+2026-11,2027,Border Patrol,Northern border,Single adults,India,Apprehensions,31
+2026-11,2027,Border Patrol,Northern border,Single adults,Mexico,Apprehensions,147
+2026-11,2027,Border Patrol,Northern border,Single adults,Myanmar,Apprehensions,1
+2026-11,2027,Border Patrol,Northern border,Single adults,Nicaragua,Apprehensions,15
+2026-11,2027,Border Patrol,Northern border,Single adults,Peru,Apprehensions,4
+2026-11,2027,Border Patrol,Northern border,Single adults,Romania,Apprehensions,2
+2026-11,2027,Border Patrol,Northern border,Single adults,Russia,Apprehensions,2
+2026-11,2027,Border Patrol,Northern border,Single adults,Turkey,Apprehensions,1
+2026-11,2027,Border Patrol,Northern border,Single adults,Ukraine,Apprehensions,2
+2026-11,2027,Border Patrol,Northern border,Single adults,Venezuela,Apprehensions,43
+2026-11,2027,Border Patrol,Northern border,Unaccompanied children,All other countries,Apprehensions,1
+2026-11,2027,Border Patrol,Northern border,Unaccompanied children,Mexico,Apprehensions,1
+2026-11,2027,Border Patrol,Northern border,Unaccompanied children,Venezuela,Apprehensions,1
+2026-11,2027,Border Patrol,Southwest border,Family units,All other countries,Apprehensions,6
+2026-11,2027,Border Patrol,Southwest border,Family units,Brazil,Apprehensions,11
+2026-11,2027,Border Patrol,Southwest border,Family units,China,Apprehensions,9
+2026-11,2027,Border Patrol,Southwest border,Family units,Colombia,Apprehensions,15
+2026-11,2027,Border Patrol,Southwest border,Family units,Cuba,Apprehensions,5
+2026-11,2027,Border Patrol,Southwest border,Family units,Ecuador,Apprehensions,11
+2026-11,2027,Border Patrol,Southwest border,Family units,El Salvador,Apprehensions,3
+2026-11,2027,Border Patrol,Southwest border,Family units,Guatemala,Apprehensions,49
+2026-11,2027,Border Patrol,Southwest border,Family units,Honduras,Apprehensions,15
+2026-11,2027,Border Patrol,Southwest border,Family units,India,Apprehensions,7
+2026-11,2027,Border Patrol,Southwest border,Family units,Mexico,Apprehensions,121
+2026-11,2027,Border Patrol,Southwest border,Family units,Nicaragua,Apprehensions,5
+2026-11,2027,Border Patrol,Southwest border,Family units,Peru,Apprehensions,14
+2026-11,2027,Border Patrol,Southwest border,Family units,Russia,Apprehensions,3
+2026-11,2027,Border Patrol,Southwest border,Family units,Venezuela,Apprehensions,6
+2026-11,2027,Border Patrol,Southwest border,Single adults,All other countries,Apprehensions,123
+2026-11,2027,Border Patrol,Southwest border,Single adults,Brazil,Apprehensions,51
+2026-11,2027,Border Patrol,Southwest border,Single adults,China,Apprehensions,52
+2026-11,2027,Border Patrol,Southwest border,Single adults,Colombia,Apprehensions,117
+2026-11,2027,Border Patrol,Southwest border,Single adults,Cuba,Apprehensions,49
+2026-11,2027,Border Patrol,Southwest border,Single adults,Ecuador,Apprehensions,316
+2026-11,2027,Border Patrol,Southwest border,Single adults,El Salvador,Apprehensions,185
+2026-11,2027,Border Patrol,Southwest border,Single adults,Guatemala,Apprehensions,1059
+2026-11,2027,Border Patrol,Southwest border,Single adults,Haiti,Apprehensions,8
+2026-11,2027,Border Patrol,Southwest border,Single adults,Honduras,Apprehensions,631
+2026-11,2027,Border Patrol,Southwest border,Single adults,India,Apprehensions,10
+2026-11,2027,Border Patrol,Southwest border,Single adults,Mexico,Apprehensions,5049
+2026-11,2027,Border Patrol,Southwest border,Single adults,Nicaragua,Apprehensions,91
+2026-11,2027,Border Patrol,Southwest border,Single adults,Peru,Apprehensions,48
+2026-11,2027,Border Patrol,Southwest border,Single adults,Russia,Apprehensions,7
+2026-11,2027,Border Patrol,Southwest border,Single adults,Turkey,Apprehensions,3
+2026-11,2027,Border Patrol,Southwest border,Single adults,Venezuela,Apprehensions,125
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,All other countries,Apprehensions,6
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,China,Apprehensions,2
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Colombia,Apprehensions,1
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Ecuador,Apprehensions,6
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,El Salvador,Apprehensions,9
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Guatemala,Apprehensions,181
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Haiti,Apprehensions,1
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Honduras,Apprehensions,66
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Mexico,Apprehensions,385
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Nicaragua,Apprehensions,2
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Peru,Apprehensions,2
+2026-11,2027,Border Patrol,Southwest border,Unaccompanied children,Venezuela,Apprehensions,2
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,All other countries,Inadmissibles,7
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,Brazil,Inadmissibles,2
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,Canada,Inadmissibles,5
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,China,Inadmissibles,14
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,Colombia,Inadmissibles,2
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,Guatemala,Inadmissibles,3
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,Honduras,Inadmissibles,1
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,India,Inadmissibles,7
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,Mexico,Inadmissibles,1
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,Peru,Inadmissibles,1
+2026-11,2027,Field Operations,"Air, sea and other",Accompanied minors,Turkey,Inadmissibles,2
+2026-11,2027,Field Operations,"Air, sea and other",Family units,All other countries,Inadmissibles,82
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Brazil,Inadmissibles,33
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Canada,Inadmissibles,39
+2026-11,2027,Field Operations,"Air, sea and other",Family units,China,Inadmissibles,49
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Colombia,Inadmissibles,18
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Ecuador,Inadmissibles,7
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Guatemala,Inadmissibles,11
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Honduras,Inadmissibles,4
+2026-11,2027,Field Operations,"Air, sea and other",Family units,India,Inadmissibles,51
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Mexico,Inadmissibles,59
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Nicaragua,Inadmissibles,5
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Ukraine,Inadmissibles,4
+2026-11,2027,Field Operations,"Air, sea and other",Family units,Venezuela,Inadmissibles,2
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,All other countries,Inadmissibles,3106
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Brazil,Inadmissibles,245
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Canada,Inadmissibles,748
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,China,Inadmissibles,1314
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Colombia,Inadmissibles,284
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Cuba,Inadmissibles,18
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Ecuador,Inadmissibles,70
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,El Salvador,Inadmissibles,43
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Guatemala,Inadmissibles,85
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Haiti,Inadmissibles,17
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Honduras,Inadmissibles,123
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,India,Inadmissibles,1508
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Mexico,Inadmissibles,519
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Myanmar,Inadmissibles,253
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Nicaragua,Inadmissibles,38
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Peru,Inadmissibles,75
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Philippines,Inadmissibles,849
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Romania,Inadmissibles,14
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Russia,Inadmissibles,174
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Turkey,Inadmissibles,91
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Ukraine,Inadmissibles,153
+2026-11,2027,Field Operations,"Air, sea and other",Single adults,Venezuela,Inadmissibles,82
+2026-11,2027,Field Operations,"Air, sea and other",Unaccompanied children,All other countries,Inadmissibles,3
+2026-11,2027,Field Operations,"Air, sea and other",Unaccompanied children,Canada,Inadmissibles,3
+2026-11,2027,Field Operations,"Air, sea and other",Unaccompanied children,China,Inadmissibles,2
+2026-11,2027,Field Operations,"Air, sea and other",Unaccompanied children,Ecuador,Inadmissibles,1
+2026-11,2027,Field Operations,"Air, sea and other",Unaccompanied children,India,Inadmissibles,2
+2026-11,2027,Field Operations,Northern border,Accompanied minors,All other countries,Inadmissibles,9
+2026-11,2027,Field Operations,Northern border,Accompanied minors,Canada,Inadmissibles,8
+2026-11,2027,Field Operations,Northern border,Accompanied minors,China,Inadmissibles,4
+2026-11,2027,Field Operations,Northern border,Accompanied minors,India,Inadmissibles,2
+2026-11,2027,Field Operations,Northern border,Accompanied minors,Philippines,Inadmissibles,1
+2026-11,2027,Field Operations,Northern border,Family units,All other countries,Inadmissibles,124
+2026-11,2027,Field Operations,Northern border,Family units,Brazil,Inadmissibles,11
+2026-11,2027,Field Operations,Northern border,Family units,Canada,Inadmissibles,39
+2026-11,2027,Field Operations,Northern border,Family units,China,Inadmissibles,19
+2026-11,2027,Field Operations,Northern border,Family units,Colombia,Inadmissibles,10
+2026-11,2027,Field Operations,Northern border,Family units,El Salvador,Inadmissibles,3
+2026-11,2027,Field Operations,Northern border,Family units,Guatemala,Inadmissibles,4
+2026-11,2027,Field Operations,Northern border,Family units,Haiti,Inadmissibles,6
+2026-11,2027,Field Operations,Northern border,Family units,Honduras,Inadmissibles,3
+2026-11,2027,Field Operations,Northern border,Family units,India,Inadmissibles,23
+2026-11,2027,Field Operations,Northern border,Family units,Mexico,Inadmissibles,7
+2026-11,2027,Field Operations,Northern border,Family units,Philippines,Inadmissibles,5
+2026-11,2027,Field Operations,Northern border,Family units,Romania,Inadmissibles,3
+2026-11,2027,Field Operations,Northern border,Family units,Ukraine,Inadmissibles,2
+2026-11,2027,Field Operations,Northern border,Family units,Venezuela,Inadmissibles,5
+2026-11,2027,Field Operations,Northern border,Single adults,All other countries,Inadmissibles,684
+2026-11,2027,Field Operations,Northern border,Single adults,Brazil,Inadmissibles,15
+2026-11,2027,Field Operations,Northern border,Single adults,Canada,Inadmissibles,2114
+2026-11,2027,Field Operations,Northern border,Single adults,China,Inadmissibles,236
+2026-11,2027,Field Operations,Northern border,Single adults,Colombia,Inadmissibles,16
+2026-11,2027,Field Operations,Northern border,Single adults,Cuba,Inadmissibles,1
+2026-11,2027,Field Operations,Northern border,Single adults,Ecuador,Inadmissibles,1
+2026-11,2027,Field Operations,Northern border,Single adults,Guatemala,Inadmissibles,8
+2026-11,2027,Field Operations,Northern border,Single adults,Haiti,Inadmissibles,10
+2026-11,2027,Field Operations,Northern border,Single adults,Honduras,Inadmissibles,8
+2026-11,2027,Field Operations,Northern border,Single adults,India,Inadmissibles,238
+2026-11,2027,Field Operations,Northern border,Single adults,Mexico,Inadmissibles,33
+2026-11,2027,Field Operations,Northern border,Single adults,Myanmar,Inadmissibles,4
+2026-11,2027,Field Operations,Northern border,Single adults,Nicaragua,Inadmissibles,2
+2026-11,2027,Field Operations,Northern border,Single adults,Peru,Inadmissibles,1
+2026-11,2027,Field Operations,Northern border,Single adults,Philippines,Inadmissibles,36
+2026-11,2027,Field Operations,Northern border,Single adults,Romania,Inadmissibles,6
+2026-11,2027,Field Operations,Northern border,Single adults,Russia,Inadmissibles,5
+2026-11,2027,Field Operations,Northern border,Single adults,Turkey,Inadmissibles,6
+2026-11,2027,Field Operations,Northern border,Single adults,Ukraine,Inadmissibles,6
+2026-11,2027,Field Operations,Northern border,Single adults,Venezuela,Inadmissibles,5
+2026-11,2027,Field Operations,Northern border,Unaccompanied children,All other countries,Inadmissibles,5
+2026-11,2027,Field Operations,Northern border,Unaccompanied children,Canada,Inadmissibles,6
+2026-11,2027,Field Operations,Northern border,Unaccompanied children,China,Inadmissibles,1
+2026-11,2027,Field Operations,Northern border,Unaccompanied children,Mexico,Inadmissibles,1
+2026-11,2027,Field Operations,Northern border,Unaccompanied children,Venezuela,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Accompanied minors,All other countries,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Accompanied minors,Colombia,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Accompanied minors,Mexico,Inadmissibles,25
+2026-11,2027,Field Operations,Southwest border,Accompanied minors,Venezuela,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Family units,All other countries,Inadmissibles,4
+2026-11,2027,Field Operations,Southwest border,Family units,Brazil,Inadmissibles,2
+2026-11,2027,Field Operations,Southwest border,Family units,Colombia,Inadmissibles,2
+2026-11,2027,Field Operations,Southwest border,Family units,Guatemala,Inadmissibles,2
+2026-11,2027,Field Operations,Southwest border,Family units,Mexico,Inadmissibles,252
+2026-11,2027,Field Operations,Southwest border,Family units,Venezuela,Inadmissibles,4
+2026-11,2027,Field Operations,Southwest border,Single adults,All other countries,Inadmissibles,83
+2026-11,2027,Field Operations,Southwest border,Single adults,Brazil,Inadmissibles,4
+2026-11,2027,Field Operations,Southwest border,Single adults,Canada,Inadmissibles,6
+2026-11,2027,Field Operations,Southwest border,Single adults,China,Inadmissibles,89
+2026-11,2027,Field Operations,Southwest border,Single adults,Colombia,Inadmissibles,18
+2026-11,2027,Field Operations,Southwest border,Single adults,Cuba,Inadmissibles,6
+2026-11,2027,Field Operations,Southwest border,Single adults,Ecuador,Inadmissibles,6
+2026-11,2027,Field Operations,Southwest border,Single adults,El Salvador,Inadmissibles,9
+2026-11,2027,Field Operations,Southwest border,Single adults,Guatemala,Inadmissibles,13
+2026-11,2027,Field Operations,Southwest border,Single adults,Honduras,Inadmissibles,21
+2026-11,2027,Field Operations,Southwest border,Single adults,India,Inadmissibles,5
+2026-11,2027,Field Operations,Southwest border,Single adults,Mexico,Inadmissibles,2367
+2026-11,2027,Field Operations,Southwest border,Single adults,Nicaragua,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Single adults,Philippines,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Single adults,Romania,Inadmissibles,2
+2026-11,2027,Field Operations,Southwest border,Single adults,Russia,Inadmissibles,2
+2026-11,2027,Field Operations,Southwest border,Single adults,Ukraine,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Single adults,Venezuela,Inadmissibles,2
+2026-11,2027,Field Operations,Southwest border,Unaccompanied children,China,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Unaccompanied children,Cuba,Inadmissibles,1
+2026-11,2027,Field Operations,Southwest border,Unaccompanied children,Guatemala,Inadmissibles,3
+2026-11,2027,Field Operations,Southwest border,Unaccompanied children,Mexico,Inadmissibles,55
+2026-11,2027,Field Operations,Southwest border,Unaccompanied children,Peru,Inadmissibles,2
