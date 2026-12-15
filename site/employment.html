@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>U.S. Immigration Data Explorer — Employment-based immigration</title>
+<meta name="description" content="Employment-based immigration since 1986: how many green cards go to workers and their families, how the yearly caps divide them among categories and countries, what share of all immigration that is, how long each step takes, and how many approved workers are waiting for a visa.">
+<link rel="canonical" href="https://danieldimartino.github.io/immigration-reform/employment.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danieldimartino.github.io/immigration-reform/employment.html">
+<meta property="og:title" content="Employment-based immigration: green cards through work, the caps, and who is waiting">
+<meta property="og:description" content="Employment-based immigration since 1986: how many green cards go to workers and their families, how the yearly caps divide them among categories and countries, what share of all immigration that is, how long each step takes, and how many approved workers are waiting for a visa.">
+<meta property="og:image" content="https://danieldimartino.github.io/immigration-reform/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+
+<style>
+  :root{
+    --accent: #14366b;
+    --link: #14366b;
+    --paper:#fcfcfb; --plane:#f5f4f0; --ink:#0b0b0b; --ink-2:#52514e; --muted:#6f6d67;
+    --rule:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.12);
+    /* Categorical slots, fixed order (validated reference palette). */
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+    --s5:#e87ba4; --s6:#008300; --s7:#4a3aa7; --other:#b5b3ab; --na:#dedcd4;
+    --event:#8a887f;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --link:#9fc0f2;
+      --paper:#1a1a19; --plane:#121211; --ink:#fff; --ink-2:#c3c2b7; --muted:#9a988f;
+      --rule:#2c2c2a; --axis:#44443f; --ring:rgba(255,255,255,.12);
+      --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+      --s5:#d55181; --s6:#008300; --s7:#9085e9; --other:#5f5e59; --na:#3a3a36;
+      --event:#77756d;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --link:#9fc0f2;
+    --paper:#1a1a19; --plane:#121211; --ink:#fff; --ink-2:#c3c2b7; --muted:#9a988f;
+    --rule:#2c2c2a; --axis:#44443f; --ring:rgba(255,255,255,.12);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --s5:#d55181; --s6:#008300; --s7:#9085e9; --other:#5f5e59; --na:#3a3a36;
+    --event:#77756d;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--paper); color:var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif}
+  .wrap{max-width:72rem; margin:0 auto; padding:1.5rem 1rem 5rem}
+  nav.site{display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:baseline; font-size:.88rem;
+    margin-bottom:1.75rem; padding-bottom:.5rem; border-bottom:1px solid var(--rule)}
+  nav.site .brand{font-weight:650; color:var(--ink); text-decoration:none; margin-right:auto}
+  nav.site a{color:var(--ink-2); text-decoration:none; padding:.15rem 0}
+  nav.site a[aria-current]{color:var(--ink); font-weight:600; border-bottom:2px solid var(--accent)}
+  nav.site a:hover{color:var(--ink)}
+  header.page{border-bottom:2px solid var(--ink); padding-bottom:1rem; margin-bottom:1.75rem}
+  .kicker{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin:0 0 .5rem}
+  h1{font: 700 clamp(1.7rem,4.6vw,2.5rem)/1.12 ui-serif, Georgia, "Times New Roman", serif; margin:0 0 .6rem}
+  .standfirst{margin:0; color:var(--ink-2); max-width:44rem}
+  h2{font: 700 1.3rem/1.25 ui-serif, Georgia, serif; margin:3rem 0 .35rem}
+  .sub{margin:0 0 1rem; color:var(--ink-2); font-size:.93rem; max-width:48rem}
+  a{color:var(--link)}
+
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.75rem; margin:0 0 1.5rem}
+  .tile{background:var(--plane); border:1px solid var(--ring); border-radius:8px; padding:.8rem 1rem}
+  .tile .k{font-size:.8rem; color:var(--ink-2)}
+  .tile .v{font-size:1.75rem; font-weight:650; line-height:1.2; margin:.15rem 0}
+  .tile .d{font-size:.82rem; color:var(--ink-2)}
+
+  .filters{position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--rule);
+    display:flex; flex-wrap:wrap; gap:.5rem .6rem; align-items:flex-end; padding:.6rem 0 .75rem; margin-bottom:1.25rem}
+  .controls{display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:flex-end; margin:0 0 .75rem}
+  .filters label, .controls label, .chart-head label{display:flex; flex-direction:column; font-size:.72rem;
+    color:var(--ink-2); gap:.2rem; text-transform:uppercase; letter-spacing:.05em}
+  label.check{flex-direction:row; align-items:center; gap:.4rem; text-transform:none; letter-spacing:0;
+    font-size:.85rem; color:var(--ink); min-height:2.1rem}
+  select, button{font:inherit; font-size:.9rem; color:var(--ink); background:var(--paper);
+    border:1px solid var(--axis); border-radius:6px; padding:.3rem .5rem; min-height:2.1rem}
+  select{max-width:11rem}
+  select.yr{max-width:7.5rem}
+  button{cursor:pointer}
+  button:hover, select:hover{border-color:var(--ink-2)}
+  :focus-visible{outline:2px solid var(--link); outline-offset:2px}
+  .reset{border-color:transparent; color:var(--link); text-decoration:underline; padding-inline:.25rem}
+  .seg{display:inline-flex; border:1px solid var(--axis); border-radius:6px; overflow:hidden}
+  .seg button{border:0; border-radius:0; min-height:calc(2.1rem - 2px)}
+  .seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+
+  .card{background:var(--paper); border:1px solid var(--ring); border-radius:10px; padding:1rem 1rem .75rem}
+  .chart-head{display:flex; flex-wrap:wrap; gap:.5rem 1rem; justify-content:space-between; align-items:flex-end; margin-bottom:.5rem}
+  .chart-head .opts{display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end}
+  .chart-title{font-weight:650; font-size:1rem; margin:0}
+  .legend{display:flex; flex-wrap:wrap; gap:.25rem .5rem; margin:.25rem 0 .5rem; padding:0; list-style:none}
+  .legend button{display:inline-flex; align-items:center; gap:.4rem; border:0; background:none; padding:.15rem .3rem;
+    min-height:0; font-size:.85rem; color:var(--ink-2); border-radius:4px}
+  .legend button:hover{background:var(--plane); color:var(--ink)}
+  .legend button:disabled{cursor:default; background:none}
+  .legend button[aria-pressed="false"]{opacity:.45; text-decoration:line-through}
+  .sw{width:.75rem; height:.75rem; border-radius:2px; flex:none}
+  .sw.line{height:3px; width:1rem; border-radius:2px}
+  .plot{position:relative}
+  .plot svg{display:block; width:100%; overflow:visible; touch-action:pan-y}
+  .plot svg:focus{outline:none}
+  .plot svg:focus-visible{outline:2px solid var(--link); outline-offset:4px; border-radius:4px}
+  .axis text{fill:var(--muted); font-size:11px; font-variant-numeric:tabular-nums}
+  .grid line{stroke:var(--rule); stroke-width:1}
+  .baseline{stroke:var(--axis); stroke-width:1}
+  .event line{stroke:var(--event); stroke-width:1}
+  .event text{fill:var(--ink-2); font-size:11px}
+  .hover-col{fill:var(--ink); opacity:.06}
+  .crosshair{stroke:var(--ink-2); stroke-width:1}
+  .series-line{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+  .marker{stroke:var(--paper); stroke-width:2}
+  .tip{position:absolute; pointer-events:none; background:var(--paper); color:var(--ink);
+    border:1px solid var(--ring); border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,.16);
+    padding:.55rem .7rem; font-size:.82rem; min-width:12rem; max-width:18rem; opacity:0; transition:opacity .1s; z-index:3}
+  .tip.on{opacity:1}
+  .tip .t{font-weight:650; margin-bottom:.1rem}
+  .tip .ev{color:var(--ink-2); font-size:.78rem; margin-bottom:.3rem}
+  .tip .r{display:flex; align-items:center; gap:.45rem; line-height:1.5}
+  .tip .r b{font-variant-numeric:tabular-nums; min-width:4.6rem; text-align:right}
+  .tip .r span{color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .tip .key{width:.8rem; height:2px; flex:none; border-radius:1px}
+  .tip .tot{border-top:1px solid var(--rule); margin-top:.3rem; padding-top:.3rem}
+  .note{font-size:.8rem; color:var(--ink-2); margin:.5rem 0 0}
+
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; font-size:.9rem}
+  th,td{text-align:right; padding:.45rem .6rem; border-bottom:1px solid var(--rule); white-space:nowrap}
+  th:first-child, td:first-child{text-align:left; white-space:normal}
+  th{font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-2); font-weight:600}
+  td{font-variant-numeric:tabular-nums}
+  tfoot td{font-weight:650}
+  th button{border:0; background:none; padding:0; min-height:0; font:inherit; color:inherit; text-transform:inherit; letter-spacing:inherit}
+  th[aria-sort] button::after{content:" ↓"}
+  th[aria-sort="ascending"] button::after{content:" ↑"}
+  .sharebar{display:inline-block; vertical-align:middle; height:.55rem; border-radius:0 2px 2px 0; background:var(--s1); margin-right:.4rem}
+  td.share, th.share{text-align:left; min-width:9rem}
+  .spark{display:block}
+  .spark path{fill:none; stroke:var(--s1); stroke-width:1.5}
+  .more{margin-top:.6rem}
+  details{margin-top:.75rem}
+  summary{cursor:pointer; color:var(--link); font-size:.9rem}
+  details .scroll{max-height:24rem; overflow:auto; margin-top:.5rem}
+  details table{font-size:.82rem}
+  details thead th{position:sticky; top:0; background:var(--paper)}
+  .small{font-size:.75rem; color:var(--ink-2)}
+
+  footer{margin-top:3.5rem; border-top:1px solid var(--rule); padding-top:1rem; font-size:.88rem; color:var(--ink-2)}
+  footer p{margin:.45rem 0; max-width:48rem}
+  footer ul{margin:.3rem 0; padding-left:1.2rem}
+  .dl{display:inline-block; margin:.5rem 1.25rem 0 0; font-size:.9rem}
+
+  /* Plain-language helpers: glossary words, explainer boxes, step lists, result cards, bar lists. */
+  .term{border-bottom:1px dotted var(--ink-2); cursor:help; position:relative}
+  .term:hover::after, .term:focus::after{content:attr(data-tip); position:absolute; left:0; top:1.6em; z-index:6;
+    width:min(21rem,78vw); background:var(--paper); color:var(--ink); border:1px solid var(--ring); border-radius:8px;
+    box-shadow:0 4px 18px rgba(0,0,0,.16); padding:.5rem .65rem; font:400 .82rem/1.45 system-ui, sans-serif;
+    text-transform:none; letter-spacing:0; white-space:normal; text-align:left}
+  .explain{background:var(--plane); border:1px solid var(--ring); border-radius:10px; padding:1rem 1.1rem; margin:0 0 1.5rem}
+  .explain h2, .explain h3{margin:0 0 .4rem; font:700 1.05rem/1.3 ui-serif, Georgia, serif}
+  .explain p{margin:.35rem 0; max-width:50rem}
+  .steps{list-style:none; counter-reset:step; display:grid; grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));
+    gap:.75rem; padding:0; margin:.75rem 0 0}
+  .steps li{counter-increment:step; background:var(--paper); border:1px solid var(--ring); border-radius:8px;
+    padding:.75rem .9rem .8rem; font-size:.92rem}
+  .steps li::before{content:counter(step); display:inline-grid; place-items:center; width:1.6rem; height:1.6rem;
+    border-radius:50%; background:var(--ink); color:var(--paper); font-weight:650; font-size:.85rem; margin-bottom:.4rem}
+  .steps b{display:block; margin-bottom:.15rem}
+  .steps .time{display:block; margin-top:.45rem; font-weight:650; font-variant-numeric:tabular-nums}
+  .steps .who{display:block; font-size:.78rem; color:var(--ink-2)}
+  .steps .time .sw{display:inline-block; width:.7rem; height:.7rem; border-radius:2px; margin-right:.35rem}
+  .result .steps{margin:.25rem 0 .6rem; padding:0}
+  .timeline{display:flex; gap:2px; height:1.4rem; border-radius:4px; overflow:hidden; margin:.6rem 0 .9rem; background:var(--plane)}
+  .timeline span{min-width:3px; flex-basis:0}
+  .ask{display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:flex-end; margin:0 0 1rem}
+  .ask label{display:flex; flex-direction:column; gap:.25rem; font-size:.85rem; color:var(--ink-2); flex:1 1 15rem}
+  .ask select{max-width:none; width:100%; font-size:1rem; min-height:2.6rem}
+  .ask label.check{flex-direction:row; align-items:center; gap:.55rem; font-size:.95rem; color:var(--ink);
+    min-height:2.6rem; flex:1 1 17rem; cursor:pointer}
+  .ask input[type=checkbox]{width:1.15rem; height:1.15rem; flex:none; accent-color:var(--accent)}
+  .result{border:1px solid var(--ring); border-left:5px solid var(--accent); border-radius:10px; padding:1rem 1.1rem; margin:0 0 1rem}
+  .result .big{font:700 clamp(1.6rem,5vw,2.4rem)/1.15 ui-serif, Georgia, serif; margin:0 0 .15rem}
+  .result .line{margin:.35rem 0; max-width:50rem}
+  .result .lead{margin:0 0 .2rem; font-size:.9rem; color:var(--ink-2)}
+  .result .big .small{font:400 .9rem/1.2 system-ui, sans-serif; margin-left:.35rem}
+  .measures{margin:.25rem 0 .7rem; max-width:50rem; border-top:1px solid var(--ring); font-size:.92rem}
+  .measures .m{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.45rem 0;
+    border-bottom:1px solid var(--ring)}
+  .measures .m b{font-weight:600}
+  .measures .m span{display:block; font-size:.82rem; color:var(--ink-2)}
+  .measures .m strong{white-space:nowrap; font-weight:650}
+  .result .math{display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:stretch; margin:.8rem 0 .4rem}
+  .result .math div{background:var(--plane); border-radius:8px; padding:.5rem .75rem; min-width:9rem}
+  .result .math b{display:block; font-size:1.25rem; font-variant-numeric:tabular-nums}
+  .result .math span{font-size:.78rem; color:var(--ink-2)}
+  .result .math i{align-self:center; font-style:normal; font-size:1.3rem; color:var(--ink-2)}
+  .barlist{display:grid; grid-template-columns:minmax(9rem,16rem) 1fr; gap:.4rem .75rem; align-items:center; margin:.5rem 0}
+  .barlist .name{font-size:.88rem}
+  .barlist .name small{display:block; color:var(--ink-2); font-size:.75rem}
+  .barlist .track{display:flex; align-items:center; gap:.5rem; min-width:0}
+  .barlist .bar{height:1.05rem; border-radius:0 4px 4px 0; background:var(--s1); min-width:2px; flex:none}
+  .barlist .bar.over{background:linear-gradient(90deg, var(--s1) 0 88%, transparent 88% 91%, var(--s1) 91% 100%)}
+  .barlist .brk{flex:none; width:.75rem; height:1.05rem; margin-left:-.35rem;
+    background:repeating-linear-gradient(90deg, var(--s1) 0 2px, transparent 2px 5px)}
+  .barlist .val{font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .caps{display:grid; gap:.9rem; margin:.6rem 0 .9rem; max-width:50rem}
+  .caps .row b{display:block; font-weight:650}
+  .caps .track{display:flex; align-items:center; gap:.6rem; margin:.3rem 0 .2rem}
+  .caps .scale{flex:1 1 auto; max-width:30rem; height:1.15rem; background:var(--plane); border-radius:0 4px 4px 0}
+  .caps .bar{display:block; height:100%; border-radius:0 4px 4px 0; min-width:3px}
+  .caps .val{font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .caps .why{display:block; font-size:.85rem; color:var(--ink-2)}
+  .caps .rule{margin:.2rem 0 0; padding-top:.7rem; border-top:1px solid var(--ring); font-size:.75rem;
+    letter-spacing:.05em; text-transform:uppercase; color:var(--ink-2)}
+  .dv{display:grid; grid-template-columns:minmax(9rem,19rem) 1fr auto; gap:.45rem .75rem; align-items:center; margin:.5rem 0}
+  .dv .name{font-size:.88rem}
+  .dv .name small{display:block; color:var(--ink-2); font-size:.75rem}
+  .dv .track{position:relative; height:1.15rem; min-width:3rem}
+  .dv .zero{position:absolute; top:-.25rem; bottom:-.25rem; width:1px; background:var(--axis)}
+  .dv .bar{position:absolute; top:.05rem; height:1.05rem; min-width:2px}
+  .dv .bar.pos{border-radius:0 4px 4px 0}
+  .dv .bar.neg{border-radius:4px 0 0 4px}
+  .dv .bar.range{border-radius:4px; opacity:.5}
+  .dv .val{font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
+  .barlist .track.pair{flex-direction:column; align-items:stretch; gap:2px}
+  .barlist .track.pair > span{display:flex; align-items:center; gap:.5rem}
+  .cards .c ul.plain{margin:.35rem 0 0; padding-left:1.1rem; font-size:.9rem; color:var(--ink-2)}
+  .cards .c ul.plain li{margin:.3rem 0}
+  table.heat td{text-align:center}
+  table.heat td:first-child{text-align:left}
+  .two{display:grid; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr)); gap:.75rem; align-items:start}
+  .two .card{margin:0}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.75rem; margin:.75rem 0 1.5rem}
+  .cards .c{border:1px solid var(--ring); border-radius:10px; padding:.85rem 1rem; background:var(--paper)}
+  .cards .c h3{margin:0 0 .25rem; font:700 1rem/1.3 system-ui, sans-serif}
+  .cards .c p{margin:.3rem 0; font-size:.9rem; color:var(--ink-2)}
+  .cards .c .n{font-size:1.35rem; font-weight:650; color:var(--ink); font-variant-numeric:tabular-nums}
+  .cards .c a{font-size:.9rem}
+  .cards .c .tag{display:inline-block; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2)}
+  dl.words{display:grid; grid-template-columns:minmax(8rem,13rem) 1fr; gap:.5rem 1rem; margin:.5rem 0 0; font-size:.92rem}
+  dl.words dt{font-weight:650}
+  dl.words dd{margin:0; color:var(--ink-2)}
+
+  @media (max-width:560px){
+    .barlist{grid-template-columns:1fr; gap:.1rem}
+    .dv{grid-template-columns:1fr auto; gap:.1rem .6rem}
+    .dv .name{grid-column:1 / -1}
+    .dv .track, .dv .val{margin-bottom:.55rem}
+    .barlist .track{margin-bottom:.5rem; flex-wrap:wrap; row-gap:.1rem}
+    .result .math{flex-direction:column; gap:.3rem}
+    .result .math i{transform:rotate(90deg); align-self:flex-start; margin-left:1.2rem; line-height:1}
+    dl.words{grid-template-columns:1fr; gap:.1rem}
+    dl.words dd{margin-bottom:.5rem}
+    .wrap{padding-top:1rem}
+    select, select.yr{max-width:none; width:100%}
+    .filters{position:static; display:grid; grid-template-columns:1fr 1fr}
+    .filters .reset{justify-self:start}
+    .tiles{grid-template-columns:1fr 1fr; gap:.5rem}
+    .tile{padding:.6rem .7rem}
+    .tile .v{font-size:1.3rem}
+    .tile .k, .tile .d{font-size:.75rem}
+    .card{padding:.75rem .6rem .6rem}
+    .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="site" aria-label="Site">
+    <a class="brand" href="./">U.S. Immigration Data Explorer</a>
+    <a href="guide.html" >Start here</a>
+    <a href="./" >Legal immigration</a>
+    <a href="family.html" >Family</a>
+    <a href="employment.html" aria-current="page">Employment-based</a>
+    <a href="humanitarian.html" >Humanitarian</a>
+    <a href="other.html" >Other immigration</a>
+    <a href="waits.html" >Green card backlog</a>
+    <a href="reform.html" >Reform options</a>
+    <a href="border.html" >Border encounters</a>
+    <a href="map.html" >Immigrant map</a>
+    <a href="groups.html" >Immigrant groups</a>
+    <a href="work.html" >Immigrant workforce</a>
+    <a href="library.html" >Data library</a>
+  </nav>
+
+  <header class="page">
+    <p class="kicker">Employment-based immigration · updated December 6, 2026</p>
+    <h1>Employment-based immigration: green cards through work, the caps, and who is waiting</h1>
+    <p class="standfirst">Employment-based immigration since 1986: how many green cards go to workers and their families, how the yearly caps divide them among categories and countries, what share of all immigration that is, how long each step takes, and how many approved workers are waiting for a visa.</p>
+  </header>
+
+  
+  <div class="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Green cards through work, fiscal 2024</div><div class="v">161,040</div>
+      <div class="d">12% of all green cards that year</div></div>
+    <div class="tile"><div class="k">Went to the workers themselves</div><div class="v">47%</div>
+      <div class="d">the rest went to their spouses and children (fiscal 2020–2024)</div></div>
+    <div class="tile"><div class="k">Approved, waiting for a visa</div><div class="v">638,046</div>
+      <div class="d">workers and investors, June 2026; about 1.3 million people counting families</div></div>
+    <div class="tile"><div class="k">Yearly limit, set by the 1990 Immigration Act</div><div class="v">140,000</div>
+      <div class="d">workers and family members combined</div></div>
+  </div>
+
+  <section class="explain" aria-labelledby="e-what">
+    <h2 id="e-what">What is an employment-based green card?</h2>
+    <p>It is permanent residence granted because of a person's work or investment. Most need an employer to sponsor
+      them. The law sorts applicants into five <span class="term" tabindex="0" data-tip="The legal group a person applies under, such as spouses of green-card holders (F2A) or advanced-degree workers (EB-2). Each has its own yearly limit and its own line.">categories</span>, called EB-1 to EB-5, and gives
+      each a fixed share of 140,000 green cards a year. That number includes spouses and children, who use
+      about half of it.</p>
+    <div class="cards" id="e-cats" style="margin-bottom:0"></div>
+  </section>
+
+  <h2 id="e-caps-h">How the caps work</h2>
+  <p class="sub">Three limits sit one inside the other: a yearly total, a share for each <span class="term" tabindex="0" data-tip="The legal group a person applies under, such as spouses of green-card holders (F2A) or advanced-degree workers (EB-2). Each has its own yearly limit and its own line.">category</span>, and a
+    ceiling for each country. Pick a category and a birthplace to follow the number down from 140,000 to what
+    one line gets.</p>
+  <div class="ask" role="group" aria-label="Choose a line">
+    <label>Category<select id="c-cat"></select></label>
+    <label>Where was the worker born?<select id="c-area"></select></label>
+  </div>
+  <section class="result" aria-live="polite">
+    <p class="lead" id="c-lead"></p>
+    <div class="caps" id="c-rows"></div>
+    <p class="line" id="c-wait"></p>
+    <p class="small" id="c-note"></p>
+  </section>
+  <h3 class="chart-title" style="margin:1.25rem 0 0">Three rules that move green cards between lines</h3>
+  <div class="cards">
+    <div class="c"><span class="tag">Between categories</span><h3>Leftovers move down the list</h3>
+      <p>Green cards that EB-4 and EB-5 do not use go to EB-1. What EB-1 does not use goes to EB-2, and what EB-2 does
+        not use goes to EB-3. A category can end a year above its share.</p></div>
+    <div class="c"><span class="tag">Between family and work</span><h3>Unused family green cards come over</h3>
+      <p id="c-family">Family green cards left unused in one year are added to the work total the next year.</p></div>
+    <div class="c"><span class="tag">Between countries</span><h3>7% is a ceiling, not a set-aside</h3>
+      <p>No country is guaranteed 7%. Countries that send few workers use far less, and what they leave goes to the
+        people who have waited longest, usually from a country at its ceiling.</p></div>
+  </div>
+
+  <h2 id="e-trend-h">How many people get one</h2>
+  <p class="sub">People who became permanent residents through work each <span class="term" tabindex="0" data-tip="The federal budget year, October 1 to September 30. Fiscal year 2026 began on October 1, 2025.">fiscal year</span>, by category. The
+    1990 Immigration Act more than doubled the limit starting in fiscal 1992; it has not changed since.</p>
+  <section class="card" aria-labelledby="t-title">
+    <div class="chart-head"><p class="chart-title" id="t-title">Green cards through work, by category</p></div>
+    <ul class="legend" id="t-legend"></ul>
+    <div class="plot"><svg id="t-chart" role="img" tabindex="0" aria-labelledby="t-title t-desc"></svg>
+      <div class="tip" id="t-tip" role="status"></div></div>
+    <p class="note" id="t-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="t-table"></table></div></details>
+  </section>
+
+  <h2 id="e-share-h">Work as a share of all immigration</h2>
+  <p class="sub">Of everyone who received a green card each year, the percentage who came through each route. Family
+    members of workers are counted under work.</p>
+  <section class="card" aria-labelledby="sh-title">
+    <div class="chart-head"><p class="chart-title" id="sh-title">Share of all green cards, by way in (percent)</p></div>
+    <ul class="legend" id="sh-legend"></ul>
+    <div class="plot"><svg id="sh-chart" role="img" tabindex="0" aria-labelledby="sh-title sh-desc"></svg>
+      <div class="tip" id="sh-tip" role="status"></div></div>
+    <p class="note" id="sh-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="sh-table"></table></div></details>
+  </section>
+
+  <h2 id="e-used-h">Who receives them, by country of birth</h2>
+  <p class="sub">Visas issued abroad plus green cards approved inside the United States, counted against the yearly
+    limit. Because of the <span class="term" tabindex="0" data-tip="No country&#39;s natives may receive more than 7 percent of the limited green cards in a year, whatever the country&#39;s population.">per-country limit</span>, what a large country receives depends on how many slots
+    other countries leave unused.</p>
+  <div class="controls"><label>Category<select id="u-cat"></select></label></div>
+  <section class="card" aria-labelledby="u-title">
+    <div class="chart-head"><p class="chart-title" id="u-title"></p></div>
+    <ul class="legend" id="u-legend"></ul>
+    <div class="plot"><svg id="u-chart" role="img" tabindex="0" aria-labelledby="u-title u-desc"></svg>
+      <div class="tip" id="u-tip" role="status"></div></div>
+    <p class="note" id="u-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="u-table"></table></div></details>
+  </section>
+
+  <h2 id="e-steps-h">From job offer to green card: the steps, and how long each takes</h2>
+  <p class="sub">Pick a category and a birthplace. Processing times are national <span class="term" tabindex="0" data-tip="The middle case: half finished sooner and half took longer.">medians</span> for the
+    latest fiscal year: half of cases finished sooner. The wait for a <span class="term" tabindex="0" data-tip="One slot under the yearly legal limit. A green card can be issued only when a visa number is available for the person&#39;s category and country.">visa number</span> is the estimate from the
+    <a href="waits.html">Green card backlog</a> page.</p>
+  <div class="ask" role="group" aria-label="Choose a case">
+    <label>Category<select id="s-cat"></select></label>
+    <label>Where was the worker born?<select id="s-area"></select></label>
+  </div>
+  <section class="result" aria-live="polite">
+    <p class="lead" id="s-lead"></p>
+    <p class="big" id="s-total"></p>
+    <div class="timeline" id="s-bar" role="img" aria-labelledby="s-total"></div>
+    <ol class="steps" id="s-steps"></ol>
+    <p class="small" id="s-note"></p>
+  </section>
+
+  <section class="card" aria-labelledby="p-title" style="margin-top:1rem">
+    <div class="chart-head"><p class="chart-title" id="p-title">How processing times have changed (median months)</p></div>
+    <ul class="legend" id="p-legend"></ul>
+    <div class="plot"><svg id="p-chart" role="img" tabindex="0" aria-labelledby="p-title p-desc"></svg>
+      <div class="tip" id="p-tip" role="status"></div></div>
+    <p class="note" id="p-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="p-table"></table></div></details>
+  </section>
+
+  <h2 id="e-perm-h">Labor certification: the line before the line</h2>
+  <p class="sub">Most EB-2 and EB-3 cases begin at the Labor Department, not at USCIS. The employer first asks what the
+    job must pay (the prevailing wage, about 3 months in fiscal 2026), then advertises
+    the job, then applies for <span class="term" tabindex="0" data-tip="The Labor Department&#39;s finding, called PERM, that no qualified U.S. worker was available for the job. It is required before most EB-2 and EB-3 petitions.">labor certification</span>, also called PERM. Only after it is approved can the
+    employer file a petition. At the end of September 2026, 90,121 applications were waiting for a
+    decision; the most was 192,529 at the end of December 2024.
+    The department has not printed a later count.
+    <a href="https://permtracker.app/perm-queue">PERM Tracker</a>, a private site that checks the Labor Department&#39;s public case-status records every day, counted about 77,200 still waiting on
+    December 15, 2026. That is not an official figure.</p>
+  <p class="sub" id="q-transfer"><b>Many of these applications are not for new workers.</b> A worker who moves to
+    another employer keeps the place in line, but the new employer must go through labor certification again. Someone
+    who waits many years for a green card, as most workers born in India do, can pass through this queue more than
+    once, so the number of applications is larger than the number of people entering the line. The Labor Department's
+    files do not record whether a worker already holds a place in line, so repeat applications cannot be counted.</p>
+
+  <section class="card" aria-labelledby="q-title">
+    <div class="chart-head"><p class="chart-title" id="q-title"></p>
+      <label>Show<select id="q-view">
+        <option value="quarter">Waiting, each quarter</option>
+        <option value="year">Waiting, end of each fiscal year</option>
+        <option value="month">Waiting, each month</option>
+        <option value="wait">Months from filing to approval</option>
+        <option value="flow">Filed and decided each month</option>
+        <option value="review">Days in analyst review</option></select></label></div>
+    <ul class="legend" id="q-legend"></ul>
+    <div class="plot"><svg id="q-chart" role="img" tabindex="0" aria-labelledby="q-title q-desc"></svg>
+      <div class="tip" id="q-tip" role="status"></div></div>
+    <p class="note" id="q-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="q-table"></table></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="l-title" style="margin-top:1rem">
+    <div class="chart-head"><p class="chart-title" id="l-title">Labor certification decisions each year</p></div>
+    <ul class="legend" id="l-legend"></ul>
+    <div class="plot"><svg id="l-chart" role="img" tabindex="0" aria-labelledby="l-title l-desc"></svg>
+      <div class="tip" id="l-tip" role="status"></div></div>
+    <p class="note" id="l-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="l-table"></table></div></details>
+  </section>
+
+  <h2 id="e-back-h">The backlog: approved workers waiting for a visa</h2>
+  <p class="sub">Workers whose <span class="term" tabindex="0" data-tip="The form a U.S. relative or employer files to sponsor someone for a green card (Form I-130 for relatives, Form I-140 for workers). Approval confirms the person qualifies; it does not by itself give a green card.">petition</span> is approved but who cannot get a green card because the yearly
+    limit for their category and country is used up. USCIS counts the worker only; spouses and children are extra.
+    EB-4 is not shown here: most of the people in its line are children, not workers, and it is on the
+    <a href="humanitarian.html">Humanitarian</a> page.</p>
+  <div class="controls"><label>Category<select id="k-cat"></select></label></div>
+  <section class="card" aria-labelledby="k-title">
+    <div class="chart-head"><p class="chart-title" id="k-title"></p></div>
+    <ul class="legend" id="k-legend"></ul>
+    <div class="plot"><svg id="k-chart" role="img" tabindex="0" aria-labelledby="k-title k-desc"></svg>
+      <div class="tip" id="k-tip" role="status"></div></div>
+    <p class="note" id="k-desc"></p>
+    <details open><summary>The latest count, by category and country</summary>
+      <div class="scroll"><table id="k-table"></table></div></details>
+  </section>
+
+  <h2 id="e-new-h">New petitions each year</h2>
+  <p class="sub">Petitions employers filed for workers (Form I-140), by the fiscal year USCIS received them. When more
+    are approved each year than there are green cards, the backlog grows.</p>
+  <div class="controls"><label>Workers born in<select id="n-country"></select></label>
+    <label>Show<select id="n-measure"><option value="received">Petitions received</option><option value="approved">Of those, approved so far</option></select></label></div>
+  <section class="card" aria-labelledby="n-title">
+    <div class="chart-head"><p class="chart-title" id="n-title"></p></div>
+    <ul class="legend" id="n-legend"></ul>
+    <div class="plot"><svg id="n-chart" role="img" tabindex="0" aria-labelledby="n-title n-desc"></svg>
+      <div class="tip" id="n-tip" role="status"></div></div>
+    <p class="note" id="n-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="n-table"></table></div></details>
+  </section>
+
+  <h2 id="e-inv-h">Where the line stands: pending green-card applications</h2>
+  <p class="sub">Applications (Form I-485) from workers and family members already in the United States, by the year
+    of their <span class="term" tabindex="0" data-tip="A person&#39;s place in line: usually the day the petition, or for most workers the labor certification, was filed.">priority date</span>. Older years at the left are people who have waited longest. “Visa available”
+    means a slot exists and the case is only waiting to be processed.</p>
+  <div class="controls"><label>Born in<select id="i-area"></select></label><label>Category<select id="i-cat"></select></label></div>
+  <section class="card" aria-labelledby="i-title">
+    <div class="chart-head"><p class="chart-title" id="i-title"></p></div>
+    <ul class="legend" id="i-legend"></ul>
+    <div class="plot"><svg id="i-chart" role="img" tabindex="0" aria-labelledby="i-title i-desc"></svg>
+      <div class="tip" id="i-tip" role="status"></div></div>
+    <p class="note" id="i-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="i-table"></table></div></details>
+  </section>
+
+
+  <footer>
+    <p><strong>Last updated December 6, 2026.</strong> Green cards for fiscal years 1986–2024; backlog as of June 2026; pending applications as of November 9, 2026.</p>
+    <p>Source: <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">DHS Yearbook of Immigration Statistics; U.S. Department of State, Report of the Visa Office; USCIS, Immigration and Citizenship Data; U.S. Department of Labor, PERM disclosure data</a>. Green cards by category are DHS counts of people who became lawful permanent residents each fiscal year, including the spouses and children who immigrated with each worker; figures before fiscal 1996 come from the older INS yearbooks, whose categories differ slightly. Visa numbers used are the State Department&#39;s counts of visas issued abroad plus adjustments of status in the United States. Petition and backlog figures are USCIS counts of petitions, which cover the worker only; one person can have more than one petition. Processing times are USCIS&#39;s national medians: half of cases finished sooner. Labor certification counts and times are computed from the Labor Department&#39;s case files, from the day an application was received to the day it was decided; only yearly totals are published here. The start-to-finish timeline adds the latest median for each step to the projected wait for a visa number from the Green card backlog page; it is an illustration, not a prediction for any one case. DHS rounds recent figures to the nearest 10.</p>
+    
+  <p>Green cards by category come from the DHS and INS yearbooks (1986–2024), read by
+    <code>tools/extract_lpr_classes_history.py</code>. Green cards issued by country are the State Department's Report of
+    the Visa Office, Table V, read by <code>tools/extract_visa_numbers.py</code>. Petitions, the backlog and pending
+    applications are from <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">USCIS's
+    data library</a>, read by <code>tools/extract_uscis_backlog.py</code>; processing times from USCIS's historical
+    processing-time tables. Labor-certification counts and times are computed from the Labor Department's
+    <a href="https://www.dol.gov/agencies/eta/foreign-labor/performance">PERM disclosure files</a>, fiscal years
+    2008–2026, by <code>tools/extract_perm.py</code> and
+    <code>tools/extract_perm_monthly.py</code>; only yearly and monthly totals are kept, never a case or an employer.
+    Applications waiting at the end of each fiscal year are the counts printed in the department's annual reports and
+    PERM Selected Statistics, typed in and checked against each page by <code>tools/extract_perm_pending_reported.py</code>. Prevailing wage times come from its prevailing wage disclosure files, fiscal years
+    2010–2026, by <code>tools/extract_prevailing_wage.py</code>. EB-4 counts on this page
+    leave out special immigrant juveniles (children, counted on the <a href="humanitarian.html">Humanitarian</a> page);
+    the category file below is as DHS published it and still counts them under EB-4.</p>
+
+    <p>Compiled by Daniel Di Martino. Fiscal years run October to September.</p>
+    
+  <a class="dl" href="data/green_cards_by_class_long.csv" download>Green cards by category, 1986–2024 (CSV)</a>
+  <a class="dl" href="data/green_card_dependents.csv" download>Workers, spouses and children by category (CSV)</a>
+  <a class="dl" href="data/visa_numbers_used.csv" download>Green cards used by country and category (CSV)</a>
+  <a class="dl" href="data/visas_issued_abroad.csv" download>Visas issued abroad by country and category (CSV, 15 MB)</a>
+  <a class="dl" href="data/uscis_petitions_awaiting_visa.csv" download>Approved petitions awaiting a visa (CSV)</a>
+  <a class="dl" href="data/uscis_i140_by_year.csv" download>I-140 petitions by year, category and country (CSV)</a>
+  <a class="dl" href="data/uscis_eb_adjustment_inventory.csv" download>Pending employment-based applications (CSV)</a>
+  <a class="dl" href="data/perm_by_year.csv" download>Labor certifications by year (CSV)</a>
+  <a class="dl" href="data/perm_by_month.csv" download>Labor certifications by month (CSV)</a>
+  <a class="dl" href="data/perm_pending_reported.csv" download>Labor certifications waiting, as printed (CSV)</a>
+  <a class="dl" href="data/dol_processing_times_monthly.csv" download>Labor Department processing-times page, monthly readings (CSV)</a>
+  <a class="dl" href="data/prevailing_wage_by_year.csv" download>Prevailing wage determinations by year (CSV)</a>
+  <a class="dl" href="data/uscis_processing_times.csv" download>USCIS processing times (CSV)</a>
+
+  </footer>
+
+</div>
+
+<script id="data" type="application/json">{"fy":{"years":[1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"limit":140000,"number":[{"name":"EB-1 priority workers","values":[0,0,0,0,0,0,5456,21114,21053,17339,27487,21774,21375,14844,27566,41672,34168,14453,31291,64731,36960,26697,36678,40924,41055,25251,39316,38978,40554,41690,42860,41060,39510,39470,47390,61450,53430,57140,46990]},{"name":"EB-2 advanced degrees","values":[0,0,0,0,0,0,58401,29468,14432,10475,18458,17033,14362,8557,20255,42550,44316,15406,32534,42597,21911,44162,70046,45552,53946,66831,50959,63026,48801,44340,38860,39330,40100,39510,43670,59830,109080,55790,46580]},{"name":"EB-3 skilled and other workers","values":[0,0,0,0,0,0,47568,87689,76956,50245,62744,42557,34282,27920,49589,85847,88002,46415,85969,129070,89922,85030,48903,40398,39762,37216,39229,43632,43156,37240,35930,38080,39230,41790,43220,54100,79360,57310,48550]},{"name":"EB-4 special immigrants","values":[2992,3646,5120,4986,4463,4576,4063,8158,9905,6259,7445,7335,6283,4724,8355,7839,6628,4906,4760,9442,8621,4242,6745,9184,9608,5075,5586,4167,5003,5386,4767,4774,5163,4558,5155,3911,6147,4230,4380]},{"name":"EB-5 investors","values":[0,0,0,0,0,0,59,583,444,540,936,1361,824,285,218,191,142,64,129,346,749,806,1360,3688,2480,3340,6628,8543,10723,10190,9860,9880,9620,9090,3980,2640,7880,11930,14540]},{"name":"Categories before the 1990 Immigration Act","values":[53625,53873,53607,52755,53729,54949,651,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"share":[{"name":"Work","values":[9.41,9.56,9.13,5.29,3.79,3.26,11.93,16.26,15.26,11.78,12.79,11.29,11.81,8.74,12.6,16.82,16.35,11.55,16.15,21.94,12.49,15.29,14.79,12.36,14.08,12.97,13.74,15.99,14.58,13.21,11.18,11.81,12.19,13.03,20.27,24.59,25.13,15.89,11.81]},{"name":"Close relatives of citizens","values":[37.14,36.34,34.11,19.94,15.08,12.98,24.18,28.21,31.05,30.59,32.79,40.2,43.27,39.97,41.18,41.55,45.66,47.09,43.62,38.86,45.84,47.03,44.12,47.36,45.69,42.67,46.41,44.37,40.97,44.25,47.88,45.82,43.68,49.02,45.4,52.08,42.06,47.03,49.28]},{"name":"Other relatives","values":[35.39,35.21,31.22,19.9,13.96,11.83,21.88,25.08,26.35,33.05,32.13,26.73,29.3,33.61,27.95,21.88,17.64,22.57,22.38,18.98,17.55,18.52,20.57,18.74,20.58,22.12,19.58,21.23,22.54,20.35,20.12,20.6,19.75,19.79,17.19,8.88,16.3,17.41,13.8]},{"name":"Humanitarian","values":[17.35,15.27,12.71,7.73,6.34,7.61,12.02,14.08,15.16,15.98,15.07,15.01,8.88,10.13,12.39,15.67,16.18,11.75,12.16,15.7,20.19,14.93,16.57,17.14,14.73,17.4,16.25,13.7,16.54,17.55,16.57,17.14,20.22,13.92,13.56,12.36,12.22,13.83,21.38]},{"name":"Other, including the lottery and the 1986 legalization","values":[0.71,3.62,12.82,47.14,60.83,64.33,29.99,16.38,12.18,8.6,7.23,6.77,6.75,7.55,5.88,4.08,4.17,7.04,5.7,4.53,3.93,4.23,3.95,4.4,4.91,4.84,4.02,4.72,5.37,4.64,4.25,4.62,4.17,4.25,3.58,2.09,4.29,5.84,3.74]}],"events":[{"year":1992,"label":"1990 Immigration Act takes effect: limit rises to 140,000"},{"year":2005,"label":"Visas unused in earlier years added"},{"year":2022,"label":"Family visas unused in the pandemic added"}]},"cats":[{"key":"EB1","code":"EB-1","name":"Priority workers","who":"People of extraordinary ability, outstanding professors and researchers, and multinational executives.","share":"28.6% of the limit: 40,040 a year","latest":46990},{"key":"EB2","code":"EB-2","name":"Advanced-degree professionals","who":"Workers whose job needs a master's degree or higher, or who have exceptional ability.","share":"28.6% of the limit: 40,040 a year","latest":46580},{"key":"EB3","code":"EB-3","name":"Skilled and other workers","who":"Workers whose job needs a bachelor's degree or at least two years of training, plus a small number of less-skilled workers.","share":"28.6% of the limit: 40,040 a year","latest":48550},{"key":"EB4","code":"EB-4","name":"Special immigrants","who":"Religious workers, certain U.S. government employees abroad, and others.","share":"7.1% of the limit: 9,940 a year","latest":4380},{"key":"EB5","code":"EB-5","name":"Investors","who":"People who invest in a U.S. business that creates at least ten jobs.","share":"7.1% of the limit: 9,940 a year","latest":14540}],"proc":{"years":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"series":[{"name":"Labor certification (PERM)","values":[null,6.3,5.0,2.5,4.1,2.5,4.5,6.3,6.2,9.5,12.8,15.9,14.5]},{"name":"Employer's petition (I-140), regular","values":[4.7,5.2,5.1,7.3,8.9,5.8,null,8.2,9.3,4.3,7.1,7.9,3.6]},{"name":"Employer's petition (I-140), premium","values":[0.3,0.3,0.3,0.4,0.3,0.3,null,0.4,0.3,0.3,0.3,0.7,1.0]},{"name":"Green card application (I-485), through work","values":[4.0,6.0,5.5,7.0,10.6,10.0,null,9.9,11.0,8.6,6.6,7.2,6.0]},{"name":"Prevailing wage determination","values":[null,1.8,2.4,2.8,2.5,3.5,3.5,4.8,6.0,6.2,5.6,4.9,3.1]}],"note":"National medians by fiscal year: half of cases finished sooner. USCIS did not publish fiscal 2020 in these tables. Premium processing is a faster service an employer can buy for the petition. Labor certification is the time from filing to decision for approved cases, and the prevailing wage determination the time from request to answer; both are computed from the Labor Department's case files. Neither counts the two months or more an employer must spend recruiting between them."},"used":{"years":[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"areas":["India","China","Philippines","Mexico","Rest of the world"],"cats":[["ALL","All work categories"],["EB1","EB-1: Priority workers"],["EB2","EB-2: Advanced-degree professionals"],["EB3","EB-3: Skilled workers and professionals"],["EW","EB-3 other workers: Other workers"],["EB4","EB-4: Special immigrants, visas issued abroad"],["EB5","EB-5: Investors"]],"values":{"EB1":{"Rest of the world":[21566,31486,25658,11181,22677,50058,29007,19589,23890,26771,25302,15349,21378,21045,19679,21834,24134,20720,20585,23980,23739,20023,19881,31176,29043],"China":[4103,6482,4239,1654,3939,6422,3278,2982,5602,4999,6741,3940,6183,6249,6167,6239,6711,6337,6582,5284,4766,9118,11425,7007,6952],"India":[2457,3543,2820,1266,2998,6336,3156,2855,5326,6672,6741,4563,9506,9640,12978,12253,10985,13082,10967,9008,17014,30825,21437,16604,8809],"Mexico":[618,1170,866,440,1114,2932,1637,1109,1456,2010,1835,1206,2054,1888,1522,1439,1720,1553,1211,1470,1413,1285,1245,2059,2059],"Philippines":[298,316,339,159,412,596,411,271,310,524,407,171,266,236,262,225,173,136,176,350,271,245,149,367,331]},"EB2":{"Rest of the world":[6829,11526,11048,4249,9308,16501,14420,28892,44934,30093,24427,30161,21778,36485,19261,29457,28910,31327,30864,30995,34718,23919,38933,43650,34149],"China":[6459,11666,10518,2613,6686,9346,3344,6797,6955,3045,6505,8257,5858,3627,3561,4202,2837,2559,2681,3369,3118,6091,8523,6371,6556],"India":[7346,21355,21310,8536,16262,16687,3719,6203,14806,10106,19961,23997,19726,17193,23527,7235,3930,2879,4096,2908,2599,28246,59431,4301,3916],"Mexico":[90,121,197,81,167,368,293,900,1347,922,817,1147,823,1717,750,1365,1449,1411,1468,1424,1613,939,1735,1802,1314],"Philippines":[208,281,317,125,288,510,649,1608,2057,1850,2162,3242,2408,4439,1972,2220,1985,1785,1532,1356,1079,546,687,793,379]},"EB3":{"Rest of the world":[26283,48354,45161,19932,40549,66855,41979,34220,27621,25047,22120,18531,21273,22267,24838,16062,18765,17979,18275,21118,24819,21241,32872,22660,18164],"China":[3290,4604,4684,2619,4190,4761,2477,3580,1981,1027,3513,2129,2426,2725,3530,2770,2177,2348,4312,3643,3477,5086,6334,4039,5964],"India":[5476,16339,17354,10647,19889,23250,3002,17795,3575,2220,2856,3954,2758,7763,3465,7003,4583,6608,6050,5048,3174,14912,12571,4765,3643],"Mexico":[2337,4942,5263,2111,4988,11844,6765,8941,4013,3745,5983,5530,3125,2770,3139,2162,1778,1511,1713,1984,2712,1813,2780,2351,1684],"Philippines":[9605,11199,11305,9246,15151,10446,4114,8038,5623,5263,3197,3590,5875,5249,5456,7424,6366,6492,6588,4773,3090,7303,17547,13131,9111]},"EW":{"Rest of the world":[3770,3528,2535,1493,1848,3117,3006,2897,2263,1248,2208,2213,2418,1555,1236,1013,2706,2157,2076,3081,4102,4021,6840,6951,5281],"China":[198,294,224,866,543,237,262,101,76,50,163,413,401,504,146,441,638,176,80,39,22,27,118,179,177],"India":[91,66,74,33,73,149,175,190,170,84,180,48,46,53,61,23,34,33,62,35,20,42,29,17,12],"Mexico":[278,455,358,117,464,788,970,1233,1312,821,1757,698,623,467,599,318,280,283,339,795,1084,605,1379,1682,2207],"Philippines":[383,493,616,290,419,683,595,672,531,273,454,319,604,387,229,234,213,183,471,360,321,190,528,486,1047]},"EB4":{"Rest of the world":[1654,1618,1245,1000,1183,1036,1408,1279,1128,1179,1375,1062,971,1009,1223,1460,1472,1395,1529,1668,1284,2495,2765,798,125],"China":[9,6,3,4,2,2,10,12,17,8,4,16,3,12,9,15,15,18,39,8,10,15,39,9,6],"India":[178,155,117,131,96,140,177,175,131,139,179,173,138,173,187,185,207,243,188,119,87,109,658,219,140],"Mexico":[41,70,35,29,33,15,36,22,34,33,27,22,16,20,12,9,10,12,5,44,14,24,14,29,11],"Philippines":[142,187,113,92,65,122,71,124,126,108,167,87,89,75,58,84,30,87,57,62,48,87,92,12,41]},"EB5":{"Rest of the world":[175,136,111,38,107,291,671,658,1045,2131,998,963,1358,1432,1337,1409,2209,2264,4183,4237,1363,1161,3206,2655,3810],"China":[42,32,30,29,16,44,96,110,360,1979,772,2408,6124,6895,9128,8156,7516,7567,4642,4327,1564,1567,6125,6262,9547],"India":[12,11,2,4,0,5,20,19,19,72,62,37,76,87,96,111,149,174,585,760,613,211,1381,815,1428],"Mexico":[2,2,1,0,2,5,11,6,15,33,50,53,81,145,129,77,57,85,174,138,47,8,164,73,128],"Philippines":[0,7,3,0,1,4,4,0,4,3,3,2,1,5,2,11,16,0,18,16,9,2,9,12,11]},"ALL":{"Rest of the world":[60277,96648,85758,37893,75672,137858,90491,87535,100881,86469,76430,68279,69176,83793,67574,71235,78196,75842,77512,85079,90025,72860,104497,107890,90572],"China":[14101,23084,19698,7785,15376,20812,9467,13582,14991,11108,17698,17163,20995,20012,22541,21823,19894,19005,18336,16670,12957,21904,32564,23867,29202],"India":[15560,41469,41677,20617,39318,46567,10249,27237,24027,19293,29979,32772,32250,34909,40314,26810,19888,23019,21948,17878,23507,74345,95507,26721,17948],"Mexico":[3366,6760,6720,2778,6768,15952,9712,12211,8177,7564,10469,8656,6722,7007,6151,5370,5294,4855,4910,5855,6883,4674,7317,7996,7403],"Philippines":[10636,12483,12693,9912,16336,12361,5844,10713,8651,8021,6390,7411,9243,10391,7979,10198,8783,8683,8842,6917,4818,8373,19012,14801,10920]}},"limit":{"EB1":40040,"EB2":40040,"EB3":30190,"EW":9850,"EB4":null,"EB5":9940,"ALL":140000},"eb4_inside":{"fy":2024,"n":1860}},"backlog":{"dates":["2019-11-12","2020-04-20","2020-11-16","2021-04-21","2021-09-30","2022-03-31","2022-09-30","2022-12-31","2023-03-31","2023-06-30","2023-09-30","2023-12-31","2024-03-31","2024-06-30","2024-09-30","2024-12-31","2025-03-31","2025-06-30","2025-09-30","2025-12-31","2026-03-31","2026-06-30"],"areas":["India","China","Philippines","Mexico","Rest of the world"],"cats":[["TOTAL","EB-1, EB-2, EB-3 and EB-5 together"],["EB1","EB-1"],["EB2","EB-2"],["EB3","EB-3"],["EW","EB-3 other workers"],["EB5","EB-5"]],"values":{"TOTAL":{"China":[76345,72593,64987,60759,46926,55952,57907,67937,73327,87703,94124,70853,69160,71293,68739,71118,73481,90626,77851,72291,71104,70572],"India":[380618,398132,389327,381057,357720,369322,361140,464598,481629,572332,677933,425743,433019,441376,440708,448189,452822,459746,471873,477843,472601,480667],"Mexico":[372,5440,0,0,3,0,4601,2992,4216,7158,10038,5996,6068,6234,5447,5637,6159,5498,6767,8587,9149,8040],"Philippines":[5689,10973,null,null,132,0,2314,1685,2125,11410,28895,22122,18565,19204,32462,21113,22227,21086,23817,23836,22445,24774],"Rest of the world":[8664,49144,478,338,207,0,12962,10531,17813,54303,91026,61422,61770,64382,70224,67989,72311,62429,77058,79486,70992,53993]},"EB1":{"China":[10010,9301,4714,0,79,0,0,0,4345,5762,8177,8085,8512,9208,9763,10482,11858,13169,13861,13598,13921,14101],"India":[29630,29843,8154,0,65,0,0,0,7005,10049,80161,16679,15922,16808,16992,17023,18462,19596,20592,21399,15867,17861],"Mexico":[372,104,0,0,3,0,0,0,0,0,39,0,0,0,0,0,0,0,0,0,0,0],"Philippines":[94,28,null,null,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],"Rest of the world":[8173,2699,0,0,102,0,0,0,0,0,683,0,0,0,0,0,0,0,0,0,0,0]},"EB2":{"China":[29517,29856,31390,32019,23648,23983,28905,29762,32279,40039,43450,33773,34082,34629,33318,34701,36172,34608,35991,34248,33501,34936],"India":[284207,298611,313066,310177,295933,269539,246326,351436,358078,426465,438804,308481,315516,321260,322156,328182,331561,336458,346329,351177,351142,356360],"Mexico":[0,0,0,0,0,0,0,23,89,889,841,627,710,744,553,677,727,459,862,585,118,0],"Philippines":[0,0,null,null,0,0,0,8,20,307,217,166,167,204,151,173,187,138,262,223,66,0],"Rest of the world":[0,0,0,0,3,0,0,1528,5492,25292,26231,26504,26844,27846,24823,28457,28456,19287,26839,17413,6734,0]},"EB3":{"China":[8930,9324,7068,6877,6542,12869,14943,13925,14557,21695,21377,11879,12105,12942,11226,12859,12418,11652,12405,11653,11656,11070],"India":[66362,69398,67926,70712,61576,99595,114599,112859,115197,133409,156179,99834,101333,102978,101160,102702,102481,102733,104275,104886,105360,106214],"Mexico":[0,3072,0,0,0,0,0,0,0,886,3434,863,822,860,1290,841,1040,974,1384,1964,1505,757],"Philippines":[5262,10103,null,null,132,0,0,0,0,8331,25896,19190,15461,15889,29501,18201,19097,18254,20360,19368,17088,19147],"Rest of the world":[0,36284,0,0,100,0,0,0,0,12602,45935,18430,16995,17601,27497,19450,21767,21303,24081,28838,21558,10304]},"EW":{"China":[637,601,562,698,863,1005,1204,1230,1210,1327,1409,1366,1082,1131,883,913,916,884,924,869,912,916],"India":[230,229,181,168,146,188,215,214,216,252,396,216,216,215,195,193,202,204,207,214,228,228],"Mexico":[0,2264,0,0,0,0,4601,2969,4127,5383,5724,4506,4536,4630,3604,4119,4392,4065,4521,6038,7526,7283],"Philippines":[333,842,null,null,0,0,2314,1677,2105,2772,2781,2766,2937,3111,2810,2739,2943,2694,3195,4245,5291,5627],"Rest of the world":[0,8662,0,0,2,0,12962,9003,12321,16409,18177,16488,17931,18935,17904,20082,22088,21839,26138,33235,42700,43689]},"EB5":{"China":[27251,23511,21253,21165,15794,18095,12855,23020,20936,18880,19711,15750,13379,13383,13549,12163,12117,30313,14670,11923,11114,9549],"India":[189,51,0,0,0,0,0,89,1133,2157,2393,533,32,115,205,89,116,755,470,167,4,4],"Mexico":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"Philippines":[0,0,null,null,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"Rest of the world":[491,443,478,338,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}},"i140":{"years":[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"partial":2026,"countries":["All Countries","India","China","Philippines","Brazil","Vietnam"],"prefs":[["EB1","EB-1"],["EB2","EB-2"],["EB3","EB-3 (with other workers)"]],"received":{"All Countries":{"EB1":[22849,24758,28727,32066,28479,24130,21376,22023,25955,37513,41529,51391,35658],"EB2":[49194,58774,82528,70239,69988,78234,67608,70603,84485,93173,114071,116184,77743],"EB3":[14953,19372,36336,37066,39033,46053,40549,86175,54846,58799,73201,77332,60088]},"India":{"EB1":[6939,6750,8540,9466,8769,7883,6990,8171,9016,12005,12006,14250,11015],"EB2":[26969,34112,50800,43659,41193,45192,36471,39019,46590,40039,43342,43976,30316],"EB3":[4174,6846,10674,9216,8646,11839,9457,49323,16959,12760,10391,10343,9478]},"China":{"EB1":[4472,4903,5372,6180,6027,5652,4425,4444,5701,9587,10653,11818,7158],"EB2":[4256,5359,7815,6586,8393,11009,11051,10020,10355,13113,17444,18408,11499],"EB3":[4118,1601,4163,5079,4627,4139,4862,10503,4183,3535,7841,3433,3339]},"Philippines":{"EB1":[128,101,117,146,160,107,93,91,101,157,222,178,151],"EB2":[1403,1117,1411,1046,781,591,409,373,380,287,358,474,502],"EB3":[1568,3128,3180,4056,4476,7211,6622,5683,9849,13763,17777,15375,9856]},"Brazil":{"EB1":[505,759,1044,1356,1315,1023,1082,1063,1178,1725,2082,2984,2224],"EB2":[362,357,582,649,1271,2041,2313,2885,4213,6920,7995,6689,4280],"EB3":[147,207,433,635,828,1208,1190,1493,1792,2114,2022,2690,2365]},"Vietnam":{"EB1":[28,21,45,52,44,33,38,43,44,57,94,133,83],"EB2":[136,155,230,179,216,241,245,255,359,446,611,613,485],"EB3":[47,79,567,1220,774,871,730,742,780,1998,3706,7701,6779]}},"approved":{"All Countries":{"EB1":[19832,21808,25068,27117,23100,19309,17417,18469,21753,30933,29705,27355,12148],"EB2":[45850,54877,77439,65765,65740,73280,63259,65827,77928,81169,77988,62064,37287],"EB3":[13618,17264,31537,31845,34585,41399,37840,82967,52569,56823,65658,56783,38371]},"India":{"EB1":[6372,6126,7734,8496,7574,6877,6193,7233,8095,11004,9725,8655,4085],"EB2":[24969,31514,47399,40826,38939,43202,34850,37391,44992,39087,39287,36219,23664],"EB3":[3823,6248,9941,8594,8047,11162,9020,47962,16492,12479,10147,10000,8170]},"China":{"EB1":[3854,4340,4652,4989,4531,3730,2988,3410,4350,7249,6886,5066,2004],"EB2":[4094,5202,7518,6280,8015,10424,10482,9472,9972,12562,12928,9757,5119],"EB3":[3985,1383,3483,4615,4364,3909,4689,10295,4086,3491,7687,3242,2754]},"Philippines":{"EB1":[99,81,93,114,138,90,79,81,83,140,129,88,50],"EB2":[1179,943,1109,824,630,450,375,339,352,231,250,296,240],"EB3":[1409,2657,2521,2780,3090,5609,6084,5373,9462,13252,14856,7058,3437]},"Brazil":{"EB1":[430,684,915,1149,1057,849,906,891,1000,1339,1252,1210,584],"EB2":[338,340,555,572,894,1331,1603,2037,2779,3516,2001,675,370],"EB3":[126,178,401,601,775,1118,1106,1413,1690,2036,1896,2389,1744]},"Vietnam":{"EB1":[24,18,33,44,36,25,31,37,39,44,74,82,28],"EB2":[129,151,224,172,207,228,232,242,344,424,437,288,150],"EB3":[45,78,364,685,628,777,670,700,756,1950,3605,7365,5603]}}},"inv":{"asOf":"November 9, 2026","years":["Earlier","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"areas":["India","China","Philippines","Mexico","Rest of the World"],"cats":[["EB1","EB-1"],["EB2","EB-2"],["EB3","EB-3"],["EW","EB-3 other workers"],["EB4","EB-4"],["EB5","EB-5"]],"data":{"China":{"EB1":{"a":[99,0,0,0,0,0,0,0,0,0,0,0,0,0,21,114,620,2768,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2654,1236,0,0]},"EB2":{"a":[158,0,0,0,0,0,0,0,0,0,0,0,11,301,735,1638,0,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1273,3535,0,0,0,0]},"EB3":{"a":[97,0,0,0,0,0,0,0,0,0,0,0,0,27,418,1864,62,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1532,1990,487,0,0]},"EB4":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,84,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,38,102,0,0]},"EB5":{"a":[1187,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,912,2300,3172,2016],"w":[616,0,0,0,0,0,0,0,0,0,0,383,24,34,0,0,0,0,0,0,0]},"EW":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},"India":{"EB1":{"a":[1337,0,0,0,0,0,0,0,0,0,0,504,519,461,479,489,2961,294,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12396,2853,0,0]},"EB2":{"a":[24,0,0,0,0,25,72,275,2589,0,0,0,0,0,0,0,0,0,0,0,0],"w":[0,0,0,0,0,0,0,0,2288,20950,1076,0,0,0,0,0,0,0,0,0,0]},"EB3":{"a":[62,0,0,0,0,0,0,76,1456,468,0,0,0,0,0,0,0,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,12836,169,0,0,0,0,0,0,0,0,0,0]},"EB4":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,135,389,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,548,1190,0,0]},"EB5":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,68,0,32,60,159,693,3675,5688],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"EW":{"a":[13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},"Mexico":{"EB1":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,440,743,815],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"EB2":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,203,826,182,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,455,384]},"EB3":{"a":[128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,885,867,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1029,12,18]},"EB4":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,164,1285,1379,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,56,469,574,0,0]},"EB5":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,26,0,0,0,0,0,13,28],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"EW":{"a":[24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,258,205,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30,0,0,0,0]}},"Philippines":{"EB1":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,111,97,141],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"EB2":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,54,245,35,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,133,189]},"EB3":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,359,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,937,0,0,0]},"EB4":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0]},"EB5":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"EW":{"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,27,0,0,0,0]}},"Rest of the World":{"EB1":{"a":[519,0,0,0,0,0,0,0,0,0,0,42,12,17,29,87,245,1594,5715,11502,11352],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"EB2":{"a":[314,0,0,0,0,0,0,0,0,0,0,26,40,134,227,512,1272,6037,15567,4288,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9360,8913]},"EB3":{"a":[1699,0,0,0,0,0,0,0,0,0,0,0,44,74,79,213,622,7477,6812,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7368,1070,466]},"EB4":{"a":[742,0,0,0,0,0,0,0,0,0,0,680,1224,3350,4734,14287,21311,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1054,8234,7753,0,0]},"EB5":{"a":[33,0,0,0,0,0,0,0,0,0,0,0,26,156,0,25,29,237,643,1167,1129],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"EW":{"a":[393,0,0,0,0,0,0,0,0,0,0,11,0,30,44,1541,2265,0,0,0,0],"w":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1232,0,0,0,0]}}},"total":299810},"labor":{"queue":{"months":["2014-09","2014-10","2014-11","2014-12","2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"waiting":[60453,62128,63358,65314,64565,64653,62085,60117,60841,63752,64711,61982,59601,59466,58400,56362,51719,48318,45149,43568,40736,39063,36444,33607,31418,29317,28029,29236,30232,31112,30866,31155,30830,32803,35455,40801,39474,42713,44326,48445,52068,51827,50543,47475,43685,39721,36885,25931,24379,27030,29469,34622,36161,37727,34875,32566,26957,28111,28924,32900,34894,37979,41349,48018,51877,57200,60409,57587,54161,52955,53735,55377,56188,57511,61284,67507,70780,73295,73452,70937,65616,62714,63437,63110,68669,70344,71198,74380,74516,75416,76912,78665,79511,87339,93675,100465,105742,111212,115989,120417,120986,122546,123090,124188,131435,130724,132056,136301,145147,146468,152933,160985,166007,168947,166555,163001,162595,165725,172153,177063,181591,186874,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"filed":[null,7933,7070,8195,6378,6428,6221,6583,6739,8896,9068,6225,7966,7924,7156,8005,7431,7843,8177,8662,8658,10783,7622,7882,7405,6846,7201,8504,8699,8044,9240,9306,9882,11487,8321,9421,8120,9031,8467,9589,8919,7887,7910,9011,10055,10087,8338,8023,7072,10007,8887,9054,8295,7399,8229,9159,9660,10773,10529,10320,10724,10811,8858,11385,9102,9268,10789,10807,8896,9819,8499,8483,8447,7763,9228,12164,7538,7593,8818,9775,9236,12503,11550,11894,12588,9967,10423,12987,10094,10110,12009,10939,10880,14563,12174,14600,12767,12817,12742,15023,11694,10076,11618,10400,18301,8300,10634,15484,18471,12402,15330,14603,11906,11653,10463,10940,13038,14162,11941,12722,11744,12788,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"decided":[5897,6344,5861,6240,7129,6340,8794,8559,6028,6005,8202,9048,10749,8061,8222,10044,12075,11246,11349,10246,11497,12478,10282,10832,9811,8956,8503,7304,7711,7177,9579,9092,10253,9649,5701,4153,9525,5796,6859,5472,5297,8133,9219,12085,13877,14074,11189,19003,8772,7357,6450,3902,6756,5834,11083,11470,15273,9627,9717,6354,8833,7727,5489,4716,5243,3946,7580,13633,12325,11027,7721,6851,7760,6440,5456,5941,4266,5079,8661,12291,14557,15406,10829,12248,7090,8293,9569,9807,9958,9210,10516,9187,10037,6735,5846,7827,7615,7347,7965,10595,11141,8516,11074,9302,11126,9036,9313,11258,9754,11081,8865,6551,6884,8713,12855,14494,13444,11033,5533,7831,7266,7505,8542,8317,9981,10916,13298,14596,12593,15256,14998,16699,14355,21,8892,9199,12844,14336,14671,15003,17807,19475,18952,20968,18911],"wait":[null,5.09,4.93,4.89,4.99,4.83,6.64,6.21,5.98,6.57,7.06,6.93,6.64,6.47,6.44,6.14,5.98,5.52,5.19,4.66,4.07,3.55,2.99,2.76,2.86,2.76,2.5,2.27,2.3,2.37,2.5,2.4,2.3,2.23,2.4,3.25,3.45,3.91,3.71,4.3,5.12,5.06,5.12,4.8,4.37,3.65,3.15,2.4,1.87,2.07,2.1,2.56,3.32,3.55,3.58,3.25,2.3,1.68,1.58,1.64,2.14,2.3,2.73,3.22,4.01,4.66,4.93,4.8,4.3,3.94,4.14,4.8,4.93,5.45,5.85,6.18,6.87,7.19,7.39,7.33,6.5,5.85,5.35,4.89,5.09,5.29,5.29,5.39,5.58,5.85,5.98,6.24,6.37,6.73,7.26,7.69,7.92,8.15,8.48,8.74,8.71,8.74,8.97,9.26,9.3,9.66,10.22,10.51,10.61,10.91,11.24,11.79,13.11,13.07,12.94,12.55,12.58,12.71,13.11,13.44,14.06,14.29,15.11,15.08,16.03,16.26,16.29,16.33,16.33,16.16,15.74,15.37,15.05,16.1,16.26,16.46,16.79,16.49,16.33,15.93,14.49,13.07,12.12,10.97,9.92],"completeTo":"2024-10","filesTo":"2026-09","reported":{"dates":["2008-09-30","2009-09-30","2010-09-30","2011-09-30","2012-09-30","2013-09-30","2014-09-30","2015-09-30","2016-09-30","2017-09-30","2018-09-30","2019-09-30","2020-09-30","2021-09-30","2022-09-30","2023-09-30","2024-09-30","2025-09-30","2026-09-30"],"values":[40850,66885,29589,19817,22860,49826,54523,54559,26669,38819,24052,34677,56006,68052,105612,146179,183776,157669,90121]},"quarterly":{"dates":["2016-12-31","2017-09-30","2017-12-31","2018-03-31","2018-06-30","2018-09-30","2018-12-31","2019-03-31","2019-06-30","2019-09-30","2020-03-31","2020-06-30","2020-09-30","2020-12-31","2021-03-31","2021-06-30","2021-09-30","2021-12-31","2022-03-31","2022-06-30","2022-09-30","2022-12-31","2023-03-31","2023-06-30","2023-09-30","2023-12-31","2024-03-31","2024-06-30","2024-09-30","2024-12-31","2025-03-31","2025-06-30","2025-09-30","2025-12-31","2026-03-31","2026-06-30","2026-09-30"],"values":[28916,38819,47717,49746,38865,24052,34287,34618,26956,34677,59465,51864,56006,66628,72556,72556,68052,73773,76334,86509,105612,120555,123224,132593,146179,161317,165821,167400,183776,192529,179324,165029,157669,165647,147884,120429,90121],"missing":["2017-03-31","2017-06-30","2019-12-31"],"repeats":["2021-06-30"]},"review":{"months":["2020-03","2020-05","2020-06","2020-08","2020-09","2020-10","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-08","2021-09","2021-10","2021-11","2022-01","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-11","2024-01","2024-02","2024-03","2024-06","2024-08","2024-09","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-11","2026-01","2026-02","2026-03","2026-06","2026-07","2026-08"],"days":[150,129,121,140,148,164,175,207,219,226,221,199,156,153,159,158,169,182,192,191,204,221,234,242,249,255,264,262,271,279,284,294,311,323,326,346,393,401,387,407,430,428,468,462,489,497,497,499,500,496,483,472,496,512,503,501,403,372,303],"recent":{"asOf":"2026-11-30","d30":300,"d90":315,"d180":360},"wageWaiting":{"asOf":"2026-11-30","n":43884}}},"years":[2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"note":"For fiscal 2025 the department's summary counts 148,227 decisions, 1,171 more than its case file holds.","series":[{"name":"Approved","values":[49205,29502,70237,59863,54581,35203,62633,78938,115933,87609,109550,93865,86056,100552,94485,102286,102036,137753,159277]},{"name":"Denied","values":[10729,5356,8439,10384,8642,5874,4349,5999,5560,6413,6255,5535,4213,4141,4573,6364,5031,2615,5615]},{"name":"Withdrawn","values":[2063,3389,2736,2960,3265,3075,4016,4362,4650,3581,3971,3255,3750,3571,5542,7777,7483,6688,6187]}]},"steps":{"pwd":{"kind":"wage","name":"The Labor Department sets the wage","months":3.1,"what":"Before anything else, the employer asks the Labor Department the least the job may pay in that place. This is the prevailing wage determination; the job must then be advertised at that wage or more.","note":"fiscal 2026 median, from the employer's request to the department's answer"},"perm":{"kind":"perm","name":"The employer tests the job market","months":14.5,"what":"The employer advertises the job, then asks the Labor Department to certify that no qualified U.S. worker was available. This is called labor certification, or PERM.","note":"fiscal 2026 median for approved cases, from filing to decision"},"i140":{"kind":"petition","name":"The employer files a petition","months":3.6,"what":"USCIS decides whether the worker qualifies for the category (Form I-140). The worker's place in line is the date the first form in the case was filed.","note":"fiscal 2026 median; about 30 days with premium processing, for an extra fee"},"i360":{"kind":"petition","name":"A petition is filed","months":6.2,"what":"The worker, or a sponsor such as a religious organization, asks USCIS to confirm that the worker qualifies (Form I-360). The filing date is the place in line.","note":"fiscal 2026 median for every kind of I-360"},"i526":{"kind":"petition","name":"The investor files a petition","months":11.8,"what":"USCIS checks the investment and the plan to create at least ten jobs (Form I-526E, for projects run by a regional center). The filing date is the place in line.","note":"fiscal 2026 median; 28 months for the older Form I-526"},"i485":{"kind":"apply","name":"Apply for the green card","months":6.0,"what":"The applicant files Form I-485 inside the United States, or is interviewed at a consulate abroad. A spouse and children apply at the same time.","note":"fiscal 2026 median for applications through work"}},"path":{"EB1":["i140","wait","i485"],"EB2":["pwd","perm","i140","wait","i485"],"EB3":["pwd","perm","i140","wait","i485"],"EW":["pwd","perm","i140","wait","i485"],"EB4":["i360","wait","i485"],"EB5":["i526","wait","i485"]},"limitsFrom":"Visa Bulletin for December 2026","outlook":{"asOf":{"employment":"June 2026","family":"June 2026"},"areas":[["Rest of the World","Rest of the world"],["China","China"],["India","India"],["Mexico","Mexico"],["Philippines","Philippines"]],"cats":[{"key":"EB1","kind":"employment","code":"EB-1","name":"Priority workers","who":"People of extraordinary ability, outstanding professors and researchers, and multinational executives"},{"key":"EB2","kind":"employment","code":"EB-2","name":"Advanced-degree professionals","who":"Workers whose job needs a master's degree or higher, or who have exceptional ability"},{"key":"EB3","kind":"employment","code":"EB-3","name":"Skilled workers and professionals","who":"Workers whose job needs a bachelor's degree or at least two years of training"},{"key":"EW","kind":"employment","code":"EB-3 other workers","name":"Other workers","who":"Workers in jobs that need less than two years of training"},{"key":"EB4","kind":"employment","code":"EB-4","name":"Special immigrants","who":"Religious workers, children a court has found abused or abandoned, certain U.S. government employees abroad, and others"},{"key":"EB5","kind":"employment","code":"EB-5","name":"Investors","who":"People who invest in a U.S. business that creates at least ten jobs"},{"key":"F1","kind":"family","code":"F1","name":"Unmarried adult children of U.S. citizens","who":"Unmarried sons and daughters, 21 or older, of U.S. citizens"},{"key":"F2A","kind":"family","code":"F2A","name":"Spouses and young children of green-card holders","who":"Spouses and unmarried children under 21 of permanent residents"},{"key":"F2B","kind":"family","code":"F2B","name":"Unmarried adult children of green-card holders","who":"Unmarried sons and daughters, 21 or older, of permanent residents"},{"key":"F3","kind":"family","code":"F3","name":"Married children of U.S. citizens","who":"Married sons and daughters of U.S. citizens"},{"key":"F4","kind":"family","code":"F4","name":"Brothers and sisters of U.S. citizens","who":"Brothers and sisters of adult U.S. citizens"}],"limit":{"EB1":40040,"EB2":40040,"EB3":30190,"EW":9850,"EB4":9940,"EB5":9940,"F1":23400,"F2A":87934,"F2B":26266,"F3":23400,"F4":65000},"share":0.07,"count":{"EB1":{"China":14101,"India":17861,"Mexico":0,"Philippines":0,"Rest of the World":0},"EB2":{"China":34936,"India":356360,"Mexico":0,"Philippines":0,"Rest of the World":0},"EB3":{"China":11070,"India":106214,"Mexico":757,"Philippines":19147,"Rest of the World":10304},"EB4":{"China":1207,"India":11106,"Mexico":16090,"Philippines":252,"Rest of the World":189961},"EB5":{"China":9549,"India":4,"Mexico":0,"Philippines":0,"Rest of the World":0},"EW":{"China":916,"India":228,"Mexico":7283,"Philippines":5627,"Rest of the World":43689},"F1":{"China":257,"India":319,"Mexico":22527,"Philippines":5754,"Rest of the World":26295},"F2A":{"China":107,"India":78,"Mexico":256,"Philippines":28,"Rest of the World":1821},"F2B":{"China":2815,"India":1342,"Mexico":20046,"Philippines":17609,"Rest of the World":64290},"F3":{"China":1390,"India":2848,"Mexico":40728,"Philippines":10855,"Rest of the World":35478},"F4":{"China":33751,"India":61476,"Mexico":269201,"Philippines":9573,"Rest of the World":319021}},"petitions":{"EB1":{"Rest of the World":0,"China":14101,"India":17861,"Mexico":0,"Philippines":0},"EB2":{"Rest of the World":0,"China":34936,"India":356360,"Mexico":0,"Philippines":0},"EB3":{"Rest of the World":11061,"China":11070,"India":106442,"Mexico":11061,"Philippines":19147},"EW":{"Rest of the World":50972,"China":916,"India":106442,"Mexico":50972,"Philippines":5627},"EB4":{"Rest of the World":218616,"China":218616,"India":218616,"Mexico":218616,"Philippines":218616},"EB5":{"Rest of the World":0,"China":9549,"India":4,"Mexico":0,"Philippines":0},"F1":{"Rest of the World":26871,"China":26871,"India":26871,"Mexico":22527,"Philippines":5754},"F2A":{"Rest of the World":2290,"China":2290,"India":2290,"Mexico":2290,"Philippines":2290},"F2B":{"Rest of the World":68447,"China":68447,"India":68447,"Mexico":20046,"Philippines":17609},"F3":{"Rest of the World":39716,"China":39716,"India":39716,"Mexico":40728,"Philippines":10855},"F4":{"Rest of the World":352772,"China":352772,"India":61476,"Mexico":269201,"Philippines":9573}},"people":{"EB1":{"Rest of the World":0,"China":34547,"India":43759,"Mexico":0,"Philippines":0},"EB2":{"Rest of the World":0,"China":69872,"India":712720,"Mexico":0,"Philippines":0},"EB3":{"Rest of the World":21901,"China":21919,"India":210778,"Mexico":21901,"Philippines":37911},"EW":{"Rest of the World":106022,"China":1905,"India":210778,"Mexico":106022,"Philippines":11704},"EB4":{"Rest of the World":268898,"China":268898,"India":268898,"Mexico":268898,"Philippines":268898},"EB5":{"Rest of the World":0,"China":24445,"India":10,"Mexico":0,"Philippines":0},"F1":{"Rest of the World":44068,"China":44068,"India":44068,"Mexico":36944,"Philippines":9437},"F2A":{"Rest of the World":2840,"China":2840,"India":2840,"Mexico":2840,"Philippines":2840},"F2B":{"Rest of the World":116360,"China":116360,"India":116360,"Mexico":34078,"Philippines":29935},"F3":{"Rest of the World":123914,"China":123914,"India":123914,"Mexico":127071,"Philippines":33868},"F4":{"Rest of the World":956012,"China":956012,"India":166600,"Mexico":729535,"Philippines":25943}},"per":{"EB1":2.45,"EB2":2.0,"EB3":1.98,"EW":2.08,"EB4":1.23,"EB5":2.56,"F1":1.64,"F2A":1.24,"F2B":1.7,"F3":3.12,"F4":2.71},"cap":{"EB1":{"Rest of the World":34434,"China":2803,"India":2803,"Mexico":34434,"Philippines":34434},"EB2":{"Rest of the World":34434,"China":2803,"India":2803,"Mexico":34434,"Philippines":34434},"EB3":{"Rest of the World":23851,"China":2113,"India":2803,"Mexico":23851,"Philippines":2113},"EW":{"Rest of the World":7780,"China":690,"India":2803,"Mexico":7780,"Philippines":690},"EB4":{"Rest of the World":9940,"China":9940,"India":9940,"Mexico":9940,"Philippines":9940},"EB5":{"Rest of the World":8548,"China":696,"India":696,"Mexico":8548,"Philippines":8548},"F1":{"Rest of the World":20124,"China":20124,"India":20124,"Mexico":1638,"Philippines":1638},"F2A":{"Rest of the World":87934,"China":87934,"India":87934,"Mexico":87934,"Philippines":87934},"F2B":{"Rest of the World":22588,"China":22588,"India":22588,"Mexico":1839,"Philippines":1839},"F3":{"Rest of the World":20124,"China":20124,"India":20124,"Mexico":1638,"Philippines":1638},"F4":{"Rest of the World":51350,"China":51350,"India":4550,"Mexico":4550,"Philippines":4550}},"recent":{"EB1":{"Rest of the World":31433,"China":6952,"India":8809,"Mexico":31433,"Philippines":31433},"EB2":{"Rest of the World":35842,"China":6556,"India":3916,"Mexico":35842,"Philippines":35842},"EB3":{"Rest of the World":19848,"China":5964,"India":3655,"Mexico":19848,"Philippines":9111},"EW":{"Rest of the World":7488,"China":177,"India":3655,"Mexico":7488,"Philippines":1047},"EB4":{"Rest of the World":11672,"China":11672,"India":11672,"Mexico":11672,"Philippines":11672},"EB5":{"Rest of the World":3949,"China":9547,"India":1428,"Mexico":3949,"Philippines":3949},"F1":{"Rest of the World":16938,"China":16938,"India":16938,"Mexico":3485,"Philippines":2871},"F2A":{"Rest of the World":76025,"China":76025,"India":76025,"Mexico":76025,"Philippines":76025},"F2B":{"Rest of the World":19902,"China":19902,"India":19902,"Mexico":3445,"Philippines":2952},"F3":{"Rest of the World":18759,"China":18759,"India":18759,"Mexico":3809,"Philippines":1449},"F4":{"Rest of the World":49890,"China":49890,"India":4608,"Mexico":8359,"Philippines":3467}},"recentLabel":"fiscal 2024","own":{"F1":["Mexico","Philippines"],"F2A":[],"F2B":["Mexico","Philippines"],"F3":["Mexico","Philippines"],"F4":["India","Mexico","Philippines"],"EB1":["China","India"],"EB2":["China","India"],"EB3":["China","India","Philippines"],"EW":["China","India","Philippines"],"EB4":[],"EB5":["China","India"]},"joined":["India"],"shared":["F2A"],"inflow":{"EB1":{"China":5800,"India":9550},"EB2":{"China":11267,"India":42040}},"inflowYears":"2022\u20132023","behind":{"F1":{"Rest of the World":{"years":5.9,"date":"January 2021"},"China":{"years":5.9,"date":"January 2021"},"India":{"years":5.9,"date":"January 2021"},"Mexico":{"years":18.2,"date":"September 2008"},"Philippines":{"years":13.1,"date":"November 2013"}},"F2A":{"Rest of the World":{"years":0.0,"date":"November 2026"},"China":{"years":0.0,"date":"November 2026"},"India":{"years":0.0,"date":"November 2026"},"Mexico":{"years":0.5,"date":"May 2026"},"Philippines":{"years":0.0,"date":"November 2026"}},"F2B":{"Rest of the World":{"years":6.3,"date":"August 2020"},"China":{"years":6.3,"date":"August 2020"},"India":{"years":6.3,"date":"August 2020"},"Mexico":{"years":16.5,"date":"May 2010"},"Philippines":{"years":13.2,"date":"October 2013"}},"F3":{"Rest of the World":{"years":11.1,"date":"October 2015"},"China":{"years":11.1,"date":"October 2015"},"India":{"years":11.1,"date":"October 2015"},"Mexico":{"years":24.4,"date":"July 2002"},"Philippines":{"years":20.3,"date":"August 2006"}},"F4":{"Rest of the World":{"years":14.1,"date":"October 2012"},"China":{"years":14.1,"date":"October 2012"},"India":{"years":19.8,"date":"February 2007"},"Mexico":{"years":25.6,"date":"April 2001"},"Philippines":{"years":17.5,"date":"May 2009"}},"EB1":{"Rest of the World":{"years":0,"date":null},"China":{"years":3.3,"date":"August 2023"},"India":{"years":3.8,"date":"February 2023"},"Mexico":{"years":0,"date":null},"Philippines":{"years":0,"date":null}},"EB2":{"Rest of the World":{"years":1.7,"date":"April 2025"},"China":{"years":5.2,"date":"October 2021"},"India":{"years":13.1,"date":"November 2013"},"Mexico":{"years":1.7,"date":"April 2025"},"Philippines":{"years":1.7,"date":"April 2025"}},"EB3":{"Rest of the World":{"years":2.5,"date":"June 2024"},"China":{"years":4.9,"date":"January 2022"},"India":{"years":12.9,"date":"January 2014"},"Mexico":{"years":2.5,"date":"June 2024"},"Philippines":{"years":3.3,"date":"August 2023"}},"EW":{"Rest of the World":{"years":4.5,"date":"June 2022"},"China":{"years":7.2,"date":"October 2019"},"India":{"years":12.9,"date":"January 2014"},"Mexico":{"years":4.5,"date":"June 2022"},"Philippines":{"years":4.9,"date":"January 2022"}},"EB4":{"Rest of the World":{"years":4.0,"date":"December 2022"},"China":{"years":4.0,"date":"December 2022"},"India":{"years":4.0,"date":"December 2022"},"Mexico":{"years":4.0,"date":"December 2022"},"Philippines":{"years":4.0,"date":"December 2022"}},"EB5":{"Rest of the World":{"years":0,"date":null},"China":{"years":9.9,"date":"January 2017"},"India":{"years":3.0,"date":"December 2023"},"Mexico":{"years":0,"date":null},"Philippines":{"years":0,"date":null}}},"behindMonth":"December 2026","countMonth":"June 2026","state":{"F1":{"Rest of the World":176491,"China":176491,"India":176491,"Mexico":93216,"Philippines":21938},"F2A":{"Rest of the World":390489,"China":390489,"India":390489,"Mexico":390489,"Philippines":390489},"F2B":{"Rest of the World":237457,"China":237457,"India":237457,"Mexico":121142,"Philippines":49992},"F3":{"Rest of the World":331890,"China":331890,"India":331890,"Mexico":201139,"Philippines":105561},"F4":{"Rest of the World":1227656,"China":1227656,"India":213468,"Mexico":703733,"Philippines":95401}},"stateAsOf":"November 2021","undecided":{"n":1617823,"asOf":"June 2026"},"wait":{"EB1":{"Rest of the World":{"low":0.0,"high":0.0,"basis":"none","text":"No line","short":"No line"},"China":{"low":4.969361334867664,"high":12.32500891901534,"basis":"backlog","text":"5 to 12 years","short":"5\u201312"},"India":{"low":4.967533204677035,"high":15.61148769175883,"basis":"backlog","text":"5 to 16 years","short":"5\u201316"},"Mexico":{"low":0.0,"high":0.0,"basis":"none","text":"No line","short":"No line"},"Philippines":{"low":0.0,"high":0.0,"basis":"none","text":"No line","short":"No line"}},"EB2":{"Rest of the World":{"low":1.7,"high":1.7,"basis":"front","text":"About 2 years","short":"2"},"China":{"low":10.657718120805368,"high":24.927577595433466,"basis":"backlog","text":"11 to 25 years","short":"11\u201325"},"India":{"low":182.0020429009193,"high":254.27042454513023,"basis":"backlog","text":"182 to 254 years","short":"182\u2013254"},"Mexico":{"low":1.7,"high":1.7,"basis":"front","text":"About 2 years","short":"2"},"Philippines":{"low":1.7,"high":1.7,"basis":"front","text":"About 2 years","short":"2"}},"EB3":{"Rest of the World":{"low":2.5,"high":2.5,"basis":"front","text":"About 3 years","short":"3"},"China":{"low":3.675217974513749,"high":10.373402744912447,"basis":"backlog","text":"4 to 10 years","short":"4\u201310"},"India":{"low":57.66839945280438,"high":75.19728861933642,"basis":"backlog","text":"58 to 75 years","short":"58\u201375"},"Mexico":{"low":2.5,"high":2.5,"basis":"front","text":"About 3 years","short":"3"},"Philippines":{"low":4.161014158709253,"high":17.94178892569806,"basis":"backlog","text":"4 to 18 years","short":"4\u201318"}},"EW":{"Rest of the World":{"low":13.627506426735218,"high":14.15892094017094,"basis":"backlog","text":"About 14 years","short":"14"},"China":{"low":2.760869565217391,"high":10.76271186440678,"basis":"backlog","text":"3 to 11 years","short":"3\u201311"},"India":{"low":57.66839945280438,"high":75.19728861933642,"basis":"backlog","text":"58 to 75 years","short":"58\u201375"},"Mexico":{"low":13.627506426735218,"high":14.15892094017094,"basis":"backlog","text":"About 14 years","short":"14"},"Philippines":{"low":11.178605539637058,"high":16.96231884057971,"basis":"backlog","text":"11 to 17 years","short":"11\u201317"}},"EB4":{"Rest of the World":{"low":23.037868403015764,"high":27.05211267605634,"basis":"backlog","text":"23 to 27 years","short":"23\u201327"},"China":{"low":23.037868403015764,"high":27.05211267605634,"basis":"backlog","text":"23 to 27 years","short":"23\u201327"},"India":{"low":23.037868403015764,"high":27.05211267605634,"basis":"backlog","text":"23 to 27 years","short":"23\u201327"},"Mexico":{"low":23.037868403015764,"high":27.05211267605634,"basis":"backlog","text":"23 to 27 years","short":"23\u201327"},"Philippines":{"low":23.037868403015764,"high":27.05211267605634,"basis":"backlog","text":"23 to 27 years","short":"23\u201327"}},"EB5":{"Rest of the World":{"low":0.0,"high":0.0,"basis":"none","text":"No line","short":"No line"},"China":{"low":2.5604902063475437,"high":35.122126436781606,"basis":"backlog","text":"3 to 35 years","short":"3\u201335"},"India":{"low":3.0,"high":3.0,"basis":"front","text":"About 3 years","short":"3"},"Mexico":{"low":0.0,"high":0.0,"basis":"none","text":"No line","short":"No line"},"Philippines":{"low":0.0,"high":0.0,"basis":"none","text":"No line","short":"No line"}},"F1":{"Rest of the World":{"low":5.9,"high":5.9,"basis":"front","text":"About 6 years","short":"6"},"China":{"low":5.9,"high":5.9,"basis":"front","text":"About 6 years","short":"6"},"India":{"low":5.9,"high":5.9,"basis":"front","text":"About 6 years","short":"6"},"Mexico":{"low":10.600860832137734,"high":22.554334554334556,"basis":"backlog","text":"11 to 23 years","short":"11\u201323"},"Philippines":{"low":13.1,"high":13.1,"basis":"front","text":"About 13 years","short":"13"}},"F2A":{"Rest of the World":{"low":0.032296949985216185,"high":0.037356132851035846,"basis":"backlog","text":"Less than a year","short":"< 1"},"China":{"low":0.032296949985216185,"high":0.037356132851035846,"basis":"backlog","text":"Less than a year","short":"< 1"},"India":{"low":0.032296949985216185,"high":0.037356132851035846,"basis":"backlog","text":"Less than a year","short":"< 1"},"Mexico":{"low":0.5,"high":0.5,"basis":"front","text":"Less than a year","short":"< 1"},"Philippines":{"low":0.032296949985216185,"high":0.037356132851035846,"basis":"backlog","text":"Less than a year","short":"< 1"}},"F2B":{"Rest of the World":{"low":6.3,"high":6.3,"basis":"front","text":"About 6 years","short":"6"},"China":{"low":6.3,"high":6.3,"basis":"front","text":"About 6 years","short":"6"},"India":{"low":6.3,"high":6.3,"basis":"front","text":"About 6 years","short":"6"},"Mexico":{"low":9.892017416545718,"high":18.53072321914084,"basis":"backlog","text":"10 to 19 years","short":"10\u201319"},"Philippines":{"low":10.140582655826558,"high":16.277868406742794,"basis":"backlog","text":"10 to 16 years","short":"10\u201316"}},"F3":{"Rest of the World":{"low":11.1,"high":11.1,"basis":"front","text":"About 11 years","short":"11"},"China":{"low":11.1,"high":11.1,"basis":"front","text":"About 11 years","short":"11"},"India":{"low":11.1,"high":11.1,"basis":"front","text":"About 11 years","short":"11"},"Mexico":{"low":33.36072459963245,"high":77.57692307692308,"basis":"backlog","text":"33 to 78 years","short":"33\u201378"},"Philippines":{"low":20.676434676434678,"high":23.37336093857833,"basis":"backlog","text":"21 to 23 years","short":"21\u201323"}},"F4":{"Rest of the World":{"low":18.617565725413826,"high":19.162397274002807,"basis":"backlog","text":"About 19 years","short":"19"},"China":{"low":18.617565725413826,"high":19.162397274002807,"basis":"backlog","text":"About 19 years","short":"19"},"India":{"low":36.154513888888886,"high":36.61538461538461,"basis":"backlog","text":"About 37 years","short":"37"},"Mexico":{"low":87.27539179327671,"high":160.33736263736265,"basis":"backlog","text":"87 to 160 years","short":"87\u2013160"},"Philippines":{"low":17.5,"high":17.5,"basis":"front","text":"About 18 years","short":"18"}}},"juveniles":{"fy":2024,"share":70}}}</script>
+<script>
+
+// Shared chart and table helpers for both pages. Included inside a <script>.
+"use strict";
+
+const el = (tag, attrs = {}, text) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+};
+const svgEl = (tag, attrs = {}) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+};
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const compact = n => n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 1 : 0) + "M"
+                    : n >= 1e3 ? (n / 1e3).toFixed(n % 1e3 && n < 1e4 ? 1 : 0) + "k" : String(n);
+const pct = (a, b) => b ? (a - b) / b * 100 : null;
+const pctText = p => p == null ? "—" : (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p).toFixed(1) + "%";
+const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n));
+const SLOT = i => `var(--s${i + 1})`;
+
+function niceTicks(max, n) {
+  if (max <= 0) return [0, 1];
+  const raw = max / n, p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * p).find(s => s >= raw);
+  const t = [];
+  for (let v = 0; v <= Math.ceil(max / step) * step + 1e-9; v += step) t.push(v);
+  return t;
+}
+
+// Drop text elements that would overlap the previous one kept.
+function thinLabels(texts, gap) {
+  let right = -Infinity;
+  for (const t of texts) {
+    const bb = t.getBBox();
+    if (bb.x < right + gap) t.remove(); else right = bb.x + bb.width;
+  }
+}
+
+// Event labels go on the first of two lines where they fit, else the second;
+// one that fits on neither is left to the tooltip.
+function placeEventLabels(texts, W, y0) {
+  const lineRight = [-Infinity, -Infinity];
+  for (const t of texts) {
+    let bb = t.getBBox();
+    if (bb.x + bb.width > W) {      // no room to the right of its line: write the label to the left of it
+      t.setAttribute("text-anchor", "end"); t.setAttribute("x", +t.getAttribute("x") - 6); bb = t.getBBox();
+    }
+    const line = [0, 1].find(l => bb.x > lineRight[l] + 6 && bb.x + bb.width <= W);
+    if (line == null) { t.remove(); continue; }
+    t.setAttribute("y", y0 + line * 13);
+    lineRight[line] = bb.x + bb.width;
+  }
+}
+
+// A label-per-year x axis: pick a step so labels stay legible.
+function yearStep(n, W) {
+  const fit = Math.max(4, Math.floor(W / 60));
+  return [1, 2, 5, 10, 20, 25, 50].find(s => n / s <= fit) || 50;
+}
+
+function tipRows(tip, title, evLabel, rows, total, format = fmt) {
+  tip.replaceChildren(el("div", { class: "t" }, title));
+  if (evLabel) tip.append(el("div", { class: "ev" }, evLabel));
+  for (const r of rows) {
+    const row = el("div", { class: "r" });
+    const k = el("span", { class: "key" }); k.style.background = r.color;
+    row.append(k, el("b", {}, r.value == null ? "—" : format(r.value)), el("span", {}, r.name));
+    tip.append(row);
+  }
+  if (total) {
+    const t = el("div", { class: "r" + (rows.length ? " tot" : "") });
+    t.append(el("b", {}, fmt(total.value)), el("span", {}, total.name));
+    tip.append(t);
+  }
+}
+
+function placeTip(tip, svg, W, cx, top) {
+  const scale = svg.getBoundingClientRect().width / W;
+  const box = svg.parentElement.clientWidth, tw = tip.offsetWidth, x = cx * scale;
+  tip.style.left = Math.min(Math.max(x + 12 + tw > box ? x - tw - 12 : x + 12, 0), box - tw) + "px";
+  tip.style.top = (top * scale) + "px";
+}
+
+function attachHover(svg, tip, n, xOf, show) {
+  let active = null;
+  const hide = () => { active = null; tip.classList.remove("on"); svg.querySelectorAll(".hover-col,.crosshair,.marker").forEach(e => e.setAttribute("visibility", "hidden")); };
+  const pick = i => { active = i; show(i); tip.classList.add("on"); };
+  svg.onpointermove = e => {
+    const r = svg.getBoundingClientRect();
+    const i = xOf((e.clientX - r.left) / r.width);
+    if (i != null && i >= 0 && i < n) pick(i); else hide();
+  };
+  svg.onpointerleave = hide;
+  svg.onblur = hide;
+  svg.onkeydown = e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const d = e.key === "ArrowRight" ? 1 : -1;
+      pick(active == null ? (d > 0 ? 0 : n - 1) : Math.min(n - 1, Math.max(0, active + d)));
+    } else if (e.key === "Escape") hide();
+  };
+}
+
+// Stacked bars. o = {svg, tip, periods:[{key,label,long}], series:[{name,color}],
+// values:[[per series]], events:[{index,label}], xLabel(i,p,W) -> text|null,
+// partial:Set(index), height, maxBar, totalName, rule:{value,label} (a dashed reference line)}
+function stackedBars(o) {
+  const svg = o.svg, tip = o.tip, P = o.periods, S = o.series, V = o.values;
+  const W = Math.max(280, svg.parentElement.clientWidth), small = W < 560;
+  const H = o.height || (small ? 260 : 340);
+  const events = (o.events || []).filter(e => e.index >= 0 && e.index < P.length);
+  const m = { t: events.length && !small ? 36 : 8, r: 6, b: 24, l: 44 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  svg.replaceChildren();
+
+  const n = P.length, totals = V.map(v => v.reduce((a, b) => a + b, 0));
+  const max = Math.max(0, ...totals, o.rule ? o.rule.value : 0);
+  const ticks = niceTicks(max, small ? 3 : 4), top = ticks[ticks.length - 1];
+  const y = v => m.t + ph - v / top * ph;
+  const band = pw / Math.max(n, 1), gap = band > 14 ? 2 : band > 5 ? 1 : 0;
+  const bw = Math.max(1, Math.min(band - gap, o.maxBar || 40));
+  const x = i => m.l + i * band + (band - bw) / 2;
+
+  const grid = svgEl("g", { class: "grid" }), axis = svgEl("g", { class: "axis" });
+  for (const t of ticks) {
+    if (t > 0) grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+    const tx = svgEl("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" });
+    tx.textContent = compact(t); axis.append(tx);
+  }
+  svg.append(grid);
+
+  const evG = svgEl("g", { class: "event" });
+  for (const ev of events) {
+    const cx = m.l + ev.index * band + band / 2;
+    evG.append(svgEl("line", { x1: cx, x2: cx, y1: m.t - (small ? 0 : 4), y2: m.t + ph }));
+    if (!small) { const t = svgEl("text", { x: cx + 3, y: m.t - 22 }); t.textContent = ev.label; evG.append(t); }
+  }
+  svg.append(evG);
+  placeEventLabels(evG.querySelectorAll("text"), W, m.t - 22);
+
+  const hover = svgEl("rect", { class: "hover-col", y: m.t, height: ph, width: band, visibility: "hidden" });
+  svg.append(hover);
+  const bars = svgEl("g");
+  P.forEach((p, i) => {
+    let acc = 0;
+    V[i].forEach((v, s) => {
+      if (!v) return;
+      const y0 = y(acc), y1 = y(acc + v); acc += v;
+      const h = y0 - y1;
+      const r = svgEl("rect", { x: x(i), y: y1, width: bw, height: Math.max(h - (h > 3 ? gap : 0), 0.5) });
+      r.style.fill = S[s].color;
+      if (o.partial && o.partial.has(i)) r.setAttribute("opacity", "0.55");
+      bars.append(r);
+    });
+  });
+  svg.append(bars);
+  if (o.rule) {
+    const g = svgEl("g", { class: "event" }), ry = y(o.rule.value);
+    g.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: ry, y2: ry, "stroke-dasharray": "5 4" }));
+    const t = svgEl("text", { x: m.l + 4, y: ry - 5 }); t.textContent = o.rule.label; g.append(t);
+    svg.append(g);
+  }
+  svg.append(svgEl("line", { class: "baseline", x1: m.l, x2: W - m.r, y1: m.t + ph, y2: m.t + ph }));
+
+  P.forEach((p, i) => {
+    const label = o.xLabel(i, p, W);
+    if (label == null) return;
+    const t = svgEl("text", { x: m.l + i * band + band / 2, y: H - 6, "text-anchor": "middle" });
+    t.textContent = label; axis.append(t);
+  });
+  svg.append(axis);
+  thinLabels([...axis.querySelectorAll("text[text-anchor=middle]")], 4);
+
+  attachHover(svg, tip, n, f => Math.floor((f * W - m.l) / band), i => {
+    const p = P[i];
+    hover.setAttribute("x", m.l + i * band); hover.setAttribute("visibility", "visible");
+    const ev = events.find(e => e.index === i);
+    const rows = S.length > 1 ? S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] }))
+      .filter(r => r.value).reverse() : [];
+    tipRows(tip, p.long + (o.partial && o.partial.has(i) ? " (to date)" : ""), ev && ev.label, rows,
+            { name: o.totalName || "total", value: totals[i] });
+    placeTip(tip, svg, W, m.l + i * band + band / 2, m.t);
+  });
+  return { max };
+}
+
+// Multi-series lines with a crosshair. o = {svg, tip, periods, series:[{name,color}],
+// values:[[per series]] (null = gap), events, xLabel, height, format (tooltip), tick (axis),
+// zoom (start the axis at a round number under the lowest value instead of zero)}.
+// Returns {floor}: where the axis starts, so the caller can say so when it is not zero.
+function lineChart(o) {
+  const svg = o.svg, tip = o.tip, P = o.periods, S = o.series, V = o.values;
+  const W = Math.max(280, svg.parentElement.clientWidth), small = W < 560;
+  const H = o.height || (small ? 260 : 340);
+  const events = (o.events || []).filter(e => e.index >= 0 && e.index < P.length);
+  const m = { t: events.length && !small ? 36 : 10, r: 10, b: 24, l: 44 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  svg.replaceChildren();
+
+  const n = P.length;
+  const max = Math.max(0, ...V.flat().filter(v => v != null));
+  let ticks = niceTicks(max, small ? 3 : 4), lo = 0;
+  if (o.zoom) {
+    // round steps sized to the spread of the data, starting at the last one under the lowest value
+    const min = Math.min(...V.flat().filter(v => v != null)), raw = (max - min) / (small ? 3 : 4) || 1;
+    const p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(s => s * p).find(s => s >= raw);
+    lo = Math.max(0, Math.floor(min / step) * step);
+    if (lo > 0) { ticks = []; for (let v = lo; v <= Math.ceil(max / step) * step + 1e-9; v += step) ticks.push(+v.toFixed(6)); }
+  }
+  const top = ticks[ticks.length - 1];
+  const y = v => m.t + ph - (v - lo) / (top - lo) * ph;
+  const x = i => m.l + (n > 1 ? i / (n - 1) * pw : pw / 2);
+
+  const grid = svgEl("g", { class: "grid" }), axis = svgEl("g", { class: "axis" });
+  for (const t of ticks) {
+    if (t > lo) grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+    const tx = svgEl("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" });
+    tx.textContent = (o.tick || compact)(t); axis.append(tx);
+  }
+  svg.append(grid);
+  const evG = svgEl("g", { class: "event" });
+  for (const ev of events) {
+    const cx = x(ev.index);
+    evG.append(svgEl("line", { x1: cx, x2: cx, y1: m.t - (small ? 0 : 4), y2: m.t + ph }));
+    if (!small) { const t = svgEl("text", { x: cx + 3, y: m.t - 22 }); t.textContent = ev.label; evG.append(t); }
+  }
+  svg.append(evG);
+  placeEventLabels(evG.querySelectorAll("text"), W, m.t - 22);
+  svg.append(svgEl("line", { class: "baseline", x1: m.l, x2: W - m.r, y1: m.t + ph, y2: m.t + ph }));
+
+  S.forEach((s, k) => {
+    let d = "", pen = false;
+    for (let i = 0; i < n; i++) {
+      const v = V[i][k];
+      if (v == null) { pen = false; continue; }
+      d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true;
+    }
+    const path = svgEl("path", { class: "series-line", d }); path.style.stroke = s.color; svg.append(path);
+  });
+
+  const cross = svgEl("line", { class: "crosshair", y1: m.t, y2: m.t + ph, visibility: "hidden" });
+  svg.append(cross);
+  const marks = S.map(s => { const c = svgEl("circle", { class: "marker", r: 4, visibility: "hidden" }); c.style.fill = s.color; svg.append(c); return c; });
+
+  P.forEach((p, i) => {
+    const label = o.xLabel(i, p, W);
+    if (label == null) return;
+    const t = svgEl("text", { x: x(i), y: H - 6, "text-anchor": "middle" });
+    t.textContent = label; axis.append(t);
+  });
+  svg.append(axis);
+  thinLabels([...axis.querySelectorAll("text[text-anchor=middle]")], 4);
+
+  attachHover(svg, tip, n, f => Math.round((f * W - m.l) / pw * (n - 1)), i => {
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    marks.forEach((c, k) => {
+      const v = V[i][k];
+      c.setAttribute("visibility", v == null ? "hidden" : "visible");
+      if (v != null) { c.setAttribute("cx", x(i)); c.setAttribute("cy", y(v)); }
+    });
+    const ev = events.find(e => e.index === i);
+    tipRows(tip, P[i].long, ev && ev.label, S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] })), null, o.format);
+    placeTip(tip, svg, W, x(i), m.t);
+  });
+  return { floor: lo };
+}
+
+// Legend as buttons. opts: {line, toggled(s), disabled(s), onPick(s), title(s)}
+function renderLegend(ul, series, live, opts = {}) {
+  ul.replaceChildren();
+  series.forEach((s, i) => {
+    if (live && !live[i]) return;
+    const b = el("button", { type: "button" });
+    const sw = el("span", { class: "sw" + (opts.line ? " line" : "") }); sw.style.background = s.color;
+    b.append(sw, document.createTextNode(s.name));
+    if (opts.toggled) b.setAttribute("aria-pressed", String(opts.toggled(s)));
+    if (opts.disabled && opts.disabled(s)) b.disabled = true;
+    else if (opts.onPick) { b.title = opts.title ? opts.title(s) : ""; b.addEventListener("click", () => opts.onPick(s)); }
+    else b.disabled = true;
+    const li = el("li"); li.append(b); ul.append(li);
+  });
+}
+
+function sortableTable(table, columns, rows, sortState, onSort, footer) {
+  table.replaceChildren();
+  const tr = el("tr");
+  columns.forEach((c, i) => {
+    const th = el("th", { scope: "col" });
+    if (c.sort) {
+      const b = el("button", { type: "button" }, c.label);
+      b.addEventListener("click", () => onSort(i));
+      th.append(b);
+      if (sortState.col === i) th.setAttribute("aria-sort", sortState.asc ? "ascending" : "descending");
+    } else th.textContent = c.label;
+    if (c.cls) th.className = c.cls;
+    tr.append(th);
+  });
+  const thead = el("thead"); thead.append(tr);
+  const tb = el("tbody");
+  const col = columns[sortState.col];
+  rows.sort((p, q) => {
+    const a = col.sort(p), b = col.sort(q);
+    const d = typeof a === "string" ? a.localeCompare(b) : (a ?? -Infinity) - (b ?? -Infinity);
+    return sortState.asc ? d : -d;
+  });
+  rows.forEach(r => {
+    const row = el("tr");
+    columns.forEach(c => { const td = el("td"); if (c.cls) td.className = c.cls; c.cell(r, td); row.append(td); });
+    tb.append(row);
+  });
+  table.append(thead, tb);
+  if (footer) {
+    const tf = el("tfoot"), fr = el("tr");
+    columns.forEach(c => { const td = el("td"); if (c.cls) td.className = c.cls; (c.foot || (() => {}))(td); fr.append(td); });
+    tf.append(fr); table.append(tf);
+  }
+}
+
+function sparkline(vals) {
+  const w = 120, h = 26, s = svgEl("svg", { class: "spark", width: w, height: h, viewBox: `0 0 ${w} ${h}`, "aria-hidden": "true" });
+  if (!vals.length) return s;
+  const mx = Math.max(...vals, 1);
+  const d = vals.map((v, i) => `${i ? "L" : "M"}${(i / Math.max(vals.length - 1, 1) * (w - 2) + 1).toFixed(1)},${(h - 2 - v / mx * (h - 4)).toFixed(1)}`).join("");
+  s.append(svgEl("path", { d }));
+  return s;
+}
+
+function fillSelect(sel, options, allLabel) {
+  sel.replaceChildren();
+  if (allLabel) sel.append(el("option", { value: "" }, allLabel));
+  for (const [v, t] of options) sel.append(el("option", { value: v }, t));
+}
+
+// Packed table helpers: rows are [period, code..., value], dims name each code.
+function rankDim(table, dims, dim) {
+  const i = dims.indexOf(dim) + 1, tot = new Map();
+  for (const r of table.rows) tot.set(r[i], (tot.get(r[i]) || 0) + r[r.length - 1]);
+  return table.dims[dim].map((v, code) => ({ v, code, n: tot.get(code) || 0 })).sort((a, b) => b.n - a.n).map(x => x.v);
+}
+// A predicate from {dim: value} filters, or null if the table lacks a filtered dim.
+function packedMatcher(table, dims, filters) {
+  const checks = [];
+  for (const [d, v] of Object.entries(filters)) {
+    if (!v) continue;
+    const i = dims.indexOf(d);
+    if (i < 0) return null;
+    checks.push([i + 1, table.dims[d].indexOf(v)]);
+  }
+  return r => checks.every(([i, c]) => r[i] === c);
+}
+
+function onResize(node, fn) {
+  let raf;
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fn); }).observe(node);
+}
+
+
+
+(() => {
+const E = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const O = E.outlook, ROW = "Rest of the World";
+const table = (t, head, rows) => { t.replaceChildren(); const h = el("tr"); head.forEach((x, i) => h.append(el("th", i ? { class: "num" } : {}, x))); t.append(h);
+  rows.forEach(r => { const tr = el("tr"); r.forEach((x, i) => tr.append(el("td", i ? { class: "num" } : {}, x))); t.append(tr); }); };
+const yearPeriods = Y => Y.map(y => ({ key: y, label: String(y), long: "Fiscal year " + y }));
+const everyNth = (Y, W) => { const step = yearStep(Y.length, W); return (i, p) => p.key % step === 0 ? p.label : null; };
+const duration = m => m < 1.5 ? "about a month" : m < 18 ? "about " + fmt(m) + " months" : "about " + (m / 12).toFixed(1).replace(".0", "") + " years";
+
+// ---- the five categories ----
+E.cats.forEach(c => {
+  const d = el("div", { class: "c" }), n = el("p");
+  n.append(el("span", { class: "n" }, fmt(c.latest)), document.createTextNode(" green cards in fiscal " + E.fy.years[E.fy.years.length - 1]));
+  d.append(el("span", { class: "tag" }, c.code + " · " + c.share), el("h3", {}, c.name), el("p", {}, c.who), n);
+  $("e-cats").append(d);
+});
+
+// ---- how the caps work: the yearly total, the category's share, the country's ceiling ----
+const ebCats = O.cats.filter(c => c.kind === "employment");
+const placeName = a => a === "Philippines" ? "the Philippines" : O.areas.find(([k]) => k === a)[1];
+const listOf = names => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+fillSelect($("c-cat"), ebCats.map(c => [c.key, c.code + ": " + c.name]));
+fillSelect($("c-area"), O.areas.map(([a, n]) => [a, a === ROW ? "Any other country" : n]));
+$("c-cat").value = "EB2"; $("c-area").value = "India";
+function caps() {
+  const cat = $("c-cat").value, area = $("c-area").value, c = ebCats.find(x => x.key === cat), total = E.fy.limit;
+  const third = cat === "EB3" || cat === "EW", joined = O.joined.includes(area) && third, own = O.own[cat].includes(area);
+  const limit = O.limit[cat], cap = O.cap[cat][area], pace = O.recent[cat][area], per = O.per[cat], w = O.wait[cat][area];
+  const each = Math.round(limit * O.share), pct = v => (v / total * 100).toFixed(1) + "%";
+  const born = area === ROW ? "born in any other country" : "born in " + placeName(area);
+  const box = $("c-rows"); box.replaceChildren();
+  let step = 0;
+  // every bar is drawn against the same full-width track, which stands for the yearly total
+  const row = (title, value, why, o = {}) => {
+    const r = el("div", { class: "row" }), track = el("div", { class: "track" }), scale = el("div", { class: "scale" });
+    const bar = el("span", { class: "bar" }); bar.style.width = Math.min(100, Math.max(value / total * 100, 0.4)).toFixed(2) + "%";
+    bar.style.background = o.color || SLOT(0); bar.title = title + ": " + fmt(value);
+    if (o.part != null) bar.style.background = "linear-gradient(90deg, " + SLOT(0) + " 0 " + (o.part / value * 100).toFixed(1) +
+      "%, color-mix(in srgb, " + SLOT(0) + " 42%, transparent) " + (o.part / value * 100).toFixed(1) + "% 100%)";
+    scale.append(bar); track.append(scale, el("span", { class: "val" }, o.label || fmt(value)));
+    r.append(el("b", {}, (o.plain ? "" : ++step + ". ") + title), track, el("span", { class: "why" }, why)); box.append(r);
+  };
+  row("The yearly total", total, "Every green card through work, in every category and for every country. Congress set the number in the 1990 Immigration Act. Spouses and children are counted in it.");
+  row("This category's share", limit,
+    cat === "EB3" ? "The third preference gets 28.6% of the total, " + fmt(O.limit.EB3 + O.limit.EW) + ". Up to " + fmt(O.limit.EW) + " of those may go to other workers, which leaves " + fmt(limit) + " for skilled workers and professionals."
+    : cat === "EW" ? "Other workers, in jobs that need less than two years of training, may take up to " + fmt(limit) + " of the third preference's " + fmt(O.limit.EB3 + O.limit.EW) + "."
+    : c.code + " gets " + pct(limit) + " of the total.");
+  const capped = O.own[cat].map(placeName);
+  if (joined) row("The ceiling for one country", cap, "No country may receive more than 7% of a category. " + placeName(area).replace(/^t/, "T") +
+    " has reached that ceiling, and its skilled and other workers wait in one line: 7% of the third preference's " + fmt(O.limit.EB3 + O.limit.EW) + ".");
+  else if (own) row("The ceiling for one country", cap, "No country may receive more than 7% of a category, whether it has 1.4 billion people or 400,000. " +
+    placeName(area).replace(/^t/, "T") + " has reached that ceiling, so people born there have a line of their own.");
+  else row("What is left for countries below the ceiling", cap, "No country may receive more than 7% of a category (" + fmt(each) + " here). " +
+    (area === ROW ? "Every country that has not reached it shares one line" : placeName(area).replace(/^t/, "T") + " has not reached it in this category, so people born there share one line with most of the world") +
+    (capped.length ? ". That line gets the category's " + fmt(limit) + " minus the " + fmt(each) + " held for " + (capped.length > 1 ? "each of " : "") + listOf(capped) + "."
+      : ". No country is at the ceiling in this category, so the line gets all " + fmt(limit) + "."));
+  const workers = Math.round(cap / per);
+  const who = cat === "EB5" ? "investors" : cat === "EB4" ? "applicants" : "workers";
+  row("Of those, for the " + who + " themselves", cap, "On average " + per.toFixed(1) + " people immigrate on each " + c.code +
+    " petition: the " + who.slice(0, -1) + " plus a spouse and children under 21. Every family member uses one of the slots. The lighter part of the bar is family members.",
+    { part: workers, label: "about " + fmt(Math.round(workers / 10) * 10) + " " + who });
+  box.append(el("p", { class: "rule" }, "In practice"));
+  row("What this line received in " + O.recentLabel, pace || 0,
+    !pace ? "No green cards were issued to this line."
+    : pace > cap * 1.1 ? "More than its share under the law. Green cards that other countries or categories do not use go to the people who have waited longest, whatever their country."
+    : pace < cap * 0.9 ? "Fewer than its share under the law. Slots that a line does not use can pass to other lines."
+    : "About its share under the law.", { plain: true, color: SLOT(1) });
+  $("c-lead").textContent = c.name + " (" + c.code + "), " + born;
+  const waiting = joined ? O.count.EB3[area] + O.count.EW[area] : own ? O.count[cat][area]
+    : O.areas.filter(([a]) => !O.own[cat].includes(a)).reduce((s, [a]) => s + O.count[cat][a], 0);
+  const p = $("c-wait"); p.replaceChildren();
+  if (w.basis === "none") p.append("No approved " + who + " were waiting for a visa in this line in " + O.asOf.employment + ", so the limit is not holding anyone back here.");
+  else p.append("Against that, " + fmt(waiting) + " approved " + who + " were waiting in this line in " + O.asOf.employment + (waiting ? ", about " + fmt(O.people[cat][area]) + " people with their families" : "") +
+    ". The projected wait for someone joining it now is " + (w.basis === "front" && w.high >= 0.75 ? w.text.replace(/^About /, "") + " or more" : w.text.replace(/^A/, "a")) + ". ",
+    el("a", { href: "waits.html" }, "See the green card backlog →"));
+  $("c-note").textContent = "Limits are those stated in the " + E.limitsFrom + ". The full-width track stands for " + fmt(total) + " green cards." +
+    (cat === "EB4" ? " Workers in EB-4 share this limit and this line with children who qualify as special immigrant juveniles, which is why the line is long; see the Humanitarian page." : "");
+  const Y = E.fy.years, tot = i => E.fy.number.reduce((a, s) => a + (s.values[i] || 0), 0);
+  let peak = 0; Y.forEach((y, i) => { if (tot(i) > tot(peak)) peak = i; });
+  $("c-family").textContent = "Family green cards left unused in one year are added to the work total the next year. After consulates closed during the pandemic, that pushed green cards through work to " +
+    fmt(tot(peak)) + " in fiscal " + Y[peak] + ", well above " + fmt(total) + ".";
+}
+["c-cat", "c-area"].forEach(id => $(id).addEventListener("change", caps));
+
+// ---- number over time ----
+function trend() {
+  const Y = E.fy.years, W = $("t-chart").parentElement.clientWidth;
+  const S = E.fy.number.map((s, i) => ({ name: s.name, color: SLOT(i) }));
+  stackedBars({ svg: $("t-chart"), tip: $("t-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => E.fy.number.map(s => s.values[i] || 0)),
+    xLabel: everyNth(Y, W), events: E.fy.events.map(e => ({ index: Y.indexOf(e.year), label: e.label })), totalName: "all work categories",
+    rule: { value: E.fy.limit, label: "Yearly limit since 1992: " + fmt(E.fy.limit) } });
+  renderLegend($("t-legend"), S);
+  const tot = i => E.fy.number.reduce((a, s) => a + (s.values[i] || 0), 0), last = Y.length - 1;
+  let peak = 0; Y.forEach((y, i) => { if (tot(i) > tot(peak)) peak = i; });
+  $("t-desc").textContent = fmt(tot(last)) + " in fiscal " + Y[last] + "; the most was " + fmt(tot(peak)) + " in fiscal " + Y[peak] +
+    ". Totals rise above the limit when slots unused in earlier years, or by family categories, are added. Includes spouses and children. Before fiscal 1992 the limit was 54,000 and the categories were different.";
+  table($("t-table"), ["Fiscal year", ...E.fy.number.map(s => s.name), "Total"], Y.map((y, i) => [y, ...E.fy.number.map(s => fmt(s.values[i] || 0)), fmt(tot(i))]));
+}
+
+// ---- share over time ----
+function share() {
+  const Y = E.fy.years, W = $("sh-chart").parentElement.clientWidth;
+  const S = E.fy.share.map((s, i) => ({ name: s.name, color: SLOT(i) }));
+  lineChart({ svg: $("sh-chart"), tip: $("sh-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => E.fy.share.map(s => s.values[i])),
+    xLabel: everyNth(Y, W), format: v => v.toFixed(1) + "%" });
+  renderLegend($("sh-legend"), S, null, { line: true });
+  const last = Y.length - 1, work = E.fy.share[0].values;
+  let hi = 0, lo = 0; work.forEach((v, i) => { if (v > work[hi]) hi = i; if (v < work[lo]) lo = i; });
+  $("sh-desc").textContent = "Work was " + work[last].toFixed(0) + "% of green cards in fiscal " + Y[last] + ". Its share has ranged from " +
+    work[lo].toFixed(0) + "% (" + Y[lo] + ") to " + work[hi].toFixed(0) + "% (" + Y[hi] + "). The 1989–1992 spike in “Other” is the legalization of about 2.7 million unauthorized immigrants under the 1986 Immigration Act, which shrinks every other share in those years. Humanitarian is refugees, asylees, the Cuban Adjustment Act and, from fiscal 1996, the smaller humanitarian classes; before 1996 those smaller classes cannot be separated and are counted under “Other.”";
+  table($("sh-table"), ["Fiscal year", ...E.fy.share.map(s => s.name)], Y.map((y, i) => [y, ...E.fy.share.map(s => s.values[i].toFixed(1) + "%")]));
+}
+
+// ---- green cards used, by country ----
+fillSelect($("u-cat"), E.used.cats);
+function used() {
+  const cat = $("u-cat").value, Y = E.used.years, V = E.used.values[cat], W = $("u-chart").parentElement.clientWidth;
+  const S = E.used.areas.map((a, i) => ({ name: a, color: SLOT(i) }));
+  stackedBars({ svg: $("u-chart"), tip: $("u-tip"), periods: yearPeriods(Y), series: S,
+    values: Y.map((y, i) => E.used.areas.map(a => (V[a] || [])[i] || 0)), xLabel: everyNth(Y, W),
+    totalName: "all countries", rule: E.used.limit[cat] ? { value: E.used.limit[cat], label: "Yearly limit: " + fmt(E.used.limit[cat]) } : null });
+  renderLegend($("u-legend"), S);
+  const label = E.used.cats.find(([c]) => c === cat)[1], last = Y.length - 1;
+  $("u-title").textContent = cat === "EB4" ? "Visas issued abroad, EB-4 special immigrants" : "Green cards issued, " + label;
+  const tot = E.used.areas.reduce((a, n) => a + ((V[n] || [])[last] || 0), 0);
+  $("u-desc").textContent = "In fiscal " + Y[last] + ": " + E.used.areas.map(a => a + " " + fmt((V[a] || [])[last] || 0) +
+    " (" + (tot ? ((V[a] || [])[last] || 0) / tot * 100 : 0).toFixed(0) + "%)").join("; ") + ". Includes spouses and children." +
+    (cat === "EB4" ? " These are visas issued at consulates abroad, which go to workers and their families. About " + fmt(E.used.eb4_inside.n) +
+        " more EB-4 workers and family members got their green card inside the United States in fiscal " + E.used.eb4_inside.fy +
+        "; they are not shown by country, because that count mixes them with juveniles. Since fiscal 2024 most U.S. government employees abroad receive visas under a separate limit and are no longer counted in EB-4."
+      : cat === "ALL" ? " For EB-4, only visas issued abroad are counted, because the count of green cards approved inside the United States mixes EB-4 workers with juveniles." : "");
+  table($("u-table"), ["Fiscal year", ...E.used.areas, "Total"], Y.map((y, i) => [y, ...E.used.areas.map(a => fmt((V[a] || [])[i] || 0)),
+    fmt(E.used.areas.reduce((s, a) => s + ((V[a] || [])[i] || 0), 0))]));
+}
+$("u-cat").addEventListener("change", used);
+
+// ---- the path: steps, times and the wait ----
+const eb = O.cats.filter(c => c.kind === "employment");
+fillSelect($("s-cat"), eb.map(c => [c.key, c.code + ": " + c.name]));
+fillSelect($("s-area"), O.areas.map(([a, n]) => [a, a === ROW ? "Any other country" : n]));
+$("s-cat").value = "EB2"; $("s-area").value = "India";
+const STEP_COLOR = { wage: SLOT(4), perm: SLOT(3), petition: SLOT(2), wait: SLOT(1), apply: SLOT(0) };
+function path() {
+  const cat = $("s-cat").value, area = $("s-area").value, c = eb.find(x => x.key === cat), T = E.steps;
+  // the wait is the estimate from the Green card backlog page (pipeline/visa_queue.py), not recomputed here
+  const people = O.people[cat][area], cap = O.cap[cat][area], pace = O.recent[cat][area], w = O.wait[cat][area];
+  const atLeast = w.basis === "front" && w.high >= 0.75;
+  const steps = E.path[cat].map(k => k === "wait" ? { kind: "wait", name: "Wait for a visa number",
+      what: "Nothing happens until one of the yearly slots is free for the worker's category and country of birth.",
+      low: w.low * 12, high: w.high * 12,
+      time: w.basis === "none" ? "No line right now" : atLeast ? w.text.replace(/^About /, "") + " or more" : w.text,
+      note: w.basis === "none" ? "no approved petitions were waiting in " + O.asOf.employment
+        : w.basis === "front" ? "how long people reaching the front in " + O.behindMonth + " have waited; the count of approved petitions is incomplete for this line"
+        : fmt(people) + " people in line ÷ " + (pace && pace !== cap ? fmt(Math.min(cap, pace)) + " to " + fmt(Math.max(cap, pace)) : fmt(cap)) + " green cards a year" }
+    : { kind: T[k].kind, name: T[k].name, what: T[k].what, low: T[k].months, high: T[k].months, time: duration(T[k].months).replace(/^a/, "A"), note: T[k].note });
+  const list = $("s-steps"); list.replaceChildren();
+  steps.forEach(s => { const li = el("li"); const sw = el("span", { class: "sw" }); sw.style.background = STEP_COLOR[s.kind];
+    li.append(el("b", {}, s.name), document.createTextNode(s.what), el("span", { class: "time" }, ""), el("span", { class: "who" }, s.note));
+    li.querySelector(".time").append(sw, document.createTextNode(s.time)); list.append(li); });
+  const lo = steps.reduce((a, s) => a + s.low, 0), hi = steps.reduce((a, s) => a + s.high, 0);
+  $("s-lead").textContent = c.name + " (" + c.code + "), " + (area === ROW ? "born in any other country" : "born in " + O.areas.find(([a]) => a === area)[1]) + ": start to green card";
+  $("s-total").textContent = (hi - lo < Math.max(12, 0.1 * hi) ? duration(hi).replace(/^a/, "A") : "About " + fmt(lo / 12) + " to " + fmt(hi / 12) + " years") +
+    (atLeast ? " or more" : "");
+  const bar = $("s-bar"); bar.replaceChildren();
+  steps.forEach(s => {
+    const seg = el("span"); seg.style.flexGrow = Math.max(s.low, 0.01); seg.style.background = STEP_COLOR[s.kind]; seg.title = s.name + ": " + s.time; bar.append(seg);
+    if (s.high > s.low) { const more = el("span"); more.style.flexGrow = s.high - s.low; more.title = s.name + ": " + s.time;
+      more.style.background = "color-mix(in srgb, " + STEP_COLOR[s.kind] + " 42%, transparent)"; bar.append(more); }
+  });
+  const waitShare = hi ? steps.filter(s => s.kind === "wait").reduce((a, s) => a + s.high, 0) / hi * 100 : 0;
+  $("s-note").textContent = (waitShare >= 1 ? "Waiting for a visa number is up to " + waitShare.toFixed(0) + "% of the total; the lighter part of the bar is the longer estimate. " : "") +
+    (E.cats.find(x => x.key === cat) || { who: c.who + "." }).who + " Times are for a case with no complications." +
+    (E.path[cat].includes("perm") ? " Not counted: advertising the job, which the employer must do after the wage is set and before applying for labor certification. The rules make it take at least two months." : "") +
+    (cat === "EB2" ? " Some EB-2 workers skip the first two steps by showing their work is in the national interest." : "");
+}
+["s-cat", "s-area"].forEach(id => $(id).addEventListener("change", path));
+
+// ---- processing times ----
+function proc() {
+  const Y = E.proc.years, S = E.proc.series.map((s, i) => ({ name: s.name, color: SLOT(i) }));
+  lineChart({ svg: $("p-chart"), tip: $("p-tip"), periods: yearPeriods(Y), series: S,
+    values: Y.map((y, i) => E.proc.series.map(s => s.values[i])), xLabel: (i, p) => p.key % 2 === 0 ? p.label : null, format: v => v.toFixed(1) + " months" });
+  renderLegend($("p-legend"), S, null, { line: true });
+  $("p-desc").textContent = E.proc.note;
+  table($("p-table"), ["Fiscal year", ...S.map(s => s.name)], Y.map((y, i) => [y, ...E.proc.series.map(s => s.values[i] == null ? "—" : s.values[i].toFixed(1))]));
+}
+
+// ---- labor certifications ----
+function labor() {
+  const Y = E.labor.years, S = E.labor.series.map((s, i) => ({ name: s.name, color: SLOT(i) }));
+  stackedBars({ svg: $("l-chart"), tip: $("l-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => E.labor.series.map(s => s.values[i] || 0)),
+    xLabel: (i, p) => p.key % 2 === 0 ? p.label : null, totalName: "decisions" });
+  renderLegend($("l-legend"), S);
+  const last = Y.length - 1, tot = i => E.labor.series.reduce((a, s) => a + (s.values[i] || 0), 0);
+  $("l-desc").textContent = "In fiscal " + Y[last] + " the Labor Department decided " + fmt(tot(last)) + " applications and approved " + fmt(E.labor.series[0].values[last]) +
+    ". Each is one employer's request for one worker, the first step for most EB-2 and EB-3 cases. Counted from the department's case files, one row per decision. " + E.labor.note;
+  table($("l-table"), ["Fiscal year", ...S.map(s => s.name), "Total"], Y.map((y, i) => [y, ...E.labor.series.map(s => fmt(s.values[i] || 0)), fmt(tot(i))]));
+}
+
+// ---- labor certification: the queue and the wait ----
+const Q = E.labor.queue;
+const monthLong = m => new Date(m + "-15T12:00:00").toLocaleString("en-US", { month: "long", year: "numeric" });
+function queue() {
+  const view = $("q-view").value, svg = $("q-chart"), tip = $("q-tip");
+  const upTo = (m, end) => m <= end;
+  const months = end => Q.months.filter(m => upTo(m, end));
+  const periods = M => M.map(m => ({ key: m, label: m.slice(0, 4), long: monthLong(m) }));
+  const january = (i, p) => p.key.endsWith("-01") ? p.label : null;
+  const lastOf = a => { let j = a.length - 1; while (j > 0 && a[j] == null) j--; return j; };
+  let S, title, desc;
+  const dayLong = d => new Date(d + "T12:00:00").toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  if (view === "quarter") {
+    const R = Q.quarterly, n = R.dates.length - 1, top = Math.max(...R.values), at = R.values.indexOf(top);
+    S = [{ name: "Applications waiting", color: SLOT(0) }];
+    lineChart({ svg, tip, periods: R.dates.map(d => ({ key: d, label: d.slice(0, 4), long: dayLong(d) })), series: S, values: R.values.map(v => [v]),
+      xLabel: (i, p) => p.key.slice(5, 7) === "03" ? p.label : null, format: v => fmt(v) });
+    title = "Labor certification applications waiting for a decision, end of each quarter";
+    desc = "On " + dayLong(R.dates[n]) + ", " + fmt(R.values[n]) + " applications were waiting, " + (at === n ? "the most on record" :
+      "down from " + fmt(top) + " on " + dayLong(R.dates[at])) + ". These are the counts the Labor Department printed in each quarterly edition of its PERM statistics." +
+      (R.missing.length ? " No edition was found for " + R.missing.map(dayLong).join("; ") + "." : "") +
+      (R.repeats.length ? " The figure for " + R.repeats.map(dayLong).join("; ") + " repeats the quarter before, as the department printed it." : "");
+    table($("q-table"), ["Date", "Applications waiting"], R.dates.map((d, i) => [dayLong(d), fmt(R.values[i])]).reverse());
+  } else if (view === "review") {
+    const R = Q.review, M = R.months, V = R.days, n = M.length - 1, top = Math.max(...V), at = V.indexOf(top);
+    S = [{ name: "Average days in analyst review", color: SLOT(0) }];
+    lineChart({ svg, tip, periods: periods(M), series: S, values: V.map(v => [v]), xLabel: january, format: v => fmt(v) + " days" });
+    title = "Average days in analyst review, by the month the decisions were made";
+    desc = "Applications decided in " + monthLong(M[n]) + " had spent an average of " + fmt(V[n]) + " days in analyst review. The longest was " + fmt(top) +
+      " days, for decisions of " + monthLong(M[at]) + "." + (R.recent ? " The department now prints averages over recent periods instead: as of " + dayLong(R.recent.asOf) + ", " +
+        R.recent.d30 + " days over the last 30 days, " + R.recent.d90 + " over the last 90 and " + R.recent.d180 + " over the last 180." : "") +
+      " These are the figures on the department's processing-times page, which it overwrites each month; the history comes from copies saved by the Internet Archive, and a few months have no copy." +
+      (R.wageWaiting ? " The same page counted " + fmt(R.wageWaiting.n) + " prevailing wage requests for labor certification still waiting on " + dayLong(R.wageWaiting.asOf) + "." : "");
+    table($("q-table"), ["Decisions made in", "Average days in analyst review"], M.map((m, i) => [monthLong(m), fmt(V[i])]).reverse());
+  } else if (view === "year") {
+    const R = Q.reported, yrs = R.dates.map(d => +d.slice(0, 4)), top = Math.max(...R.values), at = R.values.indexOf(top), n = yrs.length - 1;
+    S = [{ name: "Applications waiting", color: SLOT(0) }];
+    stackedBars({ svg, tip, periods: yrs.map(y => ({ key: y, label: String(y), long: "September 30, " + y })), series: S,
+      values: R.values.map(v => [v]), xLabel: (i, p) => p.key % 2 === 0 ? p.label : null, totalName: "waiting" });
+    title = "Labor certification applications waiting for a decision, end of each fiscal year";
+    desc = "On September 30, " + yrs[n] + ", " + fmt(R.values[n]) + " applications were waiting. The most was " + fmt(top) + " on September 30, " + yrs[at] +
+      ". These are the counts the Labor Department printed in its annual reports and quarterly statistics. For fiscal 2011 to 2016 it gave the count of its processing center, which in 2014 to 2016 ran 5,000 to 6,000 below a count of every application in its case files.";
+    table($("q-table"), ["September 30 of", "Applications waiting"], yrs.map((y, i) => [y, fmt(R.values[i])]).reverse());
+  } else if (view === "month") {
+    const M = months(Q.completeTo), V = M.map((m, i) => Q.waiting[i]), n = lastOf(V), top = Math.max(...V.filter(v => v != null));
+    S = [{ name: "Applications waiting", color: SLOT(0) }];
+    lineChart({ svg, tip, periods: periods(M), series: S, values: V.map(v => [v]), xLabel: january, format: v => fmt(v) });
+    title = "Labor certification applications waiting for a decision, end of each month";
+    desc = "At the end of " + monthLong(M[n]) + ", " + fmt(V[n]) + " applications were waiting. Counted from the department's case files: filed, and not yet decided, at the end of each month. " +
+      "The files cannot give later months, because an application still waiting when the newest file was made (" + monthLong(Q.filesTo) + ") is in no file. For later dates see the quarterly view.";
+    table($("q-table"), ["End of", "Applications waiting"], M.map((m, i) => [monthLong(m), V[i] == null ? "—" : fmt(V[i])]).reverse());
+  } else if (view === "wait") {
+    const M = Q.months, V = Q.wait, n = lastOf(V), top = Math.max(...V.filter(v => v != null)), at = V.indexOf(top);
+    S = [{ name: "Median months to approval", color: SLOT(0) }];
+    lineChart({ svg, tip, periods: periods(M), series: S, values: V.map(v => [v]), xLabel: january, format: v => v.toFixed(1) + " months" });
+    title = "Months from filing to approval, by the month the application was approved";
+    desc = "Applications approved in " + monthLong(M[n]) + " had waited a median of " + V[n].toFixed(1) + " months: half took less. The longest was " + top.toFixed(1) + " months, in " + monthLong(M[at]) +
+      ". Denied and withdrawn applications are left out, and so is the time before filing: about " + E.steps.pwd.months.toFixed(0) + " months for the wage determination, then at least two months of advertising.";
+    table($("q-table"), ["Approved in", "Median months from filing"], M.map((m, i) => [monthLong(m), V[i] == null ? "—" : V[i].toFixed(1)]).reverse());
+  } else {
+    const M = Q.months, n = lastOf(Q.filed);
+    S = [{ name: "Filed", color: SLOT(0) }, { name: "Decided", color: SLOT(1) }];
+    lineChart({ svg, tip, periods: periods(M), series: S, values: M.map((m, i) => [Q.filed[i], Q.decided[i]]), xLabel: january, format: v => fmt(v) });
+    title = "Labor certification applications filed and decided each month";
+    desc = "When more are filed than decided, the queue grows. Decided means approved, denied or withdrawn. The filed line stops in " + monthLong(M[n]) +
+      ": an application still waiting when the newest case file was made (" + monthLong(Q.filesTo) + ") is in no file, so later months cannot be counted yet.";
+    table($("q-table"), ["Month", "Filed", "Decided"], M.map((m, i) => [monthLong(m), Q.filed[i] == null ? "—" : fmt(Q.filed[i]), Q.decided[i] == null ? "—" : fmt(Q.decided[i])]).reverse());
+  }
+  const legend = $("q-legend"); legend.replaceChildren();
+  if (S.length > 1) renderLegend(legend, S, null, { line: true });
+  $("q-title").textContent = title; $("q-desc").textContent = desc;
+}
+$("q-view").addEventListener("change", queue);
+
+// ---- backlog over time ----
+fillSelect($("k-cat"), E.backlog.cats);
+const monthName = d => new Date(d + "T12:00:00").toLocaleString("en-US", { month: "long", year: "numeric" });
+function backlog() {
+  const cat = $("k-cat").value, Dts = E.backlog.dates, V = E.backlog.values[cat];
+  const S = E.backlog.areas.map((a, i) => ({ name: a, color: SLOT(i) }));
+  lineChart({ svg: $("k-chart"), tip: $("k-tip"), periods: Dts.map(d => ({ key: d, label: d.slice(0, 4), long: monthName(d) })), series: S,
+    values: Dts.map((d, i) => E.backlog.areas.map(a => (V[a] || [])[i] ?? null)),
+    xLabel: (i, p) => i === 0 || Dts[i - 1].slice(0, 4) !== p.label ? p.label : null });
+  renderLegend($("k-legend"), S, null, { line: true });
+  const label = E.backlog.cats.find(([c]) => c === cat)[1], last = Dts.length - 1;
+  $("k-title").textContent = "Approved petitions waiting for a visa, " + label;
+  $("k-desc").textContent = "In " + monthName(Dts[last]) + ": " + E.backlog.areas.map(a => a + " " + fmt((V[a] || [])[last] || 0)).join("; ") +
+    ". A line drops to zero in months when it has no cut-off date, so counts can jump when the State Department moves a date. Reports are irregular before 2022.";
+}
+$("k-cat").addEventListener("change", backlog);
+(() => {
+  const last = E.backlog.dates.length - 1, cats = E.backlog.cats.filter(([c]) => c !== "TOTAL");
+  table($("k-table"), ["Born in", ...cats.map(([, l]) => l), "Together"],
+    E.backlog.areas.map(a => [a, ...cats.map(([c]) => fmt((E.backlog.values[c][a] || [])[last] || 0)), fmt((E.backlog.values.TOTAL[a] || [])[last] || 0)]));
+})();
+
+// ---- new petitions ----
+fillSelect($("n-country"), E.i140.countries.map(c => [c, c === "All Countries" ? "All countries" : c]));
+function petitions() {
+  const c = $("n-country").value, m = $("n-measure").value, Y = E.i140.years, V = E.i140[m][c];
+  const S = E.i140.prefs.map(([k, l], i) => ({ name: l, color: SLOT(i) }));
+  const part = new Set([Y.indexOf(E.i140.partial)]);
+  stackedBars({ svg: $("n-chart"), tip: $("n-tip"), periods: yearPeriods(Y), series: S,
+    values: Y.map((y, i) => E.i140.prefs.map(([k]) => (V[k] || [])[i] || 0)), xLabel: (i, p) => p.label, partial: part, totalName: "EB-1 to EB-3" });
+  renderLegend($("n-legend"), S);
+  $("n-title").textContent = (m === "received" ? "Petitions received" : "Petitions approved, by year received") + ", " + (c === "All Countries" ? "all countries" : "workers born in " + c);
+  $("n-desc").textContent = "Fiscal " + E.i140.partial + " is shown lighter because it covers only part of the year" +
+    (m === "approved" ? "; recent years will rise as pending petitions are decided." : ".") + " EB-4 and EB-5 use other forms and are not included.";
+  table($("n-table"), ["Fiscal year", ...S.map(s => s.name), "Total"], Y.map((y, i) => [y, ...E.i140.prefs.map(([k]) => fmt((V[k] || [])[i] || 0)),
+    fmt(E.i140.prefs.reduce((a, [k]) => a + ((V[k] || [])[i] || 0), 0))]));
+}
+["n-country", "n-measure"].forEach(id => $(id).addEventListener("change", petitions));
+
+// ---- pending applications by priority-date year ----
+fillSelect($("i-area"), E.inv.areas.map(a => [a, a === ROW ? "Any other country" : a]));
+fillSelect($("i-cat"), E.inv.cats);
+$("i-area").value = "India"; $("i-cat").value = "EB2";
+function inventory() {
+  const a = $("i-area").value, c = $("i-cat").value, Y = E.inv.years, V = (E.inv.data[a] || {})[c] || { a: [], w: [] };
+  const S = [{ name: "Waiting for a visa number", color: SLOT(1) }, { name: "Visa available, waiting to be processed", color: SLOT(0) }];
+  stackedBars({ svg: $("i-chart"), tip: $("i-tip"), periods: Y.map(y => ({ key: y, label: y, long: y === "Earlier" ? "Priority date before " + Y[1] : "Priority date in " + y })),
+    series: S, values: Y.map((y, i) => [V.w[i] || 0, V.a[i] || 0]), xLabel: (i, p) => p.label, totalName: "pending applications" });
+  renderLegend($("i-legend"), S);
+  const label = E.inv.cats.find(([k]) => k === c)[1], tot = Y.reduce((s, y, i) => s + (V.w[i] || 0) + (V.a[i] || 0), 0);
+  $("i-title").textContent = "Pending applications by priority-date year, " + label + ", " + (a === ROW ? "any other country" : "born in " + a);
+  $("i-desc").textContent = fmt(tot) + " pending as of " + E.inv.asOf + ", of " + fmt(E.inv.total) + " in all categories and countries. People not yet allowed to file, or who will apply at a consulate abroad, are not in this count. USCIS hides very small cells, so small totals are understated.";
+  table($("i-table"), ["Priority date", S[0].name, S[1].name], Y.map((y, i) => [y, fmt(V.w[i] || 0), fmt(V.a[i] || 0)]));
+}
+["i-area", "i-cat"].forEach(id => $(id).addEventListener("change", inventory));
+
+const all = () => { trend(); share(); used(); proc(); queue(); labor(); backlog(); petitions(); inventory(); };
+caps(); path(); all();
+onResize($("t-chart").parentElement, all);
+})();
+
+
+</script>
+</body>
+</html>

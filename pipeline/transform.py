@@ -246,6 +246,11 @@ COUNTRY_SHEETS = {
     "Emp- Fifth Preference": "Fifth: Employment", "Diversity": "Diversity",
 }
 NOT_BY_COUNTRY = "Not broken out by country"
+# The Yearbook's Table 10, read once by tools/extract_lpr_by_country_class.py: the only place
+# DHS publishes refugees, asylees and the smaller classes by country of birth.
+BROAD_CLASSES = HISTORY / "green_cards_by_country_broad_class.csv"
+BROAD_COLUMNS = (("refugees_and_asylees", HUMANITARIAN), ("other", OTHER))
+BROAD_NAMES = {"Korea": "Korea, North and South"}      # printed as one country through fiscal 2008
 
 # Nonimmigrant admissions (Table 26): top-level categories, and readable names.
 VISA_CATEGORIES = {
@@ -351,18 +356,39 @@ def legal_countries(lpr_totals):
     countries = pd.DataFrame(countries, columns=cols)
     regions = pd.DataFrame(regions, columns=["fiscal_year", "region", "group", "class", "green_cards"])
 
-    # Refugees, asylees and the small classes are not broken out by country.
-    # Their combined size is the gap between the Yearbook's total and the
-    # classes above, shown as one line so the yearly totals still add up.
+    # Refugees, asylees and the small classes are not in that workbook. Their
+    # combined size is the gap between the Yearbook's total and the classes
+    # above. Table 10 of each Yearbook splits that gap by country in two
+    # columns: refugees and asylees together, and every other class together.
+    # What Table 10 withholds, or files differently from the workbook, stays on
+    # one line so the yearly totals still add up. A year Table 10 has not been
+    # read for yet keeps the whole gap on that line.
     by_year = countries.groupby("fiscal_year")["green_cards"].sum()
-    residual = []
-    for y, n in by_year.items():
-        total = lpr_totals.get(y)
-        if total is None:
-            raise SystemExit(f"FAIL: Yearbook Table 1 has no total for {y}")
-        residual.append((y, NOT_BY_COUNTRY, RESIDUAL, RESIDUAL, int(total - n)))
-    countries = pd.concat([countries, pd.DataFrame(residual, columns=cols)], ignore_index=True)
-    regions = pd.concat([regions, pd.DataFrame(residual, columns=regions.columns)], ignore_index=True)
+    broad = pd.read_csv(BROAD_CLASSES)
+    broad = broad[(broad["name"] != "Total") & broad["fiscal_year"].isin(by_year.index)]
+    named = {"COUNTRY": [], "REGION": []}
+    for r in broad.to_dict("records"):
+        for col, cls in BROAD_COLUMNS:
+            if pd.notna(r[col]) and r[col] > 0:
+                named[r["section"]].append((int(r["fiscal_year"]), BROAD_NAMES.get(r["name"], r["name"]), RESIDUAL, cls, int(r[col])))
+    unread = sorted(set(by_year.index) - set(broad["fiscal_year"]))
+    if unread:
+        print(f"note: Table 10 has not been read for {unread}; refugees, asylees and other classes stay on one line there "
+              "(rerun tools/extract_lpr_by_country_class.py)")
+    for section, target in (("COUNTRY", "countries"), ("REGION", "regions")):
+        rest = []
+        for y, n in by_year.items():
+            total = lpr_totals.get(y)
+            if total is None:
+                raise SystemExit(f"FAIL: Yearbook Table 1 has no total for {y}")
+            left = int(total - n) - sum(v for fy, *_, v in named[section] if fy == y)
+            if left > 0:
+                rest.append((int(y), NOT_BY_COUNTRY, RESIDUAL, NOT_BY_COUNTRY, left))
+        extra = pd.DataFrame(named[section] + rest, columns=cols)
+        if target == "countries":
+            countries = pd.concat([countries, extra], ignore_index=True)
+        else:
+            regions = pd.concat([regions, extra.set_axis(regions.columns, axis=1)], ignore_index=True)
     countries = countries.sort_values(["fiscal_year", "group", "class", "country"]).reset_index(drop=True)
     regions = regions.sort_values(["fiscal_year", "group", "class", "region"]).reset_index(drop=True)
     printed = {f"{name}|{y}": v for (name, y), v in class_totals.items()}
@@ -460,8 +486,9 @@ def acs_summary(df):
 def acs_table(cfg):
     """
     data/acs_areas.csv: one row per state, metro area and PUMA (plus the
-    nation) with the map's measures. Rebuilt only when fetch.py downloaded a
-    new vintage; otherwise the committed file stands.
+    nation) with the map's measures. Rebuilt only when fetch.py downloaded
+    the tables (a new vintage, or a measure added to acs.py); otherwise the
+    committed file stands.
     """
     have_raw = all((ACS_DIR / f"{t}.csv").exists() for t in acs.TABLES) and (ACS_DIR / "shells.txt").exists()
     if not have_raw:
@@ -472,13 +499,24 @@ def acs_table(cfg):
 
     check_shells()
     tables = {t: read_acs_table(t) for t in acs.TABLES}
+    # An area missing from any table is left out below (Puerto Rico has no B06
+    # tables). The age bands need two tables, so an area that only one of them
+    # covers would drop off the map without a word: stop instead.
+    lost = sorted(set(tables["B06001"]) - set(tables["B05013"]))
+    if lost:
+        raise SystemExit(f"FAIL: {len(lost)} areas are in ACS table B06001 but not in B05013, e.g. {lost[:3]}")
     rows = []
     for geo_id in tables["B05002"]:
         level = acs.level_of(geo_id)
         if level is None or any(geo_id not in tables[t] for t in acs.TABLES):
             continue
         code = geo_id.split("US", 1)[1]
-        m = acs.compute({t: tables[t][geo_id] for t in acs.TABLES})
+        cells = {t: tables[t][geo_id] for t in acs.TABLES}
+        # "18 to 29" is a difference between two tables: exact only if they count the same people.
+        problem = acs.age_tables_disagree(cells)
+        if problem:
+            raise SystemExit(f"FAIL: ACS age tables disagree for {geo_id}: {problem}")
+        m = acs.compute(cells)
         rows.append({"level": level, "code": code,
                      "state": code[:2] if level in ("state", "puma") else "",
                      **m, "vintage": cfg["vintage"]})

@@ -90,7 +90,20 @@ fiscal_year,region,group,class,green_cards
 2005,Oceania,Immediate relatives of citizens,Spouses of citizens,2710
 2005,South America,Immediate relatives of citizens,Spouses of citizens,33810
 2005,Unknown,Immediate relatives of citizens,Spouses of citizens,2620
-2005,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",179380
+2005,Africa,"Refugees, asylees and other",Other classes,365
+2005,Asia,"Refugees, asylees and other",Other classes,5104
+2005,Europe,"Refugees, asylees and other",Other classes,4082
+2005,North America,"Refugees, asylees and other",Other classes,26688
+2005,Oceania,"Refugees, asylees and other",Other classes,34
+2005,South America,"Refugees, asylees and other",Other classes,687
+2005,Unknown,"Refugees, asylees and other",Other classes,139
+2005,Africa,"Refugees, asylees and other",Refugees and asylees,25143
+2005,Asia,"Refugees, asylees and other",Refugees and asylees,32009
+2005,Europe,"Refugees, asylees and other",Refugees and asylees,46588
+2005,North America,"Refugees, asylees and other",Refugees and asylees,35709
+2005,Oceania,"Refugees, asylees and other",Refugees and asylees,55
+2005,South America,"Refugees, asylees and other",Refugees and asylees,3312
+2005,Unknown,"Refugees, asylees and other",Refugees and asylees,146
 2006,Africa,Diversity lottery,Diversity lottery,18030
 2006,Asia,Diversity lottery,Diversity lottery,10270
 2006,Europe,Diversity lottery,Diversity lottery,12960
@@ -182,7 +195,20 @@ fiscal_year,region,group,class,green_cards
 2006,Oceania,Immediate relatives of citizens,Spouses of citizens,3310
 2006,South America,Immediate relatives of citizens,Spouses of citizens,51190
 2006,Unknown,Immediate relatives of citizens,Spouses of citizens,1280
-2006,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",259410
+2006,Africa,"Refugees, asylees and other",Other classes,432
+2006,Asia,"Refugees, asylees and other",Other classes,2062
+2006,Europe,"Refugees, asylees and other",Other classes,3999
+2006,North America,"Refugees, asylees and other",Other classes,36321
+2006,Oceania,"Refugees, asylees and other",Other classes,47
+2006,South America,"Refugees, asylees and other",Other classes,614
+2006,Unknown,"Refugees, asylees and other",Other classes,71
+2006,Africa,"Refugees, asylees and other",Refugees and asylees,44808
+2006,Asia,"Refugees, asylees and other",Refugees and asylees,67011
+2006,Europe,"Refugees, asylees and other",Refugees and asylees,35689
+2006,North America,"Refugees, asylees and other",Refugees and asylees,51031
+2006,Oceania,"Refugees, asylees and other",Refugees and asylees,678
+2006,South America,"Refugees, asylees and other",Refugees and asylees,16857
+2006,Unknown,"Refugees, asylees and other",Refugees and asylees,380
 2007,Africa,Diversity lottery,Diversity lottery,19280
 2007,Asia,Diversity lottery,Diversity lottery,9620
 2007,Europe,Diversity lottery,Diversity lottery,9880
@@ -274,7 +300,20 @@ fiscal_year,region,group,class,green_cards
 2007,Oceania,Immediate relatives of citizens,Spouses of citizens,2530
 2007,South America,Immediate relatives of citizens,Spouses of citizens,38390
 2007,Unknown,Immediate relatives of citizens,Spouses of citizens,600
-2007,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",158090
+2007,Africa,"Refugees, asylees and other",Other classes,429
+2007,Asia,"Refugees, asylees and other",Other classes,1032
+2007,Europe,"Refugees, asylees and other",Other classes,2018
+2007,North America,"Refugees, asylees and other",Other classes,18214
+2007,Oceania,"Refugees, asylees and other",Other classes,31
+2007,South America,"Refugees, asylees and other",Other classes,403
+2007,Unknown,"Refugees, asylees and other",Other classes,40
+2007,Africa,"Refugees, asylees and other",Refugees and asylees,26178
+2007,Asia,"Refugees, asylees and other",Refugees and asylees,42384
+2007,Europe,"Refugees, asylees and other",Refugees and asylees,19894
+2007,North America,"Refugees, asylees and other",Refugees and asylees,33100
+2007,Oceania,"Refugees, asylees and other",Refugees and asylees,315
+2007,South America,"Refugees, asylees and other",Refugees and asylees,14000
+2007,Unknown,"Refugees, asylees and other",Refugees and asylees,254
 2008,Africa,Diversity lottery,Diversity lottery,18060
 2008,Asia,Diversity lottery,Diversity lottery,11820
 2008,Europe,Diversity lottery,Diversity lottery,10120
@@ -366,7 +405,21 @@ fiscal_year,region,group,class,green_cards
 2008,Oceania,Immediate relatives of citizens,Spouses of citizens,2120
 2008,South America,Immediate relatives of citizens,Spouses of citizens,33680
 2008,Unknown,Immediate relatives of citizens,Spouses of citizens,490
-2008,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",183690
+2008,Not broken out by country,"Refugees, asylees and other",Not broken out by country,1080
+2008,Africa,"Refugees, asylees and other",Other classes,482
+2008,Asia,"Refugees, asylees and other",Other classes,1052
+2008,Europe,"Refugees, asylees and other",Other classes,1305
+2008,North America,"Refugees, asylees and other",Other classes,12947
+2008,Oceania,"Refugees, asylees and other",Other classes,28
+2008,South America,"Refugees, asylees and other",Other classes,374
+2008,Unknown,"Refugees, asylees and other",Other classes,30
+2008,Africa,"Refugees, asylees and other",Refugees and asylees,38303
+2008,Asia,"Refugees, asylees and other",Refugees and asylees,44538
+2008,Europe,"Refugees, asylees and other",Refugees and asylees,18801
+2008,North America,"Refugees, asylees and other",Refugees and asylees,51726
+2008,Oceania,"Refugees, asylees and other",Refugees and asylees,116
+2008,South America,"Refugees, asylees and other",Refugees and asylees,12643
+2008,Unknown,"Refugees, asylees and other",Refugees and asylees,265
 2009,Africa,Diversity lottery,Diversity lottery,24120
 2009,Asia,Diversity lottery,Diversity lottery,13540
 2009,Europe,Diversity lottery,Diversity lottery,8740
@@ -458,7 +511,21 @@ fiscal_year,region,group,class,green_cards
 2009,Oceania,Immediate relatives of citizens,Spouses of citizens,2710
 2009,South America,Immediate relatives of citizens,Spouses of citizens,41970
 2009,Unknown,Immediate relatives of citizens,Spouses of citizens,500
-2009,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",193790
+2009,Not broken out by country,"Refugees, asylees and other",Not broken out by country,2298
+2009,Africa,"Refugees, asylees and other",Other classes,633
+2009,Asia,"Refugees, asylees and other",Other classes,1750
+2009,Europe,"Refugees, asylees and other",Other classes,2442
+2009,North America,"Refugees, asylees and other",Other classes,8841
+2009,Oceania,"Refugees, asylees and other",Other classes,21
+2009,South America,"Refugees, asylees and other",Other classes,406
+2009,Unknown,"Refugees, asylees and other",Other classes,31
+2009,Africa,"Refugees, asylees and other",Refugees and asylees,45315
+2009,Asia,"Refugees, asylees and other",Refugees and asylees,69561
+2009,Europe,"Refugees, asylees and other",Refugees and asylees,10453
+2009,North America,"Refugees, asylees and other",Refugees and asylees,42700
+2009,Oceania,"Refugees, asylees and other",Refugees and asylees,139
+2009,South America,"Refugees, asylees and other",Refugees and asylees,8926
+2009,Unknown,"Refugees, asylees and other",Refugees and asylees,274
 2010,Africa,Diversity lottery,Diversity lottery,23900
 2010,Asia,Diversity lottery,Diversity lottery,14780
 2010,Europe,Diversity lottery,Diversity lottery,9360
@@ -550,7 +617,20 @@ fiscal_year,region,group,class,green_cards
 2010,Oceania,Immediate relatives of citizens,Spouses of citizens,2350
 2010,South America,Immediate relatives of citizens,Spouses of citizens,30890
 2010,Unknown,Immediate relatives of citizens,Spouses of citizens,530
-2010,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",152680
+2010,Africa,"Refugees, asylees and other",Other classes,597
+2010,Asia,"Refugees, asylees and other",Other classes,4045
+2010,Europe,"Refugees, asylees and other",Other classes,1804
+2010,North America,"Refugees, asylees and other",Other classes,9974
+2010,Oceania,"Refugees, asylees and other",Other classes,34
+2010,South America,"Refugees, asylees and other",Other classes,726
+2010,Unknown,"Refugees, asylees and other",Other classes,45
+2010,Africa,"Refugees, asylees and other",Refugees and asylees,22634
+2010,Asia,"Refugees, asylees and other",Refugees and asylees,68587
+2010,Europe,"Refugees, asylees and other",Refugees and asylees,4770
+2010,North America,"Refugees, asylees and other",Refugees and asylees,34657
+2010,Oceania,"Refugees, asylees and other",Refugees and asylees,52
+2010,South America,"Refugees, asylees and other",Refugees and asylees,5362
+2010,Unknown,"Refugees, asylees and other",Refugees and asylees,229
 2011,Africa,Diversity lottery,Diversity lottery,23810
 2011,Asia,Diversity lottery,Diversity lottery,15570
 2011,Europe,Diversity lottery,Diversity lottery,9060
@@ -642,7 +722,20 @@ fiscal_year,region,group,class,green_cards
 2011,Oceania,Immediate relatives of citizens,Spouses of citizens,2300
 2011,South America,Immediate relatives of citizens,Spouses of citizens,30450
 2011,Unknown,Immediate relatives of citizens,Spouses of citizens,460
-2011,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",183580
+2011,Africa,"Refugees, asylees and other",Other classes,556
+2011,Asia,"Refugees, asylees and other",Other classes,2128
+2011,Europe,"Refugees, asylees and other",Other classes,1410
+2011,North America,"Refugees, asylees and other",Other classes,11110
+2011,Oceania,"Refugees, asylees and other",Other classes,22
+2011,South America,"Refugees, asylees and other",Other classes,790
+2011,Unknown,"Refugees, asylees and other",Other classes,33
+2011,Africa,"Refugees, asylees and other",Refugees and asylees,23523
+2011,Asia,"Refugees, asylees and other",Refugees and asylees,97031
+2011,Europe,"Refugees, asylees and other",Refugees and asylees,4760
+2011,North America,"Refugees, asylees and other",Refugees and asylees,38022
+2011,Oceania,"Refugees, asylees and other",Refugees and asylees,49
+2011,South America,"Refugees, asylees and other",Refugees and asylees,4868
+2011,Unknown,"Refugees, asylees and other",Refugees and asylees,207
 2012,Africa,Diversity lottery,Diversity lottery,18190
 2012,Asia,Diversity lottery,Diversity lottery,13340
 2012,Europe,Diversity lottery,Diversity lottery,7470
@@ -734,7 +827,20 @@ fiscal_year,region,group,class,green_cards
 2012,Oceania,Immediate relatives of citizens,Spouses of citizens,2140
 2012,South America,Immediate relatives of citizens,Spouses of citizens,30330
 2012,Unknown,Immediate relatives of citizens,Spouses of citizens,550
-2012,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",165660
+2012,Africa,"Refugees, asylees and other",Other classes,445
+2012,Asia,"Refugees, asylees and other",Other classes,4996
+2012,Europe,"Refugees, asylees and other",Other classes,960
+2012,North America,"Refugees, asylees and other",Other classes,8885
+2012,Oceania,"Refugees, asylees and other",Other classes,21
+2012,South America,"Refugees, asylees and other",Other classes,554
+2012,Unknown,"Refugees, asylees and other",Other classes,39
+2012,Africa,"Refugees, asylees and other",Refugees and asylees,26312
+2012,Asia,"Refugees, asylees and other",Refugees and asylees,82680
+2012,Europe,"Refugees, asylees and other",Refugees and asylees,4096
+2012,North America,"Refugees, asylees and other",Refugees and asylees,32964
+2012,Oceania,"Refugees, asylees and other",Refugees and asylees,74
+2012,South America,"Refugees, asylees and other",Refugees and asylees,4310
+2012,Unknown,"Refugees, asylees and other",Refugees and asylees,178
 2013,Africa,Diversity lottery,Diversity lottery,18560
 2013,Asia,Diversity lottery,Diversity lottery,14960
 2013,Europe,Diversity lottery,Diversity lottery,10140
@@ -826,7 +932,20 @@ fiscal_year,region,group,class,green_cards
 2013,Oceania,Immediate relatives of citizens,Spouses of citizens,2240
 2013,South America,Immediate relatives of citizens,Spouses of citizens,25680
 2013,Unknown,Immediate relatives of citizens,Spouses of citizens,1020
-2013,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",133160
+2013,Africa,"Refugees, asylees and other",Other classes,409
+2013,Asia,"Refugees, asylees and other",Other classes,3493
+2013,Europe,"Refugees, asylees and other",Other classes,805
+2013,North America,"Refugees, asylees and other",Other classes,8886
+2013,Oceania,"Refugees, asylees and other",Other classes,24
+2013,South America,"Refugees, asylees and other",Other classes,788
+2013,Unknown,"Refugees, asylees and other",Other classes,27
+2013,Africa,"Refugees, asylees and other",Refugees and asylees,20577
+2013,Asia,"Refugees, asylees and other",Refugees and asylees,59649
+2013,Europe,"Refugees, asylees and other",Refugees and asylees,4338
+2013,North America,"Refugees, asylees and other",Refugees and asylees,30854
+2013,Oceania,"Refugees, asylees and other",Refugees and asylees,40
+2013,South America,"Refugees, asylees and other",Refugees and asylees,4101
+2013,Unknown,"Refugees, asylees and other",Refugees and asylees,71
 2014,Africa,Diversity lottery,Diversity lottery,23200
 2014,Asia,Diversity lottery,Diversity lottery,16360
 2014,Europe,Diversity lottery,Diversity lottery,11710
@@ -918,7 +1037,20 @@ fiscal_year,region,group,class,green_cards
 2014,Oceania,Immediate relatives of citizens,Spouses of citizens,2240
 2014,South America,Immediate relatives of citizens,Spouses of citizens,24380
 2014,Unknown,Immediate relatives of citizens,Spouses of citizens,410
-2014,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",165180
+2014,Africa,"Refugees, asylees and other",Other classes,533
+2014,Asia,"Refugees, asylees and other",Other classes,13952
+2014,Europe,"Refugees, asylees and other",Other classes,451
+2014,North America,"Refugees, asylees and other",Other classes,15263
+2014,Oceania,"Refugees, asylees and other",Other classes,26
+2014,South America,"Refugees, asylees and other",Other classes,1357
+2014,Unknown,"Refugees, asylees and other",Other classes,48
+2014,Africa,"Refugees, asylees and other",Refugees and asylees,21713
+2014,Asia,"Refugees, asylees and other",Refugees and asylees,62068
+2014,Europe,"Refugees, asylees and other",Refugees and asylees,3698
+2014,North America,"Refugees, asylees and other",Refugees and asylees,43792
+2014,Oceania,"Refugees, asylees and other",Refugees and asylees,30
+2014,South America,"Refugees, asylees and other",Refugees and asylees,2864
+2014,Unknown,"Refugees, asylees and other",Refugees and asylees,77
 2015,Africa,Diversity lottery,Diversity lottery,19660
 2015,Asia,Diversity lottery,Diversity lottery,14560
 2015,Europe,Diversity lottery,Diversity lottery,11430
@@ -1010,7 +1142,20 @@ fiscal_year,region,group,class,green_cards
 2015,Oceania,Immediate relatives of citizens,Spouses of citizens,2390
 2015,South America,Immediate relatives of citizens,Spouses of citizens,25580
 2015,Unknown,Immediate relatives of citizens,Spouses of citizens,260
-2015,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",179220
+2015,Africa,"Refugees, asylees and other",Other classes,480
+2015,Asia,"Refugees, asylees and other",Other classes,8842
+2015,Europe,"Refugees, asylees and other",Other classes,332
+2015,North America,"Refugees, asylees and other",Other classes,16888
+2015,Oceania,"Refugees, asylees and other",Other classes,19
+2015,South America,"Refugees, asylees and other",Other classes,1473
+2015,Unknown,"Refugees, asylees and other",Other classes,43
+2015,Africa,"Refugees, asylees and other",Refugees and asylees,27104
+2015,Asia,"Refugees, asylees and other",Refugees and asylees,67603
+2015,Europe,"Refugees, asylees and other",Refugees and asylees,3317
+2015,North America,"Refugees, asylees and other",Refugees and asylees,51535
+2015,Oceania,"Refugees, asylees and other",Refugees and asylees,37
+2015,South America,"Refugees, asylees and other",Refugees and asylees,2346
+2015,Unknown,"Refugees, asylees and other",Refugees and asylees,53
 2016,Africa,Diversity lottery,Diversity lottery,20140
 2016,Asia,Diversity lottery,Diversity lottery,15500
 2016,Europe,Diversity lottery,Diversity lottery,11950
@@ -1102,7 +1247,20 @@ fiscal_year,region,group,class,green_cards
 2016,Oceania,Immediate relatives of citizens,Spouses of citizens,2500
 2016,South America,Immediate relatives of citizens,Spouses of citizens,27830
 2016,Unknown,Immediate relatives of citizens,Spouses of citizens,680
-2016,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",190210
+2016,Africa,"Refugees, asylees and other",Other classes,344
+2016,Asia,"Refugees, asylees and other",Other classes,13711
+2016,Europe,"Refugees, asylees and other",Other classes,205
+2016,North America,"Refugees, asylees and other",Other classes,17880
+2016,Oceania,"Refugees, asylees and other",Other classes,9
+2016,South America,"Refugees, asylees and other",Other classes,1345
+2016,Unknown,"Refugees, asylees and other",Other classes,35
+2016,Africa,"Refugees, asylees and other",Refugees and asylees,25265
+2016,Asia,"Refugees, asylees and other",Refugees and asylees,62895
+2016,Europe,"Refugees, asylees and other",Refugees and asylees,4197
+2016,North America,"Refugees, asylees and other",Refugees and asylees,62053
+2016,Oceania,"Refugees, asylees and other",Refugees and asylees,38
+2016,South America,"Refugees, asylees and other",Refugees and asylees,2934
+2016,Unknown,"Refugees, asylees and other",Refugees and asylees,43
 2017,Africa,Diversity lottery,Diversity lottery,21930
 2017,Asia,Diversity lottery,Diversity lottery,15720
 2017,Europe,Diversity lottery,Diversity lottery,11370
@@ -1194,7 +1352,20 @@ fiscal_year,region,group,class,green_cards
 2017,Oceania,Immediate relatives of citizens,Spouses of citizens,2160
 2017,South America,Immediate relatives of citizens,Spouses of citizens,29150
 2017,Unknown,Immediate relatives of citizens,Spouses of citizens,540
-2017,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",188080
+2017,Africa,"Refugees, asylees and other",Other classes,231
+2017,Asia,"Refugees, asylees and other",Other classes,21135
+2017,Europe,"Refugees, asylees and other",Other classes,204
+2017,North America,"Refugees, asylees and other",Other classes,19947
+2017,Oceania,"Refugees, asylees and other",Other classes,16
+2017,South America,"Refugees, asylees and other",Other classes,1401
+2017,Unknown,"Refugees, asylees and other",Other classes,37
+2017,Africa,"Refugees, asylees and other",Refugees and asylees,26615
+2017,Asia,"Refugees, asylees and other",Refugees and asylees,52003
+2017,Europe,"Refugees, asylees and other",Refugees and asylees,4103
+2017,North America,"Refugees, asylees and other",Refugees and asylees,60617
+2017,Oceania,"Refugees, asylees and other",Refugees and asylees,36
+2017,South America,"Refugees, asylees and other",Refugees and asylees,2582
+2017,Unknown,"Refugees, asylees and other",Refugees and asylees,47
 2018,Africa,Diversity lottery,Diversity lottery,17320
 2018,Asia,Diversity lottery,Diversity lottery,14710
 2018,Europe,Diversity lottery,Diversity lottery,10990
@@ -1286,7 +1457,20 @@ fiscal_year,region,group,class,green_cards
 2018,Oceania,Immediate relatives of citizens,Spouses of citizens,1810
 2018,South America,Immediate relatives of citizens,Spouses of citizens,28910
 2018,Unknown,Immediate relatives of citizens,Spouses of citizens,470
-2018,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",216760
+2018,Africa,"Refugees, asylees and other",Other classes,318
+2018,Asia,"Refugees, asylees and other",Other classes,11985
+2018,Europe,"Refugees, asylees and other",Other classes,204
+2018,North America,"Refugees, asylees and other",Other classes,17688
+2018,Oceania,"Refugees, asylees and other",Other classes,22
+2018,South America,"Refugees, asylees and other",Other classes,1412
+2018,Unknown,"Refugees, asylees and other",Other classes,28
+2018,Africa,"Refugees, asylees and other",Refugees and asylees,34224
+2018,Asia,"Refugees, asylees and other",Refugees and asylees,64547
+2018,Europe,"Refugees, asylees and other",Refugees and asylees,6335
+2018,North America,"Refugees, asylees and other",Refugees and asylees,77701
+2018,Oceania,"Refugees, asylees and other",Refugees and asylees,28
+2018,South America,"Refugees, asylees and other",Refugees and asylees,3028
+2018,Unknown,"Refugees, asylees and other",Refugees and asylees,46
 2019,Africa,Diversity lottery,Diversity lottery,18580
 2019,Asia,Diversity lottery,Diversity lottery,12810
 2019,Europe,Diversity lottery,Diversity lottery,10190
@@ -1378,7 +1562,20 @@ fiscal_year,region,group,class,green_cards
 2019,Oceania,Immediate relatives of citizens,Spouses of citizens,2330
 2019,South America,Immediate relatives of citizens,Spouses of citizens,38010
 2019,Unknown,Immediate relatives of citizens,Spouses of citizens,440
-2019,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",138170
+2019,Africa,"Refugees, asylees and other",Other classes,280
+2019,Asia,"Refugees, asylees and other",Other classes,9496
+2019,Europe,"Refugees, asylees and other",Other classes,233
+2019,North America,"Refugees, asylees and other",Other classes,20342
+2019,Oceania,"Refugees, asylees and other",Other classes,6
+2019,South America,"Refugees, asylees and other",Other classes,1629
+2019,Unknown,"Refugees, asylees and other",Other classes,43
+2019,Africa,"Refugees, asylees and other",Refugees and asylees,25073
+2019,Asia,"Refugees, asylees and other",Refugees and asylees,31989
+2019,Europe,"Refugees, asylees and other",Refugees and asylees,5283
+2019,North America,"Refugees, asylees and other",Refugees and asylees,41336
+2019,Oceania,"Refugees, asylees and other",Refugees and asylees,9
+2019,South America,"Refugees, asylees and other",Refugees and asylees,3202
+2019,Unknown,"Refugees, asylees and other",Refugees and asylees,19
 2020,Africa,Diversity lottery,Diversity lottery,10710
 2020,Asia,Diversity lottery,Diversity lottery,7580
 2020,Europe,Diversity lottery,Diversity lottery,5630
@@ -1470,7 +1667,20 @@ fiscal_year,region,group,class,green_cards
 2020,Oceania,Immediate relatives of citizens,Spouses of citizens,1570
 2020,South America,Immediate relatives of citizens,Spouses of citizens,22940
 2020,Unknown,Immediate relatives of citizens,Spouses of citizens,230
-2020,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",89970
+2020,Africa,"Refugees, asylees and other",Other classes,233
+2020,Asia,"Refugees, asylees and other",Other classes,10902
+2020,Europe,"Refugees, asylees and other",Other classes,155
+2020,North America,"Refugees, asylees and other",Other classes,14412
+2020,Oceania,"Refugees, asylees and other",Other classes,5
+2020,South America,"Refugees, asylees and other",Other classes,1058
+2020,Unknown,"Refugees, asylees and other",Other classes,27
+2020,Africa,"Refugees, asylees and other",Refugees and asylees,18080
+2020,Asia,"Refugees, asylees and other",Refugees and asylees,19361
+2020,Europe,"Refugees, asylees and other",Refugees and asylees,6013
+2020,North America,"Refugees, asylees and other",Refugees and asylees,17660
+2020,Oceania,"Refugees, asylees and other",Refugees and asylees,20
+2020,South America,"Refugees, asylees and other",Refugees and asylees,2724
+2020,Unknown,"Refugees, asylees and other",Refugees and asylees,17
 2021,Africa,Diversity lottery,Diversity lottery,4550
 2021,Asia,Diversity lottery,Diversity lottery,5150
 2021,Europe,Diversity lottery,Diversity lottery,3430
@@ -1562,7 +1772,20 @@ fiscal_year,region,group,class,green_cards
 2021,Oceania,Immediate relatives of citizens,Spouses of citizens,2070
 2021,South America,Immediate relatives of citizens,Spouses of citizens,33370
 2021,Unknown,Immediate relatives of citizens,Spouses of citizens,470
-2021,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",79880
+2021,Africa,"Refugees, asylees and other",Other classes,207
+2021,Asia,"Refugees, asylees and other",Other classes,9238
+2021,Europe,"Refugees, asylees and other",Other classes,175
+2021,North America,"Refugees, asylees and other",Other classes,13365
+2021,Oceania,"Refugees, asylees and other",Other classes,4
+2021,South America,"Refugees, asylees and other",Other classes,1034
+2021,Unknown,"Refugees, asylees and other",Other classes,13
+2021,Africa,"Refugees, asylees and other",Refugees and asylees,11768
+2021,Asia,"Refugees, asylees and other",Refugees and asylees,13869
+2021,Europe,"Refugees, asylees and other",Refugees and asylees,3603
+2021,North America,"Refugees, asylees and other",Refugees and asylees,23625
+2021,Oceania,"Refugees, asylees and other",Refugees and asylees,12
+2021,South America,"Refugees, asylees and other",Refugees and asylees,3495
+2021,Unknown,"Refugees, asylees and other",Refugees and asylees,25
 2022,Africa,Diversity lottery,Diversity lottery,12900
 2022,Asia,Diversity lottery,Diversity lottery,17740
 2022,Europe,Diversity lottery,Diversity lottery,8900
@@ -1654,7 +1877,20 @@ fiscal_year,region,group,class,green_cards
 2022,Oceania,Immediate relatives of citizens,Spouses of citizens,1820
 2022,South America,Immediate relatives of citizens,Spouses of citizens,30450
 2022,Unknown,Immediate relatives of citizens,Spouses of citizens,280
-2022,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",109650
+2022,Africa,"Refugees, asylees and other",Other classes,160
+2022,Asia,"Refugees, asylees and other",Other classes,12984
+2022,Europe,"Refugees, asylees and other",Other classes,165
+2022,North America,"Refugees, asylees and other",Other classes,13181
+2022,Oceania,"Refugees, asylees and other",Other classes,17
+2022,South America,"Refugees, asylees and other",Other classes,919
+2022,Unknown,"Refugees, asylees and other",Other classes,15
+2022,Africa,"Refugees, asylees and other",Refugees and asylees,16806
+2022,Asia,"Refugees, asylees and other",Refugees and asylees,24156
+2022,Europe,"Refugees, asylees and other",Refugees and asylees,4997
+2022,North America,"Refugees, asylees and other",Refugees and asylees,26889
+2022,Oceania,"Refugees, asylees and other",Refugees and asylees,14
+2022,South America,"Refugees, asylees and other",Refugees and asylees,10175
+2022,Unknown,"Refugees, asylees and other",Refugees and asylees,45
 2023,Africa,Diversity lottery,Diversity lottery,25270
 2023,Asia,Diversity lottery,Diversity lottery,27080
 2023,Europe,Diversity lottery,Diversity lottery,11650
@@ -1746,7 +1982,20 @@ fiscal_year,region,group,class,green_cards
 2023,Oceania,Immediate relatives of citizens,Spouses of citizens,1830
 2023,South America,Immediate relatives of citizens,Spouses of citizens,38220
 2023,Unknown,Immediate relatives of citizens,Spouses of citizens,250
-2023,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",152430
+2023,Africa,"Refugees, asylees and other",Other classes,230
+2023,Asia,"Refugees, asylees and other",Other classes,28750
+2023,Europe,"Refugees, asylees and other",Other classes,360
+2023,North America,"Refugees, asylees and other",Other classes,22760
+2023,Oceania,"Refugees, asylees and other",Other classes,30
+2023,South America,"Refugees, asylees and other",Other classes,1450
+2023,Unknown,"Refugees, asylees and other",Other classes,30
+2023,Africa,"Refugees, asylees and other",Refugees and asylees,14970
+2023,Asia,"Refugees, asylees and other",Refugees and asylees,19590
+2023,Europe,"Refugees, asylees and other",Refugees and asylees,4370
+2023,North America,"Refugees, asylees and other",Refugees and asylees,53750
+2023,Oceania,"Refugees, asylees and other",Refugees and asylees,20
+2023,South America,"Refugees, asylees and other",Refugees and asylees,6620
+2023,Unknown,"Refugees, asylees and other",Refugees and asylees,60
 2024,Africa,Diversity lottery,Diversity lottery,19980
 2024,Asia,Diversity lottery,Diversity lottery,20250
 2024,Europe,Diversity lottery,Diversity lottery,6750
@@ -1838,4 +2087,17 @@ fiscal_year,region,group,class,green_cards
 2024,Oceania,Immediate relatives of citizens,Spouses of citizens,2150
 2024,South America,Immediate relatives of citizens,Spouses of citizens,48360
 2024,Unknown,Immediate relatives of citizens,Spouses of citizens,990
-2024,Not broken out by country,"Refugees, asylees and other","Refugees, asylees and other",282040
+2024,Africa,"Refugees, asylees and other",Other classes,180
+2024,Asia,"Refugees, asylees and other",Other classes,45020
+2024,Europe,"Refugees, asylees and other",Other classes,350
+2024,North America,"Refugees, asylees and other",Other classes,16150
+2024,Oceania,"Refugees, asylees and other",Other classes,20
+2024,South America,"Refugees, asylees and other",Other classes,1040
+2024,Unknown,"Refugees, asylees and other",Other classes,50
+2024,Africa,"Refugees, asylees and other",Refugees and asylees,14450
+2024,Asia,"Refugees, asylees and other",Refugees and asylees,27570
+2024,Europe,"Refugees, asylees and other",Refugees and asylees,4180
+2024,North America,"Refugees, asylees and other",Refugees and asylees,168020
+2024,Oceania,"Refugees, asylees and other",Refugees and asylees,10
+2024,South America,"Refugees, asylees and other",Refugees and asylees,5580
+2024,Unknown,"Refugees, asylees and other",Refugees and asylees,40

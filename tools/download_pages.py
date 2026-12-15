@@ -99,7 +99,7 @@ COLLECTIONS = {
         "start": ["/agencies/eta/foreign-labor/performance"],
         "follow": r"^$",
         "depth": 0,
-        "file_filter": r"(?i)/oflc/",
+        "file_filter": r"(?i)/oflc/|/media/[^?#]*(PERM|PW)_Disclosure",
         "max_mb": 50,
     },
     # HHS Office of Refugee Resettlement: unaccompanied children and refugee

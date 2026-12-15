@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>U.S. Immigration Data Explorer — Humanitarian immigration</title>
+<meta name="description" content="Permanent residence given for protection rather than through a relative or a job: green cards by humanitarian class since fiscal 1996, refugee admissions against the yearly ceiling, asylum granted and the applications still waiting, the Cuban Adjustment Act, special immigrant juveniles and their line, and visas for victims of crime and trafficking.">
+<link rel="canonical" href="https://danieldimartino.github.io/immigration-reform/humanitarian.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danieldimartino.github.io/immigration-reform/humanitarian.html">
+<meta property="og:title" content="Humanitarian immigration: refugees, asylum, Cubans, abused children, crime victims and wartime allies">
+<meta property="og:description" content="Permanent residence given for protection rather than through a relative or a job: green cards by humanitarian class since fiscal 1996, refugee admissions against the yearly ceiling, asylum granted and the applications still waiting, the Cuban Adjustment Act, special immigrant juveniles and their line, and visas for victims of crime and trafficking.">
+<meta property="og:image" content="https://danieldimartino.github.io/immigration-reform/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+
+<style>
+  :root{
+    --accent: #14366b;
+    --link: #14366b;
+    --paper:#fcfcfb; --plane:#f5f4f0; --ink:#0b0b0b; --ink-2:#52514e; --muted:#6f6d67;
+    --rule:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.12);
+    /* Categorical slots, fixed order (validated reference palette). */
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+    --s5:#e87ba4; --s6:#008300; --s7:#4a3aa7; --other:#b5b3ab; --na:#dedcd4;
+    --event:#8a887f;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --link:#9fc0f2;
+      --paper:#1a1a19; --plane:#121211; --ink:#fff; --ink-2:#c3c2b7; --muted:#9a988f;
+      --rule:#2c2c2a; --axis:#44443f; --ring:rgba(255,255,255,.12);
+      --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+      --s5:#d55181; --s6:#008300; --s7:#9085e9; --other:#5f5e59; --na:#3a3a36;
+      --event:#77756d;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --link:#9fc0f2;
+    --paper:#1a1a19; --plane:#121211; --ink:#fff; --ink-2:#c3c2b7; --muted:#9a988f;
+    --rule:#2c2c2a; --axis:#44443f; --ring:rgba(255,255,255,.12);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --s5:#d55181; --s6:#008300; --s7:#9085e9; --other:#5f5e59; --na:#3a3a36;
+    --event:#77756d;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--paper); color:var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif}
+  .wrap{max-width:72rem; margin:0 auto; padding:1.5rem 1rem 5rem}
+  nav.site{display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:baseline; font-size:.88rem;
+    margin-bottom:1.75rem; padding-bottom:.5rem; border-bottom:1px solid var(--rule)}
+  nav.site .brand{font-weight:650; color:var(--ink); text-decoration:none; margin-right:auto}
+  nav.site a{color:var(--ink-2); text-decoration:none; padding:.15rem 0}
+  nav.site a[aria-current]{color:var(--ink); font-weight:600; border-bottom:2px solid var(--accent)}
+  nav.site a:hover{color:var(--ink)}
+  header.page{border-bottom:2px solid var(--ink); padding-bottom:1rem; margin-bottom:1.75rem}
+  .kicker{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin:0 0 .5rem}
+  h1{font: 700 clamp(1.7rem,4.6vw,2.5rem)/1.12 ui-serif, Georgia, "Times New Roman", serif; margin:0 0 .6rem}
+  .standfirst{margin:0; color:var(--ink-2); max-width:44rem}
+  h2{font: 700 1.3rem/1.25 ui-serif, Georgia, serif; margin:3rem 0 .35rem}
+  .sub{margin:0 0 1rem; color:var(--ink-2); font-size:.93rem; max-width:48rem}
+  a{color:var(--link)}
+
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.75rem; margin:0 0 1.5rem}
+  .tile{background:var(--plane); border:1px solid var(--ring); border-radius:8px; padding:.8rem 1rem}
+  .tile .k{font-size:.8rem; color:var(--ink-2)}
+  .tile .v{font-size:1.75rem; font-weight:650; line-height:1.2; margin:.15rem 0}
+  .tile .d{font-size:.82rem; color:var(--ink-2)}
+
+  .filters{position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--rule);
+    display:flex; flex-wrap:wrap; gap:.5rem .6rem; align-items:flex-end; padding:.6rem 0 .75rem; margin-bottom:1.25rem}
+  .controls{display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:flex-end; margin:0 0 .75rem}
+  .filters label, .controls label, .chart-head label{display:flex; flex-direction:column; font-size:.72rem;
+    color:var(--ink-2); gap:.2rem; text-transform:uppercase; letter-spacing:.05em}
+  label.check{flex-direction:row; align-items:center; gap:.4rem; text-transform:none; letter-spacing:0;
+    font-size:.85rem; color:var(--ink); min-height:2.1rem}
+  select, button{font:inherit; font-size:.9rem; color:var(--ink); background:var(--paper);
+    border:1px solid var(--axis); border-radius:6px; padding:.3rem .5rem; min-height:2.1rem}
+  select{max-width:11rem}
+  select.yr{max-width:7.5rem}
+  button{cursor:pointer}
+  button:hover, select:hover{border-color:var(--ink-2)}
+  :focus-visible{outline:2px solid var(--link); outline-offset:2px}
+  .reset{border-color:transparent; color:var(--link); text-decoration:underline; padding-inline:.25rem}
+  .seg{display:inline-flex; border:1px solid var(--axis); border-radius:6px; overflow:hidden}
+  .seg button{border:0; border-radius:0; min-height:calc(2.1rem - 2px)}
+  .seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+
+  .card{background:var(--paper); border:1px solid var(--ring); border-radius:10px; padding:1rem 1rem .75rem}
+  .chart-head{display:flex; flex-wrap:wrap; gap:.5rem 1rem; justify-content:space-between; align-items:flex-end; margin-bottom:.5rem}
+  .chart-head .opts{display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end}
+  .chart-title{font-weight:650; font-size:1rem; margin:0}
+  .legend{display:flex; flex-wrap:wrap; gap:.25rem .5rem; margin:.25rem 0 .5rem; padding:0; list-style:none}
+  .legend button{display:inline-flex; align-items:center; gap:.4rem; border:0; background:none; padding:.15rem .3rem;
+    min-height:0; font-size:.85rem; color:var(--ink-2); border-radius:4px}
+  .legend button:hover{background:var(--plane); color:var(--ink)}
+  .legend button:disabled{cursor:default; background:none}
+  .legend button[aria-pressed="false"]{opacity:.45; text-decoration:line-through}
+  .sw{width:.75rem; height:.75rem; border-radius:2px; flex:none}
+  .sw.line{height:3px; width:1rem; border-radius:2px}
+  .plot{position:relative}
+  .plot svg{display:block; width:100%; overflow:visible; touch-action:pan-y}
+  .plot svg:focus{outline:none}
+  .plot svg:focus-visible{outline:2px solid var(--link); outline-offset:4px; border-radius:4px}
+  .axis text{fill:var(--muted); font-size:11px; font-variant-numeric:tabular-nums}
+  .grid line{stroke:var(--rule); stroke-width:1}
+  .baseline{stroke:var(--axis); stroke-width:1}
+  .event line{stroke:var(--event); stroke-width:1}
+  .event text{fill:var(--ink-2); font-size:11px}
+  .hover-col{fill:var(--ink); opacity:.06}
+  .crosshair{stroke:var(--ink-2); stroke-width:1}
+  .series-line{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+  .marker{stroke:var(--paper); stroke-width:2}
+  .tip{position:absolute; pointer-events:none; background:var(--paper); color:var(--ink);
+    border:1px solid var(--ring); border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,.16);
+    padding:.55rem .7rem; font-size:.82rem; min-width:12rem; max-width:18rem; opacity:0; transition:opacity .1s; z-index:3}
+  .tip.on{opacity:1}
+  .tip .t{font-weight:650; margin-bottom:.1rem}
+  .tip .ev{color:var(--ink-2); font-size:.78rem; margin-bottom:.3rem}
+  .tip .r{display:flex; align-items:center; gap:.45rem; line-height:1.5}
+  .tip .r b{font-variant-numeric:tabular-nums; min-width:4.6rem; text-align:right}
+  .tip .r span{color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .tip .key{width:.8rem; height:2px; flex:none; border-radius:1px}
+  .tip .tot{border-top:1px solid var(--rule); margin-top:.3rem; padding-top:.3rem}
+  .note{font-size:.8rem; color:var(--ink-2); margin:.5rem 0 0}
+
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; font-size:.9rem}
+  th,td{text-align:right; padding:.45rem .6rem; border-bottom:1px solid var(--rule); white-space:nowrap}
+  th:first-child, td:first-child{text-align:left; white-space:normal}
+  th{font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-2); font-weight:600}
+  td{font-variant-numeric:tabular-nums}
+  tfoot td{font-weight:650}
+  th button{border:0; background:none; padding:0; min-height:0; font:inherit; color:inherit; text-transform:inherit; letter-spacing:inherit}
+  th[aria-sort] button::after{content:" ↓"}
+  th[aria-sort="ascending"] button::after{content:" ↑"}
+  .sharebar{display:inline-block; vertical-align:middle; height:.55rem; border-radius:0 2px 2px 0; background:var(--s1); margin-right:.4rem}
+  td.share, th.share{text-align:left; min-width:9rem}
+  .spark{display:block}
+  .spark path{fill:none; stroke:var(--s1); stroke-width:1.5}
+  .more{margin-top:.6rem}
+  details{margin-top:.75rem}
+  summary{cursor:pointer; color:var(--link); font-size:.9rem}
+  details .scroll{max-height:24rem; overflow:auto; margin-top:.5rem}
+  details table{font-size:.82rem}
+  details thead th{position:sticky; top:0; background:var(--paper)}
+  .small{font-size:.75rem; color:var(--ink-2)}
+
+  footer{margin-top:3.5rem; border-top:1px solid var(--rule); padding-top:1rem; font-size:.88rem; color:var(--ink-2)}
+  footer p{margin:.45rem 0; max-width:48rem}
+  footer ul{margin:.3rem 0; padding-left:1.2rem}
+  .dl{display:inline-block; margin:.5rem 1.25rem 0 0; font-size:.9rem}
+
+  /* Plain-language helpers: glossary words, explainer boxes, step lists, result cards, bar lists. */
+  .term{border-bottom:1px dotted var(--ink-2); cursor:help; position:relative}
+  .term:hover::after, .term:focus::after{content:attr(data-tip); position:absolute; left:0; top:1.6em; z-index:6;
+    width:min(21rem,78vw); background:var(--paper); color:var(--ink); border:1px solid var(--ring); border-radius:8px;
+    box-shadow:0 4px 18px rgba(0,0,0,.16); padding:.5rem .65rem; font:400 .82rem/1.45 system-ui, sans-serif;
+    text-transform:none; letter-spacing:0; white-space:normal; text-align:left}
+  .explain{background:var(--plane); border:1px solid var(--ring); border-radius:10px; padding:1rem 1.1rem; margin:0 0 1.5rem}
+  .explain h2, .explain h3{margin:0 0 .4rem; font:700 1.05rem/1.3 ui-serif, Georgia, serif}
+  .explain p{margin:.35rem 0; max-width:50rem}
+  .steps{list-style:none; counter-reset:step; display:grid; grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));
+    gap:.75rem; padding:0; margin:.75rem 0 0}
+  .steps li{counter-increment:step; background:var(--paper); border:1px solid var(--ring); border-radius:8px;
+    padding:.75rem .9rem .8rem; font-size:.92rem}
+  .steps li::before{content:counter(step); display:inline-grid; place-items:center; width:1.6rem; height:1.6rem;
+    border-radius:50%; background:var(--ink); color:var(--paper); font-weight:650; font-size:.85rem; margin-bottom:.4rem}
+  .steps b{display:block; margin-bottom:.15rem}
+  .steps .time{display:block; margin-top:.45rem; font-weight:650; font-variant-numeric:tabular-nums}
+  .steps .who{display:block; font-size:.78rem; color:var(--ink-2)}
+  .steps .time .sw{display:inline-block; width:.7rem; height:.7rem; border-radius:2px; margin-right:.35rem}
+  .result .steps{margin:.25rem 0 .6rem; padding:0}
+  .timeline{display:flex; gap:2px; height:1.4rem; border-radius:4px; overflow:hidden; margin:.6rem 0 .9rem; background:var(--plane)}
+  .timeline span{min-width:3px; flex-basis:0}
+  .ask{display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:flex-end; margin:0 0 1rem}
+  .ask label{display:flex; flex-direction:column; gap:.25rem; font-size:.85rem; color:var(--ink-2); flex:1 1 15rem}
+  .ask select{max-width:none; width:100%; font-size:1rem; min-height:2.6rem}
+  .ask label.check{flex-direction:row; align-items:center; gap:.55rem; font-size:.95rem; color:var(--ink);
+    min-height:2.6rem; flex:1 1 17rem; cursor:pointer}
+  .ask input[type=checkbox]{width:1.15rem; height:1.15rem; flex:none; accent-color:var(--accent)}
+  .result{border:1px solid var(--ring); border-left:5px solid var(--accent); border-radius:10px; padding:1rem 1.1rem; margin:0 0 1rem}
+  .result .big{font:700 clamp(1.6rem,5vw,2.4rem)/1.15 ui-serif, Georgia, serif; margin:0 0 .15rem}
+  .result .line{margin:.35rem 0; max-width:50rem}
+  .result .lead{margin:0 0 .2rem; font-size:.9rem; color:var(--ink-2)}
+  .result .big .small{font:400 .9rem/1.2 system-ui, sans-serif; margin-left:.35rem}
+  .measures{margin:.25rem 0 .7rem; max-width:50rem; border-top:1px solid var(--ring); font-size:.92rem}
+  .measures .m{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.45rem 0;
+    border-bottom:1px solid var(--ring)}
+  .measures .m b{font-weight:600}
+  .measures .m span{display:block; font-size:.82rem; color:var(--ink-2)}
+  .measures .m strong{white-space:nowrap; font-weight:650}
+  .result .math{display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:stretch; margin:.8rem 0 .4rem}
+  .result .math div{background:var(--plane); border-radius:8px; padding:.5rem .75rem; min-width:9rem}
+  .result .math b{display:block; font-size:1.25rem; font-variant-numeric:tabular-nums}
+  .result .math span{font-size:.78rem; color:var(--ink-2)}
+  .result .math i{align-self:center; font-style:normal; font-size:1.3rem; color:var(--ink-2)}
+  .barlist{display:grid; grid-template-columns:minmax(9rem,16rem) 1fr; gap:.4rem .75rem; align-items:center; margin:.5rem 0}
+  .barlist .name{font-size:.88rem}
+  .barlist .name small{display:block; color:var(--ink-2); font-size:.75rem}
+  .barlist .track{display:flex; align-items:center; gap:.5rem; min-width:0}
+  .barlist .bar{height:1.05rem; border-radius:0 4px 4px 0; background:var(--s1); min-width:2px; flex:none}
+  .barlist .bar.over{background:linear-gradient(90deg, var(--s1) 0 88%, transparent 88% 91%, var(--s1) 91% 100%)}
+  .barlist .brk{flex:none; width:.75rem; height:1.05rem; margin-left:-.35rem;
+    background:repeating-linear-gradient(90deg, var(--s1) 0 2px, transparent 2px 5px)}
+  .barlist .val{font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .caps{display:grid; gap:.9rem; margin:.6rem 0 .9rem; max-width:50rem}
+  .caps .row b{display:block; font-weight:650}
+  .caps .track{display:flex; align-items:center; gap:.6rem; margin:.3rem 0 .2rem}
+  .caps .scale{flex:1 1 auto; max-width:30rem; height:1.15rem; background:var(--plane); border-radius:0 4px 4px 0}
+  .caps .bar{display:block; height:100%; border-radius:0 4px 4px 0; min-width:3px}
+  .caps .val{font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .caps .why{display:block; font-size:.85rem; color:var(--ink-2)}
+  .caps .rule{margin:.2rem 0 0; padding-top:.7rem; border-top:1px solid var(--ring); font-size:.75rem;
+    letter-spacing:.05em; text-transform:uppercase; color:var(--ink-2)}
+  .dv{display:grid; grid-template-columns:minmax(9rem,19rem) 1fr auto; gap:.45rem .75rem; align-items:center; margin:.5rem 0}
+  .dv .name{font-size:.88rem}
+  .dv .name small{display:block; color:var(--ink-2); font-size:.75rem}
+  .dv .track{position:relative; height:1.15rem; min-width:3rem}
+  .dv .zero{position:absolute; top:-.25rem; bottom:-.25rem; width:1px; background:var(--axis)}
+  .dv .bar{position:absolute; top:.05rem; height:1.05rem; min-width:2px}
+  .dv .bar.pos{border-radius:0 4px 4px 0}
+  .dv .bar.neg{border-radius:4px 0 0 4px}
+  .dv .bar.range{border-radius:4px; opacity:.5}
+  .dv .val{font-size:.85rem; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
+  .barlist .track.pair{flex-direction:column; align-items:stretch; gap:2px}
+  .barlist .track.pair > span{display:flex; align-items:center; gap:.5rem}
+  .cards .c ul.plain{margin:.35rem 0 0; padding-left:1.1rem; font-size:.9rem; color:var(--ink-2)}
+  .cards .c ul.plain li{margin:.3rem 0}
+  table.heat td{text-align:center}
+  table.heat td:first-child{text-align:left}
+  .two{display:grid; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr)); gap:.75rem; align-items:start}
+  .two .card{margin:0}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.75rem; margin:.75rem 0 1.5rem}
+  .cards .c{border:1px solid var(--ring); border-radius:10px; padding:.85rem 1rem; background:var(--paper)}
+  .cards .c h3{margin:0 0 .25rem; font:700 1rem/1.3 system-ui, sans-serif}
+  .cards .c p{margin:.3rem 0; font-size:.9rem; color:var(--ink-2)}
+  .cards .c .n{font-size:1.35rem; font-weight:650; color:var(--ink); font-variant-numeric:tabular-nums}
+  .cards .c a{font-size:.9rem}
+  .cards .c .tag{display:inline-block; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2)}
+  dl.words{display:grid; grid-template-columns:minmax(8rem,13rem) 1fr; gap:.5rem 1rem; margin:.5rem 0 0; font-size:.92rem}
+  dl.words dt{font-weight:650}
+  dl.words dd{margin:0; color:var(--ink-2)}
+
+  @media (max-width:560px){
+    .barlist{grid-template-columns:1fr; gap:.1rem}
+    .dv{grid-template-columns:1fr auto; gap:.1rem .6rem}
+    .dv .name{grid-column:1 / -1}
+    .dv .track, .dv .val{margin-bottom:.55rem}
+    .barlist .track{margin-bottom:.5rem; flex-wrap:wrap; row-gap:.1rem}
+    .result .math{flex-direction:column; gap:.3rem}
+    .result .math i{transform:rotate(90deg); align-self:flex-start; margin-left:1.2rem; line-height:1}
+    dl.words{grid-template-columns:1fr; gap:.1rem}
+    dl.words dd{margin-bottom:.5rem}
+    .wrap{padding-top:1rem}
+    select, select.yr{max-width:none; width:100%}
+    .filters{position:static; display:grid; grid-template-columns:1fr 1fr}
+    .filters .reset{justify-self:start}
+    .tiles{grid-template-columns:1fr 1fr; gap:.5rem}
+    .tile{padding:.6rem .7rem}
+    .tile .v{font-size:1.3rem}
+    .tile .k, .tile .d{font-size:.75rem}
+    .card{padding:.75rem .6rem .6rem}
+    .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="site" aria-label="Site">
+    <a class="brand" href="./">U.S. Immigration Data Explorer</a>
+    <a href="guide.html" >Start here</a>
+    <a href="./" >Legal immigration</a>
+    <a href="family.html" >Family</a>
+    <a href="employment.html" >Employment-based</a>
+    <a href="humanitarian.html" aria-current="page">Humanitarian</a>
+    <a href="other.html" >Other immigration</a>
+    <a href="waits.html" >Green card backlog</a>
+    <a href="reform.html" >Reform options</a>
+    <a href="border.html" >Border encounters</a>
+    <a href="map.html" >Immigrant map</a>
+    <a href="groups.html" >Immigrant groups</a>
+    <a href="work.html" >Immigrant workforce</a>
+    <a href="library.html" >Data library</a>
+  </nav>
+
+  <header class="page">
+    <p class="kicker">Humanitarian immigration · updated December 6, 2026</p>
+    <h1>Humanitarian immigration: refugees, asylum, Cubans, abused children, crime victims and wartime allies</h1>
+    <p class="standfirst">Permanent residence given for protection rather than through a relative or a job: green cards by humanitarian class since fiscal 1996, refugee admissions against the yearly ceiling, asylum granted and the applications still waiting, the Cuban Adjustment Act, special immigrant juveniles and their line, and visas for victims of crime and trafficking.</p>
+  </header>
+
+  
+  <div class="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Humanitarian green cards, fiscal 2024</div><div class="v">291,660</div>
+      <div class="d">21% of all green cards that year</div></div>
+    <div class="tile"><div class="k">Of those, under the Cuban Adjustment Act</div><div class="v">159,960</div>
+      <div class="d">55% of humanitarian green cards; refugees were 18,240</div></div>
+    <div class="tile"><div class="k">Refugees admitted, fiscal 2026</div><div class="v">16,292</div>
+      <div class="d">against a ceiling of 17,500</div></div>
+    <div class="tile"><div class="k">Asylum applications waiting for a decision</div><div class="v">3.7 million</div>
+      <div class="d">1,392,782 at USCIS (June 2026); 2,265,026 in immigration court (end of fiscal 2026)</div></div>
+  </div>
+
+  <section class="explain" aria-labelledby="h-what">
+    <h2 id="h-what">What is humanitarian immigration?</h2>
+    <p>Most <span class="term" tabindex="0" data-tip="Proof of lawful permanent residence: the right to live and work in the United States permanently. The official term is lawful permanent resident, or LPR.">green cards</span> go to people sponsored by a relative or an employer. Humanitarian
+      green cards go to people because of what happened to them: they fled persecution, were abused or abandoned as
+      children, were victims of a crime, or put themselves at risk working for the United States. Each group has its
+      own law, and several have long waits.</p>
+    <div class="cards" style="margin-bottom:0">
+      <div class="c"><span class="tag">Chosen abroad</span><h3>Refugees</h3>
+        <p>People who fled persecution and were screened outside the United States, then brought here. The President
+          sets a ceiling each year. A refugee applies for a green card after one year in the country.</p></div>
+      <div class="c"><span class="tag">Ask after arriving</span><h3>Asylees</h3>
+        <p>People who ask for protection at the border or from inside the country. Some apply to USCIS; others ask an
+          immigration judge while facing deportation. Someone granted asylum can apply for a green card after a year.</p></div>
+      <div class="c"><span class="tag">A 1966 law</span><h3>Cuban Adjustment Act</h3>
+        <p>Cubans who were admitted or paroled into the United States can apply for a green card after one year here,
+          with no yearly limit. DHS prints these under “refugees,” but the Act is separate from the refugee program,
+          so this site shows it on its own.</p></div>
+      <div class="c"><span class="tag">Children</span><h3>Special immigrant juveniles</h3>
+        <p>Children in the United States whom a state court has found abused, abandoned or neglected by a parent.
+          Their green cards come out of a small work category, EB-4, so approved children wait in a long line.</p></div>
+      <div class="c"><span class="tag">Victims</span><h3>U and T visas</h3>
+        <p>The U visa is for victims of serious crimes who help the police; the law allows 10,000 victims a
+          year. The T visa is for victims of human trafficking, limited to 5,000 a year. After about three
+          years the holder can apply for a green card.</p></div>
+      <div class="c"><span class="tag">Wartime allies and others</span><h3>Iraqi and Afghan allies, and relief from deportation</h3>
+        <p>Iraqis and Afghans who worked for the U.S. government or military, with their families, receive special
+          immigrant visas. Separately, an immigration judge can let certain long-time residents facing deportation
+          stay, up to 4,000 a year.</p></div>
+    </div>
+  </section>
+
+  <h2 id="h-cards-h">Green cards through humanitarian programs</h2>
+  <p class="sub">People who became permanent residents each <span class="term" tabindex="0" data-tip="The federal budget year, October 1 to September 30. Fiscal year 2026 began on October 1, 2025.">fiscal year</span>, fiscal 1996 to
+    2024. Most were already in the United States and changed status; a green card usually comes a year or
+    more after the person arrived or was granted protection.</p>
+  <section class="card" aria-labelledby="c-title">
+    <div class="chart-head"><p class="chart-title" id="c-title">Humanitarian green cards, by program</p></div>
+    <ul class="legend" id="c-legend"></ul>
+    <div class="plot"><svg id="c-chart" role="img" tabindex="0" aria-labelledby="c-title c-desc"></svg>
+      <div class="tip" id="c-tip" role="status"></div></div>
+    <p class="note" id="c-desc"></p>
+    <details><summary>Show every class as a table</summary><div class="scroll"><table id="c-table"></table></div></details>
+  </section>
+
+  <h2 id="h-ref-h">Refugees</h2>
+  <p class="sub">Refugees admitted each fiscal year and the ceiling the President set, fiscal 1975 to
+    2026. The ceiling is a maximum, not a target.</p>
+  <section class="card" aria-labelledby="r-title">
+    <div class="chart-head"><p class="chart-title" id="r-title">Refugees admitted and the yearly ceiling</p></div>
+    <ul class="legend" id="r-legend"></ul>
+    <div class="plot"><svg id="r-chart" role="img" tabindex="0" aria-labelledby="r-title r-desc"></svg>
+      <div class="tip" id="r-tip" role="status"></div></div>
+    <p class="note" id="r-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="r-table"></table></div></details>
+  </section>
+  <div class="controls"><label>Fiscal year<select id="n-year"></select></label></div>
+  <section class="card" aria-labelledby="n-title">
+    <div class="chart-head"><p class="chart-title" id="n-title"></p></div>
+    <div class="barlist" id="n-list"></div>
+    <p class="note" id="n-desc"></p>
+  </section>
+
+  <h2 id="h-asy-h">Asylum</h2>
+  <p class="sub">People granted asylum each fiscal year, by where the decision was made: at USCIS
+    (called affirmative) or by an immigration judge during deportation proceedings (called defensive).</p>
+  <section class="card" aria-labelledby="a-title">
+    <div class="chart-head"><p class="chart-title" id="a-title">People granted asylum</p></div>
+    <ul class="legend" id="a-legend"></ul>
+    <div class="plot"><svg id="a-chart" role="img" tabindex="0" aria-labelledby="a-title a-desc"></svg>
+      <div class="tip" id="a-tip" role="status"></div></div>
+    <p class="note" id="a-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="a-table"></table></div></details>
+  </section>
+  <section class="card" aria-labelledby="an-title">
+    <div class="chart-head"><p class="chart-title" id="an-title"></p></div>
+    <ul class="legend" id="an-legend"></ul>
+    <div class="barlist" id="an-list"></div>
+    <p class="note" id="an-desc"></p>
+  </section>
+
+  <h3 id="h-asyb-h">The asylum backlog</h3>
+  <p class="sub">Applications filed and not yet decided, at the end of each fiscal year. One application can cover a
+    whole family.</p>
+  <section class="card" aria-labelledby="p-title">
+    <div class="chart-head"><p class="chart-title" id="p-title">Asylum applications waiting for a decision</p></div>
+    <ul class="legend" id="p-legend"></ul>
+    <div class="plot"><svg id="p-chart" role="img" tabindex="0" aria-labelledby="p-title p-desc"></svg>
+      <div class="tip" id="p-tip" role="status"></div></div>
+    <p class="note" id="p-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="p-table"></table></div></details>
+  </section>
+
+  <h2 id="h-cuba-h">The Cuban Adjustment Act</h2>
+  <p class="sub">Green cards under the Act each fiscal year, fiscal 1991 to 2024, including
+    the non-Cuban spouses and children of Cubans who qualify.</p>
+  <section class="card" aria-labelledby="k-title">
+    <div class="chart-head"><p class="chart-title" id="k-title">Green cards under the Cuban Adjustment Act</p></div>
+    <div class="plot"><svg id="k-chart" role="img" tabindex="0" aria-labelledby="k-title k-desc"></svg>
+      <div class="tip" id="k-tip" role="status"></div></div>
+    <p class="note" id="k-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="k-table"></table></div></details>
+  </section>
+
+  <h2 id="h-sij-h">Abused or abandoned children: special immigrant juveniles</h2>
+  <p class="sub">A child first needs an order from a state court, then an approved petition from USCIS, then a green
+    card from the EB-4 category. The first two steps have sped up; the third has a fixed yearly limit.</p>
+  <section class="card" aria-labelledby="s-title">
+    <div class="chart-head"><p class="chart-title" id="s-title">Juvenile petitions filed and approved, and green cards issued</p></div>
+    <ul class="legend" id="s-legend"></ul>
+    <div class="plot"><svg id="s-chart" role="img" tabindex="0" aria-labelledby="s-title s-desc"></svg>
+      <div class="tip" id="s-tip" role="status"></div></div>
+    <p class="note" id="s-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="s-table"></table></div></details>
+  </section>
+  <section class="explain" aria-labelledby="sl-title">
+    <h3 id="sl-title">The line they wait in</h3>
+    <p>Juveniles share the EB-4 category with religious workers and a few other groups. The law gives EB-4
+      9,940 green cards a year. As of June 2026, <b>218,616</b> approved
+      EB-4 petitions were waiting for one. Giving a green card to everyone now in that line would take
+      <b>23 to 27 years</b>. USCIS does not publish how many of those petitions are for juveniles. The chart
+      above shows that far more juvenile petitions have been approved than green cards issued to juveniles.</p>
+    <p class="small" id="sl-note"></p>
+  </section>
+  <section class="card" aria-labelledby="sc-title">
+    <div class="chart-head"><p class="chart-title" id="sc-title"></p></div>
+    <div class="barlist" id="sc-list"></div>
+    <p class="note" id="sc-desc"></p>
+  </section>
+
+  <h2 id="h-vic-h">Victims of crime and trafficking: U and T visas</h2>
+  <p class="sub">Petitions from victims each fiscal year, how many were approved, and how many are still waiting.
+    Family members are counted separately and do not use up the limit.</p>
+  <div class="controls"><label>Visa<select id="v-which">
+    <option value="u">U visa: victims of crime</option><option value="t">T visa: victims of trafficking</option></select></label></div>
+  <section class="card" aria-labelledby="v-title">
+    <div class="chart-head"><p class="chart-title" id="v-title"></p></div>
+    <ul class="legend" id="v-legend"></ul>
+    <div class="plot"><svg id="v-chart" role="img" tabindex="0" aria-labelledby="v-title v-desc"></svg>
+      <div class="tip" id="v-tip" role="status"></div></div>
+    <p class="note" id="v-desc"></p>
+  </section>
+  <section class="card" aria-labelledby="w-title">
+    <div class="chart-head"><p class="chart-title" id="w-title"></p></div>
+    <ul class="legend" id="w-legend"></ul>
+    <div class="plot"><svg id="w-chart" role="img" tabindex="0" aria-labelledby="w-title w-desc"></svg>
+      <div class="tip" id="w-tip" role="status"></div></div>
+    <p class="note" id="w-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="w-table"></table></div></details>
+  </section>
+
+
+  <footer>
+    <p><strong>Last updated December 6, 2026.</strong> Green cards for fiscal years 1996–2024; refugees through fiscal 2026; asylum grants 1990–2024; pending counts as of June 2026 (USCIS) and the end of fiscal 2026 (immigration court).</p>
+    <p>Source: <a href="https://ohss.dhs.gov/topics/immigration/yearbook">DHS Yearbook of Immigration Statistics; U.S. Department of State, Refugee Processing Center; USCIS, Immigration and Citizenship Data; Executive Office for Immigration Review, Adjudication Statistics</a>. Green cards by class are DHS counts of people who became lawful permanent residents each fiscal year, from the detailed class-of-admission table of each yearbook. DHS prints Cuban Adjustment Act green cards under refugees and special immigrant juveniles under the fourth employment preference; this site shows both as humanitarian classes of their own, so its refugee and employment figures are lower than DHS&#39;s by those amounts. Refugees admitted and the ceiling are the State Department&#39;s; its count includes Amerasian immigrants through fiscal 2019 and so differs slightly from the yearbook series on the Legal immigration page. Asylum grants are DHS&#39;s latest published figures, which it revises in each edition. Pending asylum applications at USCIS and in immigration court are counts of applications, each of which can cover a family, taken from separate agencies on different dates. The wait for juveniles is the wait for the EB-4 line computed on the Green card backlog page. The years shown for U and T visas divide the petitions from victims now pending by the yearly limit in the law; they assume every pending petition is approved and no new ones are filed, so they describe the size of the pile and are not a prediction for any case.</p>
+    
+  <p>Green cards by class come from the detailed class-of-admission table in each DHS and INS yearbook, read by
+    <code>tools/extract_lpr_detailed_classes.py</code>; which class counts as humanitarian is decided in
+    <code>pipeline/categories.py</code>. Refugees admitted and ceilings are from the State Department's Refugee
+    Processing Center and the yearbooks' authorized-admissions tables (<code>tools/extract_refugees.py</code>).
+    Asylum grants are the yearbook's asylee tables (<code>tools/extract_asylum_grants.py</code>). Pending asylum
+    applications are from USCIS's asylum office reports and quarterly all-forms report
+    (<code>tools/extract_uscis_asylum.py</code>) and from the Executive Office for Immigration Review's adjudication
+    statistics (<code>tools/extract_eoir_asylum.py</code>). Juvenile petitions and U and T visa petitions are from
+    <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">USCIS's data library</a>
+    (<code>tools/extract_sij_petitions.py</code>, <code>tools/extract_u_t_visas.py</code>). The limits on U visas, T
+    visas and cancellation of removal are those stated in the Immigration and Nationality Act, sections 214(p)(2), 214(o)(2) and 240A(e).</p>
+
+    <p>Compiled by Daniel Di Martino. Fiscal years run October to September.</p>
+    
+  <a class="dl" href="data/green_cards_detailed_classes.csv" download>Green cards by detailed class, 1996–2024 (CSV)</a>
+  <a class="dl" href="data/green_cards_cuban_adjustment.csv" download>Cuban Adjustment Act green cards and refugees without them (CSV)</a>
+  <a class="dl" href="data/refugee_ceilings_admissions.csv" download>Refugee ceilings and admissions (CSV)</a>
+  <a class="dl" href="data/refugee_admissions_by_nationality.csv" download>Refugees admitted by nationality (CSV)</a>
+  <a class="dl" href="data/asylum_grants_by_year.csv" download>Asylum grants by year and route (CSV)</a>
+  <a class="dl" href="data/asylum_grants_by_nationality.csv" download>Asylum grants by nationality (CSV)</a>
+  <a class="dl" href="data/uscis_affirmative_asylum.csv" download>Asylum applications at USCIS: received, decided, pending (CSV)</a>
+  <a class="dl" href="data/eoir_asylum.csv" download>Asylum in immigration court (CSV)</a>
+  <a class="dl" href="data/eoir_court_caseload.csv" download>Immigration court caseload (CSV)</a>
+  <a class="dl" href="data/uscis_sij_petitions.csv" download>Juvenile petitions: received, approved, pending (CSV)</a>
+  <a class="dl" href="data/uscis_sij_petitions_by_country.csv" download>Juvenile petitions by country (CSV)</a>
+  <a class="dl" href="data/green_cards_special_immigrant_juveniles.csv" download>Green cards to juveniles (CSV)</a>
+  <a class="dl" href="data/uscis_u_visa_petitions.csv" download>U visa petitions (CSV)</a>
+  <a class="dl" href="data/uscis_t_visa_petitions.csv" download>T visa petitions (CSV)</a>
+
+  </footer>
+
+</div>
+
+<script id="data" type="application/json">{"years":[1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"chart":[{"name":"Refugees","values":[98397,74085,31463,33239,45737,76098,93458,26832,45215,80752,58645,31593,47274,85313,64184,81724,79065,49991,56023,72080,62546,63202,82545,44306,30171,14382,13941,15220,18240]},{"name":"Cuban Adjustment Act","values":[20131,27967,13182,6256,13346,21207,22374,7664,15798,31924,40964,23349,42756,33523,28557,31321,26463,27404,40043,46351,57670,57154,73189,36602,14233,21465,15482,43810,159960]},{"name":"Asylees","values":[10037,10106,10000,3357,6858,11201,10252,10431,10217,30286,116845,81183,76362,58532,43550,55415,45086,42235,38176,33564,37209,25647,30175,26003,19471,20550,53659,40330,41650]},{"name":"Abused or abandoned children","values":[390,430,287,348,659,556,521,470,634,679,912,796,1009,1157,1492,1626,2280,2764,3359,5194,5613,4726,4547,5052,5545,11409,14383,10370,10080]},{"name":"Iraqi and Afghan allies","values":[0,0,0,0,0,0,0,0,0,0,0,437,1765,3127,2692,920,3825,2291,12064,7257,12327,19487,10482,8153,9815,8347,11969,26740,43560]},{"name":"Crime and trafficking victims","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,778,2676,4638,2665,4362,12863,15106,17250,19382,16220,19260,12803,10199,10664,20520,13560]},{"name":"Relief from deportation and other laws","values":[9069,7240,5640,22474,40573,57412,45089,37422,44602,32554,38251,19756,14260,11443,10425,9203,8218,6635,5578,4864,3526,3635,4552,4200,3865,5124,4366,5220,4610]}],"share":[15.07,15.01,9.17,10.16,12.61,15.64,16.14,11.73,12.31,15.7,20.19,14.93,16.57,17.14,14.73,17.4,16.25,13.7,16.54,17.55,16.57,17.14,20.22,13.92,13.56,12.36,12.22,13.83,21.38],"classes":[{"name":"Refugees","values":[98397,74085,31463,33239,45737,76098,93458,26832,45215,80752,58645,31593,47274,85313,64184,81724,79065,49991,56023,72080,62546,63202,82545,44306,30171,14382,13941,15220,18240]},{"name":"Cuban Adjustment Act","values":[20131,27967,13182,6256,13346,21207,22374,7664,15798,31924,40964,23349,42756,33523,28557,31321,26463,27404,40043,46351,57670,57154,73189,36602,14233,21465,15482,43810,159960]},{"name":"Asylees","values":[10037,10106,10000,3357,6858,11201,10252,10431,10217,30286,116845,81183,76362,58532,43550,55415,45086,42235,38176,33564,37209,25647,30175,26003,19471,20550,53659,40330,41650]},{"name":"Special immigrant juveniles","values":[390,430,287,348,659,556,521,470,634,679,912,796,1009,1157,1492,1626,2280,2764,3359,5194,5613,4726,4547,5052,5545,11409,14383,10370,10080]},{"name":"Iraqi and Afghan allies","values":[0,0,0,0,0,0,0,0,0,0,0,437,1765,3127,2692,920,3825,2291,12064,7257,12327,19487,10482,8153,9815,8347,11969,26740,43560]},{"name":"Crime victims (U visa)","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,12,2165,4159,2195,3754,11714,14136,16182,18065,15012,18442,11937,9257,9952,19720,12990]},{"name":"Trafficking victims (T visa)","values":[0,0,0,0,0,0,0,0,0,0,0,0,0,766,511,479,470,608,1149,970,1068,1317,1208,818,866,942,712,800,570]},{"name":"Relief from deportation","values":[5812,4628,4000,9032,12349,22506,23827,29109,32702,20785,29516,14837,11128,8156,8180,7305,6818,5675,5248,4713,3453,3539,4421,4033,3685,5017,4160,4900,4320]},{"name":"1990s laws for Nicaraguans, Cubans and Haitians","values":[0,0,1,11269,24077,29037,14878,3991,4743,3975,4036,2788,1876,848,634,312,276,200,92,58,49,38,27,61,63,35,57,60,60]},{"name":"Parolees given residence by law","values":[2269,1864,1289,1932,3202,5487,6026,4202,7121,7715,4569,1689,1172,2385,1592,1383,1046,628,204,23,15,26,14,16,13,13,14,0,0]},{"name":"Other humanitarian laws","values":[988,748,350,241,945,382,358,120,36,79,130,442,84,54,19,203,78,132,34,70,9,32,90,90,104,59,135,260,230]}],"cuban":{"years":[1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"values":[5486,5365,6976,8316,9579,20131,27967,13182,6256,13346,21207,22374,7664,15798,31924,40964,23349,42756,33523,28557,31321,26463,27404,40043,46351,57670,57154,73189,36602,14233,21465,15482,43810,159960]},"refugees":{"years":[1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"admitted":[146158,27206,19946,36507,111363,207116,159252,98096,61218,70393,67704,62146,64528,76483,107070,122066,113389,132531,119448,112981,99974,76403,70488,77080,85525,73147,69886,27131,28403,52873,53813,41223,48282,60191,74654,73311,56424,58238,69926,69987,69933,84994,53716,22676,30000,11814,11411,25465,60014,100034,38102,16292],"ceiling":[null,null,null,null,null,null,null,null,null,null,null,null,70000,87500,116500,125000,131000,142000,132000,121000,112000,90000,78000,83000,91000,90000,80000,70000,70000,70000,70000,70000,70000,80000,80000,80000,80000,76000,70000,70000,70000,85000,110000,45000,30000,18000,62500,125000,125000,125000,125000,17500],"partial":{"fy":2027,"admitted":1309,"asOf":"October 2026","ceiling":17500},"nationality":{"2001":{"total":69886,"rows":[["Bosnia and Herzegovina",13827],["Ukraine",7313],["Iran",6461],["Sudan",5944],["Somalia",4946],["Russia",4596],["Vietnam",3546],["Liberia",3442]]},"2002":{"total":27131,"rows":[["Ukraine",5217],["Bosnia and Herzegovina",3481],["Vietnam",3331],["Russia",2105],["Cuba",1919],["Serbia",1859],["Afghanistan",1683],["Iran",1535]]},"2003":{"total":28403,"rows":[["Ukraine",5065],["Liberia",2956],["Iran",2471],["Sudan",2139],["Somalia",1994],["Serbia",1801],["Ethiopia",1702],["Vietnam",1472]]},"2004":{"total":52873,"rows":[["Somalia",13331],["Liberia",7140],["Laos",6005],["Sudan",3500],["Ukraine",3482],["Cuba",2980],["Ethiopia",2689],["Iran",1786]]},"2005":{"total":53813,"rows":[["Somalia",10405],["Laos",8517],["Cuba",6360],["Russia",5982],["Liberia",4289],["Ukraine",2889],["Sudan",2205],["Vietnam",2084]]},"2006":{"total":41223,"rows":[["Somalia",10357],["Russia",6003],["Vietnam",3168],["Cuba",3143],["Iran",2792],["Ukraine",2483],["Liberia",2346],["Sudan",1848]]},"2007":{"total":48282,"rows":[["Burma",13896],["Somalia",6969],["Iran",5482],["Burundi",4545],["Cuba",2922],["Russia",1773],["Iraq",1608],["Liberia",1606]]},"2008":{"total":60191,"rows":[["Burma",18139],["Iraq",13822],["Bhutan",5320],["Iran",5270],["Cuba",4177],["Burundi",2889],["Somalia",2523],["Vietnam",1196]]},"2009":{"total":74654,"rows":[["Iraq",18838],["Burma",18202],["Bhutan",13452],["Iran",5381],["Cuba",4800],["Somalia",4189],["Eritrea",1571],["Vietnam",1538]]},"2010":{"total":73311,"rows":[["Iraq",18016],["Burma",16693],["Bhutan",12363],["Somalia",4884],["Cuba",4818],["Iran",3543],["Dem. Rep. Congo",3174],["Eritrea",2570]]},"2011":{"total":56424,"rows":[["Burma",16972],["Bhutan",14999],["Iraq",9388],["Somalia",3161],["Cuba",2920],["Iran",2032],["Eritrea",2032],["Dem. Rep. Congo",977]]},"2012":{"total":58238,"rows":[["Bhutan",15070],["Burma",14160],["Iraq",12163],["Somalia",4911],["Cuba",1948],["Dem. Rep. Congo",1863],["Iran",1758],["Eritrea",1346]]},"2013":{"total":69926,"rows":[["Iraq",19488],["Burma",16299],["Bhutan",9134],["Somalia",7608],["Cuba",4205],["Iran",2578],["Dem. Rep. Congo",2563],["Sudan",2160]]},"2014":{"total":69987,"rows":[["Iraq",19769],["Burma",14598],["Somalia",9000],["Bhutan",8434],["Dem. Rep. Congo",4540],["Cuba",4062],["Iran",2846],["Eritrea",1488]]},"2015":{"total":69933,"rows":[["Burma",18386],["Iraq",12676],["Somalia",8858],["Dem. Rep. Congo",7876],["Bhutan",5775],["Iran",3109],["Syria",1682],["Eritrea",1596]]},"2016":{"total":84994,"rows":[["Dem. Rep. Congo",16370],["Syria",12587],["Burma",12347],["Iraq",9880],["Somalia",9020],["Bhutan",5817],["Iran",3750],["Afghanistan",2737]]},"2017":{"total":53716,"rows":[["Dem. Rep. Congo",9377],["Iraq",6886],["Syria",6557],["Somalia",6130],["Burma",5078],["Ukraine",4264],["Bhutan",3550],["Iran",2577]]},"2018":{"total":22676,"rows":[["Dem. Rep. Congo",7883],["Burma",3558],["Ukraine",2635],["Bhutan",2228],["Eritrea",1270],["Afghanistan",806],["El Salvador",725],["Pakistan",441]]},"2019":{"total":30000,"rows":[["Dem. Rep. Congo",12958],["Burma",4932],["Ukraine",4451],["Eritrea",1757],["Afghanistan",1198],["Syria",563],["Iraq",465],["Sudan",382]]},"2020":{"total":11814,"rows":[["Dem. Rep. Congo",2868],["Burma",2115],["Ukraine",1927],["Afghanistan",604],["Iraq",537],["Syria",481],["Eritrea",475],["El Salvador",365]]},"2021":{"total":11411,"rows":[["Dem. Rep. Congo",4891],["Syria",1246],["Afghanistan",872],["Ukraine",803],["Burma",772],["Sudan",513],["Iraq",497],["El Salvador",200]]},"2022":{"total":25465,"rows":[["Dem. Rep. Congo",7810],["Syria",4556],["Burma",2156],["Sudan",1669],["Afghanistan",1618],["Ukraine",1610],["Guatemala",1085],["El Salvador",519]]},"2023":{"total":60014,"rows":[["Dem. Rep. Congo",18145],["Syria",10781],["Afghanistan",6594],["Burma",6185],["Guatemala",1748],["Sudan",1635],["Venezuela",1442],["Somalia",1385]]},"2024":{"total":100034,"rows":[["Dem. Rep. Congo",19923],["Afghanistan",14708],["Venezuela",12875],["Syria",11274],["Burma",7347],["Guatemala",5017],["Somalia",4801],["Nicaragua",3299]]},"2025":{"total":38102,"rows":[["Afghanistan",6758],["Dem. Rep. Congo",5672],["Venezuela",4559],["Syria",4553],["Burma",3599],["Somalia",2496],["Nicaragua",1381],["Guatemala",1166]]},"2026":{"total":16292,"rows":[["South Africa",16287],["Afghanistan",5]]}}},"asylum":{"years":[1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"affirmative":[5670,2910,4120,7510,11780,17570,18620,16380,13220,18150,23280,29150,25960,15370,14350,13550,13050,12460,12130,12000,11260,13490,16870,14880,14420,17800,11610,15800,24480,26880,16080,9030,12620,19420,35840],"defensive":[2800,2130,2180,2030,2050,3130,4910,6560,7290,8420,9240,10000,10980,13380,13020,11760,13300,12860,10890,10300,8520,10140,10580,9720,8600,8120,8670,10540,13170,18890,14600,7410,22540,32140,32330],"top":{"fy":2024,"rows":[["Afghanistan",25410,510],["China, People's Republic",1560,2970],["Russia",360,3610],["Venezuela",1030,2680],["India",130,2370],["Nicaragua",70,2000],["El Salvador",100,1680],["Honduras",110,1630],["Guatemala",120,1610],["Turkey",1080,470]]},"pending":{"years":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"uscis":[6309,9274,15526,32560,61525,108749,194986,289835,319202,339836,386014,412796,571628,1022163,1344743,1435560,null],"court":[null,null,null,null,null,null,null,524883,621457,785755,870574,959736,1263705,1790341,2549391,2532925,2265026],"uscisLatest":{"n":1392782,"asOf":"June 2026"},"court_fy":2026,"courtFiled":272566,"courtGranted":9479,"courtDenied":134149,"allCases":3300793}},"juveniles":{"years":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"received":[1646,2226,2969,3996,5815,11528,19574,22161,21917,20721,18711,22699,31933,53146,67906,78156],"approved":[1591,1869,2724,3418,4581,8672,14977,11470,4710,23145,39745,15924,18681,53205,70859,61055],"cards":[1492,1626,2280,2764,3359,5194,5613,4726,4547,5052,5545,11409,14383,10370,10080,null],"sumYears":[2010,2024],"sumApproved":275571,"sumCards":88440,"pending":{"n":33643,"asOf":"June 2026","late":6703},"countries":{"fy":2024,"total":67906,"rows":[["Guatemala",18592],["Honduras",13430],["El Salvador",10236],["Ecuador",5596],["Mexico",4661],["Brazil",3429],["Colombia",1972],["India",1849],["Peru",1331],["Nicaragua",1026]]},"line":{"petitions":218616,"people":268898,"limit":9940,"wait":"23 to 27 years","asOf":"June 2026"}},"victims":{"u":{"name":"U visa","cap":10000,"years":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"received":[6850,9657,14647,21141,25486,26089,30129,34797,37287,34967,28364,22358,21874,30120,31204,41558,39389],"approved":[6045,10015,10025,10031,10022,10077,10060,10019,10011,10009,10010,10013,10003,10006,10000,10000,10001],"pending":[11740,7480,10250,19824,33409,45814,63779,87290,112272,134714,151758,161708,170805,189381,207133,238892,253510],"pendingFamily":[9275,6242,8329,15592,24480,32948,46507,63616,79971,94050,103737,108366,114450,126158,137467,158071,168272],"latest":{"asOf":"June 2026","principal":288243,"family":191871},"lastApproved":10001,"lastReceived":39389},"t":{"name":"T visa","cap":5000,"years":[2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"received":[163,750,566,379,384,269,389,461,541,882,790,804,908,1040,955,1177,1613,1242,1110,1702,3070,8598,15332,37177],"approved":[17,283,163,113,212,287,247,290,446,556,667,851,619,611,748,669,576,500,1040,829,1715,2181,3786,1398],"pending":[null,null,null,null,null,null,193,307,305,502,565,421,590,809,869,1180,1916,2358,1798,2299,3490,9394,20351,45300],"pendingFamily":[null,null,null,null,null,null,null,null,null,null,453,518,579,854,713,1100,1483,1860,1448,1748,2208,5561,11297,23110],"latest":{"asOf":"June 2026","principal":81695,"family":40898},"lastApproved":1398,"lastReceived":37177}}}</script>
+<script>
+
+// Shared chart and table helpers for both pages. Included inside a <script>.
+"use strict";
+
+const el = (tag, attrs = {}, text) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+};
+const svgEl = (tag, attrs = {}) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+};
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const compact = n => n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 1 : 0) + "M"
+                    : n >= 1e3 ? (n / 1e3).toFixed(n % 1e3 && n < 1e4 ? 1 : 0) + "k" : String(n);
+const pct = (a, b) => b ? (a - b) / b * 100 : null;
+const pctText = p => p == null ? "—" : (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p).toFixed(1) + "%";
+const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n));
+const SLOT = i => `var(--s${i + 1})`;
+
+function niceTicks(max, n) {
+  if (max <= 0) return [0, 1];
+  const raw = max / n, p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * p).find(s => s >= raw);
+  const t = [];
+  for (let v = 0; v <= Math.ceil(max / step) * step + 1e-9; v += step) t.push(v);
+  return t;
+}
+
+// Drop text elements that would overlap the previous one kept.
+function thinLabels(texts, gap) {
+  let right = -Infinity;
+  for (const t of texts) {
+    const bb = t.getBBox();
+    if (bb.x < right + gap) t.remove(); else right = bb.x + bb.width;
+  }
+}
+
+// Event labels go on the first of two lines where they fit, else the second;
+// one that fits on neither is left to the tooltip.
+function placeEventLabels(texts, W, y0) {
+  const lineRight = [-Infinity, -Infinity];
+  for (const t of texts) {
+    let bb = t.getBBox();
+    if (bb.x + bb.width > W) {      // no room to the right of its line: write the label to the left of it
+      t.setAttribute("text-anchor", "end"); t.setAttribute("x", +t.getAttribute("x") - 6); bb = t.getBBox();
+    }
+    const line = [0, 1].find(l => bb.x > lineRight[l] + 6 && bb.x + bb.width <= W);
+    if (line == null) { t.remove(); continue; }
+    t.setAttribute("y", y0 + line * 13);
+    lineRight[line] = bb.x + bb.width;
+  }
+}
+
+// A label-per-year x axis: pick a step so labels stay legible.
+function yearStep(n, W) {
+  const fit = Math.max(4, Math.floor(W / 60));
+  return [1, 2, 5, 10, 20, 25, 50].find(s => n / s <= fit) || 50;
+}
+
+function tipRows(tip, title, evLabel, rows, total, format = fmt) {
+  tip.replaceChildren(el("div", { class: "t" }, title));
+  if (evLabel) tip.append(el("div", { class: "ev" }, evLabel));
+  for (const r of rows) {
+    const row = el("div", { class: "r" });
+    const k = el("span", { class: "key" }); k.style.background = r.color;
+    row.append(k, el("b", {}, r.value == null ? "—" : format(r.value)), el("span", {}, r.name));
+    tip.append(row);
+  }
+  if (total) {
+    const t = el("div", { class: "r" + (rows.length ? " tot" : "") });
+    t.append(el("b", {}, fmt(total.value)), el("span", {}, total.name));
+    tip.append(t);
+  }
+}
+
+function placeTip(tip, svg, W, cx, top) {
+  const scale = svg.getBoundingClientRect().width / W;
+  const box = svg.parentElement.clientWidth, tw = tip.offsetWidth, x = cx * scale;
+  tip.style.left = Math.min(Math.max(x + 12 + tw > box ? x - tw - 12 : x + 12, 0), box - tw) + "px";
+  tip.style.top = (top * scale) + "px";
+}
+
+function attachHover(svg, tip, n, xOf, show) {
+  let active = null;
+  const hide = () => { active = null; tip.classList.remove("on"); svg.querySelectorAll(".hover-col,.crosshair,.marker").forEach(e => e.setAttribute("visibility", "hidden")); };
+  const pick = i => { active = i; show(i); tip.classList.add("on"); };
+  svg.onpointermove = e => {
+    const r = svg.getBoundingClientRect();
+    const i = xOf((e.clientX - r.left) / r.width);
+    if (i != null && i >= 0 && i < n) pick(i); else hide();
+  };
+  svg.onpointerleave = hide;
+  svg.onblur = hide;
+  svg.onkeydown = e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const d = e.key === "ArrowRight" ? 1 : -1;
+      pick(active == null ? (d > 0 ? 0 : n - 1) : Math.min(n - 1, Math.max(0, active + d)));
+    } else if (e.key === "Escape") hide();
+  };
+}
+
+// Stacked bars. o = {svg, tip, periods:[{key,label,long}], series:[{name,color}],
+// values:[[per series]], events:[{index,label}], xLabel(i,p,W) -> text|null,
+// partial:Set(index), height, maxBar, totalName, rule:{value,label} (a dashed reference line)}
+function stackedBars(o) {
+  const svg = o.svg, tip = o.tip, P = o.periods, S = o.series, V = o.values;
+  const W = Math.max(280, svg.parentElement.clientWidth), small = W < 560;
+  const H = o.height || (small ? 260 : 340);
+  const events = (o.events || []).filter(e => e.index >= 0 && e.index < P.length);
+  const m = { t: events.length && !small ? 36 : 8, r: 6, b: 24, l: 44 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  svg.replaceChildren();
+
+  const n = P.length, totals = V.map(v => v.reduce((a, b) => a + b, 0));
+  const max = Math.max(0, ...totals, o.rule ? o.rule.value : 0);
+  const ticks = niceTicks(max, small ? 3 : 4), top = ticks[ticks.length - 1];
+  const y = v => m.t + ph - v / top * ph;
+  const band = pw / Math.max(n, 1), gap = band > 14 ? 2 : band > 5 ? 1 : 0;
+  const bw = Math.max(1, Math.min(band - gap, o.maxBar || 40));
+  const x = i => m.l + i * band + (band - bw) / 2;
+
+  const grid = svgEl("g", { class: "grid" }), axis = svgEl("g", { class: "axis" });
+  for (const t of ticks) {
+    if (t > 0) grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+    const tx = svgEl("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" });
+    tx.textContent = compact(t); axis.append(tx);
+  }
+  svg.append(grid);
+
+  const evG = svgEl("g", { class: "event" });
+  for (const ev of events) {
+    const cx = m.l + ev.index * band + band / 2;
+    evG.append(svgEl("line", { x1: cx, x2: cx, y1: m.t - (small ? 0 : 4), y2: m.t + ph }));
+    if (!small) { const t = svgEl("text", { x: cx + 3, y: m.t - 22 }); t.textContent = ev.label; evG.append(t); }
+  }
+  svg.append(evG);
+  placeEventLabels(evG.querySelectorAll("text"), W, m.t - 22);
+
+  const hover = svgEl("rect", { class: "hover-col", y: m.t, height: ph, width: band, visibility: "hidden" });
+  svg.append(hover);
+  const bars = svgEl("g");
+  P.forEach((p, i) => {
+    let acc = 0;
+    V[i].forEach((v, s) => {
+      if (!v) return;
+      const y0 = y(acc), y1 = y(acc + v); acc += v;
+      const h = y0 - y1;
+      const r = svgEl("rect", { x: x(i), y: y1, width: bw, height: Math.max(h - (h > 3 ? gap : 0), 0.5) });
+      r.style.fill = S[s].color;
+      if (o.partial && o.partial.has(i)) r.setAttribute("opacity", "0.55");
+      bars.append(r);
+    });
+  });
+  svg.append(bars);
+  if (o.rule) {
+    const g = svgEl("g", { class: "event" }), ry = y(o.rule.value);
+    g.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: ry, y2: ry, "stroke-dasharray": "5 4" }));
+    const t = svgEl("text", { x: m.l + 4, y: ry - 5 }); t.textContent = o.rule.label; g.append(t);
+    svg.append(g);
+  }
+  svg.append(svgEl("line", { class: "baseline", x1: m.l, x2: W - m.r, y1: m.t + ph, y2: m.t + ph }));
+
+  P.forEach((p, i) => {
+    const label = o.xLabel(i, p, W);
+    if (label == null) return;
+    const t = svgEl("text", { x: m.l + i * band + band / 2, y: H - 6, "text-anchor": "middle" });
+    t.textContent = label; axis.append(t);
+  });
+  svg.append(axis);
+  thinLabels([...axis.querySelectorAll("text[text-anchor=middle]")], 4);
+
+  attachHover(svg, tip, n, f => Math.floor((f * W - m.l) / band), i => {
+    const p = P[i];
+    hover.setAttribute("x", m.l + i * band); hover.setAttribute("visibility", "visible");
+    const ev = events.find(e => e.index === i);
+    const rows = S.length > 1 ? S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] }))
+      .filter(r => r.value).reverse() : [];
+    tipRows(tip, p.long + (o.partial && o.partial.has(i) ? " (to date)" : ""), ev && ev.label, rows,
+            { name: o.totalName || "total", value: totals[i] });
+    placeTip(tip, svg, W, m.l + i * band + band / 2, m.t);
+  });
+  return { max };
+}
+
+// Multi-series lines with a crosshair. o = {svg, tip, periods, series:[{name,color}],
+// values:[[per series]] (null = gap), events, xLabel, height, format (tooltip), tick (axis),
+// zoom (start the axis at a round number under the lowest value instead of zero)}.
+// Returns {floor}: where the axis starts, so the caller can say so when it is not zero.
+function lineChart(o) {
+  const svg = o.svg, tip = o.tip, P = o.periods, S = o.series, V = o.values;
+  const W = Math.max(280, svg.parentElement.clientWidth), small = W < 560;
+  const H = o.height || (small ? 260 : 340);
+  const events = (o.events || []).filter(e => e.index >= 0 && e.index < P.length);
+  const m = { t: events.length && !small ? 36 : 10, r: 10, b: 24, l: 44 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  svg.replaceChildren();
+
+  const n = P.length;
+  const max = Math.max(0, ...V.flat().filter(v => v != null));
+  let ticks = niceTicks(max, small ? 3 : 4), lo = 0;
+  if (o.zoom) {
+    // round steps sized to the spread of the data, starting at the last one under the lowest value
+    const min = Math.min(...V.flat().filter(v => v != null)), raw = (max - min) / (small ? 3 : 4) || 1;
+    const p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(s => s * p).find(s => s >= raw);
+    lo = Math.max(0, Math.floor(min / step) * step);
+    if (lo > 0) { ticks = []; for (let v = lo; v <= Math.ceil(max / step) * step + 1e-9; v += step) ticks.push(+v.toFixed(6)); }
+  }
+  const top = ticks[ticks.length - 1];
+  const y = v => m.t + ph - (v - lo) / (top - lo) * ph;
+  const x = i => m.l + (n > 1 ? i / (n - 1) * pw : pw / 2);
+
+  const grid = svgEl("g", { class: "grid" }), axis = svgEl("g", { class: "axis" });
+  for (const t of ticks) {
+    if (t > lo) grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+    const tx = svgEl("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" });
+    tx.textContent = (o.tick || compact)(t); axis.append(tx);
+  }
+  svg.append(grid);
+  const evG = svgEl("g", { class: "event" });
+  for (const ev of events) {
+    const cx = x(ev.index);
+    evG.append(svgEl("line", { x1: cx, x2: cx, y1: m.t - (small ? 0 : 4), y2: m.t + ph }));
+    if (!small) { const t = svgEl("text", { x: cx + 3, y: m.t - 22 }); t.textContent = ev.label; evG.append(t); }
+  }
+  svg.append(evG);
+  placeEventLabels(evG.querySelectorAll("text"), W, m.t - 22);
+  svg.append(svgEl("line", { class: "baseline", x1: m.l, x2: W - m.r, y1: m.t + ph, y2: m.t + ph }));
+
+  S.forEach((s, k) => {
+    let d = "", pen = false;
+    for (let i = 0; i < n; i++) {
+      const v = V[i][k];
+      if (v == null) { pen = false; continue; }
+      d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true;
+    }
+    const path = svgEl("path", { class: "series-line", d }); path.style.stroke = s.color; svg.append(path);
+  });
+
+  const cross = svgEl("line", { class: "crosshair", y1: m.t, y2: m.t + ph, visibility: "hidden" });
+  svg.append(cross);
+  const marks = S.map(s => { const c = svgEl("circle", { class: "marker", r: 4, visibility: "hidden" }); c.style.fill = s.color; svg.append(c); return c; });
+
+  P.forEach((p, i) => {
+    const label = o.xLabel(i, p, W);
+    if (label == null) return;
+    const t = svgEl("text", { x: x(i), y: H - 6, "text-anchor": "middle" });
+    t.textContent = label; axis.append(t);
+  });
+  svg.append(axis);
+  thinLabels([...axis.querySelectorAll("text[text-anchor=middle]")], 4);
+
+  attachHover(svg, tip, n, f => Math.round((f * W - m.l) / pw * (n - 1)), i => {
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    marks.forEach((c, k) => {
+      const v = V[i][k];
+      c.setAttribute("visibility", v == null ? "hidden" : "visible");
+      if (v != null) { c.setAttribute("cx", x(i)); c.setAttribute("cy", y(v)); }
+    });
+    const ev = events.find(e => e.index === i);
+    tipRows(tip, P[i].long, ev && ev.label, S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] })), null, o.format);
+    placeTip(tip, svg, W, x(i), m.t);
+  });
+  return { floor: lo };
+}
+
+// Legend as buttons. opts: {line, toggled(s), disabled(s), onPick(s), title(s)}
+function renderLegend(ul, series, live, opts = {}) {
+  ul.replaceChildren();
+  series.forEach((s, i) => {
+    if (live && !live[i]) return;
+    const b = el("button", { type: "button" });
+    const sw = el("span", { class: "sw" + (opts.line ? " line" : "") }); sw.style.background = s.color;
+    b.append(sw, document.createTextNode(s.name));
+    if (opts.toggled) b.setAttribute("aria-pressed", String(opts.toggled(s)));
+    if (opts.disabled && opts.disabled(s)) b.disabled = true;
+    else if (opts.onPick) { b.title = opts.title ? opts.title(s) : ""; b.addEventListener("click", () => opts.onPick(s)); }
+    else b.disabled = true;
+    const li = el("li"); li.append(b); ul.append(li);
+  });
+}
+
+function sortableTable(table, columns, rows, sortState, onSort, footer) {
+  table.replaceChildren();
+  const tr = el("tr");
+  columns.forEach((c, i) => {
+    const th = el("th", { scope: "col" });
+    if (c.sort) {
+      const b = el("button", { type: "button" }, c.label);
+      b.addEventListener("click", () => onSort(i));
+      th.append(b);
+      if (sortState.col === i) th.setAttribute("aria-sort", sortState.asc ? "ascending" : "descending");
+    } else th.textContent = c.label;
+    if (c.cls) th.className = c.cls;
+    tr.append(th);
+  });
+  const thead = el("thead"); thead.append(tr);
+  const tb = el("tbody");
+  const col = columns[sortState.col];
+  rows.sort((p, q) => {
+    const a = col.sort(p), b = col.sort(q);
+    const d = typeof a === "string" ? a.localeCompare(b) : (a ?? -Infinity) - (b ?? -Infinity);
+    return sortState.asc ? d : -d;
+  });
+  rows.forEach(r => {
+    const row = el("tr");
+    columns.forEach(c => { const td = el("td"); if (c.cls) td.className = c.cls; c.cell(r, td); row.append(td); });
+    tb.append(row);
+  });
+  table.append(thead, tb);
+  if (footer) {
+    const tf = el("tfoot"), fr = el("tr");
+    columns.forEach(c => { const td = el("td"); if (c.cls) td.className = c.cls; (c.foot || (() => {}))(td); fr.append(td); });
+    tf.append(fr); table.append(tf);
+  }
+}
+
+function sparkline(vals) {
+  const w = 120, h = 26, s = svgEl("svg", { class: "spark", width: w, height: h, viewBox: `0 0 ${w} ${h}`, "aria-hidden": "true" });
+  if (!vals.length) return s;
+  const mx = Math.max(...vals, 1);
+  const d = vals.map((v, i) => `${i ? "L" : "M"}${(i / Math.max(vals.length - 1, 1) * (w - 2) + 1).toFixed(1)},${(h - 2 - v / mx * (h - 4)).toFixed(1)}`).join("");
+  s.append(svgEl("path", { d }));
+  return s;
+}
+
+function fillSelect(sel, options, allLabel) {
+  sel.replaceChildren();
+  if (allLabel) sel.append(el("option", { value: "" }, allLabel));
+  for (const [v, t] of options) sel.append(el("option", { value: v }, t));
+}
+
+// Packed table helpers: rows are [period, code..., value], dims name each code.
+function rankDim(table, dims, dim) {
+  const i = dims.indexOf(dim) + 1, tot = new Map();
+  for (const r of table.rows) tot.set(r[i], (tot.get(r[i]) || 0) + r[r.length - 1]);
+  return table.dims[dim].map((v, code) => ({ v, code, n: tot.get(code) || 0 })).sort((a, b) => b.n - a.n).map(x => x.v);
+}
+// A predicate from {dim: value} filters, or null if the table lacks a filtered dim.
+function packedMatcher(table, dims, filters) {
+  const checks = [];
+  for (const [d, v] of Object.entries(filters)) {
+    if (!v) continue;
+    const i = dims.indexOf(d);
+    if (i < 0) return null;
+    checks.push([i + 1, table.dims[d].indexOf(v)]);
+  }
+  return r => checks.every(([i, c]) => r[i] === c);
+}
+
+function onResize(node, fn) {
+  let raf;
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fn); }).observe(node);
+}
+
+
+
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const table = (t, head, rows) => { t.replaceChildren(); const h = el("tr"); head.forEach((x, i) => h.append(el("th", i ? { class: "num" } : {}, x))); t.append(h);
+  rows.forEach(r => { const tr = el("tr"); r.forEach((x, i) => tr.append(el("td", i ? { class: "num" } : {}, x))); t.append(tr); }); };
+const yearPeriods = Y => Y.map(y => ({ key: y, label: String(y), long: "Fiscal year " + y }));
+const everyNth = (Y, W) => { const step = yearStep(Y.length, W); return (i, p) => p.key % step === 0 ? p.label : null; };
+const num = v => v == null ? "—" : fmt(v);
+const width = id => $(id).parentElement.clientWidth;
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+const millions = n => (n / 1e6).toFixed(2) + " million";
+// A list of horizontal bars; each row is [name, small text, [segment values]].
+function bars(box, rows, colors, value) {
+  const top = Math.max(...rows.map(r => sum(r[2]))); box.replaceChildren();
+  rows.forEach(([name, small, parts]) => {
+    const label = el("div", { class: "name" }); label.append(document.createTextNode(name)); if (small) label.append(el("small", {}, small));
+    const track = el("div", { class: "track" });
+    parts.forEach((n, i) => { if (!n) return; const bar = el("span", { class: "bar" });
+      bar.style.width = Math.max(n / top * 68, 0.3).toFixed(1) + "%"; bar.style.background = colors[i]; if (parts.length > 1) bar.style.marginRight = "2px";
+      bar.title = name + ": " + fmt(n); track.append(bar); });
+    track.append(el("span", { class: "val" }, value(parts)));
+    box.append(label, track);
+  });
+}
+
+// ---- green cards by program ----
+function cards() {
+  const Y = D.years, last = Y.length - 1;
+  const S = D.chart.map((c, i) => ({ name: c.name, color: i === D.chart.length - 1 ? "var(--other)" : SLOT(i) }));
+  stackedBars({ svg: $("c-chart"), tip: $("c-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => D.chart.map(c => c.values[i])),
+    xLabel: everyNth(Y, width("c-chart")), totalName: "humanitarian green cards" });
+  renderLegend($("c-legend"), S);
+  const tot = i => sum(D.chart.map(c => c.values[i]));
+  $("c-desc").textContent = "In fiscal " + Y[last] + ": " + D.chart.map(c => c.name + " " + fmt(c.values[last])).join("; ") + ". Together " +
+    fmt(tot(last)) + ", or " + D.share[last].toFixed(0) + "% of all green cards. DHS's own tables count Cuban Adjustment Act green cards as refugees and the children as employment-based immigrants.";
+  table($("c-table"), ["Fiscal year", ...D.classes.map(c => c.name), "Total", "Share of all green cards"],
+    Y.map((y, i) => [y, ...D.classes.map(c => fmt(c.values[i])), fmt(tot(i)), D.share[i].toFixed(1) + "%"]));
+}
+
+// ---- refugees ----
+function refugees() {
+  const R = D.refugees, Y = R.years, last = Y.length - 1;
+  const S = [{ name: "Refugees admitted", color: SLOT(0) }, { name: "Ceiling", color: "var(--other)" }];
+  lineChart({ svg: $("r-chart"), tip: $("r-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => [R.admitted[i], R.ceiling[i]]),
+    xLabel: everyNth(Y, width("r-chart")), format: v => fmt(v), height: 300 });
+  renderLegend($("r-legend"), S, null, { line: true });
+  let hi = 0, lo = 0; R.admitted.forEach((v, i) => { if (v > R.admitted[hi]) hi = i; if (v < R.admitted[lo]) lo = i; });
+  const firstCeil = Y[R.ceiling.findIndex(v => v != null)];
+  $("r-desc").textContent = "Fiscal " + Y[last] + ": " + fmt(R.admitted[last]) + " admitted against a ceiling of " + num(R.ceiling[last]) +
+    ". The most was " + fmt(R.admitted[hi]) + " in " + Y[hi] + ", the fewest " + fmt(R.admitted[lo]) + " in " + Y[lo] + "." +
+    (R.partial ? " Fiscal " + R.partial.fy + " so far: " + fmt(R.partial.admitted) + " through " + R.partial.asOf + "." : "") +
+    " Ceilings before fiscal " + firstCeil + " are not in the files this site holds. Counts are the State Department's and include Amerasian immigrants through fiscal 2019.";
+  table($("r-table"), ["Fiscal year", "Admitted", "Ceiling"], Y.map((y, i) => [y, fmt(R.admitted[i]), num(R.ceiling[i])]));
+}
+const NY = Object.keys(D.refugees.nationality).map(Number).sort((a, b) => b - a);
+fillSelect($("n-year"), NY.map(y => [String(y), "Fiscal " + y]));
+function nationality() {
+  const y = $("n-year").value, N = D.refugees.nationality[y];
+  $("n-title").textContent = "Refugees admitted in fiscal " + y + ", by nationality";
+  bars($("n-list"), N.rows.map(([name, n]) => [name, "", [n]]), [SLOT(0)], p => fmt(p[0]) + " (" + (p[0] / N.total * 100).toFixed(0) + "%)");
+  $("n-desc").textContent = (N.rows.length < 8 ? "Every nationality" : "The " + N.rows.length + " largest nationalities") + " among the " +
+    fmt(N.total) + " refugees admitted that year.";
+}
+$("n-year").addEventListener("change", nationality);
+
+// ---- asylum ----
+const ROUTES = [{ name: "Granted by USCIS (affirmative)", color: SLOT(0) }, { name: "Granted by an immigration judge (defensive)", color: SLOT(1) }];
+function asylum() {
+  const A = D.asylum, Y = A.years, last = Y.length - 1;
+  stackedBars({ svg: $("a-chart"), tip: $("a-tip"), periods: yearPeriods(Y), series: ROUTES, values: Y.map((y, i) => [A.affirmative[i], A.defensive[i]]),
+    xLabel: everyNth(Y, width("a-chart")), totalName: "people granted asylum", height: 300 });
+  renderLegend($("a-legend"), ROUTES);
+  $("a-desc").textContent = "In fiscal " + Y[last] + ", " + fmt(A.affirmative[last] + A.defensive[last]) + " people were granted asylum: " +
+    fmt(A.affirmative[last]) + " by USCIS and " + fmt(A.defensive[last]) + " by immigration judges. DHS revises these figures in each yearbook, and no yearbook covers a later year yet.";
+  table($("a-table"), ["Fiscal year", "By USCIS", "By an immigration judge", "Total"],
+    Y.map((y, i) => [y, fmt(A.affirmative[i]), fmt(A.defensive[i]), fmt(A.affirmative[i] + A.defensive[i])]));
+}
+(() => {
+  const T = D.asylum.top;
+  $("an-title").textContent = "People granted asylum in fiscal " + T.fy + ", by nationality";
+  bars($("an-list"), T.rows.map(([name, a, d]) => [name, "", [a, d]]), ROUTES.map(r => r.color), p => fmt(p[0] + p[1]));
+  renderLegend($("an-legend"), ROUTES);
+  $("an-desc").textContent = "The " + T.rows.length + " largest nationalities. DHS rounds each figure to the nearest 10.";
+})();
+function pending() {
+  const P = D.asylum.pending, Y = P.years;
+  const S = [{ name: "At USCIS", color: SLOT(0) }, { name: "In immigration court", color: SLOT(1) }];
+  lineChart({ svg: $("p-chart"), tip: $("p-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => [P.uscis[i], P.court[i]]),
+    xLabel: everyNth(Y, width("p-chart")), format: v => compact(v), height: 300 });
+  renderLegend($("p-legend"), S, null, { line: true });
+  const firstCourt = Y[P.court.findIndex(v => v != null)];
+  $("p-desc").textContent = "USCIS had " + fmt(P.uscisLatest.n) + " asylum applications pending in " + P.uscisLatest.asOf + ". Immigration courts had " +
+    fmt(P.court[Y.length - 1]) + " at the end of fiscal " + P.court_fy + "; that year " + fmt(P.courtFiled) + " were filed in court, " +
+    fmt(P.courtGranted) + " granted and " + fmt(P.courtDenied) + " denied. The courts' count of pending asylum applications starts in fiscal " + firstCourt +
+    ". Asylum is one part of the courts' " + millions(P.allCases) + " pending cases of every kind.";
+  table($("p-table"), ["End of fiscal year", "At USCIS", "In immigration court"], Y.map((y, i) => [y, num(P.uscis[i]), num(P.court[i])]));
+}
+
+// ---- Cuban Adjustment Act ----
+function cuban() {
+  const C = D.cuban, Y = C.years, last = Y.length - 1;
+  stackedBars({ svg: $("k-chart"), tip: $("k-tip"), periods: yearPeriods(Y), series: [{ name: "Green cards", color: SLOT(1) }], values: Y.map((y, i) => [C.values[i]]),
+    xLabel: everyNth(Y, width("k-chart")), totalName: "green cards", height: 280 });
+  let hi = 0; C.values.forEach((v, i) => { if (v > C.values[hi]) hi = i; });
+  $("k-desc").textContent = fmt(C.values[last]) + " in fiscal " + Y[last] + (hi === last ? ", the most in any year shown" : "; the most was " + fmt(C.values[hi]) + " in " + Y[hi]) +
+    ". Since fiscal " + Y[0] + ": " + fmt(sum(C.values)) + ". A person must be in the country for a year before applying, so each bar reflects arrivals of earlier years.";
+  table($("k-table"), ["Fiscal year", "Green cards"], Y.map((y, i) => [y, fmt(C.values[i])]));
+}
+
+// ---- juveniles ----
+function juveniles() {
+  const J = D.juveniles, Y = J.years, last = Y.length - 1;
+  const S = [{ name: "Petitions filed", color: SLOT(0) }, { name: "Petitions approved", color: SLOT(1) }, { name: "Green cards issued", color: SLOT(2) }];
+  lineChart({ svg: $("s-chart"), tip: $("s-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => [J.received[i], J.approved[i], J.cards[i]]),
+    xLabel: everyNth(Y, width("s-chart")), format: v => fmt(v), height: 300 });
+  renderLegend($("s-legend"), S, null, { line: true });
+  $("s-desc").textContent = "In fiscal " + Y[last] + ", " + fmt(J.received[last]) + " petitions were filed and " + fmt(J.approved[last]) +
+    " approved. From fiscal " + J.sumYears[0] + " to " + J.sumYears[1] + ", USCIS approved " + fmt(J.sumApproved) + " petitions and " + fmt(J.sumCards) +
+    " juveniles received green cards. Green cards for the newest year are not yet published.";
+  table($("s-table"), ["Fiscal year", ...S.map(s => s.name)], Y.map((y, i) => [y, fmt(J.received[i]), fmt(J.approved[i]), num(J.cards[i])]));
+}
+(() => {
+  const J = D.juveniles, C = J.countries;
+  $("sl-note").textContent = "Counting the spouses and children who would immigrate with the workers in it, the line holds about " +
+    fmt(Math.round(J.line.people / 1000) * 1000) + " people. Separately, " +
+    fmt(J.pending.n) + " juvenile petitions had not yet been decided as of " + J.pending.asOf + ", " + fmt(J.pending.late) + " of them pending for 180 days or more.";
+  $("sc-title").textContent = "Juvenile petitions filed in fiscal " + C.fy + ", by country";
+  bars($("sc-list"), C.rows.map(([name, n]) => [name, "", [n]]), [SLOT(0)], p => fmt(p[0]) + " (" + (p[0] / C.total * 100).toFixed(0) + "%)");
+  $("sc-desc").textContent = "The ten largest countries, of " + fmt(C.total) + " petitions filed that year. USCIS publishes countries for petitions filed only, not for approvals or green cards.";
+})();
+
+// ---- U and T visas ----
+function victims() {
+  const V = D.victims[$("v-which").value], Y = V.years, last = Y.length - 1, who = V.name === "U visa" ? "crime victims" : "trafficking victims";
+  // the limit is drawn before approvals, so that where the two coincide the approvals line stays visible
+  const S = [{ name: "Petitions filed by victims", color: SLOT(0) }, { name: "Yearly limit", color: "var(--other)" }, { name: "Approved", color: SLOT(1) }];
+  $("v-title").textContent = V.name + ": petitions from " + who + ", filed and approved";
+  lineChart({ svg: $("v-chart"), tip: $("v-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => [V.received[i], V.cap, V.approved[i]]),
+    xLabel: everyNth(Y, width("v-chart")), format: v => fmt(v), height: 280 });
+  renderLegend($("v-legend"), S, null, { line: true });
+  $("v-desc").textContent = "In fiscal " + Y[last] + ", " + fmt(V.lastReceived) + " victims filed and " + fmt(V.lastApproved) + " were approved, against a limit of " +
+    fmt(V.cap) + " a year." + (V.name === "U visa" ? " Approvals have hit the limit every year since fiscal 2010; petitions beyond it wait."
+      : " Approvals have stayed below the limit; the pile has grown because filings rose much faster than decisions.");
+  const W = [{ name: "Victims", color: SLOT(0) }, { name: "Family members", color: SLOT(3) }];
+  $("w-title").textContent = V.name + ": petitions waiting for a decision at the end of each fiscal year";
+  stackedBars({ svg: $("w-chart"), tip: $("w-tip"), periods: yearPeriods(Y), series: W, values: Y.map((y, i) => [V.pending[i] || 0, V.pendingFamily[i] || 0]),
+    xLabel: everyNth(Y, width("w-chart")), totalName: "petitions", height: 280 });
+  renderLegend($("w-legend"), W);
+  const L = V.latest, atCap = L.principal / V.cap, atPace = L.principal / V.lastApproved;
+  $("w-desc").textContent = "As of " + L.asOf + ", " + fmt(L.principal) + " petitions from victims and " + fmt(L.family) + " from family members were pending. " +
+    "If every one were approved, issuing " + fmt(V.cap) + " a year to the victims now waiting would take about " + atCap.toFixed(0) + " years" +
+    (atPace > atCap * 1.3 ? "; at last year's pace of " + fmt(V.lastApproved) + " approvals, about " + atPace.toFixed(0) + " years." : ".") +
+    " The newest quarter's filings are preliminary.";
+  table($("w-table"), ["Fiscal year", "Filed by victims", "Approved", "Victims pending", "Family members pending"],
+    Y.map((y, i) => [y, num(V.received[i]), num(V.approved[i]), num(V.pending[i]), num(V.pendingFamily[i])]));
+}
+$("v-which").addEventListener("change", victims);
+
+const all = () => { cards(); refugees(); asylum(); pending(); cuban(); juveniles(); victims(); };
+nationality(); all();
+onResize($("c-chart").parentElement, all);
+})();
+
+
+</script>
+</body>
+</html>

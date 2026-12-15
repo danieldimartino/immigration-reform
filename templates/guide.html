@@ -20,7 +20,8 @@
   <section class="card" aria-labelledby="g-bars-title">
     <div class="chart-head"><p class="chart-title" id="g-bars-title">Who got a green card in fiscal year {{ stats.fy }}</p></div>
     <div class="barlist" id="g-bars"></div>
-    <p class="note">Share of all green cards issued that year. Family members who immigrate with a worker count under work.</p>
+    <p class="note">Share of all green cards issued that year. Family members who immigrate with a worker count under work.
+      Each group has its own page; select a name to open it.</p>
     <details><summary>Show these numbers as a table</summary>
       <div class="scroll"><table id="g-table"></table></div></details>
   </section>
@@ -34,21 +35,27 @@
       <h3>Other relatives</h3>
       <p>Adult children and brothers and sisters of citizens; spouses and children of green-card holders.
         Demand is far above the limit, so these lines are the longest.</p>
-      <a href="waits.html">See the family lines →</a></div>
+      <a href="family.html">See family-based immigration →</a></div>
     <div class="c"><span class="tag">Work, limited to {{ stats.employment_limit }} a year</span>
       <h3>Workers and investors</h3>
       <p>Usually sponsored by an employer. The limit includes each worker's spouse and children: only about {{ stats.eb_principal_share }}% of these
         green cards go to the workers themselves.</p>
-      <a href="employment.html">See green cards through work →</a></div>
-    <div class="c"><span class="tag">Humanitarian and lottery</span>
-      <h3>Refugees, asylees and the diversity lottery</h3>
-      <p>Refugees and people granted asylum can apply for a green card after a year. Up to 55,000 more a year go by
-        lottery to people from countries that send few immigrants.</p>
-      <a href="./">See every category →</a></div>
+      <a href="employment.html">See employment-based immigration →</a></div>
+    <div class="c"><span class="tag">Humanitarian</span>
+      <h3>Refugees, asylees and others given protection</h3>
+      <p>Refugees and people granted asylum can apply for a green card after a year. Other laws cover Cubans, children a
+        court has found abused or abandoned, victims of crime and trafficking, and Iraqis and Afghans who worked for
+        the United States.</p>
+      <a href="humanitarian.html">See humanitarian immigration →</a></div>
+    <div class="c"><span class="tag">Lottery and small classes</span>
+      <h3>The diversity lottery</h3>
+      <p>Up to 55,000 green cards a year go by lottery to people from countries that send few immigrants. A few small
+        classes written into the law over the years make up the rest.</p>
+      <a href="other.html">See other immigration →</a></div>
   </div>
 
   <h2 id="g-wait">Why some people wait decades</h2>
-  <p class="sub">Four facts produce the lines. The limits were set by Congress in 1990 and have changed little since.</p>
+  <p class="sub">Four facts produce the lines. Congress set the limits in the 1990 Immigration Act and has changed them little since.</p>
   <ol class="steps">
     <li><b>The yearly limits are fixed.</b> {{ stats.family_limit }} for extended family and {{ stats.employment_limit }}
       for work, no matter how many people qualify or how large the economy grows.</li>
@@ -95,12 +102,16 @@
   <h2 id="g-next">Where to go next</h2>
   <div class="cards">
     <div class="c"><h3><a href="./">Legal immigration</a></h3><p>Green cards by country and category, naturalizations and refugees, back to 1820.</p></div>
-    <div class="c"><h3><a href="employment.html">Through work</a></h3><p>Green cards for workers since 1986: how many, their share of all immigration, each step and how long it takes, and the backlog.</p></div>
-    <div class="c"><h3><a href="waits.html">Green card waits</a></h3><p>Pick a category and a birthplace to see how many years the line is, and how each line has moved since 1991.</p></div>
+    <div class="c"><h3><a href="family.html">Family</a></h3><p>Who can sponsor a relative, how many come each year, where they were born, and the family backlog.</p></div>
+    <div class="c"><h3><a href="employment.html">Employment-based</a></h3><p>Green cards for workers since 1986: how many, how the caps work, their share of all immigration, each step and how long it takes, and the backlog.</p></div>
+    <div class="c"><h3><a href="humanitarian.html">Humanitarian</a></h3><p>Refugees, asylees, the Cuban Adjustment Act, abused or abandoned children, crime victims and wartime allies: green cards, applications and backlogs.</p></div>
+    <div class="c"><h3><a href="other.html">Other immigration</a></h3><p>The diversity lottery, with entries, winners and where they come from, and the small classes that fit nowhere else.</p></div>
+    <div class="c"><h3><a href="waits.html">Green card backlog</a></h3><p>The family and work backlogs side by side. Pick a category and a birthplace to see how many years the line is, and how each line has moved since 1991.</p></div>
+    <div class="c"><h3><a href="reform.html">Reform options</a></h3><p>Switch on changes to the law, such as a higher limit or no per-country ceiling, and see what each would do to any line.</p></div>
     <div class="c"><h3><a href="border.html">Border encounters</a></h3><p>People stopped at the border each month, by nationality and location, back to 1925.</p></div>
     <div class="c"><h3><a href="map.html">Immigrant map</a></h3><p>Where immigrants live, down to the neighborhood.</p></div>
     <div class="c"><h3><a href="groups.html">Immigrant groups</a></h3><p>Education, work, income and citizenship for immigrants from more than 130 countries.</p></div>
-    <div class="c"><h3><a href="work.html">Workforce</a></h3><p>Jobs, unemployment and earnings of foreign-born and native-born workers.</p></div>
+    <div class="c"><h3><a href="work.html">Immigrant workforce</a></h3><p>How many immigrants aged 25 to 54 have a job, compared with the U.S.-born, for men and for women; unemployment and earnings.</p></div>
     <div class="c"><h3><a href="library.html">Data library</a></h3><p>Every official file behind this site, searchable, with links to the source.</p></div>
   </div>
 {% endblock %}
@@ -120,7 +131,7 @@ const list = document.getElementById("g-bars"), table = document.getElementById(
 const max = Math.max(...D.groups.map(g => g.n));
 const head = el("tr"); head.append(el("th", {}, "Way in"), el("th", {}, "Green cards"), el("th", {}, "Share")); table.append(head);
 D.groups.forEach((g, i) => {
-  const name = el("div", { class: "name" }); name.append(document.createTextNode(g.name), el("small", {}, g.note));
+  const name = el("div", { class: "name" }); name.append(el("a", { href: g.href }, g.name), el("small", {}, g.note));
   const track = el("div", { class: "track" });
   const bar = el("span", { class: "bar" }); bar.style.width = (g.n / max * 70).toFixed(1) + "%"; bar.style.background = SLOT(i);
   bar.title = g.name + ": " + fmt(g.n);

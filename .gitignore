@@ -34,6 +34,7 @@ data/raw/*
 !data/raw/cbo/
 !data/raw/uscis_filing_charts/
 !data/raw/uscis_processing_times/
+!data/raw/dol_processing_times_wayback/
 *.local.*
 .DS_Store
 

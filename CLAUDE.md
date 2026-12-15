@@ -16,7 +16,8 @@ data/legal_*.csv      generated — green cards, classes, countries, regions,
 data/acs_areas.csv    generated once per ACS vintage — foreign-born measures by
                       state, metro area and PUMA (committed; see acs.py)
 data/microdata/       committed aggregates from IPUMS microdata (never the
-                      microdata itself): group profiles, group areas, CPS trend
+                      microdata itself): group profiles, group areas, CPS trend,
+                      prime-age employment by nativity and sex
 data/meta.json        generated — row counts, update date, coverage, provenance
 data/raw/             gitignored scratch space for downloads
 data/raw/uscis/       committed exception — the USCIS Data Library, downloaded
@@ -86,12 +87,30 @@ data/history/green_cards_by_class_long.csv, green_card_dependents.csv  committed
                       green cards by class since FY1986 and principals / spouses /
                       children by category since FY2005, read from the yearbooks in
                       data/raw/ohss_yearbook by tools/extract_lpr_classes_history.py
+data/history/green_cards_special_immigrant_juveniles.csv  committed — green cards to
+                      juveniles filed under EB-4 (FY1994 on), read by
+                      tools/extract_sij_green_cards.py; visa_queue.long_classes() moves
+                      them from work to "Other", so the work figures leave them out
+data/history/green_cards_by_country_broad_class.csv  committed — yearbook Table 10
+                      (FY2005 on), read by tools/extract_lpr_by_country_class.py; step 2
+                      takes refugees, asylees and other classes by country from it
+data/history/us_population.csv  committed — U.S. population on July 1 since 1820,
+                      from Census files in data/raw/census_migration, written by
+                      tools/extract_population.py; the divisor for "% of population"
 data/history/nvc_waiting_list.csv  committed — State's November visa waiting list
                       (2009–2018, 2020, 2021), read by tools/extract_waiting_list.py
 data/history/perm_by_year.csv, perm_by_country.csv, perm_by_education.csv  committed —
                       yearly totals from the Labor Department's PERM case files, read
                       by tools/extract_perm.py. Aggregates only: never write a case,
                       an employer name or anything that identifies a person
+data/history/perm_by_month.csv, perm_pending_reported.csv  committed — PERM applications
+                      received, decided and still waiting each month, with the median
+                      days to approval (tools/extract_perm_monthly.py), and the pending
+                      counts the department printed, typed in and checked against the
+                      PDFs by tools/extract_perm_pending_reported.py. Aggregates only
+data/history/prevailing_wage_by_year.csv  committed — prevailing wage determinations
+                      for PERM by fiscal year and the days each took;
+                      tools/extract_prevailing_wage.py. Aggregates only, as above
 data/raw/cbo/         committed — 9 CBO files saved through a browser (cbo.gov
                       refuses the download tool): The Demographic Outlook: 2026 to
                       2056 with its figure data, and every edition of the
@@ -105,8 +124,14 @@ pipeline/acs.py       ACS tables, rows and measures for the map, used by steps 1
 pipeline/validate_data.py  step 3 — refuse to publish something broken
 pipeline/build_site.py     step 4 — render templates/ into site/
 pipeline/visa_queue.py     the green-card line estimate and the data for the Start here,
-                      Through work and Green card waits pages, used by step 4; reads
-                      data/history and the limits in config.json (visa_limits)
+                      Family, Employment-based, Green card backlog and Reform options
+                      pages, used by step 4; reads data/history and the limits in
+                      config.json (visa_limits)
+pipeline/categories.py     which green-card class counts as family, employment,
+                      humanitarian or other, and the data for the Humanitarian and
+                      Other immigration pages; juveniles and the Cuban Adjustment Act
+                      are moved here, never in the CSVs. `class_groups` in config.json
+                      moves a class to another group
 templates/base.html   shared frame, styles, nav and footer — EDIT THESE
 templates/_lib.js     shared chart and table code
 templates/index.html  the legal-immigration page
@@ -115,12 +140,26 @@ templates/map.html    the immigrant map (Leaflet + Census TIGERweb boundaries)
 templates/groups.html immigrant profiles by country of birth
 templates/guide.html  "Start here": how legal immigration works, in plain language;
                       its word list is the glossary block of config.json
-templates/employment.html  green cards through work: numbers, share of all immigration,
-                      steps and processing times, backlog, petitions, pending cases
-templates/waits.html  green card waits: projected years to clear each line (people in
-                      line ÷ green cards a year), State's waiting list, and the
-                      look-back chart of cut-off dates
-templates/work.html   foreign-born and native-born workers (BLS series)
+templates/family.html "Family": who can sponsor a relative, green cards through
+                      family, where they were born, and the family backlog
+templates/employment.html  "Employment-based": green cards through work, how
+                      the caps work, share of all immigration, steps and processing
+                      times, labor certification, backlog, petitions, pending cases.
+                      Special immigrant juveniles are never counted here
+templates/humanitarian.html  "Humanitarian": refugees, asylum, the Cuban Adjustment
+                      Act, special immigrant juveniles, U and T visas, wartime allies
+templates/other.html  "Other immigration": the diversity lottery and the small
+                      classes that are not family, employment or humanitarian
+templates/waits.html  "Green card backlog": family and work lines side by side,
+                      projected years to clear each line (people in line ÷ green cards
+                      a year), State's waiting list, and the look-back chart of
+                      cut-off dates
+templates/reform.html "Reform options": the options of the author's fiscal-impact
+                      report (data/reform/, transcribed with page citations) and the
+                      backlog estimate under different rules; new options belong
+                      here, not on waits.html
+templates/work.html   "Immigrant workforce": prime-age employment by nativity and
+                      sex (CPS microdata) first, then the BLS series for all ages
 templates/library.html USCIS processing times and a searchable index of every archived file
 tools/extract_microdata.py  one-time aggregation of the OneDrive microdata
 tools/extract_cbp_history.py  one-time PDF extraction (not part of the daily run)
@@ -132,6 +171,13 @@ tools/extract_visa_history.py  same, for State's final action date history PDFs
 tools/extract_uscis_backlog.py  one-time reader of USCIS's backlog workbooks (see above)
 tools/extract_visa_numbers.py  same, for Report of the Visa Office Table V (needs pdfplumber)
 tools/extract_lpr_classes_history.py  same, for the yearbooks' class-of-admission tables
+tools/extract_sij_green_cards.py  same, for the juvenile lines of those tables
+tools/extract_lpr_by_country_class.py  same, for yearbook Table 10 (country by broad class)
+tools/extract_population.py  U.S. population by year from the archived Census files
+tools/extract_perm_monthly.py, extract_prevailing_wage.py  monthly PERM counts and
+                      prevailing wage times from the Labor Department's case files
+tools/extract_perm_pending_reported.py  pending PERM counts as the department printed
+                      them (needs pdfplumber)
 tools/extract_waiting_list.py  same, for State's visa waiting-list reports (needs pdfplumber)
 tools/extract_perm.py  same, for the PERM workbooks; those over 50 MB are read from the
                       author's OneDrive copy (Immigration Data Project/dol_oflc)
@@ -160,9 +206,11 @@ DHS rounds every cell to the nearest 10, so validation allows 5 per cell summed.
 The map uses the Census Bureau's ACS 5-year summary file: public files, no API
 key. They are large and change once a year, so `fetch.py` downloads them only
 when `acs.vintage` in config.json is newer than the vintage in
-`data/acs_areas.csv`; otherwise the committed file stands. `transform.py`
+`data/acs_areas.csv`, or when that file lacks a column that `acs.py` defines
+(a measure was added); otherwise the committed file stands. `transform.py`
 checks the table-shells file so a re-numbered row stops the run. To move to a
-new vintage, change `acs.vintage` and run the pipeline.
+new vintage, change `acs.vintage` and run the pipeline; to add a measure, add
+its table lines and its entry to `acs.py` and run the pipeline.
 
 IPUMS microdata (`*.dta`, several GB) lives in the author's OneDrive under
 `Data/Census/` and is git-ignored. `tools/extract_microdata.py` reads it

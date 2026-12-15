@@ -1,11 +1,13 @@
 """
 STEP 4 — render the site from the data.
 
-Two pages, each from its own template, plus the CSVs for download:
+One page per template in templates/, plus the CSVs for download:
 
-  templates/index.html   -> site/index.html    legal immigration
-  templates/border.html  -> site/border.html   border encounters
-  data/*.csv             -> site/data/*.csv
+  templates/<page>.html  -> site/<page>.html
+  data/*.csv and the data/history files each page offers -> site/data/*.csv
+
+Which green-card class belongs to family, employment, humanitarian or other
+is decided in categories.py; the line estimates are in visa_queue.py.
 
 The site folder is generated output: edit the templates, not the result.
 
@@ -21,6 +23,7 @@ from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup, escape
 
 import acs
+import categories
 import visa_queue
 from common import DATA, SITE, TEMPLATES, load_config
 
@@ -35,24 +38,37 @@ MICRO = DATA / "microdata"
 GROUP_COLS = ["n", "population", "pct_of_immigrants", "pct_naturalized", "pct_recent", "pct_female", "pct_children",
               "pct_bachelors", "pct_less_hs", "pct_limited_english", "pct_employed", "pct_in_labor_force",
               "pct_homeowner", "pct_insured", "pct_medicaid", "median_age", "median_income",
-              "median_fulltime_wage", "median_years_in_us"]
+              "median_fulltime_wage", "median_years_in_us",
+              "pct_edu_hs", "pct_edu_some_college", "pct_edu_bachelors", "pct_edu_graduate",
+              "pct_age_18_29", "pct_age_30_39", "pct_age_40_49", "pct_age_50_59", "pct_age_60_plus"]
+# key, label, unit, who is counted, section of the profile table. pct_children and pct_less_hs are
+# the first rung of the age and education breakdowns (pct_age_0_17 and pct_edu_less_hs repeat them).
 GROUP_MEASURES = [
-    ("pct_naturalized", "Naturalized U.S. citizens", "%", "of the group"),
-    ("pct_recent", "Arrived 2010 or later", "%", "of the group"),
-    ("median_years_in_us", "Median years in the U.S.", "yrs", ""),
-    ("median_age", "Median age", "yrs", ""),
-    ("pct_female", "Women", "%", "of the group"),
-    ("pct_children", "Children under 18", "%", "of the group"),
-    ("pct_bachelors", "Bachelor's degree or higher", "%", "age 25+"),
-    ("pct_less_hs", "No high-school diploma", "%", "age 25+"),
-    ("pct_limited_english", "Speak English less than \"very well\"", "%", "age 5+"),
-    ("pct_employed", "Employed", "%", "age 16–64"),
-    ("pct_in_labor_force", "In the labor force", "%", "age 16–64"),
-    ("median_income", "Median personal income", "$", "age 16+ with income"),
-    ("median_fulltime_wage", "Median full-time wage", "$", "full-time, year-round"),
-    ("pct_homeowner", "Live in an owned home", "%", "in households"),
-    ("pct_insured", "Have health insurance", "%", "of the group"),
-    ("pct_medicaid", "Covered by Medicaid", "%", "of the group"),
+    ("pct_naturalized", "Naturalized U.S. citizens", "%", "of the group", "Citizenship and arrival"),
+    ("pct_recent", "Arrived 2010 or later", "%", "of the group", "Citizenship and arrival"),
+    ("median_years_in_us", "Median years in the U.S.", "yrs", "", "Citizenship and arrival"),
+    ("median_age", "Median age", "yrs", "", "Age and sex"),
+    ("pct_children", "Under 18", "%", "of the group", "Age and sex"),
+    ("pct_age_18_29", "Age 18 to 29", "%", "of the group", "Age and sex"),
+    ("pct_age_30_39", "Age 30 to 39", "%", "of the group", "Age and sex"),
+    ("pct_age_40_49", "Age 40 to 49", "%", "of the group", "Age and sex"),
+    ("pct_age_50_59", "Age 50 to 59", "%", "of the group", "Age and sex"),
+    ("pct_age_60_plus", "Age 60 and over", "%", "of the group", "Age and sex"),
+    ("pct_female", "Women", "%", "of the group", "Age and sex"),
+    ("pct_less_hs", "No high-school diploma", "%", "age 25+", "Education and English"),
+    ("pct_edu_hs", "High-school diploma only", "%", "age 25+", "Education and English"),
+    ("pct_edu_some_college", "Some college or associate's degree", "%", "age 25+", "Education and English"),
+    ("pct_edu_bachelors", "Bachelor's degree only", "%", "age 25+", "Education and English"),
+    ("pct_edu_graduate", "Graduate or professional degree", "%", "age 25+", "Education and English"),
+    ("pct_bachelors", "Bachelor's degree or higher", "%", "age 25+", "Education and English"),
+    ("pct_limited_english", "Speak English less than \"very well\"", "%", "age 5+", "Education and English"),
+    ("pct_employed", "Employed", "%", "age 16–64", "Work and income"),
+    ("pct_in_labor_force", "In the labor force", "%", "age 16–64", "Work and income"),
+    ("median_income", "Median personal income", "$", "age 16+ with income", "Work and income"),
+    ("median_fulltime_wage", "Median full-time wage", "$", "full-time, year-round", "Work and income"),
+    ("pct_homeowner", "Live in an owned home", "%", "in households", "Home and health coverage"),
+    ("pct_insured", "Have health insurance", "%", "of the group", "Home and health coverage"),
+    ("pct_medicaid", "Covered by Medicaid", "%", "of the group", "Home and health coverage"),
 ]
 
 
@@ -108,29 +124,39 @@ def border_payload(cfg, meta):
     return payload, stats
 
 
-def legal_payload(cfg, meta):
+def legal_payload(cfg, meta, site_cfg):
     annual = pd.read_csv(DATA / "legal_annual.csv")
     classes = pd.read_csv(DATA / "legal_classes.csv")
     countries = pd.read_csv(DATA / "legal_countries.csv")
     regions = pd.read_csv(DATA / "legal_regions.csv")
     nonimm = pd.read_csv(DATA / "legal_nonimmigrants.csv")
+    population = pd.read_csv(DATA / "history" / "us_population.csv")
     years = sorted(countries["fiscal_year"].unique())
     latest = int(years[-1])
+    # DHS's classes regrouped into this site's categories; the CSV files stay as DHS publishes them.
+    countries, regions, classes = categories.explorer(countries, regions, classes, site_cfg)
+    ways = categories.ways(site_cfg).loc[latest]
+    eb4 = categories.eb4_split(site_cfg, latest)
+    cuban = categories.cuban().loc[latest]
 
     green = annual[annual["series"].str.startswith("Green cards")].set_index("year")["value"]
     natz = annual[annual["series"] == "Naturalizations"].set_index("year")["value"]
     refugees = annual[annual["series"] == "Refugee arrivals"].set_index("year")["value"]
-    by_group = countries[countries["fiscal_year"] == latest].groupby("group")["green_cards"].sum()
     top = countries[(countries["fiscal_year"] == latest) & (countries["country"] != "Not broken out by country")] \
         .groupby("country")["green_cards"].sum().sort_values(ascending=False)
-    family = int(by_group.get("Immediate relatives of citizens", 0) + by_group.get("Family-sponsored preferences", 0))
+    family = int(ways["immediate"] + ways["preferences"])
     stats = {
         "fy": latest,
         "green": int(green[latest]), "green_change": pct(green[latest], green.get(latest - 1)),
         "natz": int(natz[latest]), "natz_change": pct(natz[latest], natz.get(latest - 1)),
         "refugees": int(refugees[latest]), "refugees_change": pct(refugees[latest], refugees.get(latest - 1)),
         "family_share": round(family / green[latest] * 100, 1),
-        "employment_share": round(by_group.get("Employment-based preferences", 0) / green[latest] * 100, 1),
+        "employment_share": round(ways["employment"] / green[latest] * 100, 1),
+        "humanitarian_share": round(ways["humanitarian"] / green[latest] * 100, 1),
+        "other_share": round(ways["other"] / green[latest] * 100, 1),
+        "eb4_workers": int(eb4["workers"]), "eb4_juveniles": int(eb4["juveniles"]),
+        "cuban_act": int(cuban["cuban_adjustment_act"]), "cuban_cubans": int(cuban["cubans_cu6"]),
+        "cuban_family": int(cuban["family_not_cuban_cu7"]),
         "top_country": top.index[0], "top_country_n": int(top.iloc[0]),
         "top_country_share": round(top.iloc[0] / green[latest] * 100, 1),
         "green_peak_year": int(green.idxmax()), "green_peak": int(green.max()),
@@ -140,12 +166,15 @@ def legal_payload(cfg, meta):
                    for s, g in annual.groupby("series")},
         "classes": [[int(r.fiscal_year), r.group, r._3, int(r.new_arrivals), int(r.adjustments), int(r.total)]
                     for r in classes.itertuples()],
+        "groups": categories.EXPLORER_GROUPS,
         "years": [int(y) for y in years],
         "countries": pack(countries, COUNTRY_DIMS, years, "fiscal_year", "green_cards"),
         "regions": pack(regions, REGION_DIMS, years, "fiscal_year", "green_cards"),
         "nonimmigrants": [[int(r.fiscal_year), r.category, r.visa, "" if pd.isna(r.code) else r.code,
                            int(r.admissions)] for r in nonimm.itertuples()],
         "events": cfg["events"],
+        # Census Bureau estimate for July 1 of each year, for shares of the population.
+        "population": [[int(r.year), int(r.population)] for r in population.itertuples()],
     }
     return payload, stats
 
@@ -203,7 +232,7 @@ def groups_payload():
         "naturalized": round(float(all_imm["pct_naturalized"]), 1),
     }
     payload = {"columns": ["level", "code", "group", "region"] + GROUP_COLS,
-               "measures": [{"key": k, "label": l, "unit": u, "who": w} for k, l, u, w in GROUP_MEASURES],
+               "measures": [{"key": k, "label": l, "unit": u, "who": w, "section": s} for k, l, u, w, s in GROUP_MEASURES],
                "rows": rows, "stateNames": acs.STATE_NAMES}
     return payload, stats
 
@@ -293,6 +322,8 @@ COLLECTIONS = {     # manifest name prefix -> (source shown on the Data library 
     "state_visas_report_archive_org": ("State Department", "Report of the Visa Office 1992-1999, scanned (Internet Archive)"),
     "state_visas_waiting_list_cis": ("State Department", "Immigrant visa waiting list reports (copies kept by cis.org)"),
     "dol_oflc": ("Labor Department", "Foreign labor certification disclosure data"),
+    "dol_processing_times_wayback": ("Labor Department", "Processing-times page, monthly copies kept by the Internet Archive"),
+    "eoir_humanitarian": ("Immigration courts (EOIR)", "Statistics Yearbooks, fiscal 2015 and 2016"),
     "bls_foreign_born_fred": ("Bureau of Labor Statistics", "Labor force series by nativity (via FRED)"),
     "bls_foreign_born_hand_saved": ("Bureau of Labor Statistics", "Foreign-born workers news release"),
     "ohss": ("DHS statistics office", "Immigration statistics reports and tables"),
@@ -305,10 +336,111 @@ COLLECTIONS = {     # manifest name prefix -> (source shown on the Data library 
     "rpc": ("Refugee Processing Center", "Refugee admissions reports"),
     "sevis": ("ICE student program (SEVIS)", "International student data"),
     "census_migration": ("Census Bureau", "Migration and foreign-born tables"),
+    "census_population": ("Census Bureau", "National population estimates since 1790"),
     "cbo": ("Congressional Budget Office", "Demographic outlook"),
     "ussc": ("Sentencing Commission", "Immigration offense reports"),
     "bjs": ("Bureau of Justice Statistics", "Immigration-related justice statistics"),
 }
+
+
+PRIME_COLS = ["population", "labor_force", "employed", "unemployed", "pct_employed", "pct_in_labor_force",
+              "pct_unemployed", "share_of_employed"]
+
+
+REFORM = DATA / "reform"
+# The report's name for each group of options, and what this site calls it.
+REFORM_GROUPS = [
+    ("Flow restrictions", "Fewer immigrants"),
+    ("Flow expansions", "More immigrants"),
+    ("Flow reforms", "Same number, chosen differently"),
+    ("One-off expansions", "One-time green cards"),
+    ("Deportations", "Deportations"),
+    ("Amnesty or legalization", "Legal status for people here unlawfully"),
+]
+REFORM_PLANS = ["Manhattan Institute plan", "Comparison plans"]
+OWN_PLAN = "plan_mi"
+
+
+def money_bn(v):
+    """Billions of dollars in words, without a sign."""
+    a = abs(v)
+    return f"${a / 1000:.1f} trillion" if a >= 1000 else f"${a:,.0f} billion"
+
+
+def reform_payload(cfg, outlook, outlook_stats):
+    """The options modeled in the fiscal report, beside the backlog arithmetic."""
+    def n(v):
+        return None if pd.isna(v) else round(float(v), 2)
+
+    def text(v):
+        return "" if pd.isna(v) else str(v)
+
+    def people(r):
+        basis, year, total = text(r.people_basis), r.people_per_year, r.people_total
+        if basis.startswith("change in annual admissions") and pd.notna(year):
+            return f"{abs(int(year)):,} {'more' if year > 0 else 'fewer'} a year"
+        if basis.startswith("visas moved") and pd.notna(year):
+            return f"{int(year):,} visas a year, total unchanged"
+        if basis.startswith("people affected"):
+            who = year if pd.notna(year) else total
+            return f"{int(who):,} people affected, total unchanged" if pd.notna(who) else "total unchanged"
+        if basis == "one-time total" and pd.notna(total):
+            return f"{int(total):,} people, one time"
+        if basis == "people waiting abroad" and pd.notna(total):
+            return f"{int(total):,} waiting abroad"
+        return ""
+
+    o = pd.read_csv(REFORM / "fiscal_impact_options.csv")
+    labels = dict(REFORM_GROUPS)
+    unknown = set(o["group"]) - set(labels) - set(REFORM_PLANS)
+    if unknown:
+        raise ValueError(f"fiscal_impact_options.csv has groups this page does not place: {sorted(unknown)}")
+    options = []
+    for r in o.itertuples():
+        package = r.group in REFORM_PLANS
+        row = {"id": r.id, "name": r.option, "group": labels.get(r.group, r.group), "package": package,
+               "own": r.id == OWN_PLAN, "what": r.what_changes, "people": people(r),
+               "debt10": n(r.debt_10yr_bn), "debt30": n(r.debt_30yr_bn), "gdp10": n(r.gdp_10yr_bn), "gdp30": n(r.gdp_30yr_bn),
+               "ratio10": n(r.debt_to_gdp_10yr_pts), "ratio30": n(r.debt_to_gdp_30yr_pts),
+               "pop10": n(r.population_10yr), "pop30": n(r.population_30yr),
+               "plan": r.in_mi_plan, "planNote": text(r.mi_plan_note),
+               "notes": text(r.page_note)}
+        if pd.notna(r.debt_to_gdp_30yr_pts_low):
+            row["ratio30range"] = [float(r.debt_to_gdp_30yr_pts_low), float(r.debt_to_gdp_30yr_pts_high)]
+        options.append(row)
+
+    p = pd.read_csv(REFORM / "fiscal_impact_per_immigrant.csv")
+    kinds = p[p["kind"] == "status or visa category"]
+    per = [{"name": r.group, "fiscal30": n(r.net_fiscal_30yr_usd), "gdp30": n(r.gdp_30yr_usd)} for r in kinds.itertuples()]
+    cells = p[p["kind"] == "education by age at arrival"]
+    ages = sorted(int(a) for a in cells["age_at_arrival"].unique())
+    schooling = list(dict.fromkeys(cells["education"]))
+    by = cells.set_index(["age_at_arrival", "education"])["net_fiscal_30yr_usd"]
+    matrix = {"ages": ages, "brackets": [cells[cells["age_at_arrival"] == a]["age_bracket"].iloc[0] for a in ages],
+              "schooling": schooling, "values": [[n(by[(a, s)]) for s in schooling] for a in ages]}
+
+    flow = pd.read_csv(REFORM / "mi_plan_flow.csv")
+    total = flow[(flow["row_type"] == "printed_total") & (flow["category"] == "Total")].iloc[0]
+    comp = pd.read_csv(REFORM / "mi_plan_composition.csv")
+    parts = pd.read_csv(REFORM / "mi_plan_components.csv").sort_values("order")
+    plan = {"components": [{"theme": r.theme, "what": r.what_the_plan_does, "option": r.related_option_id} for r in parts.itertuples()],
+            "flow": [[r.group, r.category, int(r.status_quo_per_year), int(r.mi_plan_per_year)]
+                     for r in flow[flow["row_type"] == "category"].itertuples()],
+            "flowTotal": [int(total["status_quo_per_year"]), int(total["mi_plan_per_year"])],
+            "composition": {d: [[r.category, float(r.status_quo_pct), float(r.mi_plan_pct)] for r in g.itertuples()]
+                            for d, g in comp.groupby("dimension", sort=False)}}
+
+    single = o[~o["group"].isin(REFORM_PLANS)].dropna(subset=["debt_30yr_bn"])
+    best, worst = single.loc[single["debt_30yr_bn"].idxmin()], single.loc[single["debt_30yr_bn"].idxmax()]
+    own = o[o["id"] == OWN_PLAN].iloc[0]
+    stats = dict(outlook_stats, n_options=int((~o["group"].isin(REFORM_PLANS)).sum()), n_groups=len(REFORM_GROUPS),
+                 n_plans=int(o["group"].isin(REFORM_PLANS).sum()),
+                 best_name=best["option"], best_value=money_bn(best["debt_30yr_bn"]),
+                 worst_name=worst["option"], worst_value=money_bn(worst["debt_30yr_bn"]),
+                 plan_debt30=money_bn(own["debt_30yr_bn"]), n_parts=len(parts))
+    payload = {"report": cfg["reform"]["report"], "groups": [label for _, label in REFORM_GROUPS], "options": options,
+               "perImmigrant": per, "matrix": matrix, "plan": plan, "outlook": outlook}
+    return payload, stats
 
 
 def work_payload():
@@ -340,18 +472,34 @@ def work_payload():
     last_u = {k: v[-1] for k, v in fb["series"].items()}
     last_l = {k: v[-1] for k, v in lf["series"].items()}
     share = last_l["Foreign born"][1] / (last_l["Foreign born"][1] + last_l["Native born"][1]) * 100
+    # prime-age employment by nativity and sex, aggregated from the March CPS by tools/extract_microdata.py
+    p = pd.read_csv(MICRO / "cps_prime_age.csv")
+    years = sorted(int(y) for y in p["year"].unique())
+    prime = {"years": years, "series": {}}
+    for (nativity, sex), g in p.groupby(["nativity", "sex"]):
+        g = g.set_index("year").reindex(years)
+        prime["series"][f"{nativity}|{sex}"] = {c: [num(v) for v in g[c]] for c in PRIME_COLS}
+    latest = p[p["year"] == years[-1]].set_index(["nativity", "sex"])
+    now = latest["pct_employed"]
     stats = {"measures": len(out), "series": int((m["status"] == "ok").sum()),
+             "prime_year": years[-1], "prime_first": years[0],
+             "prime_fb": f"{now[('Foreign-born', 'All')]:.1f}", "prime_nb": f"{now[('U.S.-born', 'All')]:.1f}",
+             "prime_fb_men": f"{now[('Foreign-born', 'Men')]:.1f}", "prime_nb_men": f"{now[('U.S.-born', 'Men')]:.1f}",
+             "prime_fb_women": f"{now[('Foreign-born', 'Women')]:.1f}", "prime_nb_women": f"{now[('U.S.-born', 'Women')]:.1f}",
+             "prime_share": f"{latest.loc[('Foreign-born', 'All'), 'share_of_employed']:.1f}",
              "month": month_label(last_u["Foreign born"][0]),
              "unemp_fb": last_u["Foreign born"][1], "unemp_nb": last_u["Native born"][1],
              "lf_fb": round(last_l["Foreign born"][1] / 1000, 1), "lf_share": round(share, 1)}
-    return {"measures": out}, stats
+    return {"measures": out, "prime": prime}, stats
 
 
 def library_payload():
     """Every file in the archive, from the manifests, and USCIS's historical processing times."""
     files, counts = [], {}
+    newest = {}        # a later manifest of the same collection lists everything the earlier one did
     for path in sorted(CATALOG.glob("*_manifest_*.csv")):
-        key = path.name.split("_manifest_")[0]
+        newest[path.name.split("_manifest_")[0]] = path
+    for key, path in sorted(newest.items()):
         source, what = COLLECTIONS.get(key, (key, ""))
         m = pd.read_csv(path, dtype=str, encoding="utf-8-sig").fillna("")
         if "size_bytes" not in m.columns and "size_bytes_approx" in m.columns:
@@ -361,7 +509,8 @@ def library_payload():
                 m[col] = ""
         if "status" in m.columns:
             m = m[m["status"].isin(["ok", "too_large"])]
-        m = m[m["ext"] != "html"]
+        if not (m["ext"] == "html").all():      # saved web pages are left out, unless the pages are the collection
+            m = m[m["ext"] != "html"]
         for r in m.itertuples():
             size = int(r.size_bytes) if r.size_bytes.isdigit() else 0
             ext = r.ext or (r.filename.rsplit(".", 1)[-1].lower() if "." in r.filename else "")
@@ -400,7 +549,7 @@ def build():
     SITE.mkdir(exist_ok=True)
     (SITE / "data").mkdir(exist_ok=True)
 
-    legal, legal_stats = legal_payload(cfg["legal"], meta["legal"])
+    legal, legal_stats = legal_payload(cfg["legal"], meta["legal"], cfg)
     border, border_stats = border_payload(cfg["border"], meta["border"])
     common = dict(cfg=cfg, meta=meta, sources=meta["sources"])
 
@@ -428,17 +577,38 @@ def build():
     n5 = render(env, "waits.html", "waits.html", page=cfg["waits"], info={}, stats={**waits_stats, **outlook_stats},
                 data=waits, **common)
     estimates.to_csv(SITE / "data" / "green_card_wait_estimates.csv", index=False)
+    reform, reform_stats = reform_payload(cfg, outlook, outlook_stats)
+    n10 = render(env, "reform.html", "reform.html", page=cfg["reform"], info={}, stats=reform_stats, data=reform, **common)
+    for name in ("fiscal_impact_options.csv", "fiscal_impact_per_immigrant.csv", "mi_plan_flow.csv",
+                 "mi_plan_composition.csv", "mi_plan_components.csv"):
+        shutil.copy(REFORM / name, SITE / "data" / name)
     work_based, work_based_stats = visa_queue.employment_payload(cfg, outlook)
+    work_based["fy"]["share"] = categories.share_series(cfg, work_based["fy"]["years"])
     n8 = render(env, "employment.html", "employment.html", page=cfg["employment"], info={}, stats=work_based_stats,
                 data=work_based, **common)
-    guide, guide_stats = visa_queue.guide_payload(cfg, outlook_stats)
+    family, family_stats = visa_queue.family_payload(cfg, outlook, outlook_stats)
+    n11 = render(env, "family.html", "family.html", page=cfg["family"], info={}, stats=family_stats, data=family, **common)
+    other, other_stats = categories.other_payload(cfg)
+    n12 = render(env, "other.html", "other.html", page=cfg["other"], info={}, stats=other_stats, data=other, **common)
+    humanitarian, humanitarian_stats = categories.humanitarian_payload(cfg, outlook)
+    n13 = render(env, "humanitarian.html", "humanitarian.html", page=cfg["humanitarian"], info={}, stats=humanitarian_stats,
+                 data=humanitarian, **common)
+    print(f"built site/humanitarian.html ({n13 / 1e6:.2f} MB) and site/other.html ({n12 / 1e6:.2f} MB)")
+    guide, guide_stats = visa_queue.guide_payload(cfg, outlook_stats, categories.guide_groups(cfg))
     n9 = render(env, "guide.html", "guide.html", page=cfg["guide"], info={}, stats=guide_stats, data=guide, **common)
-    print(f"built site/employment.html ({n8 / 1e6:.2f} MB) and site/guide.html ({n9 / 1e6:.2f} MB)")
+    print(f"built site/employment.html ({n8 / 1e6:.2f} MB), site/family.html ({n11 / 1e6:.2f} MB) and "
+          f"site/guide.html ({n9 / 1e6:.2f} MB)")
     for name in ("adjustment_filing_dates.csv", "visa_bulletin_dates.csv", "uscis_filing_chart_choice.csv",
                  "visa_final_action_history.csv", "uscis_petitions_awaiting_visa.csv", "uscis_i140_by_year.csv",
-                 "uscis_eb_adjustment_inventory.csv", "visa_numbers_used.csv", "green_cards_by_class_long.csv",
+                 "uscis_eb_adjustment_inventory.csv", "visa_numbers_used.csv", "visas_issued_abroad.csv", "green_cards_by_class_long.csv",
                  "green_card_dependents.csv", "nvc_waiting_list.csv", "perm_by_year.csv", "perm_by_country.csv",
-                 "uscis_i130_by_quarter.csv"):
+                 "uscis_i130_by_quarter.csv", "us_population.csv", "perm_by_month.csv", "perm_pending_reported.csv", "dol_processing_times_monthly.csv",
+                 "prevailing_wage_by_year.csv", "green_cards_special_immigrant_juveniles.csv",
+                 "green_cards_detailed_classes.csv", "green_cards_cuban_adjustment.csv", "diversity_visa_program.csv",
+                 "diversity_visa_by_country.csv", "refugee_ceilings_admissions.csv", "refugee_admissions_by_nationality.csv",
+                 "asylum_grants_by_year.csv", "asylum_grants_by_nationality.csv", "uscis_affirmative_asylum.csv", "eoir_asylum.csv",
+                 "eoir_court_caseload.csv", "uscis_sij_petitions.csv", "uscis_sij_petitions_by_country.csv",
+                 "uscis_u_visa_petitions.csv", "uscis_t_visa_petitions.csv"):
         shutil.copy(DATA / "history" / name, SITE / "data" / name)
 
     work, work_stats = work_payload()
@@ -451,7 +621,7 @@ def build():
 
     for name in DOWNLOADS:
         shutil.copy(DATA / name, SITE / "data" / name)
-    for name in ("acs_groups.csv", "acs_group_areas.csv", "cps_annual.csv"):
+    for name in ("acs_groups.csv", "acs_group_areas.csv", "cps_annual.csv", "cps_prime_age.csv"):
         shutil.copy(MICRO / name, SITE / "data" / name)
     for asset in ("favicon.svg", "preview.png", "apple-touch-icon.png"):
         src = TEMPLATES / asset
@@ -459,8 +629,8 @@ def build():
             shutil.copy(src, SITE / asset)
 
     print(f"built site/index.html ({n1 / 1e6:.2f} MB), site/border.html ({n2 / 1e6:.2f} MB), "
-          f"site/map.html ({n3 / 1e6:.2f} MB), site/groups.html ({n4 / 1e6:.2f} MB) "
-          f"and site/waits.html ({n5 / 1e6:.2f} MB)")
+          f"site/map.html ({n3 / 1e6:.2f} MB), site/groups.html ({n4 / 1e6:.2f} MB), "
+          f"site/waits.html ({n5 / 1e6:.2f} MB) and site/reform.html ({n10 / 1e6:.2f} MB)")
 
 
 if __name__ == "__main__":

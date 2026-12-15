@@ -189,7 +189,9 @@ function stackedBars(o) {
 }
 
 // Multi-series lines with a crosshair. o = {svg, tip, periods, series:[{name,color}],
-// values:[[per series]] (null = gap), events, xLabel, height}
+// values:[[per series]] (null = gap), events, xLabel, height, format (tooltip), tick (axis),
+// zoom (start the axis at a round number under the lowest value instead of zero)}.
+// Returns {floor}: where the axis starts, so the caller can say so when it is not zero.
 function lineChart(o) {
   const svg = o.svg, tip = o.tip, P = o.periods, S = o.series, V = o.values;
   const W = Math.max(280, svg.parentElement.clientWidth), small = W < 560;
@@ -202,15 +204,23 @@ function lineChart(o) {
 
   const n = P.length;
   const max = Math.max(0, ...V.flat().filter(v => v != null));
-  const ticks = niceTicks(max, small ? 3 : 4), top = ticks[ticks.length - 1];
-  const y = v => m.t + ph - v / top * ph;
+  let ticks = niceTicks(max, small ? 3 : 4), lo = 0;
+  if (o.zoom) {
+    // round steps sized to the spread of the data, starting at the last one under the lowest value
+    const min = Math.min(...V.flat().filter(v => v != null)), raw = (max - min) / (small ? 3 : 4) || 1;
+    const p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(s => s * p).find(s => s >= raw);
+    lo = Math.max(0, Math.floor(min / step) * step);
+    if (lo > 0) { ticks = []; for (let v = lo; v <= Math.ceil(max / step) * step + 1e-9; v += step) ticks.push(+v.toFixed(6)); }
+  }
+  const top = ticks[ticks.length - 1];
+  const y = v => m.t + ph - (v - lo) / (top - lo) * ph;
   const x = i => m.l + (n > 1 ? i / (n - 1) * pw : pw / 2);
 
   const grid = svgEl("g", { class: "grid" }), axis = svgEl("g", { class: "axis" });
   for (const t of ticks) {
-    if (t > 0) grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+    if (t > lo) grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
     const tx = svgEl("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" });
-    tx.textContent = compact(t); axis.append(tx);
+    tx.textContent = (o.tick || compact)(t); axis.append(tx);
   }
   svg.append(grid);
   const evG = svgEl("g", { class: "event" });
@@ -257,6 +267,7 @@ function lineChart(o) {
     tipRows(tip, P[i].long, ev && ev.label, S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] })), null, o.format);
     placeTip(tip, svg, W, x(i), m.t);
   });
+  return { floor: lo };
 }
 
 // Legend as buttons. opts: {line, toggled(s), disabled(s), onPick(s), title(s)}

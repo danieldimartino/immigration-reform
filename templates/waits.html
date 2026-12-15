@@ -1,24 +1,24 @@
 {% extends "base.html" %}
-{% block title %}{{ cfg.title }} — Green card waits{% endblock %}
+{% block title %}{{ cfg.title }} — Green card backlog{% endblock %}
 {% block path %}waits.html{% endblock %}
-{% block kicker %}Green card lines{% endblock %}
+{% block kicker %}Green card backlog{% endblock %}
 
 {% block content %}
   <div class="tiles" aria-live="polite">
-    <div class="tile"><div class="k">Approved and waiting for a visa</div><div class="v">{{ stats.waiting_petitions }}</div>
-      <div class="d">petitions, {{ stats.as_of }}; about {{ stats.waiting_people }} people counting family members</div></div>
-    <div class="tile"><div class="k">Longest line through work</div><div class="v">{{ stats.eb_longest }}</div>
-      <div class="d">{{ stats.eb_longest_what }}</div></div>
-    <div class="tile"><div class="k">Longest line through family</div><div class="v">{{ stats.fam_longest }}</div>
+    <div class="tile"><div class="k">Waiting through family</div><div class="v">{{ stats.fam_petitions }}</div>
+      <div class="d">approved petitions, {{ stats.as_of }}; about {{ stats.fam_people }} people counting family members</div></div>
+    <div class="tile"><div class="k">Waiting through work</div><div class="v">{{ stats.eb_petitions }}</div>
+      <div class="d">approved petitions, {{ stats.as_of }}; about {{ stats.eb_people }} people counting family members; EB-4 not included</div></div>
+    <div class="tile"><div class="k">Longest family line</div><div class="v">{{ stats.fam_longest }}</div>
       <div class="d">{{ stats.fam_longest_what }}</div></div>
-    <div class="tile"><div class="k">Lines with no wait</div><div class="v">{{ stats.no_line }} of {{ stats.lines }}</div>
-      <div class="d">combinations of category and birthplace</div></div>
+    <div class="tile"><div class="k">Longest work line</div><div class="v">{{ stats.eb_longest }}</div>
+      <div class="d">{{ stats.eb_longest_what }}</div></div>
   </div>
 
   <section class="explain" aria-labelledby="how-h">
     <h2 id="how-h">Why is there a line at all?</h2>
     <p>Spouses, young children and parents of U.S. citizens can get a {{ term("green card") }} without waiting for a slot.
-      Almost everyone else falls under yearly limits that Congress set in 1990 and has not raised since.</p>
+      Almost everyone else falls under yearly limits that Congress set in the 1990 Immigration Act and has not raised since.</p>
     <ol class="steps">
       <li><b>Someone sponsors you.</b> A relative or an employer files a {{ term("petition") }}. The day it is filed
         becomes your place in line, called your {{ term("priority date") }}.</li>
@@ -31,10 +31,32 @@
     </ol>
   </section>
 
-  <h2 id="est-h">How long would someone getting in line today wait?</h2>
-  <p class="sub">Pick who is applying and where they were born. The answer is simple division: the people already in
-    that line, divided by the green cards the line receives each year.</p>
+  <h2 id="two-h">Two backlogs: family and work</h2>
+  <p class="sub">The law keeps relatives and workers in separate lines with separate limits: about
+    {{ stats.family_limit }} green cards a year for extended family and {{ stats.employment_limit }} for workers.
+    Neither can use the other's slots while both are full. Bars show the people waiting in each
+    {{ term("category") }}: approved {{ term("petition", "petitions") }} multiplied by the family members who
+    immigrate on each one.</p>
+  <div class="two">
+    <section class="card" aria-labelledby="kf-title">
+      <div class="chart-head"><p class="chart-title" id="kf-title">Through family</p></div>
+      <div class="barlist" id="k-family"></div>
+      <p class="note" id="kf-note"></p>
+    </section>
+    <section class="card" aria-labelledby="ke-title">
+      <div class="chart-head"><p class="chart-title" id="ke-title">Through work</p></div>
+      <div class="barlist" id="k-employment"></div>
+      <p class="note" id="ke-note"></p>
+    </section>
+  </div>
 
+  <h2 id="est-h">How long would someone getting in line today wait?</h2>
+  <p class="sub">Pick family or work, who is applying and where they were born. The answer is simple division: the
+    people already in that line, divided by the green cards the line receives each year.</p>
+
+  <div class="controls"><div class="seg" role="group" aria-label="Kind of green card" id="q-kind">
+    <button type="button" data-kind="family" aria-pressed="false">Through family</button>
+    <button type="button" data-kind="employment" aria-pressed="true">Through work</button></div></div>
   <div class="ask" role="group" aria-label="Choose a line">
     <label>Who is applying?<select id="q-cat"></select></label>
     <label>Where were they born?<select id="q-area"></select></label>
@@ -47,26 +69,20 @@
     <div class="barlist" id="b-list"></div>
     <p class="note" id="b-note"></p>
   </section>
-
-  <h2 id="if-h">What would change the wait?</h2>
-  <p class="sub">Three changes that have been proposed in Congress. Switch them on to redo the arithmetic for the line
-    you picked above. This is an illustration at the legal limits, not a forecast and not a recommendation.</p>
-  <div class="ask" role="group" aria-label="Choose changes to the law">
-    <label>The yearly limit<select id="if-limit"><option value="1">Stays as it is</option>
-      <option value="1.5">Rises by half</option><option value="2">Doubles</option><option value="3">Triples</option></select></label>
-    <label class="check"><input type="checkbox" id="if-family">Count only the main applicant, not spouses and children</label>
-    <label class="check"><input type="checkbox" id="if-country">Remove the 7% limit per country</label>
-  </div>
-  <section class="result" id="if-result" aria-live="polite"></section>
+  <p class="sub">What would shorten these lines? <a href="reform.html">Compare the options for reform →</a></p>
 
   <h2 id="all-h">Every line at a glance</h2>
   <p class="sub">Years to reach the front for someone getting in line now. A range runs from the estimate at the pace of
     {{ stats.recent_label }} to the estimate at the legal limit, whichever is shorter first. Darker cells are longer
     waits. Point at a cell to see its arithmetic.</p>
-  <div class="scroll"><table class="heat" id="h-table"></table></div>
+  <h3 class="chart-title" style="margin:1rem 0 .4rem">Through family</h3>
+  <div class="scroll"><table class="heat" id="h-family"></table></div>
+  <h3 class="chart-title" style="margin:1.25rem 0 .4rem">Through work</h3>
+  <div class="scroll"><table class="heat" id="h-employment"></table></div>
   <p class="note">“Rest of the world” is every country except the four listed, the only ones the State Department's
     {{ term("Visa Bulletin") }} lists separately because they reach the 7% limit. A star marks a line where the count of
-    approved petitions is incomplete and the figure is the wait of the people now reaching the front.</p>
+    approved petitions is incomplete and the figure is the wait of the people now reaching the front.
+    {{ stats.no_line }} of the {{ stats.lines }} lines have no wait at all.</p>
 
   <section class="explain" aria-labelledby="est-how">
     <h3 id="est-how">How the estimate works, and what it leaves out</h3>
@@ -160,7 +176,8 @@
     comes from the State Department's annual National Visa Center reports, in copies held by the Center for Immigration
     Studies, read by <code>tools/extract_waiting_list.py</code>. Cut-off dates were read from the bulletins by
     <code>tools/extract_visa_bulletin.py</code> and <code>tools/extract_visa_history.py</code>. The estimate itself is
-    computed in <code>pipeline/visa_queue.py</code>.</p>
+    computed in <code>pipeline/visa_queue.py</code>. How the lines would change under different rules is on the
+    <a href="reform.html">Reform options</a> page.</p>
 {% endblock %}
 {% block downloads %}
   <a class="dl" href="data/green_card_wait_estimates.csv" download>Projected wait for every line, with its inputs (CSV)</a>
@@ -199,13 +216,44 @@ function line(cat, area) {
 }
 
 const catSel = $("q-cat");
-[["employment", "Through a job or an investment"], ["family", "Through a relative"]].forEach(([kind, label]) => {
-  const g = el("optgroup", { label });
-  O.cats.filter(c => c.kind === kind).forEach(c => g.append(el("option", { value: c.key }, c.name + " (" + c.code + ")")));
-  catSel.append(g);
-});
+const KINDS = { family: "Through family", employment: "Through work" };
+let kind = "employment";
+function fillCats() {
+  fillSelect(catSel, O.cats.filter(c => c.kind === kind).map(c => [c.key, c.name + " (" + c.code + ")"]));
+  catSel.value = kind === "employment" ? "EB2" : "F4";
+}
 fillSelect($("q-area"), O.areas.map(([a, name]) => [a, a === ROW ? "Any other country" : name]));
-catSel.value = "EB2"; $("q-area").value = "India";
+fillCats(); $("q-area").value = "India";
+
+// ---- The two backlogs, by category: approved petitions times people per petition ----
+function backlogs() {
+  const peopleIn = c => O.areas.reduce((s, [a]) => s + O.count[c.key][a], 0) * O.per[c.key];
+  const petitionsIn = c => O.areas.reduce((s, [a]) => s + O.count[c.key][a], 0);
+  const top = Math.max(...O.cats.map(peopleIn));
+  Object.keys(KINDS).forEach((k, slot) => {
+    const box = $("k-" + k), shown = O.cats.filter(c => c.kind === k); box.replaceChildren();
+    // EB-4 is drawn but not added in: USCIS does not count its juveniles apart from other special immigrants
+    const cats = shown.filter(c => c.key !== "EB4"), apart = shown.find(c => c.key === "EB4");
+    shown.forEach(c => {
+      const n = peopleIn(c);
+      const name = el("div", { class: "name" }); name.append(document.createTextNode(c.name), el("small", {}, c.code));
+      const track = el("div", { class: "track" }), bar = el("span", { class: "bar" });
+      bar.style.width = Math.max(n / top * 62, 0.4).toFixed(1) + "%"; bar.style.background = c === apart ? "var(--other)" : SLOT(k === "family" ? 1 : 0);
+      if (c === apart) name.querySelector("small").textContent = c.code + ", not in the total";
+      bar.title = c.name + ": " + fmt(n) + " people (" + fmt(petitionsIn(c)) + " approved petitions)";
+      track.append(bar, el("span", { class: "val" }, fmt(n)));
+      box.append(name, track);
+    });
+    const people = cats.reduce((s, c) => s + peopleIn(c), 0), petitions = cats.reduce((s, c) => s + petitionsIn(c), 0);
+    $("k" + k[0] + "-title").textContent = KINDS[k] + ": about " + fmt(Math.round(people / 1e4) * 1e4) + " people waiting";
+    $("k" + k[0] + "-note").textContent = fmt(petitions) + " approved petitions as of " + O.asOf[k] + ", against a limit of " +
+      fmt(cats.reduce((s, c) => s + O.limit[c.key], 0)) + " green cards a year. " + (k === "family"
+        ? "Not counted: " + fmt(O.undecided.n) + " family petitions USCIS had not yet decided in " + O.undecided.asOf + ", whose relatives hold places in line too. " +
+          "Spouses, young children and parents of citizens are outside the limit and are not in this backlog."
+        : "Not counted: workers whose labor certification or petition is still being processed. Special immigrants (EB-4) are shown in gray and left out of the work total: most of the " +
+          fmt(petitionsIn(apart)) + " petitions in that line are for children who qualify as special immigrant juveniles, not for workers. They are on the Humanitarian page.");
+  });
+}
 
 function estimate() {
   const cat = catSel.value, area = $("q-area").value, L = line(cat, area), c = L.c, w = L.w, box = $("q-result");
@@ -287,7 +335,7 @@ function estimate() {
 
 function bars(area) {
   const box = $("b-list"), top = 50; box.replaceChildren();
-  O.cats.forEach(c => {
+  O.cats.filter(c => c.kind === kind).forEach(c => {
     const w = O.wait[c.key][area];
     const name = el("div", { class: "name" }); name.append(document.createTextNode(c.name), el("small", {}, c.code));
     const track = el("div", { class: "track" });
@@ -303,17 +351,16 @@ function bars(area) {
     track.append(el("span", { class: "val" }, shown(w) + (atLeast(w) ? " *" : "")));
     box.append(name, track);
   });
-  $("b-title").textContent = "Projected wait by category, " + (area === ROW ? "born in any other country" : "born in " + place(area));
+  $("b-title").textContent = "Projected wait " + KINDS[kind].toLowerCase() + ", " + (area === ROW ? "born in any other country" : "born in " + place(area));
   $("b-note").textContent = "The solid part of each bar is the shorter estimate and the lighter part the longer one. Bars stop at " + top +
     " years; a striped end means the line is longer than that. * The count of approved petitions is incomplete for this line; the figure is the wait of the people now reaching the front.";
 }
 
-function heat() {
-  const t = $("h-table"); t.replaceChildren();
+function heat() { Object.keys(KINDS).forEach(heatFor); }
+function heatFor(k) {
+  const t = $("h-" + k); t.replaceChildren();
   const head = el("tr"); head.append(el("th", {}, "Category"), ...O.areas.map(([, n]) => el("th", {}, n))); t.append(head);
-  let kind = "";
-  O.cats.forEach(c => {
-    if (c.kind !== kind) { kind = c.kind; const tr = el("tr"); const th = el("th", { colspan: O.areas.length + 1 }, kind === "employment" ? "Through a job or an investment" : "Through a relative"); th.style.textAlign = "left"; tr.append(th); t.append(tr); }
+  O.cats.filter(c => c.kind === k).forEach(c => {
     const tr = el("tr"); tr.append(el("td", {}, c.name + " (" + c.code + ")"));
     O.areas.forEach(([a]) => {
       const L = line(c.key, a), w = L.w;
@@ -328,63 +375,13 @@ function heat() {
     t.append(tr);
   });
 }
-// ---- What if the law changed? The same division, with the rules switched ----
-// People ahead of a newcomer and green cards a year at the legal limit. With every switch off this
-// repeats the line assignment in pipeline/visa_queue.py.
-function ruled(cat, area, opt) {
-  const per = c => opt.principals ? 1 : O.per[c], lim = c => O.limit[c] * opt.mult;
-  const all = O.areas.map(([a]) => a), sum = (c, areas) => areas.reduce((s, a) => s + O.count[c][a], 0);
-  if (opt.noCountry) return { people: Math.round(sum(cat, all) * per(cat)), cap: Math.round(lim(cat)) };
-  if (O.joined.includes(area) && (cat === "EB3" || cat === "EW"))
-    return { people: Math.round(O.count.EB3[area] * per("EB3") + O.count.EW[area] * per("EW")), cap: Math.round((lim("EB3") + lim("EW")) * O.share) };
-  const own = O.own[cat], each = Math.round(lim(cat) * O.share);
-  if (own.includes(area)) return { people: Math.round(O.count[cat][area] * per(cat)), cap: each };
-  return { people: Math.round(sum(cat, all.filter(a => !own.includes(a))) * per(cat)), cap: Math.round(lim(cat)) - each * own.length };
-}
-const NOW = { mult: 1, principals: false, noCountry: false };
-const capital = t => t[0].toUpperCase() + t.slice(1);
-const ruledWords = r => r.people === 0 ? "No line" : capital(yearsWords(r.people / r.cap));
-
-function whatIf() {
-  const cat = catSel.value, area = $("q-area").value, c = catOf[cat], box = $("if-result");
-  const opt = { mult: +$("if-limit").value, principals: $("if-family").checked, noCountry: $("if-country").checked };
-  const changed = opt.mult !== 1 || opt.principals || opt.noCountry;
-  const now = ruled(cat, area, NOW), then = ruled(cat, area, opt);
-  box.replaceChildren();
-  box.append(el("p", { class: "lead" }, c.name + " (" + c.code + "), " + (area === ROW ? "born in any other country" : "born in " + place(area))));
-  const math = el("div", { class: "math" });
-  const cell = (value, label) => { const d = el("div"); d.append(el("b", {}, value), el("span", {}, label)); return d; };
-  math.append(cell(ruledWords(now), "Today's rules, at the legal limit"));
-  if (changed) math.append(el("i", { "aria-hidden": "true" }, "→"), cell(ruledWords(then), "With the changes you picked"));
-  box.append(math);
-  if (!changed) box.append(el("p", { class: "line" }, "Pick a change above to see the wait under different rules."));
-  else {
-    box.append(el("p", { class: "line" }, "Today: " + fmt(now.people) + " people ÷ " + fmt(now.cap) + " green cards a year. With the changes: " +
-      fmt(then.people) + " people ÷ " + fmt(then.cap) + " green cards a year."));
-    if (opt.mult !== 1) box.append(el("p", { class: "line" }, "A higher limit gives every line more green cards each year, in the same proportions as now."));
-    if (opt.principals) box.append(el("p", { class: "line" }, "Today a family in this category uses " + O.per[cat].toFixed(1) +
-      " slots on average: one for the main applicant and the rest for a spouse and children. Counting only the main applicant lets each year's limit reach more families."));
-    if (opt.noCountry) box.append(el("p", { class: "line" }, O.shared.includes(cat)
-      ? "This category is already one worldwide line, so removing the per-country limit changes nothing here."
-      : O.own[cat].length ? "Without the per-country limit everyone in the category waits in one line, oldest priority date first. People born in " +
-        list(O.own[cat].map(place)) + " would wait less, and people born everywhere else would wait more."
-      : "No country has reached the limit in this category, so removing it changes nothing here."));
-  }
-  const t = el("table"), head = el("tr");
-  head.append(el("th", {}, "Born in"), el("th", { class: "num" }, "Today's rules"));
-  if (changed) head.append(el("th", { class: "num" }, "With the changes"));
-  t.append(head);
-  O.areas.forEach(([a, name]) => { const tr = el("tr"); tr.append(el("td", {}, a === ROW ? "Any other country" : name),
-    el("td", { class: "num" }, ruledWords(ruled(cat, a, NOW))));
-    if (changed) tr.append(el("td", { class: "num" }, ruledWords(ruled(cat, a, opt)))); t.append(tr); });
-  const wrap = el("div", { class: "scroll" }); wrap.append(t); box.append(wrap);
-  box.append(el("p", { class: "small" }, "Both columns divide USCIS's count of approved petitions (" + O.asOf[c.kind] + ") by the legal limit, so the first can differ from the range shown above, which also uses the pace of " +
-    O.recentLabel + ". " + (O.wait[cat][area].basis === "front" ? "For this line that count is incomplete, so both figures are too low; compare them with each other. " : "") +
-    "The arithmetic ignores how a change in the law would change who applies."));
-}
-["if-limit", "if-family", "if-country"].forEach(id => $(id).addEventListener("change", whatIf));
-[catSel, $("q-area")].forEach(s => s.addEventListener("change", () => { estimate(); whatIf(); }));
-estimate(); whatIf(); heat();
+[catSel, $("q-area")].forEach(s => s.addEventListener("change", estimate));
+for (const b of document.querySelectorAll("#q-kind button")) b.addEventListener("click", () => {
+  kind = b.dataset.kind;
+  for (const x of document.querySelectorAll("#q-kind button")) x.setAttribute("aria-pressed", String(x === b));
+  fillCats(); estimate();
+});
+backlogs(); estimate(); heat();
 
 // ---- The State Department's waiting list ----
 let nvcKind = "family";

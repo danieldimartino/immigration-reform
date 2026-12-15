@@ -1,24 +1,61 @@
 {% extends "base.html" %}
-{% block title %}{{ cfg.title }} — Work{% endblock %}
+{% block title %}{{ cfg.title }} — Immigrant workforce{% endblock %}
 {% block path %}work.html{% endblock %}
-{% block kicker %}Foreign-born workers{% endblock %}
+{% block kicker %}Immigrant workforce{% endblock %}
 
 {% block content %}
   <div class="tiles" id="tiles" aria-live="polite">
-    <div class="tile"><div class="k">Foreign-born unemployment, {{ stats.month }}</div><div class="v">{{ stats.unemp_fb }}%</div>
-      <div class="d">native-born: {{ stats.unemp_nb }}%</div></div>
-    <div class="tile"><div class="k">Foreign-born labor force</div><div class="v">{{ stats.lf_fb }} million</div>
-      <div class="d">{{ stats.month }}</div></div>
-    <div class="tile"><div class="k">Share of the labor force</div><div class="v">{{ stats.lf_share }}%</div>
-      <div class="d">foreign-born, {{ stats.month }}</div></div>
-    <div class="tile"><div class="k">Measures to explore</div><div class="v">{{ stats.measures }}</div>
-      <div class="d">from {{ stats.series }} official series</div></div>
+    <div class="tile"><div class="k">Immigrants aged 25 to 54 with a job</div><div class="v">{{ stats.prime_fb }}%</div>
+      <div class="d">U.S.-born: {{ stats.prime_nb }}% (March {{ stats.prime_year }})</div></div>
+    <div class="tile"><div class="k">Men aged 25 to 54 with a job</div><div class="v">{{ stats.prime_fb_men }}%</div>
+      <div class="d">immigrant men; U.S.-born men: {{ stats.prime_nb_men }}%</div></div>
+    <div class="tile"><div class="k">Women aged 25 to 54 with a job</div><div class="v">{{ stats.prime_fb_women }}%</div>
+      <div class="d">immigrant women; U.S.-born women: {{ stats.prime_nb_women }}%</div></div>
+    <div class="tile"><div class="k">Immigrants' share of workers aged 25 to 54</div><div class="v">{{ stats.prime_share }}%</div>
+      <div class="d">March {{ stats.prime_year }}; {{ stats.lf_share }}% of the labor force of all ages ({{ stats.month }})</div></div>
   </div>
 
-  <h2>Foreign-born and native-born, side by side</h2>
-  <p class="sub">Pick a measure. Monthly series start in 2007 and are not seasonally adjusted; annual series cover
-    full-time wage and salary workers and their earnings.</p>
+  <h2>Prime-age workers: ages 25 to 54</h2>
+  <p class="sub">The fairest comparison of immigrants and the U.S.-born looks at people aged 25 to 54. Most have finished
+    school and have not yet retired, so the answer does not depend on how young or old a group is. Figures for all ages mix in
+    students and retirees, and the two groups differ in age. Figures are for March
+    of each year since {{ stats.prime_first }}, for everyone, for men and for women.</p>
 
+  <div class="scope">{# each bar stays in view only while its own chart is on screen #}
+  <div class="filters" role="group" aria-label="Choose what to show for prime-age workers">
+    <label>Measure<select id="p-measure"></select></label>
+    <label>Who<select id="p-sex">
+      <option value="All">Everyone</option><option value="Men">Men</option><option value="Women">Women</option>
+      <option value="both">Men and women, side by side</option></select></label>
+    <label id="p-who-wrap">Compare<select id="p-who">
+      <option value="both">Immigrants and U.S.-born</option><option value="fb">Immigrants only</option></select></label>
+  </div>
+
+  <section class="card" aria-labelledby="p-title">
+    <div class="chart-head"><p class="chart-title" id="p-title"></p></div>
+    <ul class="legend" id="p-legend"></ul>
+    <div class="plot">
+      <svg id="p-chart" role="img" tabindex="0" aria-labelledby="p-title p-desc"></svg>
+      <div class="tip" id="p-tip" role="status"></div>
+    </div>
+    <p class="note" id="p-desc"></p>
+    <details><summary>Show these numbers as a table</summary>
+      <div class="scroll"><table id="p-table"></table></div></details>
+    <p class="small">From the Census Bureau's Current Population Survey, March supplement, civilians only. These are
+      survey estimates, so a change of a point from one year to the next can be sampling error. Counts step up in
+      2001, when the survey's sample and population totals changed; read that year as a break, not as growth.
+      “U.S.-born” includes people born in Puerto Rico and other U.S. territories and those born abroad to American parents.</p>
+  </section>
+  </div>
+
+  <h2>All ages 16 and over: the official monthly figures</h2>
+  <p class="sub">The Bureau of Labor Statistics publishes these every month for everyone aged 16 and over, whatever
+    their age. In {{ stats.month }} unemployment was {{ stats.unemp_fb }}% for the foreign-born and
+    {{ stats.unemp_nb }}% for the native-born, and the foreign-born labor force was {{ stats.lf_fb }} million. Pick a
+    measure. Monthly series start in 2007 and are not seasonally adjusted; annual series cover full-time wage and
+    salary workers and their earnings.</p>
+
+  <div class="scope">
   <div class="filters" role="group" aria-label="Choose what to show">
     <label>Frequency<select id="freq"><option>Monthly</option><option>Annual</option></select></label>
     <label>Measure<select id="measure"></select></label>
@@ -37,14 +74,20 @@
     <details><summary>Show these numbers as a table</summary>
       <div class="scroll"><table id="k-table"></table></div></details>
   </section>
+  </div>
 {% endblock %}
 
 {% block coverage %}{{ stats.series }} series; the latest monthly figure is for {{ stats.month }}.{% endblock %}
 {% block sources %}
   <p>Series were downloaded one file each by <code>tools/download_fred.py</code> and are kept unchanged in
     <code>data/raw/bls_foreign_born/fred/</code>.</p>
+  <p>Prime-age figures are aggregated from IPUMS CPS microdata by <code>tools/extract_microdata.py</code>; the microdata
+    itself is not published. Citation: Sarah Flood, Miriam King, Renae Rodgers, et al., IPUMS CPS: Version 12.0 [dataset],
+    Minneapolis, MN: IPUMS, 2024, <a href="https://doi.org/10.18128/D030.V12.0">doi:10.18128/D030.V12.0</a>.</p>
 {% endblock %}
-{% block downloads %}{% endblock %}
+{% block downloads %}
+  <a class="dl" href="data/cps_prime_age.csv" download>Prime-age employment by nativity and sex, {{ stats.prime_first }} on (CSV)</a>
+{% endblock %}
 
 {% block script %}
 {% raw %}
@@ -100,6 +143,55 @@ $("freq").addEventListener("change", () => { fill(); draw(); });
 ["measure", "smooth"].forEach(id => $(id).addEventListener("change", draw));
 $("reset").addEventListener("click", () => { $("freq").value = "Monthly"; $("smooth").checked = false; fill(); draw(); });
 fill(); draw();
+
+// ---- prime-age workers ----------------------------------------------------------------------
+const PA = D.prime;
+const PM = [
+  { key: "pct_employed", name: "Employment rate", unit: "%", zoom: true, what: "the share of people aged 25 to 54 who have a job" },
+  { key: "pct_in_labor_force", name: "Labor force participation rate", unit: "%", zoom: true, what: "the share of people aged 25 to 54 who have a job or are looking for one" },
+  { key: "pct_unemployed", name: "Unemployment rate", unit: "%", what: "the share of those working or looking for work who have no job" },
+  { key: "employed", name: "Number with a job", unit: "n", what: "people aged 25 to 54 who have a job" },
+  { key: "labor_force", name: "Number in the labor force", unit: "n", what: "people aged 25 to 54 who have a job or are looking for one" },
+  { key: "population", name: "Population aged 25 to 54", unit: "n", what: "everyone aged 25 to 54, working or not" },
+  { key: "share_of_employed", name: "Immigrants' share of workers", unit: "%", share: true, what: "immigrants as a share of everyone aged 25 to 54 who has a job" },
+];
+fillSelect($("p-measure"), PM.map(m => [m.key, m.name]));
+const pNum = (v, m) => v == null ? "—" : m.unit === "%" ? v.toFixed(1) + "%" : (v / 1e6).toFixed(1) + " million";
+function prime() {
+  const m = PM.find(x => x.key === $("p-measure").value), sex = $("p-sex").value, who = $("p-who").value;
+  $("p-who-wrap").style.display = m.share ? "none" : "";
+  const sexes = sex === "both" ? ["Men", "Women"] : [sex], word = { All: "", Men: " men", Women: " women" };
+  const natives = m.share || who === "fb" ? ["Foreign-born"] : ["Foreign-born", "U.S.-born"];
+  // colors stay with the group: immigrants slot 0, U.S.-born slot 1; women take the next two when both sexes show
+  const series = [];
+  for (const s of sexes) for (const nat of natives) {
+    const name = m.share ? (s === "All" ? "All workers" : s) : (nat === "Foreign-born" ? "Immigrant" + (s === "All" ? "s" : word[s]) : "U.S.-born" + word[s]);
+    series.push({ name, color: SLOT((nat === "U.S.-born" ? 1 : 0) + (sex === "both" && s === "Women" ? 2 : 0)), data: PA.series[nat + "|" + s][m.key] });
+  }
+  const periods = PA.years.map(y => ({ key: y, label: String(y), long: "March " + y }));
+  const step = PA.years.length > 24 ? 5 : 2;
+  const r = lineChart({ svg: $("p-chart"), tip: $("p-tip"), periods, series, values: PA.years.map((_, i) => series.map(s => s.data[i])),
+    zoom: !!m.zoom, format: v => pNum(v, m), tick: v => m.unit === "%" ? v + "%" : compact(v),
+    xLabel: (i, p) => +p.label % step === 0 ? p.label : null });
+  renderLegend($("p-legend"), series, null, { line: true });
+  const group = sex === "both" ? "men and women" : sex === "All" ? "everyone" : sex.toLowerCase();
+  $("p-title").textContent = m.name + ", ages 25 to 54, " + group;
+  const last = PA.years.length - 1;
+  $("p-desc").textContent = m.name + ": " + m.what + ". In March " + PA.years[last] + ": " +
+    series.map(s => s.name + " " + pNum(s.data[last], m)).join("; ") + "." +
+    (r.floor > 0 ? " The vertical axis starts at " + r.floor + "%, not zero, so that the lines can be told apart." : "");
+  const t = $("p-table"); t.replaceChildren();
+  const head = el("tr"); head.append(el("th", {}, "March of"), ...series.map(s => el("th", { class: "num" }, s.name)));
+  t.append(head);
+  for (let i = last; i >= 0; i--) {
+    const tr = el("tr"); tr.append(el("td", {}, String(PA.years[i])));
+    series.forEach(s => tr.append(el("td", { class: "num" }, pNum(s.data[i], m))));
+    t.append(tr);
+  }
+}
+["p-measure", "p-sex", "p-who"].forEach(id => $(id).addEventListener("change", prime));
+prime();
+onResize($("p-chart").parentElement, prime);
 onResize($("k-chart").parentElement, draw);
 })();
 {% endraw %}
