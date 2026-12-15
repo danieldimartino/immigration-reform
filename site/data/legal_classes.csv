@@ -9,11 +9,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2015,Family-sponsored preferences,Siblings of citizens (F4),55280,4930,60210
 2015,Family-sponsored preferences,Spouses and children of green-card holders (F2),97860,7030,104890
 2015,Family-sponsored preferences,Unmarried adult children of citizens (F1),21980,2560,24530
-2015,Immediate relatives of citizens,Children of citizens,50270,16480,66740
+2015,Immediate relatives of citizens,Children of citizens,50670,16480,67140
 2015,Immediate relatives of citizens,Parents of citizens,76630,56330,132960
 2015,Immediate relatives of citizens,Spouses of citizens,104790,160580,265370
 2015,Other classes,Cancellation of removal,0,4710,4710
-2015,Other classes,Children born abroad to residents,400,0,400
 2015,Other classes,Crime victims (U visa),30,14110,14140
 2015,Other classes,Iraqi and Afghan U.S. government employees,7020,30,7050
 2015,Other classes,Other,520,260,780
@@ -31,11 +30,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2016,Family-sponsored preferences,Siblings of citizens (F4),62920,4440,67360
 2016,Family-sponsored preferences,Spouses and children of green-card holders (F2),114410,6860,121270
 2016,Family-sponsored preferences,Unmarried adult children of citizens (F1),20050,2030,22070
-2016,Immediate relatives of citizens,Children of citizens,70470,18020,88490
+2016,Immediate relatives of citizens,Children of citizens,70560,18020,88580
 2016,Immediate relatives of citizens,Parents of citizens,104220,69640,173850
 2016,Immediate relatives of citizens,Spouses of citizens,130610,173750,304360
 2016,Other classes,Cancellation of removal,0,3450,3450
-2016,Other classes,Children born abroad to residents,90,0,90
 2016,Other classes,Crime victims (U visa),40,16150,16180
 2016,Other classes,Iraqi and Afghan U.S. government employees,12140,20,12150
 2016,Other classes,Other,360,200,570
@@ -53,11 +51,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2017,Family-sponsored preferences,Siblings of citizens (F4),65570,3690,69260
 2017,Family-sponsored preferences,Spouses and children of green-card holders (F2),107520,5980,113500
 2017,Family-sponsored preferences,Unmarried adult children of citizens (F1),24190,2030,26220
-2017,Immediate relatives of citizens,Children of citizens,57730,17260,74990
+2017,Immediate relatives of citizens,Children of citizens,57810,17260,75070
 2017,Immediate relatives of citizens,Parents of citizens,89260,59350,148610
 2017,Immediate relatives of citizens,Spouses of citizens,113560,179350,292910
 2017,Other classes,Cancellation of removal,0,3540,3540
-2017,Other classes,Children born abroad to residents,80,0,80
 2017,Other classes,Crime victims (U visa),70,17990,18070
 2017,Other classes,Iraqi and Afghan U.S. government employees,19140,50,19190
 2017,Other classes,Other,550,210,760
@@ -75,11 +72,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2018,Family-sponsored preferences,Siblings of citizens (F4),55270,4670,59940
 2018,Family-sponsored preferences,Spouses and children of green-card holders (F2),105360,4480,109840
 2018,Family-sponsored preferences,Unmarried adult children of citizens (F1),25230,2020,27250
-2018,Immediate relatives of citizens,Children of citizens,49500,17290,66790
+2018,Immediate relatives of citizens,Children of citizens,49570,17290,66860
 2018,Immediate relatives of citizens,Parents of citizens,78490,65530,144020
 2018,Immediate relatives of citizens,Spouses of citizens,109730,158420,268150
 2018,Other classes,Cancellation of removal,0,4420,4420
-2018,Other classes,Children born abroad to residents,70,0,70
 2018,Other classes,Crime victims (U visa),100,14910,15010
 2018,Other classes,Iraqi and Afghan U.S. government employees,10270,30,10300
 2018,Other classes,Other,470,170,640
@@ -97,11 +93,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2019,Family-sponsored preferences,Siblings of citizens (F4),56020,5010,61030
 2019,Family-sponsored preferences,Spouses and children of green-card holders (F2),85020,8380,93400
 2019,Family-sponsored preferences,Unmarried adult children of citizens (F1),20780,3720,24500
-2019,Immediate relatives of citizens,Children of citizens,40090,21210,61300
+2019,Immediate relatives of citizens,Children of citizens,40150,21210,61360
 2019,Immediate relatives of citizens,Parents of citizens,65240,74890,140130
 2019,Immediate relatives of citizens,Spouses of citizens,84260,220070,304330
 2019,Other classes,Cancellation of removal,0,4030,4030
-2019,Other classes,Children born abroad to residents,60,0,60
 2019,Other classes,Crime victims (U visa),120,18330,18440
 2019,Other classes,Iraqi and Afghan U.S. government employees,8060,20,8080
 2019,Other classes,Other,350,230,580
@@ -119,11 +114,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2020,Family-sponsored preferences,Siblings of citizens (F4),41800,2740,44550
 2020,Family-sponsored preferences,Spouses and children of green-card holders (F2),44190,7510,51700
 2020,Family-sponsored preferences,Unmarried adult children of citizens (F1),9130,2250,11380
-2020,Immediate relatives of citizens,Children of citizens,22980,14400,37380
+2020,Immediate relatives of citizens,Children of citizens,23010,14400,37410
 2020,Immediate relatives of citizens,Parents of citizens,32710,55340,88050
 2020,Immediate relatives of citizens,Spouses of citizens,55380,140340,195720
 2020,Other classes,Cancellation of removal,0,3690,3690
-2020,Other classes,Children born abroad to residents,30,0,30
 2020,Other classes,Crime victims (U visa),50,11890,11940
 2020,Other classes,Iraqi and Afghan U.S. government employees,9730,0,9730
 2020,Other classes,Other,290,240,530
@@ -141,11 +135,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2021,Family-sponsored preferences,Siblings of citizens (F4),10710,2390,13100
 2021,Family-sponsored preferences,Spouses and children of green-card holders (F2),24410,14720,39130
 2021,Family-sponsored preferences,Unmarried adult children of citizens (F1),4300,2540,6840
-2021,Immediate relatives of citizens,Children of citizens,35530,17530,53060
+2021,Immediate relatives of citizens,Children of citizens,35610,17530,53140
 2021,Immediate relatives of citizens,Parents of citizens,29820,50690,80520
 2021,Immediate relatives of citizens,Spouses of citizens,79220,172610,251830
 2021,Other classes,Cancellation of removal,0,5020,5020
-2021,Other classes,Children born abroad to residents,80,0,80
 2021,Other classes,Crime victims (U visa),40,9220,9260
 2021,Other classes,Iraqi and Afghan U.S. government employees,8270,40,8300
 2021,Other classes,Other,230,200,430
@@ -163,11 +156,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2022,Family-sponsored preferences,Siblings of citizens (F4),39400,1570,40970
 2022,Family-sponsored preferences,Spouses and children of green-card holders (F2),82100,7750,89860
 2022,Family-sponsored preferences,Unmarried adult children of citizens (F1),16370,1390,17760
-2022,Immediate relatives of citizens,Children of citizens,42670,14470,57130
+2022,Immediate relatives of citizens,Children of citizens,42760,14470,57220
 2022,Immediate relatives of citizens,Parents of citizens,80730,51780,132510
 2022,Immediate relatives of citizens,Spouses of citizens,87180,151450,238630
 2022,Other classes,Cancellation of removal,0,4160,4160
-2022,Other classes,Children born abroad to residents,90,0,90
 2022,Other classes,Crime victims (U visa),80,9870,9950
 2022,Other classes,Iraqi and Afghan U.S. government employees,10440,1470,11910
 2022,Other classes,Other,340,270,610
@@ -185,11 +177,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2023,Family-sponsored preferences,Siblings of citizens (F4),42720,2100,44820
 2023,Family-sponsored preferences,Spouses and children of green-card holders (F2),110860,5700,116560
 2023,Family-sponsored preferences,Unmarried adult children of citizens (F1),22380,1310,23690
-2023,Immediate relatives of citizens,Children of citizens,47660,19490,67150
+2023,Immediate relatives of citizens,Children of citizens,48270,19490,67760
 2023,Immediate relatives of citizens,Parents of citizens,102660,105690,208350
 2023,Immediate relatives of citizens,Spouses of citizens,85440,190650,276080
 2023,Other classes,Cancellation of removal,0,4900,4900
-2023,Other classes,Children born abroad to residents,610,0,610
 2023,Other classes,Crime victims (U visa),100,19620,19720
 2023,Other classes,Iraqi and Afghan U.S. government employees,17900,8530,26430
 2023,Other classes,Other,680,460,1140
@@ -207,11 +198,10 @@ fiscal_year,group,class,new_arrivals,adjustments,total
 2024,Family-sponsored preferences,Siblings of citizens (F4),54130,2490,56620
 2024,Family-sponsored preferences,Spouses and children of green-card holders (F2),83410,4010,87430
 2024,Family-sponsored preferences,Unmarried adult children of citizens (F1),20250,1890,22140
-2024,Immediate relatives of citizens,Children of citizens,52110,24570,76680
+2024,Immediate relatives of citizens,Children of citizens,52820,24570,77390
 2024,Immediate relatives of citizens,Parents of citizens,118300,134270,252570
 2024,Immediate relatives of citizens,Spouses of citizens,98830,244170,343000
 2024,Other classes,Cancellation of removal,0,4330,4330
-2024,Other classes,Children born abroad to residents,710,0,710
 2024,Other classes,Crime victims (U visa),70,12920,12990
 2024,Other classes,Iraqi and Afghan U.S. government employees,31500,11760,43260
 2024,Other classes,Other,650,300,950
