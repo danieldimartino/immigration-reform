@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} — Data library{% endblock %}
+{% block path %}library.html{% endblock %}
+{% block kicker %}Official immigration data, collected{% endblock %}
+
+{% block content %}
+  <div class="tiles" id="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Files indexed</div><div class="v">{{ '{:,}'.format(stats.files) }}</div>
+      <div class="d">{{ stats.gb }} GB of official publications</div></div>
+    <div class="tile"><div class="k">Sources</div><div class="v">{{ stats.sources }}</div>
+      <div class="d">agencies, in {{ stats.collections }} collections</div></div>
+    <div class="tile"><div class="k">USCIS forms with processing times</div><div class="v">{{ stats.forms }}</div>
+      <div class="d">national medians by fiscal year</div></div>
+    <div class="tile"><div class="k">How to use it</div><div class="v">Search</div>
+      <div class="d">every title links to the agency's own copy</div></div>
+  </div>
+
+  <h2>How long USCIS takes</h2>
+  <p class="sub">National median processing time in months, by form and fiscal year, as USCIS publishes it.</p>
+  <div class="filters" role="group" aria-label="Choose a form">
+    <label>Form<select id="form"></select></label>
+  </div>
+  <section class="card" aria-labelledby="p-title">
+    <div class="chart-head"><p class="chart-title" id="p-title"></p></div>
+    <ul class="legend" id="p-legend"></ul>
+    <div class="plot">
+      <svg id="p-chart" role="img" tabindex="0" aria-labelledby="p-title p-desc"></svg>
+      <div class="tip" id="p-tip" role="status"></div>
+    </div>
+    <p class="note" id="p-desc"></p>
+    <details><summary>Show these numbers as a table</summary>
+      <div class="scroll"><table id="p-table"></table></div></details>
+  </section>
+
+  <h2>Find a file</h2>
+  <p class="sub">Search by words in the title, or narrow to one source. Files larger than 50 MB are listed but kept outside the repository.</p>
+  <div class="filters" role="group" aria-label="Search the library">
+    <label>Search<input type="search" id="q" placeholder="e.g. H-1B, I-485, refusal rates" style="min-width:16rem"></label>
+    <label>Collection<select id="coll"></select></label>
+    <label>Type<select id="ext"></select></label>
+    <button type="button" class="reset" id="reset">Reset</button>
+  </div>
+  <p class="note" id="count" aria-live="polite"></p>
+  <div class="scroll"><table id="files"></table></div>
+  <button type="button" class="more" id="more">Show more</button>
+
+  <h2>What is in each collection</h2>
+  <div class="scroll"><table id="colls"></table></div>
+{% endblock %}
+
+{% block coverage %}{{ '{:,}'.format(stats.files) }} files in {{ stats.collections }} collections.{% endblock %}
+{% block sources %}
+  <p>The index is built from the manifests in <code>data/catalog/</code>, which record each file's address, size and
+    SHA-256 checksum at the time it was saved.</p>
+{% endblock %}
+{% block downloads %}
+  <a class="dl" href="data/uscis_processing_times.csv" download>USCIS historical processing times (CSV)</a>
+{% endblock %}
+
+{% block script %}
+{% raw %}
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const size = n => n >= 1e9 ? (n / 1e9).toFixed(1) + " GB" : n >= 1e6 ? (n / 1e6).toFixed(1) + " MB" : n >= 1e3 ? Math.round(n / 1e3) + " KB" : n ? n + " B" : "";
+const months = v => v.toFixed(1) + " months";
+
+// Processing times
+const forms = Object.keys(D.times).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+fillSelect($("form"), forms.map(f => [f, f]));
+$("form").value = forms.find(f => f.startsWith("I-485")) || forms[0];
+function drawTimes() {
+  const f = $("form").value, T = D.times[f];
+  const classes = Object.keys(T).slice(0, 8);
+  const years = [...new Set(classes.flatMap(c => T[c].map(p => p[0])))].sort();
+  const series = classes.map((c, i) => ({ name: c, color: SLOT(i) }));
+  const values = years.map(y => classes.map(c => { const p = T[c].find(p => p[0] === y); return p ? p[1] : null; }));
+  lineChart({ svg: $("p-chart"), tip: $("p-tip"), periods: years.map(y => ({ key: y, label: "FY" + y, long: "Fiscal " + y })),
+    series, values, format: months, xLabel: (i, p) => p.label });
+  renderLegend($("p-legend"), series, null, { line: true });
+  $("p-title").textContent = "Median processing time, months — " + f;
+  const last = years.length - 1;
+  $("p-desc").textContent = "Fiscal " + years[last] + ": " + classes.map((c, k) => c + " " + (values[last][k] == null ? "not published" : months(values[last][k]))).join("; ") + "."
+    + (Object.keys(T).length > 8 ? " Only the first eight classifications are drawn; the table and CSV have all of them." : "");
+  const t = $("p-table"); t.replaceChildren();
+  const head = el("tr"); head.append(el("th", {}, "Classification"), ...years.map(y => el("th", { class: "num" }, "FY" + y))); t.append(head);
+  Object.keys(T).forEach(c => { const tr = el("tr"); tr.append(el("td", {}, c));
+    years.forEach(y => { const p = T[c].find(p => p[0] === y); tr.append(el("td", { class: "num" }, p && p[1] != null ? p[1].toFixed(1) : "—")); }); t.append(tr); });
+}
+$("form").addEventListener("change", drawTimes);
+
+// File search
+const C = D.collections;      // [key, source, what, count]
+fillSelect($("coll"), C.map((c, i) => [String(i), c[1] + " — " + c[2]]).sort((a, b) => a[1].localeCompare(b[1])), "All collections");
+fillSelect($("ext"), [...new Set(D.files.map(f => f[2]))].sort().map(e => [e, e.toUpperCase()]), "All types");
+let shown = 100;
+function drawFiles() {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean), coll = $("coll").value, ext = $("ext").value;
+  const hits = D.files.filter(f => (coll === "" || f[0] === +coll) && (!ext || f[2] === ext)
+    && words.every(w => f[1].toLowerCase().includes(w) || C[f[0]][1].toLowerCase().includes(w)));
+  $("count").textContent = fmt(hits.length) + " of " + fmt(D.files.length) + " files" + (hits.length > shown ? ", showing the first " + shown : "") + ".";
+  const t = $("files"); t.replaceChildren();
+  const head = el("tr"); head.append(el("th", {}, "Title"), el("th", {}, "Source"), el("th", {}, "Type"), el("th", { class: "num" }, "Size")); t.append(head);
+  hits.slice(0, shown).forEach(f => {
+    const tr = el("tr"), td = el("td");
+    if (/^https?:\/\//.test(f[4])) td.append(el("a", { href: f[4], rel: "noopener" }, f[1])); else td.textContent = f[1];
+    tr.append(td, el("td", {}, C[f[0]][1]), el("td", {}, f[2].toUpperCase()), el("td", { class: "num" }, size(f[3]))); t.append(tr);
+  });
+  $("more").style.display = hits.length > shown ? "" : "none";
+}
+["q", "coll", "ext"].forEach(id => $(id).addEventListener("input", () => { shown = 100; drawFiles(); }));
+$("more").addEventListener("click", () => { shown += 200; drawFiles(); });
+$("reset").addEventListener("click", () => { $("q").value = ""; $("coll").value = ""; $("ext").value = ""; shown = 100; drawFiles(); });
+
+const ct = $("colls");
+const h = el("tr"); h.append(el("th", {}, "Source"), el("th", {}, "Collection"), el("th", { class: "num" }, "Files")); ct.append(h);
+[...C].sort((a, b) => a[1].localeCompare(b[1]) || b[3] - a[3]).forEach(c => { const tr = el("tr");
+  tr.append(el("td", {}, c[1]), el("td", {}, c[2]), el("td", { class: "num" }, fmt(c[3]))); ct.append(tr); });
+
+drawTimes(); drawFiles();
+onResize($("p-chart").parentElement, drawTimes);
+})();
+{% endraw %}
+{% endblock %}

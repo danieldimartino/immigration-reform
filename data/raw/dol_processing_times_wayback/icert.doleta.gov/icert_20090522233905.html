@@ -1,0 +1,1358 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><script type="text/javascript" src="/CFIDE/scripts/cfform.js"></script>
+<script type="text/javascript" src="/CFIDE/scripts/masks.js"></script>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+	<title>Welcome to the iCERT Portal</title>
+	<link rel="stylesheet" href="includes/css/main.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="includes/css/login.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="includes/css/themes/base.tabs.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="includes/css/themes/jQueryUITabsPrelogin.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="includes/css/themes/jQueryUITabsPortal.css" type="text/css" media="all" /> 
+	<link rel="stylesheet" href="includes/css/themes/jQueryUITabsAccounts.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="includes/css/uni-form-iCERT.css" type="text/css" media="all" />
+    <!--[if lte ie 7]><link rel="stylesheet" href="includes/css/ie.css" type="text/css" media="all" /><![endif]-->
+    <!--[if lte IE 6]><link rel="stylesheet" href="includes/css/ie6.css" type="text/css" media="all" /><![endif]--> 
+	<link rel="stylesheet" href="includes/css/print.css" type="text/css" media="print" />   
+	
+		
+		<script type="text/javascript" src="includes/scripts/jquery-1.3.1.min.js "></script>
+		<script type="text/javascript" src="includes/scripts/jquery-ui-1.6rc6.min.js"></script>
+		<script src="includes/scripts/uni-form.jquery.js" type="text/javascript"></script>
+		<script src="includes/scripts/autotab.jquery.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.validate.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.dimensions.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.nyroModal-1.4.1.pack.js" type="text/javascript"></script>
+        <script src="includes/js/script-styles.js" type="text/javascript"></script>
+		
+		
+		
+		
+		
+		
+		
+
+<script type="text/javascript">	
+//tabs
+$(document).ready(function(){
+	//var $mtabs = $('#tabs > ul').tabs();
+	$("#bodyContentMasterContainer, #containerBodyLogin, #containerFooter").fadeIn("slow");
+	$("#jQueryUITabsPrelogin > ul").tabs();
+	$("#jQueryUITabsPortal > ul").tabs();
+	$("#jQueryUITabsRegister > ul").tabs();	
+	TJK_legend();
+	//startTimer();
+	$("#tabs > ul").tabs( 
+		defaults = {                    
+			 navClass: 'ui-tabs-nav-login',
+			 selectedClass: 'ui-tabs-selected-login',
+			 unselectClass: 'ui-tabs-unselect-login',
+			 disabledClass: 'ui-tabs-disabled-login',
+			 panelClass: 'ui-tabs-panel-login',
+			 hideClass: 'ui-tabs-hide-login',
+			 loadingClass: 'ui-tabs-loading-login'
+		 }	
+	,
+	{
+		select: function(e,ui) {
+			if ($(ui.tab).attr('href') == '#fragment-1') {
+				
+			//var selected = $mtabs.data('selected.tabs');
+				
+				//$('#tabs #systemAlert a').addClass("colorRedA");
+			} else {
+				//$('#tabs #systemAlert').removeClass("colorRedA");
+			}
+		}
+	});
+	
+	// validate the comment form when it is submitted
+	//$("#frmRegister").validate();
+});
+</script>
+
+
+
+<script type="text/javascript">
+<!--
+    _CF_checkfrmLogin = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            return true;
+        }
+    }
+//-->
+</script>
+<script type="text/javascript">
+<!--
+    _CF_checkpwsearch_form = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            // run userdefined onSubmit javascript. 
+            return checkDependencies(7);
+            return true;
+        }
+    }
+//-->
+</script>
+
+<script type="text/javascript">
+	if (window.ColdFusion) ColdFusion.required['caseNumbers']=true;
+</script>
+<script type="text/javascript">
+<!--
+    _CF_checkcaseStatusSearch = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+        //form element caseNumbers required check
+        if( !_CF_hasValue(_CF_this['caseNumbers'], "TEXTAREA", false ) )
+        {
+            _CF_onError(_CF_this, "caseNumbers", _CF_this['caseNumbers'].value, "Please enter at least one Case Number");
+            _CF_error_exists = true;
+        }
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            return true;
+        }
+    }
+//-->
+</script>
+</head>
+
+<body>
+
+
+
+<div id="mainContainer">
+
+	
+
+<style>
+.verdana-10-white {
+	FONT-WEIGHT: bold; FONT-SIZE: 11px; MARGIN-LEFT: 2px; COLOR: #ffffff; LINE-HEIGHT: 14pt; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+
+</style>
+
+
+
+
+
+<script language="JavaScript" type="text/javascript">
+function changeImages(in1, in2) {
+	if (document.images) {
+		for (var i=0; i<changeImages.arguments.length; i+=2) {
+			document[changeImages.arguments[i]].src = changeImages.arguments[i+1];
+} } }
+</script>
+<TABLE cellSpacing=0 cellPadding=0 width=765 summary="layout table"> 
+  <TBODY>
+  <TR>
+    <td style="BACKGROUND-COLOR: #003399" width=977><IMG height=63 
+      alt="ETA Logo" 
+      src="/includes/images/login/inaugurationBanner/topheader.jpg" 
+      width=765 useMap=#Map border=0> <MAP name=Map><AREA shape=RECT 
+        alt="Employment &amp; Training Administration" 
+        coords=155,40,446,57><AREA shape=RECT target=/eta_default.cfm 
+        alt="UNITED STATES DEPARTMENT OF LABOR" coords=153,11,618,35 
+        href="http://www.doleta.gov/#"><AREA shape=CIRCLE 
+        coords=117,31,23 
+      href="http://www.doleta.gov/eta_default.cfm"></MAP></td></TR>
+
+    
+
+<TR>
+    <TD 
+    style="BACKGROUND-IMAGE: url(/includes/images/login/inaugurationBanner/bluepatch.jpg); BACKGROUND-REPEAT: repeat-x; HEIGHT: 22px; BACKGROUND-COLOR: #003399">
+      <TABLE id=table2 style="MARGIN-TOP: 0px; PADDING-TOP: 0px; HEIGHT: 26px" 
+      cellSpacing=0 cellPadding=0 width="100%" border=0>
+        <TBODY>
+        <TR>
+          <TD class=verdana-10-white align=left 
+            width="42%">&nbsp;&nbsp;May 22, 2009</TD>
+          <TD align=right width="15%"><SPAN class=verdana-10-white>Search 
+            :&nbsp;</SPAN></TD>
+          <FORM name="simplesearch" action="http://www.doleta.gov/advanced_search/search.cfm" method="get">
+		  	<input type="hidden" name="operation" value="1" class="text-8"/>
+          <TD style="HEIGHT: 30px; TEXT-ALIGN: left" align=right>
+			 <span id="spnSearch">
+			<script language="javascript">
+                var blnIsNS = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) <=4)
+                    if (blnIsNS) {
+                document.write ('<input type=\"TEXT\" id=\"query\" name=\"query\" align=\"left\" size=\"10\"  class=\"text-8\">')
+                            }
+                    else {
+                document.write ('<input type=\"TEXT\" id=\"query\" name=\"query\" align=\"left\" size=\"20\" class=\"text-8\">')
+                            }
+            </script>
+            <INPUT type="image" alt="Go" src="/includes/images/login/inaugurationBanner/go_btn.gif" 
+            align="middle" value="Go" border="0" name="Go"></TD>
+          <TD style="HEIGHT: 30px; width: 130px" align=left><A 
+            href="http://www.doleta.gov/advanced_search/search.cfm" 
+            target=_parent><SPAN class=verdana-10-white>Advanced 
+            Search</SPAN></A></TD></FORM></TR></TBODY></TABLE></TD></TR>      
+  <TR>
+    <TD style="BACKGROUND-COLOR: #003399">
+      <TABLE cellSpacing=0 cellPadding=0 border=0>
+        <TBODY>
+        <TR>
+          <TD></TD></TR></TBODY></TABLE></TD></TR>  
+        
+        
+          
+	</tr>
+</table>
+
+<table  cellspacing=0 cellpadding=0 width=761 summary="Global navigation links" border=0 name="Global navigation links">
+    <tbody>
+        <tr valign=bottom align=left>
+	        <TD><a href="http://www.doleta.gov/etainfo/" title="About Us"onmouseout="changeImages('About_ETA', '/includes/images/login/inaugurationBanner/About_ETA_out.jpg'); return true;"onmouseover="changeImages('About_ETA', '/includes/images/login/inaugurationBanner/About_ETA_over.jpg'); return true;"><IMG NAME="About_ETA" src="/includes/images/login/inaugurationBanner/About_ETA_out.jpg"  BORDER=0 ALT="About Us"></A></TD><TD><a href="http://www.doleta.gov/jobseekers/" title="Advancing Your Career"onmouseout="changeImages('find_job', '/includes/images/login/inaugurationBanner/find_job_out.jpg'); return true;"onmouseover="changeImages('find_job', '/includes/images/login/inaugurationBanner/find_job_over.jpg'); return true;"><IMG NAME="find_job" src="/includes/images/login/inaugurationBanner/find_job_out.jpg"  BORDER=0 ALT="Find Job & Career Information"></A></TD><TD><a href="http://www.doleta.gov/business/" title="Business and Industry"onmouseout="changeImages('Business', '/includes/images/login/inaugurationBanner/Business_out.jpg'); return true;"onmouseover="changeImages('Business', '/includes/images/login/inaugurationBanner/Business_over.jpg'); return true;"><IMG NAME="Business" src="/includes/images/login/inaugurationBanner/Business_out.jpg"  BORDER=0 ALT="Business and Industry"></A></TD><TD><a href="http://www.doleta.gov/usworkforce/" title="Workforce Professionals"onmouseout="changeImages('Workforce', '/includes/images/login/inaugurationBanner/Workforce_out.jpg'); return true;"onmouseover="changeImages('Workforce', '/includes/images/login/inaugurationBanner/Workforce_over.jpg'); return true;"><IMG NAME="Workforce" src="/includes/images/login/inaugurationBanner/Workforce_out.jpg"  BORDER=0 ALT="Workforce Professionals"></A></TD><TD><a href="http://www.doleta.gov/grants/" title="Grants and Contracts"onmouseout="changeImages('Grants', '/includes/images/login/inaugurationBanner/Grants_out.jpg'); return true;"onmouseover="changeImages('Grants', '/includes/images/login/inaugurationBanner/Grants_over.jpg'); return true;"><IMG NAME="Grants" src="/includes/images/login/inaugurationBanner/Grants_out.jpg"  BORDER=0 ALT="Grants and Contracts"></A></TD><TD><a href="http://www.doleta.gov/reports/" title="ETA Library"onmouseout="changeImages('Library', '/includes/images/login/inaugurationBanner/Library_out.jpg'); return true;"onmouseover="changeImages('Library', '/includes/images/login/inaugurationBanner/Library_over.jpg'); return true;"><IMG NAME="Library" src="/includes/images/login/inaugurationBanner/Library_out.jpg"  BORDER=0 ALT="ETA Library"></A></TD><TD><a href="http://www.foreignlaborcert.doleta.gov/" title="Foreign Labor Certification"onmouseout="changeImages('Foreign', '/includes/images/login/inaugurationBanner/Foreign_out.jpg'); return true;"onmouseover="changeImages('Foreign', '/includes/images/login/inaugurationBanner/Foreign_over.jpg'); return true;"><IMG NAME="Foreign" src="/includes/images/login/inaugurationBanner/Foreign_out.jpg"  BORDER=0 ALT="Foreign Labor Certification"></A></TD><TD><a href="http://www.doleta.gov/performance/" title="Performance and Results"onmouseout="changeImages('Performance', '/includes/images/login/inaugurationBanner/Performance_out.jpg'); return true;"onmouseover="changeImages('Performance', '/includes/images/login/inaugurationBanner/Performance_over.jpg'); return true;"><IMG NAME="Performance" src="/includes/images/login/inaugurationBanner/Performance_out.jpg"  BORDER=0 ALT="Performance and Results"></A></TD><TD><a href="http://www.doleta.gov/regions/" title="Regions and States"onmouseout="changeImages('Regions', '/includes/images/login/inaugurationBanner/Regions_out.jpg'); return true;"onmouseover="changeImages('Regions', '/includes/images/login/inaugurationBanner/Regions_over.jpg'); return true;"><IMG NAME="Regions" src="/includes/images/login/inaugurationBanner/Regions_out.jpg"  BORDER=0 ALT="Regions and States"></A></TD>
+        </tr>
+    </tbody>
+</table>
+  
+
+
+	<div id="breadcrumbs">
+		<ul>
+			<li>You are Here:</li>
+			<li> <a href="http://www.doleta.gov/">ETA Home</a></li>
+			
+			
+			 <li> --> <a href="index.cfm">iCERT Portal</a></li> 
+		</ul>
+	</div>
+
+		<div id="containerBodyLogin">
+		
+	
+
+<script type="text/javascript">
+// apply inline-box only for mozilla
+/*if( jQuery.browser.mozilla ) {
+	// do when DOM is ready
+	$( function() {
+		// search form, hide it, search labels to modify, filter classes nocmx and error
+		$( 'form.cmxform' ).hide().find( 'p>label:not(.nocmx):not(.error)' ).each( function() {
+			var $this = $(this);
+			var labelContent = $this.html();
+			var labelWidth = document.defaultView.getComputedStyle( this, '' ).getPropertyValue( 'width' );
+			// create block element with width of label
+			var labelSpan = $("<span>")
+				.css("display", "block")
+				.width(labelWidth)
+				.html(labelContent);
+			// change display to mozilla specific inline-box
+			$this.css("display", "-moz-inline-box")
+				// remove children
+				.empty()
+				// add span element
+				.append(labelSpan);
+		// show form again
+		}).end().show();
+	});
+};*/
+</script>
+
+<style type="text/css">
+.cmxform fieldset p.error label { color: red; }
+div.container {
+	background-color: #eee;
+	border: 1px solid red;
+	margin: 5px;
+	padding: 5px;
+}
+div.container ol li {
+	list-style-type: disc;
+	margin-left: 20px;
+}
+div.container { display: none }
+.container label.error {
+	display: inline;
+}
+form.cmxform { width: 30em; }
+form.cmxform label.error {
+	display: block;
+	margin-left: 1em;
+	width: auto;
+}
+</style>
+
+<script type="text/javascript">
+
+/*jQuery.validator.addMethod("password", function( value, element, param ) {
+     return this.optional(element) || value.length >= 8 && /\d/.test(value) && /[a-z]/i.test(value);}, "Your password must be at least 8 
+ characters long and contain at least one number and one character.");
+});*/
+
+$(document).ready(function() {
+	$("#frmLogin").validate({
+		errorClass: "validationError",
+		//errorContainer: $("#loginMessageBox"),
+		errorLabelContainer: $("#loginMessageBox ul"),
+        rules: { 
+            loginUserEmail: {
+				required: true
+			},
+			loginUserPassword: {
+				required: true//,
+			//	minlength:8,
+			//	maxlength:15//,
+				//required: "password"
+			}
+		},
+        messages: { 
+            loginUserEmail: "Please enter your Username",
+			loginUserPassword: {
+				required: "Please enter your Password"//,
+				//minlength: "Your password must be at least 8 characters long"
+			}
+		}
+    }); 
+});
+
+
+</script>
+
+
+
+
+<div id="bodyContentMasterContainer" >
+    <h1>Welcome to the iCERT Portal</h1>
+	<div id="bodyContentMainContainer">
+		<fieldset id="frontPageLogin">
+			<legend>iCERT Portal Login</legend>
+			
+				<div id="divideContainer50-50Left">			
+					<form name="frmLogin" id="frmLogin" action="index.cfm?event=ehGeneral.doLogin" method="post" style="border-right: 0" class="uniForm loginForms" onsubmit="return _CF_checkfrmLogin(this)">
+					
+						<fieldset class="inlineLabels">
+							<div class="ctrlHolder">
+                            	<label for="loginUserEmail" style="font-weight: bold;">Username:</label>
+
+								<input type="Text" maxlength="50" message="Username required." name="loginUserEmail" id="loginUserEmail" required="yes" 
+									title="Login (your email address)" value="" style="width: 135px;">
+            				</div>
+                            <div class="ctrlHolder">                            
+								<label for="loginUserPassword" style="font-weight: bold; ">Password:</label>
+								<input type="password" maxlength="15" message="Password required." name="loginUserPassword" id="loginUserPassword" required="yes"
+									title="Password (8-15 characters)" value="" 
+									style="width: 135px; ">
+                    		</div>
+                        	<input name="loginSubmit" id="loginSubmit"  type="submit" value="Log In" class="buttonStyle1"  style="float:right; width:80px;margin-top:5px; margin-right: 18px;"  />
+     					</fieldset>
+                    </form>
+
+				</div>
+				<div id="divideContainer50-50Right">					
+					<h4>New to iCERT? <a href="index.cfm?event=ehRegister.registerNotice">Create an account.</a></h4>
+					<h4><a href="index.cfm?event=ehRegister.forgotPassword">Forgot username or password?</a></h4>
+				</div> 
+		</fieldset>
+
+
+
+
+		<div id="bodyMainTabs">
+			<div id="jQueryUITabsPrelogin">
+				<ul>
+					<li id="colorRED1"><a href="#fragment-1"><span>System Alerts</span></a></li>
+					<li><a href="#fragment-2"><span>Performance Information</span></a></li>
+					<li><a href="#fragment-3"><span>Downloadable Forms</span></a></li>
+				</ul>
+				<div id="fragment-1" >
+					<ul>
+						
+
+<script type="text/javascript">
+function showHideAlert(inElem, inbShowHide){
+	document.getElementById(inElem).style.display= (inbShowHide?"" : "none");
+}
+
+$(document).ready(function(){
+	$(".divSysAlertText").hide();//hides summary
+	$(".divSysAlertMore").hide();//hides extended text
+	$(".SysAlertAct").click(function() {//opens / closes summary
+		$("#divSysAlert"+this.id.substr(4)).slideToggle("slow");
+//		if(document.getElementById("SysAlertMore"+this.id.substr(12)).innerHTML=="Less...")
+//	Logic to hide()
+//		$("#divSysAlertMore"+this.id.substr(4)).hide();
+//		if(document.getElementById("SysAlertMore"+this.id.substr(4)).innerHTML=="Less...")
+//		$("#divSysAlertMore"+this.id.substr(4)).slideToggle();
+
+	});
+/**/
+	$(".SysAlertMore").click(function() {//opens/closes extended text
+		var o=document.getElementById("SysAlertMore"+this.id.substr(12));//determine specific More... object
+		o.innerHTML=(o.innerHTML=="More...") ? "Less..." : "More...";
+		$("#divSysAlertMore"+this.id.substr(12)).slideToggle("slow");
+	});
+});
+</script>
+<style>
+.SysAlertAct{ color:#0033CC;cursor:hand; font-weight:700;}
+.SysAlertActOver{ color:#000099;cursor:hand; text-decoration:underline; font-weight:700;}
+.SysAlertMoreHead{ color:white; background-color:#0033CC;}
+.SysAlertMoreContainer{ background-color:white; border:1px solid #0066CC; cursor:hand;}
+.SysAlertMore{color:#0033CC;}
+</style>
+<div id="sysAlertMain">
+	
+	<div class="sysAlert">
+		<span class="SysAlertAct" id="span1"
+		 onmouseover="this.className='SysAlertActOver'" 
+		 onmouseout="this.className='SysAlertAct'">Welcome to the iCERT System...</span> 
+		<div id="divSysAlert1" class="divSysAlertText">
+			Welcome to the iCERT system.  The USDOL Office of Foreign Labor Certification created the iCERT system as a one-stop portal to improve access to employment-based visa application services and USDOL immigration news and information.  The information and services made available through the iCERT system are available 24 hours a day 7 days a week. 
+		</div>
+	</div>
+	
+	
+</div>
+
+
+					</ul>
+				</div>
+				<div id="fragment-2">
+					
+<style>
+#performanceInformation #normalWeightLeftAlign{font-weight:normal; text-align:left}
+.BlueHd{color:#FFFFFF; background-color:#0066CC; font-weight:bold; font-size:8pt; text-align:center;}
+.Data0{background-color:#CCCCdd; vertical-align:top; font-size:9pt;}
+.Data1{background-color:#eeeef4; vertical-align:top; font-size:9pt;}
+
+.TR1{border-top:1px solid white; border-right:1px solid white; padding:3px;}
+
+</style>
+
+<ul>
+	<h3>PERM Processing Times </h3>
+	<em>(as of 04/30/2009)</em>
+ 	<table width="455" id="performanceInformation" summary="Performance information for PERM processing times by processing queue and priority date." cellspacing="0">
+		<tr class="BlueHd">
+			<th class="TR1" scope="col" rowspan="2">Processing Queue</th>
+			<th class="TR1" scope="col" colspan="2">Priority Dates</th>
+		</tr>
+		<tr class="BlueHd">
+			<th class="TR1">Month</th>
+			<th class="TR1">Year</th>
+		</tr>
+		<tr class="Data0">
+			<th class="TR1" id="normalWeightLeftAlign">Final Reviews</th>
+			<td class="TR1">November</td>
+			<td class="TR1">2008</td>
+		</tr>
+		<tr class="Data1">
+			<th class="TR1" id="normalWeightLeftAlign">Audits</th>
+			<td class="TR1">September</td>
+			<td class="TR1">2007</td>
+		</tr>
+		<tr class="Data0">
+			<th class="TR1" id="normalWeightLeftAlign">Standard Appeals</th>
+			<td class="TR1">June</td>
+			<td class="TR1">2007</td>
+		</tr>
+		<tr class="Data1">
+			<th class="TR1" id="normalWeightLeftAlign">Gov't Error Appeals</th>
+			<td class="TR1" colspan="2" align="center">Current</td>
+		</tr>
+	</table>
+	<h3>Quarterly/Annual Performance Reports</h3>
+	<span style="width:60;">
+	FY 2007</span> <a 
+		href="includes/modules/callDoc.cfm?RequestedDocument=OFLC_FY2007_Annual_Report.pdf" 
+		target="_blank">Annual Performance Report</a><br>
+	<span style="width:60;">
+	FY 2006</span> <a 
+		href="includes/modules/callDoc.cfm?RequestedDocument=OFLC_FY2006_Annual_Report.pdf" 
+		target="_blank">Annual Performance Report</a>
+</ul>
+<p class="formsInstructionsParagraph" style="margin-bottom: 0px; padding-bottom: 0px;"><a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank"><img src="includes/images/get_adobe_reader.gif" alt="Get Adobe Reader Button" border="0" align="left" style="margin-right: 6px;"></a>
+PDF files require Adobe Reader. You can also <a href="http://www.adobe.com/products/acrobat/access_onlinetools.html" target="_blank">convert PDFs to HTML</a> with Adobe's conversion tool.</p> 
+				</div>
+				<div id="fragment-3">
+					
+<style>
+#downloadableForms #normalWeightLeftAlign{font-weight:normal; text-align:left}
+.BlueHd{color:#FFFFFF; background-color:#0066CC; font-weight:bold; font-size:8pt; text-align:center;}
+.Data0{background-color:#CCCCdd; vertical-align:top; font-size:9pt;}
+.Data1{background-color:#eeeef4; vertical-align:top; font-size:9pt;}
+
+.TR1{border-top:1px #ffffff solid; border-right:1px solid #ffffff; padding:3px;}
+
+</style>
+<table id="downloadableForms" cellspacing="0" summary="Downloadable visa program forms and form instructions.">
+	<tr class="BlueHd">
+		<th scope="col" class="TR1">Visa<br />Program</th>
+		<th scope="col" colspan="2" class="TR1">OMB Form Number and Title</th>
+		<th scope="col" class="TR1">Form<br />Instructions</th>
+	</tr>
+
+	<tr class="Data0">
+		<th scope="rowgroup" id="normalWeightLeftAlign" class="TR1">PERM</th>	
+		<td class="TR1">ETA<br />Form 9089</td> 
+		
+		<td class="TR1"><a href="http://www.foreignlaborcert.doleta.gov/pdf/9089form.pdf" target="_blank"
+			>
+			Application for Permanent Employment Certification
+			</a></td>	
+		<td class="TR1" align="center">
+			
+				<a href="http://www.foreignlaborcert.doleta.gov/pdf/9089inst.pdf" target="_blank"
+					><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+			
+		</td>
+	</tr>
+	
+	<tr class="Data1">
+		<th scope="rowgroup" id="normalWeightLeftAlign" class="TR1">H-1B<br />H-1B1<br />E-3</th>	
+		<td class="TR1">ETA<br />Form 9035</td> 
+		
+		<td class="TR1"><a href="http://icert.doleta.gov/library/ETA_Form_9035_2009_Revised_03.18.09.pdf" target="_blank"
+			>
+			Labor Condition Application for Nonimmigrant Workers
+			</a></td>	
+		<td class="TR1" align="center">
+			
+				<a href="http://icert.doleta.gov/library/ETA_Form_9035CP_2009_Revised_03.18.09.pdf" target="_blank"
+					><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+			
+		</td>
+	</tr>
+	
+	<tr class="Data0">
+		<th scope="rowgroup" id="normalWeightLeftAlign" class="TR1">H-2A<br />H-2B</th>	
+		<td class="TR1">ETA<br />Form 750A</td> 
+		
+		<td class="TR1"><a href="http://www.foreignlaborcert.doleta.gov/pdf/eta750a.pdf" target="_blank"
+			>
+			Application for Alien Employment Certification
+			</a></td>	
+		<td class="TR1" align="center">
+			
+				<a href="http://www.foreignlaborcert.doleta.gov/750inst.cfm" target="_blank"
+					><img src="includes/images/iconWeb.gif" alt="Web icon: Link to download instructions" border="0" /></a>
+			
+		</td>
+	</tr>
+	
+	<tr class="Data1">
+		<th scope="rowgroup" id="normalWeightLeftAlign" class="TR1">H-2A<br />H-2B</th>	
+		<td class="TR1">ETA<br />Form 750B</td> 
+		
+		<td class="TR1"><a href="http://www.foreignlaborcert.doleta.gov/pdf/eta750b1.pdf" target="_blank"
+			>
+			Statement of Qualifications of Alien
+			</a></td>	
+		<td class="TR1" align="center">
+			
+				<a href="http://www.foreignlaborcert.doleta.gov/750inst.cfm" target="_blank"
+					><img src="includes/images/iconWeb.gif" alt="Web icon: Link to download instructions" border="0" /></a>
+			
+		</td>
+	</tr>
+	
+	<tr class="Data0">
+		<th scope="rowgroup" id="normalWeightLeftAlign" class="TR1">H-2A</th>	
+		<td class="TR1">ETA<br />Form 790</td> 
+		
+		<td class="TR1"><a href="http://www.foreignlaborcert.doleta.gov/pdf/790.pdf" target="_blank"
+			>
+			Agricultural and Food Processing Clearance Order
+			</a></td>	
+		<td class="TR1" align="center">
+			
+				<a href="http://www.foreignlaborcert.doleta.gov/790inst.cfm" target="_blank"
+					><img src="includes/images/iconWeb.gif" alt="Web icon: Link to download instructions" border="0" /></a>
+			
+		</td>
+	</tr>
+	
+	<tr class="Data1">
+		<th scope="rowgroup" id="normalWeightLeftAlign" class="TR1">H-1C</th>	
+		<td class="TR1">ETA<br />Form 9081</td> 
+		
+		<td class="TR1"><a href="http://www.foreignlaborcert.doleta.gov/pdf/eta9081.pdf" target="_blank"
+			>
+			Nurses for Disadvantaged Areas
+			</a></td>	
+		<td class="TR1" align="center">
+			
+				<a href="http://www.foreignlaborcert.doleta.gov/pdf/eta9081.pdf" target="_blank"
+					><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+			
+		</td>
+	</tr>
+	
+	<tr class="Data0">
+		<th scope="rowgroup" id="normalWeightLeftAlign" class="TR1">D-1</th>	
+		<td class="TR1">ETA<br />Form 9033</td> 
+		
+		<td class="TR1"><a href="http://www.foreignlaborcert.doleta.gov/pdf/FormETA90334-4-08.pdf" target="_blank"
+			>
+			Attestation for Employers Using Alien Crewmembers for Longshore Activities in <strong>U.S. Ports</strong>
+			</a></td>	
+		<td class="TR1" align="center">
+			
+				<a href="http://www.foreignlaborcert.doleta.gov/pdf/FormETA90334-4-08.pdf" target="_blank"
+					><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+			
+		</td>
+	</tr>
+	
+	<tr class="Data1">
+		<th scope="rowgroup" id="normalWeightLeftAlign" class="TR1">D-1</th>	
+		<td class="TR1">ETA<br />Form 9033A</td> 
+		
+		<td class="TR1"><a href="http://www.foreignlaborcert.doleta.gov/pdf/d1.pdf" target="_blank"
+			>
+			Attestation for Employers using Alien Crewmembers for Longshore Activities at Locations in the <strong>State of Alaska</strong>
+			</a></td>	
+		<td class="TR1" align="center">
+			
+				<a href="http://www.foreignlaborcert.doleta.gov/pdf/d1.pdf" target="_blank"
+					><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+			
+		</td>
+	</tr>
+	
+	</tr>	
+</table>
+<p class="formsInstructionsParagraph" style="margin-bottom: 0px; padding-bottom: 0px;"><a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank"><img src="includes/images/get_adobe_reader.gif" alt="Get Adobe Reader Button" border="0" align="left" style="margin-right: 6px;"></a>
+PDF files require Adobe Reader. You can also <a href="http://www.adobe.com/products/acrobat/access_onlinetools.html" target="_blank">convert PDFs to HTML</a> with Adobe's conversion tool.</p> 
+				</div>
+			</div>
+		</div>
+		
+
+
+
+
+<script type="text/javascript">
+$(document).ready(function(){//if user hits back button Area dropdown should at least be populated, even if selected area isn't re-selected
+if(document.getElementById("stateOrTerritory").selectedIndex>0 && document.getElementById("Year").selectedIndex>0) updateSelects(3);
+});
+var aryElems=[/* best aligned with Tahoma
+       0                               1    2                 3              4                                 5                    6                 7
+0*/["stateOrTerritory",      "", "select-one",  [],            "State",                        [[4,1],[5,0]] ,  [],                 "Please select a "],/*
+1*/["Year",                      "", "select-one",  [],            "Time Series",               [[4,2],[5,0]],   [],                  "Please select a "],/* [note: example for element 5 is based on these values]
+2*/["collectionType",         "", "text",	        [],            "Collection Type",          [[4,2],[5,0]],   [],                  "Please pick a "],/*
+3*/["CountyTownBLS",      "", "text",	        [],            "County//Town or BLS", [[4,2],[5,0]],   [],                  "Please pick a "],/*
+4*/["Area",                      "", "select-one",  [0,1,2,3],  "Area",                         [[5,2]],           [0,1,2,3],        "Please select an "],/*
+5*/["Occupation",             "", "select-one",  [0,1,2,3,4],"Occupation",               [[]],                [0,1,2,3,4],     "Please select or enter a keyword for "],/*[note: submit() looks at 5 and 6 but error message only looks at first message. Better impelmentation is to OR multiple required field combinations.
+6*/["OccupationKeyword", "", "text",          [0,1,2,3,4],"Occupation Keyword",  [[]],                [0,1,2,3,4],      ""],/*
+7*/["submitButton",           "", "button",      [0,1,2,3,4,[5,6]],"Final Validation",  [[]],                [0,1,2,3,4,5],   ""]
+	];
+function getVals(inV){//hang onto values for repopulating, also check whether a dropdown needs other fields selected first
+	if(inV==null) inV = 0;//default dependency check is everything, but inV will track actually needed dependencies down to that element
+	var AllDependenciesOK = true;
+	var PreviousDependenciesOK = true;
+	for(var i=0;i<aryElems.length;i++){
+		if(aryElems[i][2]=="radio") aryElems[i][1]=document.getElementsByName(aryElems[i][0])[checkRB(aryElems[i][0])].value;
+		else{//PW only has selects and RB's so no further conditions needed
+			var oItem=document.getElementById(aryElems[i][0]);
+ 			if(aryElems[i][2]=="select-one" && oItem.selectedIndex>-1 
+			 && oItem.options[oItem.selectedIndex].text!=null 
+			 && oItem.options[oItem.selectedIndex].text.substr(0,6).toLowerCase()!="select")
+				aryElems[i][1]=oItem.options[oItem.selectedIndex].value;
+			else if(aryElems[i][2]=="text") aryElems[i][1]=oItem.value;
+			else if(aryElems[i][2]=="radio") aryElems[i][1]=oItem[checkRB(aryElems[i][0])].value;
+			else aryElems[i][1]="";
+			if(aryElems[i][3].length>0){//does this item have dependencies?
+				aryElems[i][6]=[];
+				for(var j=0;j<aryElems[i][3].length;j++){//loop thru array of items dependent on this i'th item
+					if(aryElems[i][3][j].length==null){//single item to check
+						if(document.getElementById(aryElems[ aryElems[i][3][j] ]   [0] ).selectedIndex<1){//assumption all selects have no or a blank 1st option
+							aryElems[i][6][aryElems[i][6].length]=aryElems[i][3][j];
+							AllDependenciesOK = false;//this will indicate ANY failed, even fields further down the chain that don't yet matter
+							if(aryElems[i][3][j]< inV && i<=inV) PreviousDependenciesOK = false;
+						}
+					} else {//multiple items of which one will satisfy
+						var multItemFound=false;
+						for(var k=0; k<aryElems[i][3][j].length; k++){
+							if(aryElems[ aryElems[i][3][j][k] ][2]=="select-one"
+							 && document.getElementById(aryElems[ aryElems[i][3][j][k] ]   [0] ).selectedIndex>0)//assumption all selects have no or a blank 1st option
+								multItemFound=true;
+							else if(aryElems[ aryElems[i][3][j][k] ][2]=="text"
+							 && document.getElementById(aryElems[ aryElems[i][3][j][k] ]   [0] ).value!="")
+								multItemFound=true;
+						}
+						if(!multItemFound){
+							aryElems[i][6][aryElems[i][6].length]=aryElems[i][3][j][0];//arbitrarily hold the first multiple element as needed
+							AllDependenciesOK = false;//this will indicate ANY failed, even fields further down the chain that don't yet matter
+							if(aryElems[i][3][j][0]< inV && i<=inV) PreviousDependenciesOK = false;
+						}
+					}
+					
+				}
+ 			}
+		}
+ 	}
+	return [AllDependenciesOK,PreviousDependenciesOK];
+}
+function checkDependencies(inV){//pass in element # to check only that one, or if nothing passed that the last element will check everything (e.g. submit button)
+	if(inV==null) inV=aryElems.length-1;
+
+	var aryNeedRequired=getVals(inV);
+	var needRequiredList="";
+	if(aryNeedRequired[1]==false){
+		for(var i=0; i<aryElems[inV][6].length; i++){
+			needRequiredList += "\n"+aryElems[ aryElems[inV][6][i] ]  [7] + aryElems[ aryElems[inV][6][i] ]  [4];
+		}
+		if(needRequiredList!="") alert("The following information is needed before you can proceed:\n"+needRequiredList);
+		return false;
+	}
+	return true;
+}
+var gTimeOutForUpdSel;
+function updateSelects(inV){//inV is which item was changed
+ 	if(gTimeOutForUpdSel!=null) clearTimeout(gTimeOutForUpdSel);
+	var aryHaveRequired=getVals(inV);
+	gTimeOutForUpdSel=setTimeout("updateSelects1("+inV+",0)",400);
+}
+function updateSelects1(inElem, inStep){
+		var bContinue=true;
+		var tAry=aryElems[inElem][5];
+		if(tAry[inStep][1]==0){//if the dependent select just needs to be truncated to no options
+			sayRetrieve(aryElems[ tAry[inStep][0] ]   [0],  0);
+		}else{
+			var sWhich=aryElems[ tAry[inStep][0] ]  [0];
+			var sUrl="includes/modules/PWQueries/MakeXML.cfm?which="+sWhich //tAry[0];
+			for(var j=0; j<tAry[inStep][0]; j++){//build URL var string of values up to inStep element
+				if(aryElems[j][1]=="") break;//we are missing a needed value to pass so bail out
+				else sUrl+="&v"+j+"="+aryElems[j][1];
+			}
+			if(j==tAry[inStep][0]){
+				sSelectValue=aryElems[ tAry[inStep][0] ]  [1];
+				if(tAry[inStep][1]==2 && sSelectValue.length) sUrl+="&Sel="+sSelectValue;//pass the value for which is selected
+				sayRetrieve(sWhich);
+				RepopulateSelect(sUrl, sWhich, "Select "+sWhich);
+			} else bContinue=false;
+		}
+		if(bContinue && inStep<tAry.length-1){
+			gTimeOutForUpdSel=setTimeout("updateSelects1("+inElem+","+(inStep+1)+")",400);
+		}
+}
+function sayRetrieve(inId,inTxt){
+	var oSel=document.getElementById(inId);
+	if(inTxt==0) inTxt="";
+	else {
+		if(inTxt==null) inTxt=inId;
+		inTxt="...retrieving "+inTxt+"...";
+	}
+	if(oSel.length>0)oSel.length=0;
+	oSel.options[0]=new Option(inTxt, "");
+}
+function checkRB(inRBId){//returns which rb is checked or -1 if no rb is checked
+	var oRB=document.getElementsByName(inRBId)
+	for(var i=oRB.length-1; i>=0; i--){
+		if(oRB[i].checked) break;
+	}
+	return i;
+}
+//------------------------------  XML transaction ---------------------------------
+
+	var gHttp_request = false;
+	var g1stOpt="";
+	var gSelId="";
+	function RepopulateSelect(inUrl,inSelId,in1stOpt){
+		g1stOpt=in1stOpt;
+		gSelId=inSelId;
+		gUrl=inUrl;
+		loadXML(inUrl,inSelId,in1stOpt);
+	}
+	function loadXML(inUrl,inSelId,in1stOpt) {
+	/*inUrl: (string, req) full URL to call query
+		inSelId: (string, req) id of select
+		in1stOpt (string, opt [def: "", override: "none" ]) text of top select option, pass "none" if you don't want an added 1st option */
+		  gHttp_request = false;
+	
+		  if (window.XMLHttpRequest) { // Mozilla, Safari,...
+				gHttp_request = new XMLHttpRequest();
+				if (gHttp_request.overrideMimeType) {
+					 gHttp_request.overrideMimeType('text/xml');
+				}
+		  }
+		  if (!gHttp_request) {
+				alert('Giving up :// Cannot create an XMLHTTP instance');
+				return false;
+		  }
+		  gHttp_request.onreadystatechange = function(){
+			  if (gHttp_request.readyState == 4) {
+					if (gHttp_request.status == 200) {
+						var domParser = new DOMParser();
+						xmlDoc = domParser.parseFromString(
+							gHttp_request.responseText,
+							'application/xml'
+						);			
+						var aryAreas=xmlDoc.documentElement.getElementsByTagName("xRow");
+						var oSel=document.getElementById(gSelId);
+						if(aryAreas.length>0){
+							var nBump=1;
+							if(in1stOpt==null)in1stOpt="";
+							else if(in1stOpt=="none") nBump=0;
+							else oSel.options[0]=new Option(in1stOpt,"");
+							for(i=0;i<aryAreas.length;i++){
+								oSel.options[i+nBump]=new Option(
+									aryAreas[i].getElementsByTagName("txt")[0].textContent,
+									aryAreas[i].getElementsByTagName("val")[0].textContent
+								);
+								if(aryAreas[i].getElementsByTagName("val")[0] != null
+								 && aryAreas[i].getElementsByTagName("val")[0]==aryAreas[i].getElementsByTagName("val")[0].textContent)
+									oSel.options[i+nBump].selected = true;
+							}
+						}else oSel.options[0]=new Option("  (no data was returned)  ","");
+					} else {
+		
+						 alert('There was a problem with the request.'+ gHttp_request.status);
+					}
+		  }
+		  
+		  }
+		  gHttp_request.open('GET', gUrl, true);
+		  gHttp_request.send(null);
+	 }
+
+</script>
+	<div id="bodyMainSearchBox">
+        <span id="spnUrl"></span>
+		  <h2>Search for Prevailing Wages</h2>
+        <form name="pwsearch_form" id="pwsearch_form" action="index.cfm?event=ehRegister.PWSearch" method="post" class="uniForm searchForm loginForms" onsubmit="return _CF_checkpwsearch_form(this)">	
+            <fieldset class="inlineLabels">	
+					<div class="ctrlHolder">
+						<label for="stateOrTerritory">Select a state/territory:</label>
+						<select name="stateOrTerritory" id="stateOrTerritory" onchange="updateSelects(0);">
+							<option value="">Select State</option>
+							
+							<option value="ALABAMA">ALABAMA
+							<option value="ALASKA">ALASKA
+							<option value="ARIZONA">ARIZONA
+							<option value="ARKANSAS">ARKANSAS
+							<option value="CALIFORNIA">CALIFORNIA
+							<option value="COLORADO">COLORADO
+							<option value="CONNECTICUT">CONNECTICUT
+							<option value="DELAWARE">DELAWARE
+							<option value="DISTRICT OF COLUMBIA">DISTRICT OF COLUMBIA
+							<option value="FLORIDA">FLORIDA
+							<option value="GEORGIA">GEORGIA
+							<option value="GUAM">GUAM
+							<option value="HAWAII">HAWAII
+							<option value="IDAHO">IDAHO
+							<option value="ILLINOIS">ILLINOIS
+							<option value="INDIANA">INDIANA
+							<option value="IOWA">IOWA
+							<option value="KANSAS">KANSAS
+							<option value="KENTUCKY">KENTUCKY
+							<option value="LOUISIANA">LOUISIANA
+							<option value="MAINE">MAINE
+							<option value="MARYLAND">MARYLAND
+							<option value="MASSACHUSETTS">MASSACHUSETTS
+							<option value="MICHIGAN">MICHIGAN
+							<option value="MINNESOTA">MINNESOTA
+							<option value="MISSISSIPPI">MISSISSIPPI
+							<option value="MISSOURI">MISSOURI
+							<option value="MONTANA">MONTANA
+							<option value="NEBRASKA">NEBRASKA
+							<option value="NEVADA">NEVADA
+							<option value="NEW HAMPSHIRE">NEW HAMPSHIRE
+							<option value="NEW JERSEY">NEW JERSEY
+							<option value="NEW MEXICO">NEW MEXICO
+							<option value="NEW YORK">NEW YORK
+							<option value="NORTH CAROLINA">NORTH CAROLINA
+							<option value="NORTH DAKOTA">NORTH DAKOTA
+							<option value="OHIO">OHIO
+							<option value="OKLAHOMA">OKLAHOMA
+							<option value="OREGON">OREGON
+							<option value="PENNSYLVANIA">PENNSYLVANIA
+							<option value="PUERTO RICO">PUERTO RICO
+							<option value="RHODE ISLAND">RHODE ISLAND
+							<option value="SOUTH CAROLINA">SOUTH CAROLINA
+							<option value="SOUTH DAKOTA">SOUTH DAKOTA
+							<option value="TENNESSEE">TENNESSEE
+							<option value="TEXAS">TEXAS
+							<option value="UTAH">UTAH
+							<option value="VERMONT">VERMONT
+							<option value="VIRGIN ISLANDS">VIRGIN ISLANDS
+							<option value="VIRGINIA">VIRGINIA
+							<option value="WASHINGTON">WASHINGTON
+							<option value="WEST VIRGINIA">WEST VIRGINIA
+							<option value="WISCONSIN">WISCONSIN
+							<option value="WYOMING">WYOMING
+						</select>
+					</div>
+					<div class="ctrlHolder">
+						<label for="Year">Select a data series and source:</label>
+						<select name="Year" id="Year"  onfocus="checkDependencies(1);"  onchange="updateSelects(1)" >
+ 
+							<option value="">Select Time Series</option>
+							
+							<option value="2007">2007 (July 2006 to June 2007)</option>
+							
+							<option value="2008">2008 (July 2007 to June 2008)</option>
+							
+							<option value="2009">2009 (July 2008 to June 2009)</option>
+							
+							<option value="2010">2010 (July 2009 to June 2010)</option>
+							</select>
+					</div>
+					<div class="ctrlHolder">
+						<p class="label" style="font-size: 12px; width: 44%">Choose a Collection Type:</p>
+						<div class="multiFields hideLabel">
+							<label for="collectionType_I">Choose a collection type: all industries</label>
+							<input name="collectionType_rb" id="collectionType_I" type="radio" value="I" onclick="this.form.collectionType.value=this.value;updateSelects(2)" style="display: inline;vertical-align:middle;" checked>All Industries 
+							<label for="collectionType_E">ACWIA Higher Ed.</label>
+							<input name="collectionType_rb" id="collectionType_E" type="radio" value="E" onclick="this.form.collectionType.value=this.value;updateSelects(2)" style="display: inline;vertical-align:middle;">ACWIA Higher Ed.
+							<input name="collectionType" id="collectionType" type="hidden" value="I" />
+						</div>
+					</div>
+					<div style="clear:both"></div>
+					<div class="ctrlHolder" >
+						<p class="label" style="font-size: 12px; width: 44%">Choose an area based on:</p>
+						<div class="multiFields hideLabel">
+							<label for="CountyTownBLS_C">Choose an area based on: County/Township</label>
+							<input name="CountyTownBLS_rb" id="CountyTownBLS_C" type="radio" value="C" onclick="this.form.CountyTownBLS.value=this.value;updateSelects(3)" style="display: inline;vertical-align:middle;" checked>County/Township
+							<label for="CountyTownBLS_B">BLS Areas</label>
+							<input name="CountyTownBLS_rb" id="CountyTownBLS_B" type="radio" value="B" onclick="this.form.CountyTownBLS.value=this.value;updateSelects(3)" style="display: inline;vertical-align:middle;">BLS Areas
+							<input name="CountyTownBLS" id="CountyTownBLS" type="hidden" value="C" />
+						</div>
+					</div>
+					<div style="clear:both"></div>
+					<div class="ctrlHolder" >
+						<label for="area">Select an area:</label>
+						<select name="Area" id="Area" style="width:242" onfocus="checkDependencies(4)" onchange="sayRetrieve('Occupation');updateSelects(4);"></select>
+					</div>
+                <div class="ctrlHolder">
+                    <label for="Occupation">Select an occupation:</label>
+                    <select name="Occupation" id="Occupation" class="selectInput" onfocus="checkDependencies(5)"  style="width:242;"
+						  	></select>
+						<div id="divOccupationSelect"></div>
+                </div>
+                <div class="ctrlHolder">
+                    <label for="OccupationKeyword"><strong>OR</strong> enter a keyword or phrase:</label>
+                    <input name="OccupationKeyword" id="OccupationKeyword" onfocus="checkDependencies(5)" value="" style="width:237px;" maxlength="125" type="text" class="textInput" />
+                </div>
+                <br />
+            
+                <div class="buttonHolder">
+                    <input class="buttonStyle1" id="submitButton" type="submit"  style="margin-right: 15px;margin-top: 10px;" value="Search Prevailing Wage" />
+                </div>
+            </fieldset>
+        </form>
+ 
+        <br style="clear:both" />
+    </div>	
+	</div>
+	<div id="bodyContentRightContainer">
+		<div id="grayBoxTopRound">&nbsp;</div>
+	<div id="grayBoxRight">
+		<h2>Access Your Legacy User Account</h2>
+		<div style="font-size:8pt; text-align:center; padding-top:-20;">click a link below and login</div>
+		<p id="LegacyLinks"><a href="http://www.plc.doleta.gov" target="_blank">PERM</a> &nbsp; | &nbsp; <a href="http://www.lca.doleta.gov" target="_blank">LCA</a> &nbsp; | &nbsp; <a href="http://www.h2a.doleta.gov" target="_blank">H-2A</a></p>
+	</div>
+<div id="grayBoxBottomRound">&nbsp;</div>	
+
+        <div id="blueBoxTopRound">&nbsp;</div>
+        <div id="blueBoxRight">
+            <h2>iCERT Case Status Check</h2>
+            <form name="caseStatusSearch" id="caseStatusSearch" action="index.cfm?event=ehRegister.caseStatusSearch" method="post" class="uniForm searchForm loginForms" onsubmit="return _CF_checkcaseStatusSearch(this)">	
+                <fieldset class="blockLabels" style="border: none; ">
+                <div class="ctrlHolder">
+                   
+				   	<label for="caseNumbers" style="font-size:8pt;">Enter up to 25  case numbers, one per line (e.g., G-100-12345-123456)<br />
+						<a href="#" onclick="javascript:window.open('includes/modules/boxCasePopUpCaseNumbers.htm', '_blank','top=350, left=100, height=600, width=400, status=no, menubar=no, resizable, scrollbars=yes, toolbar=no, location=no, directories=no');">  Case Numbers</a>
+						</label> 
+					<textarea name="caseNumbers" style="width: 200px; height: 75px;float:left;overflow:auto; overflow-x: hidden;" wrap="off" cols="1" id="caseNumbers" ></textarea>
+                </div>
+                <div class="buttonHolder">
+                    <input name="Searchcases" id="Searchcases"  type="submit" value="Check Status" class="buttonStyle1"  style="float: right; margin-top: 10px; margin-right: 5px;"  />
+                </div>
+                </fieldset>
+            </form>
+
+        </div>
+        <div id="blueBoxBottomRound">&nbsp;</div>
+
+
+<script type="text/javascript" src="/includes/scripts/DefaultValues.js"></script>
+<script type="text/javascript" src="/includes/scripts/dts.js"></script>
+<script type="text/javascript">//<!-- code that has to run before dropdown is rendered
+
+var arySearchVisa=[["FAQDateRange1","mm/dd/yyyy"],
+["FAQDateRange2","mm/dd/yyyy"],
+["keywords","     Enter keyword or phrase"]];
+
+var	arySubjectAreas=[["0","Select Subject Area"]];
+//var bSelAreaNote=0;
+
+
+
+	arySubjectAreas[1]=[
+	
+		["General", "General"], 
+		["Program Requirements", "Program Requirements"] ]
+	
+	arySubjectAreas[2]=[
+	
+		["Program Requirements", "Program Requirements"] ]
+	
+	arySubjectAreas[3]=[
+	
+		["Complaints", "Complaints"], 
+		["Disclosure", "Disclosure"], 
+		["Filing", "Filing"], 
+		["General", "General"], 
+		["Program Requirements", "Program Requirements"], 
+		["Technology", "Technology"] ]
+	
+	arySubjectAreas[4]=[
+	
+		["General", "General"], 
+		["Program Requirements", "Program Requirements"] ]
+	
+	arySubjectAreas[5]=[
+	
+		["Filing", "Filing"], 
+		["General", "General"], 
+		["Program Requirements", "Program Requirements"] ]
+	
+	arySubjectAreas[6]=[
+	
+		["General", "General"], 
+		["Program Requirements", "Program Requirements"] ]
+	
+	arySubjectAreas[7]=[
+	
+		["Effective Date", "Effective Date"], 
+		["Filing", "Filing"], 
+		["Standards or Major Differences", "Standards or Major Differences"] ]
+	
+var gVisaSelected=-1;
+function checkVisa(inO){
+	var oVisa=document.getElementById("Visa");
+	if(oVisa.selectedIndex==0){
+		//inId, inAryValOpt, inAryValOpt1st, inSelected, inJSCommand
+		//RepopulateDivSelect("SubjArea", null, arySubjectAreas[0], null, '');
+		alert('Please select a Visa type');
+		return false;
+	} else {
+		if(gVisaSelected=="undefined" || gVisaSelected != oVisa.selectedIndex){
+			//RepopulateDivSelect("SubjArea", arySubjectAreas[oVisa.selectedIndex], arySubjectAreas[0], null, '');
+			gVisaSelected = oVisa.selectedIndex;
+		}
+		return true;
+	}
+}
+function PopHdnFaqDts(d1,d2){
+	if(d1!=false && d1!=""){
+		d1=""+d1;//params come in as numeric so force to be string
+		document.getElementById("FAQDateRangeBegin").value=d1.substr(4,2)+"/"+d1.substr(6,2)+"/"+d1.substr(0,4);
+	}
+	if(d2!=false && d2!=""){
+		d2=""+d2;
+		document.getElementById("FAQDateRangeEnd").value=d2.substr(4,2)+"/"+d2.substr(6,2)+"/"+d2.substr(0,4);
+	}
+}
+// --></script>
+
+<style>
+#frmSearchVisa.uniForm .hideLabel label {
+	position: absolute;
+	left: -500px;
+	top: -500px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+</style>
+
+<div id="tanBoxTopRound">&nbsp;</div>
+<div id="tanBoxRight">
+	<h2>Search for FAQs</h2>
+	<div style="font-size:8pt; padding-left:7px; padding-bottom: 5px;">Select from the options below to search our database of Frequently Asked Questions</div>
+	<form name="frmSearchVisa" id="frmSearchVisa" 
+		action="index.cfm?event=ehRegister.visaFAQSearch" 
+		method="post" 
+		style="" 
+		class="uniForm searchForm loginForms">	
+
+		<fieldset class="blockLabels" style="border: none;">
+		<div class="ctrlHolder" id="divVisaHolder" style="display:none;">		
+			<label for="Visa">Visa Classification:</label>
+			
+			<select name="Visa" id="Visa"
+			 		style="width: 130px;"
+			  		class="required" required="yes" 
+					onChange="menuHideShow ('SubjArea', 0);RepopulateDivSelect('SubjArea', arySubjectAreas[this.selectedIndex], arySubjectAreas[0], arySubjectAreas[0], '');">
+				
+					<option value="">Select Visa Type</option>
+				
+					<option value="6">D-1</option>
+				
+					<option value="7">E-3</option>
+				
+					<option value="2">H-1B</option>
+				
+					<option value="3">H-1C</option>
+				
+					<option value="4">H-2A</option>
+				
+					<option value="5">H-2B</option>
+				
+					<option value="1">PERM</option>
+				
+			</select>
+		</div>
+		<div class="ctrlHolder">
+			<label for="SubjArea">Subject Area:</label>
+			<span id="spnSubjArea">
+				<select name="SubjArea" id="SubjArea" size="1" style="width: 208px;" onFocus="checkVisa(this);">
+					<option value="0">Select Subject Area</option>
+					<option value="General">General<option value="Program Requirements">Program Requirements<option value="Program Requirements">Program Requirements<option value="Complaints">Complaints<option value="Disclosure">Disclosure<option value="Filing">Filing<option value="General">General<option value="Program Requirements">Program Requirements<option value="Technology">Technology<option value="General">General<option value="Program Requirements">Program Requirements<option value="Filing">Filing<option value="General">General<option value="Program Requirements">Program Requirements<option value="General">General<option value="Program Requirements">Program Requirements<option value="Effective Date">Effective Date<option value="Filing">Filing<option value="Standards or Major Differences">Standards or Major Differences
+				</select>
+			</span>
+		</div>
+		<div class="ctrlHolder">
+			<label for="keywords">Keyword or phrase:</label>
+			<input name="keywords" id="keywords" type="text" value="     Enter keyword or phrase" size="1" maxlength="200" style="width: 200px;  color:#999999;" onFocus="ClearDefaultText(this,'     Enter keyword or phrase');">
+		</div>
+		<div class="ctrlHolder">
+			<label for="FAQDateRange" class="blockLabel">Date(s) Posted:</label>
+			<div style=" float:left;">
+				<label for="FAQDateRangeBegin" class="blockLabel">After:</label>
+				<div class="multiFields hideLabel">
+					<label for="FAQDateRange1">date posted after</label>
+					<input name="FAQDateRange1" id="FAQDateRange1" style="width: 80px; margin-right:30px; color:#999999; display:none;"  
+						value="mm/dd/yyyy" onFocus="ClearDefaultText(this,'mm/dd/yyyy');"/>
+					<label for="FAQDateRangeBegin">date posted after</label>
+					<input name="FAQDateRangeBegin" id="FAQDateRangeBegin" style="width: 80px;" maxlength="10" />
+				</div>
+			</div>
+			<div style=" float:right">
+				<label for="FAQDateRangeEnd" class="blockLabel">Before:</label>
+				<div class="multiFields hideLabel">
+					<label for="FAQDateRange2">date posted before</label>
+					<input name="FAQDateRange2" id="FAQDateRange2" style="width: 80px; color:#999999; display:none;"
+						value="mm/dd/yyyy" onFocus="ClearDefaultText(this,'mm/dd/yyyy');" />
+					<label for="FAQDateRangeEnd">date posted before</label>
+					<input name="FAQDateRangeEnd" id="FAQDateRangeEnd" style="width: 80px;" maxlength="10" />
+				</div>
+			</div>
+		</div>
+		
+		<div class="buttonHolder" id="divSearchFAQs">
+			<input class="buttonStyle1"
+			 name="SearchFAQs"
+			 id="SearchFAQs"
+			 type="submit"
+			 onClick="this.form.submit();"
+			 value="Search FAQs" 
+			 style="margin-right: 13px;margin-top: 10px;" />
+		</div>
+		</fieldset>
+	</form>
+</div>
+<div id="tanBoxBottomRound">&nbsp;</div>
+
+
+	<style>
+	.DropdownPicked{ background-color:#FFFFFF; line-height:1.35em; border:1px solid black;}
+	.DropdownSelectContainer{ position:absolute; background-color:#FFFFFF; height:140px; font-family:arial; 
+		font-size:14px; overflow:auto; border:1px solid black;}
+	.DropdownSelectItemOver{ background-color:#000099; color:#FFFFFF; padding:2px;}
+	.DropdownSelectItemOut{ background-color:#FFFFFF; color:#000000; padding:2px;}
+	</style>
+	<script type="text/javascript">//<!--
+	function menuHideShow (inId, inbHS){
+		var oDiv=document.getElementById("div"+inId);
+		var bIsShowing=(oDiv.style.display=='' ? true : false );
+		if(inbHS==1 || inbHS==-1 && bIsShowing==false){
+			oDiv.style.display='';
+			oDiv.focus();
+		}else if(inbHS==2) null;
+		else oDiv.style.display='none';
+	}
+	function DropdownSelectClick(inVal, inTxt, inId, inJSCommand){
+		document.getElementById(inId).value=inVal;//hidden field that will drive query//
+		document.getElementById("div"+inId+"Picked").innerHTML= 
+		'<img src="/includes/images/clear.gif" id="img'+inId+'" align="left" border="0" width="2" height="1">'+
+		'<img src="/includes/images/buttons/downSelect.gif" align="right" alt="click to select" />' + inTxt ;
+		menuHideShow(inId,0);
+		$("#img"+inId).height($("#div"+inId+"Picked").height());//document.getElementById("div"+inId+"Picked").style.height;
+		if(inJSCommand!=null) eval(inJSCommand);
+	}
+	function RepopulateDivSelect(inId, inAryValOpt, inAryValOpt1st, inSelected, inJSCommand){
+		/*args: inId - (req) string of element to repopulate (see code for prefixes/suffixes)
+		inAryValOpt - (opt) array of value/text pairs for dropdown options
+		inAryValOpt - (opt) array of value/text pair for adding a blank 1st default option
+		inSelected - (opt) array of value/text pair of selected option
+		inJSCommand - (opt) command to pass for click
+		*/
+		if(inAryValOpt1st != null){//prepend first option if passed in
+			var tHtml='<div class="DropdownSelectItemOut" '+
+				'onMouseOver="this.className=\'DropdownSelectItemOver\';" '+
+				'onMouseOut="this.className=\'DropdownSelectItemOut\';"'+
+				'onClick="'+
+				((inJSCommand != null) ? inJSCommand : '') +
+				'DropdownSelectClick(\''+inAryValOpt1st[0]+'\', this.innerHTML, \''+inId+'\')">'+inAryValOpt1st[1]+'</div>';
+		} else {
+			var tHtml="";
+		}
+		for(var i=0; i<inAryValOpt.length; i++){
+			if(!(inAryValOpt[i][1]==null)){
+				tHtml+='<div class="DropdownSelectItemOut" '+
+				'onMouseOver="this.className=\'DropdownSelectItemOver\';" '+
+				'onMouseOut="this.className=\'DropdownSelectItemOut\';"'+
+				'onClick="'+
+				((inJSCommand != null) ? inJSCommand : '') +
+				'DropdownSelectClick(\''+inAryValOpt[i][0]+'\', this.innerHTML, \''+inId+'\')">'+inAryValOpt[i][1]+'</div>';
+			}
+		}
+		document.getElementById("div"+inId).innerHTML=tHtml;
+		if(inSelected != null){
+			document.getElementById("div"+inId+"Picked").innerHTML='<img src="/includes/images/clear.gif" align="left" border="0" width="2" height="100%"><img src="/includes/images/buttons/downSelect.gif" align="right"  alt="click to select" />'+inSelected[1];
+			document.getElementById(inId).value=inSelected[0];
+		} else {
+			document.getElementById("div"+inId+"Picked").innerHTML='<img src="/includes/images/clear.gif" align="left" border="0" width="2" height="100%"><img src="/includes/images/buttons/downSelect.gif"align="right"   alt="click to select" />'+
+			((inAryValOpt1st != null)? inAryValOpt1st[1]: 'Select one');
+			document.getElementById(inId).value="";
+		}
+	}
+	//--></script>
+
+<script type="text/javascript">//<!-- Code that has to run after dropdown is rendered. Submit validation handled by jQuery 
+$(document).ready(function(){
+	$("#divVisaHolder").show();
+	$("#FAQDateRange1").show();
+	$("#FAQDateRange2").show();
+	$("#FAQDateRangeBegin").hide();
+	$("#FAQDateRangeEnd").hide();
+	$("#spnSubjArea").html("	<div id=\"divSubjAreaPicked\" 		class=\"DropdownPicked\"		style=\"width:208;\" 		onClick=\" if(checkVisa(this))menuHideShow('SubjArea',-1)\"				>		<img src=\"/includes/images/clear.gif\" id=\"imgSubjArea\" align=\"left\" border=\"0\" width=\"2\" height=\"1\">		<img src=\"/includes/images/buttons/downSelect.gif\" align=\"right\" alt=\"click to select\" />		Select Subject Area	</div>	<div id=\"divSubjArea\" 		class=\"DropdownSelectContainer\" 		style=\"display:none;width:208;\"				>				<div class=\"DropdownSelectItemOut\" 			onMouseOver=\"this.className='DropdownSelectItemOver';\" 			onMouseOut=\"this.className='DropdownSelectItemOut';\"			onClick=\"DropdownSelectClick('0', this.innerHTML, 'SubjArea')\">Select Subject Area		</div>			</div>	<input name=\"SubjArea\" id=\"SubjArea\" type=\"hidden\" value=\"0\"  />	");
+	$("#divSearchFAQs").html('<input class="buttonStyle1" name="SearchFAQs" id="SearchFAQs"  type="button" value="Search FAQs" style="margin-right: 13px;margin-top: 10px;" />');
+	//if user hits back button Area dropdown should at least be populated, even if selected area isn't re-selected
+	$("div.DropdownSelectContainer").parents(".ctrlHolder").css("z-index","3");
+	$("#SearchFAQs").click(function(){
+		var ErMsg="";
+		if($("#Visa").get(0).selectedIndex==0) ErMsg+="\nYou need to select a Visa type.";
+		ClearDefaultVals(arySearchVisa);
+		var ErMsgDts=chkDts('FAQDateRange1','FAQDateRange2',0,'PopHdnFaqDts(d1,d2)');
+		if(ErMsgDts!=true)ErMsg+=ErMsgDts;
+		if(ErMsg.length>0){
+			alert("The following information is needed before you may proceed:\n"+ErMsg);
+			ResetDefaultVals(arySearchVisa);
+			return false;
+		}else {
+		$("#frmSearchVisa").submit();
+		}
+	});
+});
+
+//--></script>
+
+
+	</div>
+</div>
+<div id="pageInfo" style=" clear: both;">
+	<div style="float: left">
+		<p>Created: March 10, 2009</p>
+        <p><a href="#"><img src="includes/images/backToTop.gif" alt="Back to Top" width="20" height="20"></a>
+		<a href="#" style="vertical-align: top;">Back to Top</a></p>
+	</div>
+	<div style="float: right">
+		<p>Updated: April 14, 2009</p>
+	</div>
+</div>
+
+
+
+ 
+		</div>
+		
+
+<div id="containerFooter">
+	<a href="http://www.dol.gov/dol/faqs/index.htm">Frequently Asked Questions</a> | 
+	<a href="http://www.dol.gov/dol/foia/main.htm">Freedom of Information Act</a> | 
+	<a href="http://www.dol.gov/feedback/FeedbackSurvey.asp">Customer Survey</a><br />
+	<a href="http://www.dol.gov/dol/aboutdol/website-policies.htm">Web Site Policies</a> | 
+	<a href="http://www.doleta.gov/privacy.cfm">Privacy &amp; Security Statement</a> | 
+	<a href="http://www.dol.gov/dol/disclaim.htm">Disclaimers</a> | 
+	<a href="##">Email this page</a>
+	
+	
+	<br /><br />
+
+
+
+	<strong>Employment and Training Administration</strong><br />
+	U.S. Department of Labor, Frances Perkins Building, 200 Constitution Ave., NW, Washington, DC 20210<br />
+	<a  href="http://www.doleta.gov/"><strong>www.doleta.gov</strong></a> | 
+	Telephone: <strong>1-877-US-2JOBS</strong> | TTY: 1-877-889-5627 | Fax: 1-202-693-7888 | 
+	<a href="mailto:ETAWebmaster@dol.gov"><strong>Contact Us</strong></a>
+
+</div> <img src="/includes/images/login/inaugurationBanner/About_ETA_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/About_ETA_over.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/find_job_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/find_job_over.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Business_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Business_over.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Workforce_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Workforce_over.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Grants_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Grants_over.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Library_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Library_over.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Foreign_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Foreign_over.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Performance_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Performance_over.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Regions_out.jpg" style="display:none;" /><img src="/includes/images/login/inaugurationBanner/Regions_over.jpg" style="display:none;" /> 
+
+</div>
+
+</body>
+</html> 

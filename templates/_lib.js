@@ -44,7 +44,10 @@ function thinLabels(texts, gap) {
 function placeEventLabels(texts, W, y0) {
   const lineRight = [-Infinity, -Infinity];
   for (const t of texts) {
-    const bb = t.getBBox();
+    let bb = t.getBBox();
+    if (bb.x + bb.width > W) {      // no room to the right of its line: write the label to the left of it
+      t.setAttribute("text-anchor", "end"); t.setAttribute("x", +t.getAttribute("x") - 6); bb = t.getBBox();
+    }
     const line = [0, 1].find(l => bb.x > lineRight[l] + 6 && bb.x + bb.width <= W);
     if (line == null) { t.remove(); continue; }
     t.setAttribute("y", y0 + line * 13);
@@ -58,13 +61,13 @@ function yearStep(n, W) {
   return [1, 2, 5, 10, 20, 25, 50].find(s => n / s <= fit) || 50;
 }
 
-function tipRows(tip, title, evLabel, rows, total) {
+function tipRows(tip, title, evLabel, rows, total, format = fmt) {
   tip.replaceChildren(el("div", { class: "t" }, title));
   if (evLabel) tip.append(el("div", { class: "ev" }, evLabel));
   for (const r of rows) {
     const row = el("div", { class: "r" });
     const k = el("span", { class: "key" }); k.style.background = r.color;
-    row.append(k, el("b", {}, r.value == null ? "—" : fmt(r.value)), el("span", {}, r.name));
+    row.append(k, el("b", {}, r.value == null ? "—" : format(r.value)), el("span", {}, r.name));
     tip.append(row);
   }
   if (total) {
@@ -103,7 +106,7 @@ function attachHover(svg, tip, n, xOf, show) {
 
 // Stacked bars. o = {svg, tip, periods:[{key,label,long}], series:[{name,color}],
 // values:[[per series]], events:[{index,label}], xLabel(i,p,W) -> text|null,
-// partial:Set(index), height, maxBar, totalName}
+// partial:Set(index), height, maxBar, totalName, rule:{value,label} (a dashed reference line)}
 function stackedBars(o) {
   const svg = o.svg, tip = o.tip, P = o.periods, S = o.series, V = o.values;
   const W = Math.max(280, svg.parentElement.clientWidth), small = W < 560;
@@ -115,7 +118,7 @@ function stackedBars(o) {
   svg.replaceChildren();
 
   const n = P.length, totals = V.map(v => v.reduce((a, b) => a + b, 0));
-  const max = Math.max(0, ...totals);
+  const max = Math.max(0, ...totals, o.rule ? o.rule.value : 0);
   const ticks = niceTicks(max, small ? 3 : 4), top = ticks[ticks.length - 1];
   const y = v => m.t + ph - v / top * ph;
   const band = pw / Math.max(n, 1), gap = band > 14 ? 2 : band > 5 ? 1 : 0;
@@ -155,6 +158,12 @@ function stackedBars(o) {
     });
   });
   svg.append(bars);
+  if (o.rule) {
+    const g = svgEl("g", { class: "event" }), ry = y(o.rule.value);
+    g.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: ry, y2: ry, "stroke-dasharray": "5 4" }));
+    const t = svgEl("text", { x: m.l + 4, y: ry - 5 }); t.textContent = o.rule.label; g.append(t);
+    svg.append(g);
+  }
   svg.append(svgEl("line", { class: "baseline", x1: m.l, x2: W - m.r, y1: m.t + ph, y2: m.t + ph }));
 
   P.forEach((p, i) => {
@@ -180,7 +189,9 @@ function stackedBars(o) {
 }
 
 // Multi-series lines with a crosshair. o = {svg, tip, periods, series:[{name,color}],
-// values:[[per series]] (null = gap), events, xLabel, height}
+// values:[[per series]] (null = gap), events, xLabel, height, format (tooltip), tick (axis),
+// zoom (start the axis at a round number under the lowest value instead of zero)}.
+// Returns {floor}: where the axis starts, so the caller can say so when it is not zero.
 function lineChart(o) {
   const svg = o.svg, tip = o.tip, P = o.periods, S = o.series, V = o.values;
   const W = Math.max(280, svg.parentElement.clientWidth), small = W < 560;
@@ -193,15 +204,23 @@ function lineChart(o) {
 
   const n = P.length;
   const max = Math.max(0, ...V.flat().filter(v => v != null));
-  const ticks = niceTicks(max, small ? 3 : 4), top = ticks[ticks.length - 1];
-  const y = v => m.t + ph - v / top * ph;
+  let ticks = niceTicks(max, small ? 3 : 4), lo = 0;
+  if (o.zoom) {
+    // round steps sized to the spread of the data, starting at the last one under the lowest value
+    const min = Math.min(...V.flat().filter(v => v != null)), raw = (max - min) / (small ? 3 : 4) || 1;
+    const p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(s => s * p).find(s => s >= raw);
+    lo = Math.max(0, Math.floor(min / step) * step);
+    if (lo > 0) { ticks = []; for (let v = lo; v <= Math.ceil(max / step) * step + 1e-9; v += step) ticks.push(+v.toFixed(6)); }
+  }
+  const top = ticks[ticks.length - 1];
+  const y = v => m.t + ph - (v - lo) / (top - lo) * ph;
   const x = i => m.l + (n > 1 ? i / (n - 1) * pw : pw / 2);
 
   const grid = svgEl("g", { class: "grid" }), axis = svgEl("g", { class: "axis" });
   for (const t of ticks) {
-    if (t > 0) grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+    if (t > lo) grid.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
     const tx = svgEl("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" });
-    tx.textContent = compact(t); axis.append(tx);
+    tx.textContent = (o.tick || compact)(t); axis.append(tx);
   }
   svg.append(grid);
   const evG = svgEl("g", { class: "event" });
@@ -245,9 +264,10 @@ function lineChart(o) {
       if (v != null) { c.setAttribute("cx", x(i)); c.setAttribute("cy", y(v)); }
     });
     const ev = events.find(e => e.index === i);
-    tipRows(tip, P[i].long, ev && ev.label, S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] })));
+    tipRows(tip, P[i].long, ev && ev.label, S.map((s, k) => ({ name: s.name, color: s.color, value: V[i][k] })), null, o.format);
     placeTip(tip, svg, W, x(i), m.t);
   });
+  return { floor: lo };
 }
 
 // Legend as buttons. opts: {line, toggled(s), disabled(s), onPick(s), title(s)}

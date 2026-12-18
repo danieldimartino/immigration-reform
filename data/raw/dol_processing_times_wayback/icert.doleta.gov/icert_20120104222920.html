@@ -1,0 +1,1457 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><script type="text/javascript" src="/CFIDE/scripts/cfform.js"></script>
+<script type="text/javascript" src="/CFIDE/scripts/masks.js"></script>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+	<title>Welcome to the iCERT Portal</title>	
+	<link rel="stylesheet" href="/includes/css/appMain.css?i=3020" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/appLogin.css?i=3130" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/themes/base.tabs.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/themes/jQueryUITabsPrelogin.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/themes/jQueryUITabsPortal.css" type="text/css" media="all" /> 
+	<link rel="stylesheet" href="/includes/css/themes/jQueryUITabsAccounts.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/uni-form-iCERT.css" type="text/css" media="all" />
+    <!--[if lte ie 7]><link rel="stylesheet" href="includes/css/ie.css" type="text/css" media="all" /><![endif]-->
+    <!--[if lte IE 6]><link rel="stylesheet" href="includes/css/ie6.css" type="text/css" media="all" /><![endif]--> 
+	<link rel="stylesheet" href="/includes/css/print.css" type="text/css" media="print" />   
+	
+		
+		<script type="text/javascript" src="includes/scripts/jquery-1.3.1.min.js"></script>
+		<script type="text/javascript" src="includes/scripts/jquery-ui-1.6rc6.min.js"></script>
+		<script src="includes/scripts/uni-form.jquery.js" type="text/javascript"></script>
+		<script src="includes/scripts/autotab.jquery.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.validate.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.dimensions.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.nyroModal-1.4.1.pack.js" type="text/javascript"></script>
+        <script src="includes/js/script-styles.js" type="text/javascript"></script>
+		
+		
+		
+		
+		
+		
+		
+
+<script type="text/javascript">	
+$(document).ready(function(){
+		//var $mtabs = $('#tabs > ul').tabs();	
+	$("#jQueryUITabsPrelogin > ul").tabs();
+	$("#jQueryUITabsPortal > ul").tabs();
+	$("#jQueryUITabsRegister > ul").tabs();	
+	TJK_legend();
+		//startTimer();
+	$("#tabs > ul").tabs( 
+		defaults = {                    
+			 navClass: 'ui-tabs-nav-login',
+			 selectedClass: 'ui-tabs-selected-login',
+			 unselectClass: 'ui-tabs-unselect-login',
+			 disabledClass: 'ui-tabs-disabled-login',
+			 panelClass: 'ui-tabs-panel-login',
+			 hideClass: 'ui-tabs-hide-login',
+			 loadingClass: 'ui-tabs-loading-login'
+		 }	
+	,
+	{
+		select: function(e,ui) {
+			if ($(ui.tab).attr('href') == '#fragment-1') {				
+				//var selected = $mtabs.data('selected.tabs');				
+				//$('#tabs #systemAlert a').addClass("colorRedA");
+			} else {
+				//$('#tabs #systemAlert').removeClass("colorRedA");
+			}
+		}
+	});
+	/* $("#bodyContentMasterContainer, #containerBodyLogin, #containerFooter").fadeIn("slow");		
+	if ($("containerBodyLogin").is(':visible') == false)
+		$("containerBodyLogin").show();
+	*/
+});
+</script>
+
+
+
+<script type="text/javascript">
+<!--
+    _CF_checkfrmLogin = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            return true;
+        }
+    }
+//-->
+</script>
+
+<script type="text/javascript">
+	if (window.ColdFusion) ColdFusion.required['caseNumbers']=true;
+</script>
+<script type="text/javascript">
+<!--
+    _CF_checkcaseStatusSearch = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+        //form element caseNumbers required check
+        if( !_CF_hasValue(_CF_this['caseNumbers'], "TEXTAREA", false ) )
+        {
+            _CF_onError(_CF_this, "caseNumbers", _CF_this['caseNumbers'].value, "Please enter at least one Case Number");
+            _CF_error_exists = true;
+        }
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            return true;
+        }
+    }
+//-->
+</script>
+<script type="text/javascript">
+<!--
+    _CF_checkpwsearch_form = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            return true;
+        }
+    }
+//-->
+</script>
+</head>
+
+<body>
+
+
+
+
+<div id="wrapper">
+
+	<div id="mainContainer">
+	
+		
+
+<div style="display:none;"><a href="#content">Skip to content</a></div>
+<div id="header">
+
+  <div id="searchETA">
+    <form method="post" action="http://www.doleta.gov/gsearch.cfm" id="suggestion_form" name="suggestion_form">
+      <p><label for="q">Search ETA</label></p>
+	  <p>      	
+        <input type="text" id="q" name="q" value="Enter Search Term" onclick="this.value=''" >
+        <input type="hidden" name="site" value="Doleta_Whole">
+        <input type="hidden" name="client" value="doleta_frontend">
+        <input type="hidden" name="output" value="xml_no_dtd">
+        <input type="hidden" name="proxystylesheet" value="doleta_frontend">
+        <input style="background-color:#C6C6C6; font-size:0.8em; padding:0;" name="search" type="submit" value="SEARCH" />
+      </p>
+    </form>
+  </div>
+  <div id="subscribe">
+    <p><label for="login">Subscribe to E-mail Updates</label></p>
+    <form  action="https://service.govdelivery.com/service/multi_subscribe.html" method="post">
+      <p>
+        <input type="hidden" name="code" value="USDOL" />
+        <input type="hidden" name="origin" value="http://www.dol.gov" />
+        <input type="text" id="login" name="login" value="Enter E-mail Address" onclick="this.value=''" />
+        <input style="background-color:#C6C6C6; font-size:0.8em; padding:0;" name="Subscribe" type="submit" value="SUBSCRIBE" />
+      </p>
+    </form>
+  </div>
+  <div id="dol_logo"><a href="http://www.dol.gov"><img src="/includes/images/Header/dol_sym.gif" alt="Seal of the United States Department of Labor" border="0" /></a></div>
+  <div id="headText"><span id="dol1"><a href="http://www.dol.gov">UNITED STATES</a></span><span id="phantomSpace"></span> <span id="dol2"><a href="http://www.dol.gov">DEPARTMENT OF LABOR</a></span></div>
+  <div style="clear:both;"></div>
+  
+  <div id="headlinks"><a href="http://www.dol.gov/dol/siteindex.htm">A to Z</a> |  <a href="http://www.doleta.gov/sitemap.cfm">Site Map</a> |  <a href="http://webapps.dol.gov/dolfaq/dolfaq.asp">FAQs</a> |  <a href="http://webapps.dol.gov/libraryforms/">Forms</a> |  <a href="http://www.dol.gov/dol/aboutdol/main.htm">About DOL</a> |  <a href="http://www.doleta.gov/contact.cfm">Contact Us</a> |  <a href="http://www.dol.gov/dol/topic/Spanish-speakingTopic.htm">Espa&ntilde;ol</a></div>    
+
+  <div id="two">
+    <ul>
+      <li><a href="http://www.doleta.gov/etainfo/">About ETA</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/jobseekers/">Find Job &amp;<br />
+        Career Info</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/business/">Business &amp;<br />
+        Industry</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/usworkforce/">Workforce<br />
+        Professionals</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/grants/">Grants &amp;<br />
+        Contracts</a></li>
+      <li><a href="http://www.doleta.gov/reports/">ETA Library</a></li>
+      <li class="twoLines"><a href="http://www.foreignlaborcert.doleta.gov/">Foreign Labor<br />
+        Certification</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/Performance/">Performance<br />
+      &amp; Results</a></li>
+      <li class="twoLines lastone"><a href="http://www.doleta.gov/regions/">Regions &amp;<br />
+        States</a></li>
+    </ul>
+  </div>
+  <div style="clear:both;"></div>
+  
+  <div id="three">
+      <div id="agency">Employment and Training Administration</div>
+  </div>
+
+</div>
+
+<div id="headSeparator"></div>
+
+	<div id="breadcrumbs">
+		<a href="http://www.doleta.gov">ETA Home</a>
+		            
+			&nbsp;&gt;&nbsp;<a href="index.cfm?event=ehGeneral.dspLogin">iCERT Portal</a>          
+
+			
+	</div>
+
+		<div id="containerBodyLogin">
+			<a name="content"></a>
+			
+
+
+<style>#containerBodyLogin, #footer {display: none};</style> 
+
+<script type="text/javascript">
+$(document).ready(function() {
+	$("#frmLogin").validate({
+		errorClass: "validationError",
+		//errorContainer: $("#loginMessageBox"),
+		errorLabelContainer: $("#loginMessageBox ul"),
+        rules: { 
+            loginUserEmail: {
+				required: true
+			},
+			loginUserPassword: {
+				required: true//,
+			//	minlength:8,
+			//	maxlength:15//,
+				//required: "password"
+			}
+		},
+        messages: { 
+            loginUserEmail: "Please enter your Username",
+			loginUserPassword: {
+				required: "Please enter your Password"//,
+				//minlength: "Your password must be at least 8 characters long"
+			}
+		}
+    }); 
+	$("#containerBodyLogin, #footer").fadeIn("slow");		
+});
+
+
+</script>
+
+<div id="bodyContentMasterContainer">
+    <h1>Welcome to the iCERT Visa Portal System</h1>
+	<div id="bodyContentMainContainer">
+		<fieldset id="frontPageLogin" style="padding-top: 5px">
+			
+			
+				<div id="divideContainer50-50Left">			
+					<form name="frmLogin" id="frmLogin" action="index.cfm?event=ehGeneral.doLogin" method="post" style="border-right: 0" class="uniForm loginForms" onsubmit="return _CF_checkfrmLogin(this)">
+						<fieldset class="inlineLabels">
+							<div class="ctrlHolder">
+                            	<label for="loginUserEmail" style="font-weight: bold;">Username:</label>
+								<input type="Text" maxlength="50" message="Username required." name="loginUserEmail" id="loginUserEmail" required="yes" 
+									title="Login (your email address)" value="" style="width: 170px;">
+            				</div>						
+                            <div class="ctrlHolder">                            
+								<label for="loginUserPassword" style="font-weight: bold; ">Password:</label>
+								<input type="password" maxlength="15" message="Password required." name="loginUserPassword" id="loginUserPassword" required="yes"
+									title="Password (8-15 characters)" value="" 
+									style="width: 170px; ">
+                    		</div>
+                        	<input class="buttonStyle1" style="width:80px;margin-top:5px; margin-left: 178px;" type="submit" name="loginSubmit" value="Log In">
+     					</fieldset>
+                    </form>
+
+				</div>
+				<div id="divideContainer50-50Right">					
+					<h4>New to the iCERT System? <a href="index.cfm?event=ehRegister.registerNotice" style="font-weight: normal"><br />
+				    Create Your Portal Account Today</a></h4>
+					<h4>Forgot your username or password?<a href="index.cfm?event=ehRegister.forgotPassword" style="font-weight: normal"><br />Click Here</a></h4>
+				</div> 
+		</fieldset>
+		
+		<div id="bodyMainTabs">
+			<div id="jQueryUITabsPrelogin">
+				<ul>
+					<li id="colorRED1"><a href="#fragment-1"><span>System Alerts</span></a></li>
+					<li><a href="#fragment-2"><span>PERM Processing Times</span></a></li>
+					<li><a href="#fragment-3"><span>Forms</span></a></li>
+					<li><a href="#fragment-4"><span>User Guides</span></a></li>
+                    <li><a href="#fragment-5"><span>Legacy Accounts</span></a></li>
+				</ul>
+				<div id="fragment-1" >
+					
+
+<script type="text/javascript">
+	$(document).ready(function(){
+		$('#sysAlert .mainText').hide(); 
+	   	$('#sysAlert .topic a').click(function() {
+			var alertTopicID = this.id.charAt(this.id.indexOf('_') + 1);
+			$('#sysAlertText_' + alertTopicID).slideToggle("fast"); 
+			return false;
+	    });
+		
+		$('#sysAlert .moreText').hide(); 
+	   	$('#sysAlert .mainText a.mainTextMore').click(function() {
+			var alertMoreID = this.id.charAt(this.id.indexOf('_') + 1);
+			$('#sysAlertMoreText_' + alertMoreID).slideToggle("fast"); 
+			$('#sysAlertMore_' + alertMoreID + ' span').toggle(); 
+			return false;
+	    });		
+	});
+</script>
+
+<div id="sysAlertMain">	
+	<div id="sysAlert">
+	
+		
+			<div class="topic">
+				
+					<a href="javascript:void(0)" id="sysAlertTopic_1" class="">LCA WARNING:Effective upon the enactment of HR 1, the American Recovery and Reinvestment Act of 2009...</a>
+				
+			</div>
+			
+				<div class="mainText" id="sysAlertText_1">
+					<b>LCA WARNING:</b> Effective upon the enactment of HR 1, the American Recovery and Reinvestment Act of 2009, Public Law 111-5, pursuant to section 1611(b), Div. A, it is unlawful for any recipient of funding under title I of the Emergency Economic Stabilization Act of 2008 (Public Law 110-343) or section 13 of the Federal Reserve Act (12 U.S.C. 342 et seq.) to hire any nonimmigrant described in section 101(a)(15)(h)(i)(b) of the Immigration and Nationality Act (8 U.S.C. 1101(a)(15)(h)(i)(b)) 
+						<a href="javascript:void(0)" id="sysAlertMore_1" class="mainTextMore"><span>...MORE</span><span style="display: none">...LESS</span></a>
+						<div class="moreText" id="sysAlertMoreText_1">unless the recipient is in compliance with the requirements for an H-1B dependent employer (as defined in section 212(n)(3) (8 U.S.C. 1182(n)(3))), except that the second sentence of section 212(n)(1)(E)(ii) of such Act shall not apply. Employers who are recipients of such funding may not file Labor Condition Applications (LCAs) for new hires unless they complete the actions and make the attestations required of dependent employers. For more information regarding who is required to file under this provision, please see the USCIS guidance at http://www.uscis.gov/<br><br><b>*Until further notice, for those companies that are not dependent H-1B employers but are subject to this provision, please check Box "B" in Section F-1.1 of the ETA-9035 in order to demonstrate compliance as required. It is recommended that such employers retain documentation regarding their status.*</b></div>				
+					
+				</div>			
+			
+		
+	</div>
+</div>
+
+
+
+
+				</div>
+				<div id="fragment-2">
+					 
+
+<style>table.secListing tbody th {background-color: #009FEC}</style>
+<div class="secContent" style="margin-bottom: 10px">
+
+	<h5 class="secTitle">
+		PERM Processing Times 
+		<em>(as of 12/06/2011)</em>
+	</h5>
+
+	<table class="secListing" border="0" cellspacing="1" summary="PERM Processing Times">
+		<colgroup>
+			<col width="35%" />
+			<col width="30%" />
+			<col width="30%" />
+		</colgroup>	
+		<thead>	
+			<tr>
+				<th id="processingQueue" scope="col" rowspan="2">Processing Queue</th>
+				<th id="priorityDates" scope="col" colspan="2" align="center">Priority Dates</th>
+			</tr>	
+			<tr>
+				<th id="pdMonth" align="center">Month</th>
+				<th id="pdYear" align="center">Year</th>
+			</tr>				
+		</thead>
+		<tbody>	
+			<tr>
+				<th id="qReview" headers="processingQueue">Analyst Reviews</th>
+				<td headers="priorityDates pdMonth qReview" align="center">August</td>
+				<td headers="priorityDates pdYear qReview" align="center">2011</td>
+			</tr>
+			<tr class="alt">
+				<th id="qAudits" headers="processingQueue">Audits</th>
+				<td headers="priorityDates pdMonth qAudits" align="center">April</td>
+				<td headers="priorityDates pdYear qAudits" align="center">2011</td>
+			</tr>
+			<tr>
+				<th id="qStdAppeals" headers="processingQueue">Reconsideration Requests to the CO</th>
+				<td headers="priorityDates pdMonth qStdAppeals" align="center">February</td>
+				<td headers="priorityDates pdYear qStdAppeals" align="center">2010</td>
+			</tr>
+			<tr class="alt">
+				<th id="qErrAppeals" headers="processingQueue">Gov't Error Reconsiderations</th>
+				<td headers="priorityDates pdMonth qErrAppeals" colspan="2" class="icon">Current</td>
+			</tr>	
+		</tbody>
+	</table>
+	
+</div>
+
+<div class="secContent">
+
+	<p style="padding-bottom: 12px">
+    	OFLC continues its effort to reduce the Permanent Labor Certification Program's pending caseload as part of our larger Departmental commitment to customer service. The dates posted on iCERT above reflect the month and year in which cases were filed that are now being adjudicated at the Atlanta National Processing Center. For various reasons, we may be completing the processing of applications filed prior to the month posted on iCERT. If your application was filed more than 3 months prior to the month posted, you may contact our Helpdesk for a status on the application at <a href="mailto:plc.atlanta@dol.gov">plc.atlanta@dol.gov</a>.
+    </p>
+
+	<h5 class="secTitle">
+		Quarterly/Annual Performance Reports
+	</h5>
+	
+	<ul style="padding-bottom: 12px">
+		<li>FY 2009 <a href="http://www.foreignlaborcert.doleta.gov/pdf/2009_Annual_Report.pdf" target="_blank">Annual Performance Report</a></li>
+		<li>FY 2007 <a href="includes/modules/callDoc.cfm?RequestedDocument=OFLC_FY2007_Annual_Report.pdf" target="_blank">Annual Performance Report</a></li>
+		<li>FY 2006 <a href="includes/modules/callDoc.cfm?RequestedDocument=OFLC_FY2006_Annual_Report.pdf" target="_blank">Annual Performance Report</a></li>
+	</ul>
+
+	<h5 class="secTitle">
+		PERM Fact Sheet
+	</h5>
+    <ul>
+		<li>06/2011 <a href="includes/modules/callDoc.cfm?RequestedDocument=PERM_Factsheet_6_27_11.pdf" target="_blank">Fact Sheet</a></li>
+    </ul>
+
+</div>
+
+<p class="formsInstructionsParagraph" style="margin-bottom: 0px; padding-bottom: 0px;"><a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank"><img src="/includes/images/get_adobe_reader.gif" alt="Get Adobe Reader Button" border="0" align="left" style="margin-right: 6px;"></a>
+PDF files require Adobe Reader. You can also <a href="http://www.adobe.com/products/acrobat/access_onlinetools.html" target="_blank">convert PDFs to HTML</a> with Adobe's conversion tool.</p> 
+				</div>
+				<div id="fragment-3">
+					
+
+<div class="secContent">
+
+	<table class="secListing" border="0" cellspacing="1" summary="Downloadable visa program forms and form instructions">
+		<colgroup>
+			<col width="15%" />
+			<col />
+			<col width="20%" />
+		</colgroup>
+		<thead>	
+			<tr>
+				<th scope="col">Visa Program</th>
+				<th scope="col" colspan="1">OMB Form Number and Title</th>
+				<th scope="col">Form Instructions</th>
+			</tr>
+		</thead>
+		<tbody>	
+						
+					<tr class="">				
+						<td><li>PW</li></td>	
+						<td>ETA Form 9141<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9141.pdf" target="_blank">Application for Prevailing Wage Determination</a>				
+							
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9141_General_Instructions.pdf" target="_blank"><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="alt">				
+						<td><li>PERM</li></td>	
+						<td>ETA Form 9089<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/9089form.pdf" target="_blank">Application for Permanent Employment Certification</a>				
+							
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/pdf/9089inst.pdf" target="_blank"><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="">				
+						<td><li>H-1B</li><li>H-1B1</li><li>E-3</td>	
+						<td>ETA Form 9035<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9035_2009_Revised.pdf" target="_blank">Labor Condition Application for Nonimmigrant Workers</a>				
+							
+									<li><a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9035CP_Appendix_I_121908.pdf" target="_blank">Appendix I (General Instructions)</a></li>
+								
+									<li><a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9035_CP_Appendix_II_121908.pdf" target="_blank">Appendix II (General Instructions)</a></li>
+								
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9035CP_2009_Revised.pdf" target="_blank"><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="alt">				
+						<td><li>H-2A</li><li>H-2B</td>	
+						<td>ETA Form 9142<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9142.pdf" target="_blank">Application for Temporary Employment Certification</a>				
+							
+									<li><a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9142_Appendix_A2.pdf" target="_blank">Appendix A.2 (For H-2A Only)</a></li>
+								
+									<li><a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9142_APPENDIX_B1.pdf" target="_blank">Appendix B.1 (For H-2B Only)</a></li>
+								
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/pdf/ETA_Form_9142_General_Instructions_FINAL.pdf" target="_blank"><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="">				
+						<td><li>H-2A</li><li>H-2B</td>	
+						<td>ETA Form 750A<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/eta750a.pdf" target="_blank">Application for Alien Employment Certification</a>				
+							
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/750inst.cfm" target="_blank"><img src="includes/images/iconWeb.gif" alt="Web icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="alt">				
+						<td><li>H-2A</li><li>H-2B</td>	
+						<td>ETA Form 750B<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/eta750b1.pdf" target="_blank">Statement of Qualifications of Alien</a>				
+							
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/750inst.cfm" target="_blank"><img src="includes/images/iconWeb.gif" alt="Web icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="">				
+						<td><li>H-2A</li></td>	
+						<td>ETA Form 790<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/Revised_ETA_Form_790.pdf" target="_blank">Agricultural and Food Processing Clearance Order</a>				
+							
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/790inst.cfm" target="_blank"><img src="includes/images/iconWeb.gif" alt="Web icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="alt">				
+						<td><li>H-1C</li></td>	
+						<td>ETA Form 9081<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/eta9081.pdf" target="_blank">Nurses for Disadvantaged Areas</a>				
+							
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/pdf/eta9081.pdf" target="_blank"><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="">				
+						<td><li>D-1</li></td>	
+						<td>ETA Form 9033<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/FormETA90334-4-08.pdf" target="_blank">Attestation for Employers Using Alien Crewmembers for Longshore Activities in <strong>U.S. Ports</strong></a>				
+							
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/pdf/FormETA90334-4-08.pdf" target="_blank"><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+							
+					<tr class="alt">				
+						<td><li>D-1</li></td>	
+						<td>ETA Form 9033A<br/>
+							<a href="http://www.foreignlaborcert.doleta.gov/pdf/d1.pdf" target="_blank">Attestation for Employers using Alien Crewmembers for Longshore Activities at Locations in the <strong>State of Alaska</strong></a>				
+							
+                            
+						</td>	
+						<td class="icon">
+							
+								<a href="http://www.foreignlaborcert.doleta.gov/pdf/d1.pdf" target="_blank"><img src="includes/images/iconAcrobat.gif" alt="Acrobat icon: Link to download instructions" border="0" /></a>
+							
+						</td>
+					</tr>
+					
+		</tbody>
+	</table>
+	
+</div>
+
+<p class="formsInstructionsParagraph" style="margin-bottom: 0px; padding-bottom: 0px;"><a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank"><img src="/includes/images/get_adobe_reader.gif" alt="Get Adobe Reader Button" border="0" align="left" style="margin-right: 6px;"></a>
+PDF files require Adobe Reader. You can also <a href="http://www.adobe.com/products/acrobat/access_onlinetools.html" target="_blank">convert PDFs to HTML</a> with Adobe's conversion tool.</p> 
+				</div>
+				<div id="fragment-4">
+					
+
+<script language="JavaScript" type="text/javascript">
+	function popupUserGuide(appName) {
+		var docName;
+		switch (appName) {
+			case 'lca_external':
+				docName = 'iCERT_LCA_Mod_External_User_Guide.pdf';
+				break;
+			case 'portal':
+				docName = 'iCERT_Portal_User_Guide.pdf';
+				break;
+			case 'pw':
+				docName = 'iCERT_Prevailing_Wage_Quick_Start_Guide.pdf';
+				break;	
+			case 'pjr':
+				docName = 'External H-2A Public Job Registry User Guide.pdf';
+				break;
+		}
+		window.open('/library/user_guides/' + docName, 'win_' + appName);
+		if (window.opener != null && !window.opener.closed) 
+			window.close();
+	}
+</script>
+
+<div class="secContent">
+
+	<table class="secListing" border="0" cellspacing="1" summary="User Guides">
+		<colgroup>
+			<col width="100" />
+			<col />
+			<col width="130" />
+		</colgroup>
+		<thead>	
+			<tr>
+				<th scope="col">Program</th>
+				<th scope="col">Name of Document</th>
+				<th scope="col">Type of Document</th>
+			</tr>
+		</thead>
+		<tbody>	
+			<tr>
+            	<td>Portal</td>
+                <td><a href="javascript:void(0)" onclick="popupUserGuide('portal')">iCERT Portal User Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>LCA</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('lca_external')">LCA External User Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>PW</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('pw')">PW Quick Start Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+				<td>PJR</td>
+				<td>
+                 <a href="javascript:void(0)" onclick="popupUserGuide('pjr')">iCERT H-2A Public Job Registry User Guide</a>
+                </td>
+				<td class="icon">PDF</td>
+			</tr>
+		</tbody>
+	</table>
+
+</div>
+
+<p class="formsInstructionsParagraph" style="margin-bottom: 0px; padding-bottom: 0px;"><a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank"><img src="/includes/images/get_adobe_reader.gif" alt="Get Adobe Reader Button" border="0" align="left" style="margin-right: 6px;"></a>
+PDF files require Adobe Reader. You can also <a href="http://www.adobe.com/products/acrobat/access_onlinetools.html" target="_blank">convert PDFs to HTML</a> with Adobe's conversion tool.</p>
+				</div>
+                <div id="fragment-5">
+					
+
+<div class="secContent" style="margin: 0">
+
+	<table class="secListing" border="0" cellspacing="1" summary="Legacy Accounts">
+		<colgroup>
+			<col width="100" />
+			<col />
+		</colgroup>
+		<thead>	
+			<tr>
+				<th scope="col">Program</th>
+				<th scope="col">Name of Application</th>
+			</tr>
+		</thead>
+		<tbody>	
+			<tr>
+            	<td><a href="http://www.plc.doleta.gov" target="_blank">PERM</a></td>
+                <td>Foreign Labor Certification, Permanent Online System</td>				
+			</tr>
+			<tr>
+				<td><a href="http://www.lca.doleta.gov" target="_blank">LCA</a></td>
+				<td>Foreign Labor Certification, LCA Online System</a></td>				
+			</tr>
+			<tr>
+				<td><a href="http://www.h2a.doleta.gov" target="_blank">H-2A</a></td>
+				<td>Foreign Labor Certification, H-2A Online System</a></td>
+				
+			</tr>
+		</tbody>
+	</table>
+
+</div>
+            
+
+
+
+
+				</div>
+			</div>
+		</div>
+        
+        
+
+<map name="usamapMap">
+    <area shape="POLY" alt="WYOMING" coords="169,84,228,91,223,137,158,130,166,84,169,84,169,84" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=WY">
+    <area shape="POLY" alt="KENTUCKY" coords="382,178,399,171,403,173,405,164,410,163,411,158,424,163,429,160,435,163,441,176,428,187,370,193,372,189,371,185,376,185,382,178,382,178" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=KY">
+    <area shape="POLY" alt="NEVADA" coords="81,102,135,116,120,185,111,181,110,195,71,136,81,102,81,102" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=NV">
+    <area shape="POLY" alt="WASHINGTON" coords="82,15,128,27,122,63,88,58,87,62,79,56,74,57,61,43,64,17,85,17,91,18,82,15,82,15" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=WA">
+    <area shape="RECT" alt="VERMONT" coords="520,135,548,148" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=VT">
+    <area shape="RECT" alt="VIRGIN ISLANDS" coords="405,346,442,382" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=VI">
+    <area shape="POLY" alt="NORTH CAROLINA" coords="418,208,426,198,432,198,435,193,441,194,444,185,501,178,506,187,501,199,485,213,480,214,466,204,458,207,451,202,435,206,431,208,418,208,418,208" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=NC">
+    <area shape="POLY" alt="UTAH" coords="135,115,160,119,158,131,178,136,169,184,121,174,135,115,135,115" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=UT">
+    <area shape="POLY" alt="OREGON" coords="46,91,49,74,62,41,69,49,75,56,90,59,122,61,126,67,114,76,115,83,109,106,82,101,46,91,46,91" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=OR">
+    
+    <area shape="POLY" alt="TEXAS" coords="187,245,225,248,231,193,261,196,260,220,284,227,296,230,307,226,321,234,326,278,281,310,287,324,281,323,263,318,242,276,218,285,206,275,203,262,187,245,187,245" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=TX">
+    <area shape="POLY" alt="VIRGINIA" coords="428,186,437,176,442,180,447,176,458,174,460,159,464,166,469,147,473,150,477,147,482,153,479,157,489,160,500,160,500,177,427,188,428,186,428,186" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=VA">
+    <area shape="POLY" alt="MISSISSIPPI" coords="360,214,381,213,381,267,367,270,367,259,359,259,349,264,354,250,351,228,360,214,360,214" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=MS">
+    <area shape="RECT" alt="NEW HAMPSHIRE" coords="522,153,549,167" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=NH">
+    <area shape="RECT" alt="PUERTO RICO" coords="341,345,385,381" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=PR">
+    <area shape="POLY" alt="OHIO" coords="407,128,420,127,431,129,443,121,447,143,432,164,419,163,410,159,407,128,407,128" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=OH">
+    <area shape="POLY" alt="OKLAHOMA" coords="232,188,314,191,316,231,308,225,287,230,260,219,263,194,230,194,232,188,232,188" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=OK">
+    <area shape="POLY" alt="LOUISIANA" coords="322,239,337,239,338,237,350,238,353,250,348,262,358,263,359,261,367,261,368,266,374,271,378,283,375,287,358,285,341,279,324,278,324,267,328,260,323,250,322,239,322,239" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=LA">
+    <area shape="POLY" alt="SOUTH DAKOTA" coords="232,81,295,84,295,118,299,125,292,124,285,120,276,117,225,115,232,81,232,81" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=SD">
+    
+    <area shape="POLY" alt="NORTH DAKOTA" coords="234,43,292,46,296,83,230,79,234,43,234,43" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=ND">
+    <area shape="POLY" alt="ARIZONA" coords="315,197,325,198,327,196,352,197,352,195,360,197,360,202,365,204,366,208,359,212,350,230,352,241,323,240,322,232,316,232,316,219,318,207,315,197,315,197" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=AR">
+    <area shape="RECT" alt="MASSACHUSETTS" coords="521,171,544,182" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=MA">
+    <area shape="RECT" alt="RHODE ISLAND" coords="522,187,540,200" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=RI">
+    <area shape="POLY" alt="NEBRASKA" coords="225,115,276,117,280,121,289,121,296,126,305,155,241,151,243,140,221,137,225,115,225,115" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=NE">
+    <area shape="POLY" alt="GEORGIA" coords="408,213,417,245,416,251,417,259,424,263,428,261,448,260,451,263,451,257,457,259,461,242,428,210,410,210,408,213,408,213" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=GA">
+    <area shape="POLY" alt="MINNESOTA" coords="291,47,308,47,309,41,315,47,319,51,356,56,335,72,328,85,331,99,341,103,348,114,297,111,297,88,293,87,295,74,291,47,291,47" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=MN">
+    <area shape="POLY" alt="SOUTH CAROLINA" coords="458,241,439,220,429,209,448,203,460,208,466,205,482,216,475,225,458,241,458,241" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=SC">
+    <area shape="POLY" alt="MICHIGAN" coords="370,89,379,89,376,132,415,127,419,108,397,71,363,61,342,73,363,81,370,89,370,89" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=MI">
+    
+    <area shape="POLY" alt="IOWA" coords="297,113,345,112,341,122,354,126,357,131,344,147,303,148,297,126,297,113,297,113" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=IA">
+    <area shape="POLY" alt="INDIANA" coords="380,132,408,127,408,164,378,181,383,165,380,132,380,132" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=IN">
+    <area shape="POLY" alt="KANSAS" coords="244,154,307,155,314,168,312,190,240,187,244,154,244,154" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=KS">
+    <area shape="POLY" alt="FLORIDA" coords="389,260,417,257,424,264,458,259,484,305,479,325,464,331,461,328,473,322,443,291,446,282,430,269,417,273,400,265,392,268,389,260,389,260" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=FL">
+    <area shape="RECT" alt="CONNECTICUT" coords="523,203,545,217" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=CT">
+    <area shape="RECT" alt="NEW JERSEY" coords="524,221,543,234" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=NJ">
+    <area shape="POLY" alt="PENNSYLVANIA" coords="441,121,447,147,493,139,500,135,501,131,496,127,497,119,488,112,453,120,447,114,441,121,441,121" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=PA">
+    <area shape="POLY" alt="WEST VIRGINIA" coords="432,165,434,172,441,179,457,173,461,159,465,162,470,147,461,151,459,145,448,147,446,134,444,149,435,158,432,165,432,165" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=WV">
+    <area shape="POLY" alt="IDAHO" coords="129,27,139,29,132,42,139,53,142,65,138,70,144,76,147,82,153,90,164,90,161,118,109,109,117,85,114,78,125,67,123,61,122,52,131,26,131,27,129,27,129,27" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=ID">
+    
+    <area shape="POLY" alt="CALIFORNIA" coords="38,109,44,90,82,103,70,136,109,192,111,200,115,206,111,210,105,209,108,222,80,221,80,211,52,188,45,165,44,154,37,130,38,109,38,109" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=CA">
+    <area shape="POLY" alt="ALABAMA" coords="382,214,409,209,416,256,388,259,391,269,381,268,382,214,382,214" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=AL">
+    <area shape="POLY" alt="COLORADO" coords="178,135,243,141,239,189,167,182,178,135,178,135" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=CO">
+    <area shape="POLY" alt="MISSOURI" coords="302,148,324,149,325,147,345,148,343,158,348,161,348,167,357,169,354,177,360,179,365,186,366,189,366,200,360,202,360,196,314,197,315,166,310,161,313,157,308,155,304,148,304,147,310,148,308,149,302,148,302,148" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=MO">
+    <area shape="RECT" alt="HAWAII" coords="235,336,307,388" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=HI">
+    <area shape="RECT" alt="GUAM" coords="19,259,43,302" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=GU">
+    <area shape="POLY" alt="TENNESSEE" coords="366,194,442,187,415,210,358,212,364,202,366,194,366,194" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=TN">
+    <area shape="POLY" alt="MONTANA" coords="137,29,236,43,229,92,167,82,166,89,151,88,146,81,145,70,141,73,138,71,142,68,140,58,132,40,137,29,137,29" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=MT">
+    <area shape="POLY" alt="MARYLAND" coords="523,236,523,249,548,249,548,238,522,238,523,236,523,236" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=MD">
+    
+    <area shape="RECT" alt="DELAWARE" coords="522,255,547,268" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=DE">
+    <area shape="RECT" alt="DISTRICT OF COLUMBIA" coords="521,271,549,286" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=DC">
+	<area shape="POLY" alt="NEW MEXICO" coords="169,183,231,189,226,248,185,243,184,249,168,245,168,252,159,249,169,183,169,183" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=NM">
+    <area shape="POLY" alt="NEW YORK" coords="499,72,505,96,506,123,497,119,491,115,489,111,452,119,448,115,454,101,488,73,499,72,499,72" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=NY">
+    <area shape="POLY" alt="ARIZONA" coords="119,174,168,183,158,250,116,240,100,225,102,212,111,204,107,201,109,183,117,185,119,174,119,174" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=AZ">
+    <area shape="POLY" alt="MAINE" coords="526,90,514,62,524,34,537,32,552,61,534,74,526,90,526,90" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=ME">
+    <area shape="POLY" alt="WISCONSIN" coords="334,83,335,73,348,70,351,77,369,81,375,90,374,98,381,91,379,98,380,102,375,113,380,122,352,124,345,120,343,109,332,98,332,91,328,88,336,74,334,83,334,83" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=WI">
+    <area shape="POLY" alt="ALASKA" coords="13,376,74,376,74,260,172,260,172,329,226,329,226,402,13,402,13,376,13,376" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=AK">
+    <area shape="POLY" alt="ILLINOIS" coords="352,125,377,122,382,166,376,184,366,189,362,181,356,176,358,166,351,166,343,157,343,149,349,141,347,137,351,137,357,130,352,125,352,125" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=IL">
+    <area shape="POLY" alt="NORTHERN MARIANA ISLANDS" coords="1,193,1,238,22,238,22,226,58,226,58,207,23,207,23,193" href="index.cfm?event=ehPJR.dspPJRExternalCases&state=MP" />   
+</map>
+
+
+<div id="pjr_wrapper">
+
+<div id="pjr_map_header">
+    	<h2><img src="/includes/images/login/blkTitle_pjr.gif" width="276" height="17" alt="H2A Public Job Registry" /></h2>
+        <p><a href="index.cfm?event=ehPJR.dspPJRExternalCases&state=0">Advanced Search for Job Orders</a></p>
+    </div>
+    
+    <div id="pjr_map_content">
+    
+        <p>Click on a Specific State to Search H-2A Job Orders Posted in the Last 30 Days</p>
+    
+        <img  ismap="ismap" usemap="#usamapMap"src="/includes/images/login/usamap_pjr.jpg" alt="" width="570" height="410" border="0" style="margin: 0 0 0 45px">
+    
+        <p>
+            Or - Select a state/territory from the menu: 
+      <label for="state">State:</label>
+            <select id="state" name="state" class="selectInput" onchange="window.open(this.options[this.selectedIndex].value,'_top')" style="text-transform: capitalize; width: 200px">
+                <option value="">Select State</option>
+				
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=AL">alabama</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=AK">alaska</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=AZ">arizona</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=AR">arkansas</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=CA">california</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=CO">colorado</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=CT">connecticut</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=DE">delaware</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=DC">district of columbia</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=FL">florida</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=GA">georgia</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=GU">guam</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=HI">hawaii</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=ID">idaho</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=IL">illinois</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=IN">indiana</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=IA">iowa</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=KS">kansas</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=KY">kentucky</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=LA">louisiana</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=ME">maine</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=MD">maryland</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=MA">massachusetts</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=MI">michigan</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=MN">minnesota</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=MS">mississippi</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=MO">missouri</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=MT">montana</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=NE">nebraska</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=NV">nevada</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=NH">new hampshire</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=NJ">new jersey</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=NM">new mexico</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=NY">new york</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=NC">north carolina</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=ND">north dakota</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=MP">northern mariana islands</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=OH">ohio</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=OK">oklahoma</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=OR">oregon</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=PA">pennsylvania</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=PR">puerto rico</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=RI">rhode island</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=SC">south carolina</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=SD">south dakota</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=TN">tennessee</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=TX">texas</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=UT">utah</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=VT">vermont</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=VI">virgin islands</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=VA">virginia</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=WA">washington</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=WV">west virginia</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=WI">wisconsin</option>
+                    
+                    	<option value="index.cfm?event=ehPJR.dspPJRExternalCases&state=WY">wyoming</option>
+                    					
+            </select>       
+        </p>
+	</div>
+
+</div> 
+<div id="bodyBtmNotes">
+	<ul>
+		<li>The site is best viewed and supported on Microsoft Internet Explorer 8.</li>
+		<li><strong>NOTICE:</strong> To apply online and print Applications you must have Adobe Acrobat Reader 8.0 or higher installed on your computer. Click <a href="http://get.adobe.com/reader/" target="_blank">here</a> to download it now. Here's a <a href="http://www.plc.doleta.gov/QuickGuide.pdf" target="_blank">Quick Guide</a> to the Adobe Acrobat Reader. </li>
+		<li><strong>Disability Access:</strong> If you have a disability and are unable to access some of the information contained on this Website because of its format or other features, please email <a href="mailto:oflc.portal@dol.gov ">oflc.portal@dol.gov </a>. Your request will be referred to the appropriate Department of Labor office responsible for providing assistance to you in this regard. The office will respond promptly to you by providing you with alternate means to submit your applications. In order to help us serve you better, please provide us with a description of your disability and your contact information so we can reach you in the event questions arise while identifying or addressing a solution to your request.</li>
+		<li><strong>NOTICE:</strong> To apply online you will need to have the Adobe Flash Player 10.0 or higher installed on your computer. Click <a href="http://get.adobe.com/flashplayer/" target="_blank">here</a> to download it now.</li>
+	</ul>
+</div>		
+	</div>
+	<div id="bodyContentRightContainer">   
+
+		
+
+<script type="text/javascript" language="javascript">
+	function popupOpen(url, wname, width, height) {
+		w1=window.open (url, wname, findCenter(width, height) + ',,toolbar=0,menubar=0,scrollbars=1,resizable=1,location=0,directories=0,status=0,addressbar=0,navigation=0,personalbar=no');     
+		w1.focus();	
+	}
+	function findCenter(width, height) { 
+	   var str = "height=" + height + ",innerHeight=" + height; 
+	   str += ",width=" + width + ",innerWidth=" + width; 
+	   if (window.screen) { 				
+		   var ah = screen.availHeight - 30; 
+		   var aw = screen.availWidth - 10; 
+		   var xc = (aw - width) / 2; 
+		   var yc = (ah - height) / 2; 
+		   str += ",left=" + xc + ",screenX=" + xc; 
+		   str += ",top=" + yc + ",screenY=" + yc; 
+	   } 
+	   return str; 
+	}
+</script>
+
+<div class="sideBlockWrapper">
+    <div class="sblkHeader statusCheck"><span>iCERT Case Status Check</span></div>
+    <div class="sblkContent">
+        <p class="intro">
+	        <label for="caseNumbers">Enter up to 30 case numbers, one per line (e.g., G-100-12345-123456)</label>
+            <br/>
+			<a href="javascript:void(0)" onclick="popupOpen('includes/modules/boxCasePopUpCaseNumbers.htm', 'popupCaseNumber', 700, 400)">Case Numbers</a>
+        </p>
+        <form name="caseStatusSearch" id="caseStatusSearch" action="index.cfm?event=ehRegister.caseStatusSearch" method="post" class="uniForm searchForm loginForms" onsubmit="return _CF_checkcaseStatusSearch(this)">	
+            <fieldset class="blockLabels" style="border: none">
+
+                <textarea name="caseNumbers" style="margin-top: 5px; width: 245px; height: 75px;float:left;overflow:auto; overflow-x: hidden;" wrap="off" cols="1" id="caseNumbers" ></textarea> <input name="Searchcases" id="Searchcases"  type="submit" value="Check Status" class="buttonStyle1"  style="float: right;"  />
+
+            </fieldset>
+        </form>
+
+    </div>
+</div> 
+
+<div class="sideBlockWrapper">
+    <div class="sblkHeader searchFaqs"><span>Search for FAQs</span></div>
+    <div class="sblkContent">
+    	<p class="intro">To find the latest Frequently Asked Questions (FAQs) issued by the OFLC, <br/><a href="http://www.foreignlaborcert.doleta.gov/faqsanswers.cfm" target="_blank">Click Here</a></p>
+    </div>
+</div>
+
+
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+	$("#submitPWSearch").click(function() {
+		resetPWSearchForm();
+		$("#pwsearch_form").submit();
+	});
+	$("#resetPWSearch, #fakeResetForm").click(function() {
+		clearOccupationList();		
+		resetPWSearchForm();
+		hideExtendedBlock();	
+	});
+	$("#collectionType_I, #collectionType_E, #CountyTownBLS_B, #CountyTownBLS_C").click(function() {
+		updateAreaList();
+	});
+	$("#pwSearchState, #pwSearchYear").change(function() {
+		$("#pwSearchStateName").val($("#pwSearchState option:selected").text());
+		$("#pwSearchStateVal").val($("#pwSearchState option:selected").val());
+		$("#pwSearchYearVal").val($("#pwSearchYear option:selected").val());	
+		if ($("#pwSearchState").val() != '' && $("#pwSearchYear").val() != '')
+			updateAreaList();
+		else {
+			clearAreaList();
+			clearOccupationList();
+		}
+	});
+	$("#collectionType_I, #collectionType_E").change(function() {
+		$("#pwSearchCollectionVal").val($(this).val());
+	});
+	$("#CountyTownBLS_B, #CountyTownBLS_C").change(function() {
+		$("#pwSearchAreaBasedOnVal").val($(this).val());
+	});
+	$("#pwSearchKeyword").bind("keyup", function() {
+		if ($(this).val() != '') {
+			$("#submitPWSearch").attr("disabled", false);
+			$("#spn_pwSearchOccupation select").get(0).selectedIndex = 0;
+		} else {
+			if ($("#spn_pwSearchOccupation select").get(0).selectedIndex == 0)
+				$("#submitPWSearch").attr("disabled", true);
+		}
+	});
+});
+
+function updateAreaList() {
+	clearOccupationList();
+	$("#spn_pwSearchArea").html("<select name='pwSearchArea' id='pwSearchArea'><option>...retrieving data...</select>");
+	var selectedState = $("#pwSearchState option:selected").val();
+	var selectedYear = $("#pwSearchYear option:selected").val();	
+	var selectedAreaType = ($("input[name='pwSearchAreaBasedOn']:checked").val() == "C" ? 'tship' : 'area');	
+	var selectedCollectionType = $("input[name='pwSearchCollection']:checked").val();
+	if (selectedState != '' && selectedYear != '') {
+		showExtendedBlock();
+		$.ajax({
+			url: "/includes/modules/getPWAreaInfo.cfm?base=" + selectedAreaType + "&state=" + selectedState + "&year=" + selectedYear+ "&collection=" + selectedCollectionType + '&r=' + Math.random(),
+			dataType: "text",
+			success: function(retData){
+				$("#spn_pwSearchArea").html("<select name='pwSearchArea' id='pwSearchArea'>"+retData+"</select>");
+				$("#pwSearchArea").change(function() {
+					if ($(this).val() != '')									   
+						updateOccupationList();
+					else 
+						clearOccupationList();
+				});
+			}
+		});
+	}
+}
+
+function updateOccupationList() {
+	$("#spn_pwSearchOccupation").html("<select><option>...retrieving data...</select>");
+	var selectedYear = $("#pwSearchYear option:selected").val();	
+	var selectedCollection = $("input[name='pwSearchCollection']:checked").val();
+	var selectedArea = $("#pwSearchArea option:selected").val();	
+	$("#pwSearchKeyword").attr("disabled", false).removeClass("disabledField");		
+	
+	if (selectedYear != '' && selectedCollection != '' && selectedArea != '') {
+		var targetUrl = "/includes/modules/getPWOccupationInfo.cfm?year=" + selectedYear + "&collection=" + selectedCollection + "&area=" + selectedArea + '&r=' + + Math.random();
+		showExtendedBlock();
+		$.ajax({
+			url: targetUrl,
+			dataType: "text",
+			success: function(retData){
+				$("#spn_pwSearchOccupation").html("<select name='pwSearchOccupation' id='pwSearchOccupation'>"+retData+"</select>");
+				$("#pwSearchOccupation").change(function() {											
+					if ($(this).val() != '') {
+						$("#submitPWSearch").attr("disabled", false).removeClass("disabledField");				
+					} else {
+						$("#submitPWSearch").attr("disabled", true).addClass("disabledField");
+					}
+					$("#pwSearchKeyword").val("");
+				});
+			}
+		});
+	}
+}
+
+function showExtendedBlock() {
+	if (!$("#pwOverlayOptionBlock").is(":visible")) {
+		if ($.browser.msie && $.browser.version.substr(0,1) <7) {
+			$("#state, #fakePWArea, #fakePWOccupation").hide();
+			$("#spn_pwSearchArea:first-child, #spn_pwSearchOccupation:first-child").show();
+		}
+		$("#pwOverlayOptionBlock").show();
+	}
+}
+function hideExtendedBlock() {
+	if ($("#pwOverlayOptionBlock").is(":visible")) {
+		if ($.browser.msie && $.browser.version.substr(0,1) <7) {
+			$("#state, #fakePWArea, #fakePWOccupation").show();
+			$("#spn_pwSearchArea:first-child, #spn_pwSearchOccupation:first-child").hide();
+		}
+		$("#pwOverlayOptionBlock").hide();
+	}
+}
+function clearAreaList() {
+	$("#spn_pwSearchArea").html("<select name='pwSearchArea' id='pwSearchArea'></select>");
+	$("#spn_pwSearchArea select, #submitPWSearch").attr("disabled", true).addClass("disabledField");
+}
+function clearOccupationList() {
+	$("#spn_pwSearchOccupation").html("<select name='pwSearchOccupation' id='pwSearchOccupation'></select>");
+	$("#pwSearchKeyword").val("");
+	$("#spn_pwSearchOccupation select, #pwSearchKeyword, #submitPWSearch").attr("disabled", true).addClass("disabledField");
+}
+function resetPWSearchForm() {
+	$("#pwSearchState").get(0).selectedIndex = 0;
+	$("#pwSearchYear").get(0).selectedIndex = 0;
+	$("#collectionType_I, #CountyTownBLS_C").attr("checked", "checked");
+}
+</script>
+
+<style>
+.sblkContent .hideLabel label {
+	position: absolute;
+	left: -500px;
+	top: -500px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;	
+}
+.sblkContent {font-size: 11px;}
+#pwsearch_form select {width: 230px;}
+#pwsearch_form #pwOverlayOptionBlock select {width: 615px;}
+.sblkContent .rowOption {padding: 5px 0 0 5px;}
+#pwOverlayOptionBlock {
+	display: none;
+	background-color: #f9fafe;
+	position: absolute; 
+	top: 250px; 
+	left: -390px;
+	width: 630px;
+	height: 194px;
+	padding-left: 10px;
+	padding-top: 3px;
+	padding-right: 10px;
+	background: url(/includes/images/login/bg_pwExtended.gif) 0 0 no-repeat;
+	z-index: 999;
+}
+#searchPW .uniForm .blockLabels select {padding: 1px 0;}
+#searchPW .blkOptions {padding: 0;margin-top: 6px}
+#searchPW select.disabledField {border: 1px solid #b5b8bf;}
+#searchPW .pwKeyword {border: 1px solid #b5b8bf; padding: 2px 0}
+</style>
+
+<!--[if lte ie 7]>
+<style>
+#searchPW .uniForm .blockLabels label, 
+#searchPW .uniForm .blockLabels .label {padding-bottom: 0;}
+#searchPW .uniForm .blockLabels .ctrlHolder {padding: 5px 0 3px;}
+.sblkContent .rowOption {padding: 0 0 0 5px;}
+#searchPW .blkOptions {padding: 0; margin-top: 6px;}
+#pwOverlayOptionBlock {top: 235px; }
+</style>
+<![endif]-->
+
+<div id="searchPW" class="sideBlockWrapper">
+	<div class="sblkHeader searchPW"><span>Search for Prevailing Wages</span></div>
+	<div class="sblkContent">
+		<form name="pwsearch_form" id="pwsearch_form" action="index.cfm?event=ehRegister.PWSearch" method="post" class="uniForm" onsubmit="return _CF_checkpwsearch_form(this)">	
+				<fieldset class="blockLabels" style="border: none;">
+				<div class="ctrlHolder">
+					<label for="pwSearchState">State/Territory:</label>
+					<select id="pwSearchState" name="pwSearchState" style="text-transform: capitalize">
+						<option value="">Select State</option>
+									
+								<option value="AL">alabama</option>
+								
+								<option value="AK">alaska</option>
+								
+								<option value="AZ">arizona</option>
+								
+								<option value="AR">arkansas</option>
+								
+								<option value="CA">california</option>
+								
+								<option value="CO">colorado</option>
+								
+								<option value="CT">connecticut</option>
+								
+								<option value="DE">delaware</option>
+								
+								<option value="DC">district of columbia</option>
+								
+								<option value="FL">florida</option>
+								
+								<option value="GA">georgia</option>
+								
+								<option value="GU">guam</option>
+								
+								<option value="HI">hawaii</option>
+								
+								<option value="ID">idaho</option>
+								
+								<option value="IL">illinois</option>
+								
+								<option value="IN">indiana</option>
+								
+								<option value="IA">iowa</option>
+								
+								<option value="KS">kansas</option>
+								
+								<option value="KY">kentucky</option>
+								
+								<option value="LA">louisiana</option>
+								
+								<option value="ME">maine</option>
+								
+								<option value="MD">maryland</option>
+								
+								<option value="MA">massachusetts</option>
+								
+								<option value="MI">michigan</option>
+								
+								<option value="MN">minnesota</option>
+								
+								<option value="MS">mississippi</option>
+								
+								<option value="MO">missouri</option>
+								
+								<option value="MT">montana</option>
+								
+								<option value="NE">nebraska</option>
+								
+								<option value="NV">nevada</option>
+								
+								<option value="NH">new hampshire</option>
+								
+								<option value="NJ">new jersey</option>
+								
+								<option value="NM">new mexico</option>
+								
+								<option value="NY">new york</option>
+								
+								<option value="NC">north carolina</option>
+								
+								<option value="ND">north dakota</option>
+								
+								<option value="OH">ohio</option>
+								
+								<option value="OK">oklahoma</option>
+								
+								<option value="OR">oregon</option>
+								
+								<option value="PA">pennsylvania</option>
+								
+								<option value="PR">puerto rico</option>
+								
+								<option value="RI">rhode island</option>
+								
+								<option value="SC">south carolina</option>
+								
+								<option value="SD">south dakota</option>
+								
+								<option value="TN">tennessee</option>
+								
+								<option value="TX">texas</option>
+								
+								<option value="UT">utah</option>
+								
+								<option value="VT">vermont</option>
+								
+								<option value="VI">virgin islands</option>
+								
+								<option value="VA">virginia</option>
+								
+								<option value="WA">washington</option>
+								
+								<option value="WV">west virginia</option>
+								
+								<option value="WI">wisconsin</option>
+								
+								<option value="WY">wyoming</option>
+							
+					</select>
+					<input type="hidden" id="pwSearchStateName" name="pwSearchStateName" value="" />
+					<input type="hidden" id="pwSearchStateVal" name="pwSearchStateVal" value="" />
+				</div>
+				<div class="ctrlHolder">
+					<label for="pwSearchYear">Data Series and Source:</label>
+					<select id="pwSearchYear" name="pwSearchYear"> 
+						<option value="">Select Time Series</option>
+						
+								<option value="2009">July 2008 to June 2009</option>
+							
+								<option value="2010">July 2009 to June 2010</option>
+							
+								<option value="2011">July 2010 to June 2011</option>
+							
+								<option value="2012">July 2011 to June 2012</option>
+							
+					</select>
+					<input type="hidden" id="pwSearchYearVal" name="pwSearchYearVal" value="" />
+				</div>
+				<div class="ctrlHolder">
+					<p class="label">Collection Type:</p>
+					<div class="hideLabel">
+						<div class="rowOption">
+							<label for="collectionType_I">Choose a collection type: all industries</label>
+							<input name="pwSearchCollection" id="collectionType_I" type="radio" value="I" style="display: inline;vertical-align:middle;" checked>
+							All Industries
+						</div>
+						<div class="rowOption">
+							<label for="collectionType_E">ACWIA Higher Education</label>							
+							<input name="pwSearchCollection" id="collectionType_E" type="radio" value="E" style="display: inline;vertical-align:middle;">
+							ACWIA Higher Education
+						</div>
+						<input type="hidden" id="pwSearchCollectionVal" name="pwSearchCollectionVal" value="I" />
+					</div>
+				</div>
+
+				<div class="ctrlHolder" >
+					<p class="label">Area based on:</p>
+					<div class="hideLabel">
+						<div class="rowOption">
+							<label for="CountyTownBLS_C">Choose an area based on: County/Township</label>
+							<input name="pwSearchAreaBasedOn" id="CountyTownBLS_C" type="radio" value="C" style="display: inline;vertical-align:middle;" checked>
+							County/Township
+						</div>
+						<div class="rowOption">
+							<label for="CountyTownBLS_B">BLS Areas</label>
+							<input name="pwSearchAreaBasedOn" id="CountyTownBLS_B" type="radio" value="B" style="display: inline;vertical-align:middle;">
+							BLS Areas
+						</div>
+						<input type="hidden" id="pwSearchAreaBasedOnVal" name="pwSearchAreaBasedOnVal" value="C" />
+					</div>
+				</div>
+
+				<div class="ctrlHolder" >
+					<label for="fakePWArea">Area:</label>
+					<select id="fakePWArea" name="fakePWArea" class="disabledField" disabled="disabled" tabindex="1000"></select>
+				</div>
+
+				<div class="ctrlHolder" style="border: 0; padding-bottom: 0">
+					<label for="fakePWOccupation">Occupation:</label>
+					<select id="fakePWOccupation" name="fakePWOccupation" class="disabledField" disabled="disabled" tabindex="1000"></select>
+				</div>
+
+				<div class="ctrlHolder">
+					<label for="fakePWKeyword"><strong>OR</strong> Enter a Keyword or Phrase:</label>
+					<input type="text" id="fakePWKeyword" name="fakePWKeyword" value="" maxlength="50" class="pwKeyword disabledField" disabled="disabled" tabindex="1000" />
+				</div>
+
+				<div class="buttonHolder" style="padding: 0; margin-top: 10px">
+					<input type="button" id="fakePWSubmit" name="fakePWSubmit" value="Search Prevailing Wage" class="buttonStyle1" style="margin: 0; width: 162px" disabled="disabled" tabindex="1000" />
+					<input type="button" id="fakeResetForm" name="fakeResetForm" value="Reset" class="buttonStyle1" style="margin: 0; width: 70px" />
+				</div>
+
+				<div id="pwOverlayOptionBlock">
+
+					<div class="ctrlHolder" >
+						<label for="pwSearchArea">Area:</label>
+						<span id="spn_pwSearchArea">
+							<select id="pwSearchArea" name="pwSearchArea"></select>
+						</span>
+					</div>
+
+					<div class="ctrlHolder" style="border: 0; padding-bottom: 0">
+						<label for="pwSearchOccupation">Occupation:</label>
+						<span id="spn_pwSearchOccupation">
+									<select id="pwSearchOccupation" name="pwSearchOccupation" class="selectInput disabledField" disabled="disabled"></select>
+						</span>
+					</div>
+
+					<div class="ctrlHolder">
+						<label for="pwSearchKeyword"><strong>OR</strong> Enter a Keyword or Phrase:</label>
+						<input type="text" id="pwSearchKeyword" name="pwSearchKeyword" value="" maxlength="50" class="pwKeyword" style="padding: 2px" disabled="disabled" />
+					</div>
+
+					<div class="buttonHolder blkOptions">
+						<input type="button" id="submitPWSearch" name="submitPWSearch" value="Search Prevailing Wage" class="buttonStyle1 disabledField" style="margin: 0; width: 162px" disabled="disabled" />
+						<input type="button" id="resetPWSearch" name="resetPWSearch" value="Reset" class="buttonStyle1" style="margin: 0; width: 70px" />
+					</div>
+
+			</div>
+
+			</fieldset>
+		</form>
+ 
+
+	</div>
+</div>
+		
+	</div>
+</div>
+
+<div id="pageInfo" style="clear: both;">
+	<div style="float: left">
+		<p>Created: March 10, 2009</p>
+	</div>
+	<div style="float: right">
+		<p>Updated: June 10, 2010</p>
+	</div>
+</div> 
+		</div>
+		
+
+<div id="footer">
+	<div style="clear:both;"></div>
+	<div id="fone">
+		<a href="http://www.dol.gov/dol/faqs/index.htm">Frequently Asked Questions</a> | 
+		<a href="http://www.dol.gov/dol/foia/main.htm">Freedom of Information Act</a> | 
+		<a href="http://www.doleta.gov/privacy.cfm">Privacy &amp; Security Statement</a> | 
+		<a href="http://www.dol.gov/dol/disclaim.htm">Disclaimers</a> | 
+		<a href="http://webapps.dol.gov/feedback/FeedbackForm.asp">Customer Survey</a> | 
+		<a href="http://www.dol.gov/dol/aboutdol/website-policies.htm">Important Web Site Notices</a>
+	</div>
+	<div id="ftwo"> 
+		<strong>Employment and Training Administration</strong>
+		<br />
+		U.S. Department of Labor | Frances Perkins Building, 200 Constitution Ave., NW, Washington, DC 20210
+		<br /><a  href="http://www.doleta.gov/">www.doleta.gov</a> | Telephone: 1-877-US-2JOBS| 1-877-872-5627 | TTY: 1-877-889-5627 | Fax: 1-202-693-2726 | <a href="http://www.doleta.gov/contact.cfm">Contact Us</a>
+	</div>
+</div> 
+		
+	</div>
+	
+</div>
+
+
+</body>
+</html> 
