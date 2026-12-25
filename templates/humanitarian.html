@@ -1,0 +1,365 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} — Humanitarian immigration{% endblock %}
+{% block path %}humanitarian.html{% endblock %}
+{% block kicker %}Humanitarian immigration{% endblock %}
+
+{% block content %}
+  <div class="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Humanitarian green cards, fiscal {{ stats.fy }}</div><div class="v">{{ stats.humanitarian }}</div>
+      <div class="d">{{ stats.share }}% of all green cards that year</div></div>
+    <div class="tile"><div class="k">Of those, under the Cuban Adjustment Act</div><div class="v">{{ stats.cuban }}</div>
+      <div class="d">{{ stats.cuban_share }}% of humanitarian green cards; refugees were {{ stats.refugees_own }}</div></div>
+    <div class="tile"><div class="k">Refugees admitted, fiscal {{ stats.refugee_fy }}</div><div class="v">{{ stats.refugees_admitted }}</div>
+      <div class="d">against a ceiling of {{ stats.refugee_ceiling }}</div></div>
+    <div class="tile"><div class="k">Asylum applications waiting for a decision</div><div class="v">{{ stats.asylum_waiting }}</div>
+      <div class="d">{{ stats.asylum_uscis }} at USCIS ({{ stats.asylum_uscis_as_of }}); {{ stats.asylum_court }} in immigration court (end of fiscal {{ stats.court_fy }})</div></div>
+  </div>
+
+  <section class="explain" aria-labelledby="h-what">
+    <h2 id="h-what">What is humanitarian immigration?</h2>
+    <p>Most {{ term("green card", "green cards") }} go to people sponsored by a relative or an employer. Humanitarian
+      green cards go to people because of what happened to them: they fled persecution, were abused or abandoned as
+      children, were victims of a crime, or put themselves at risk working for the United States. Each group has its
+      own law, and several have long waits.</p>
+    <div class="cards" style="margin-bottom:0">
+      <div class="c"><span class="tag">Chosen abroad</span><h3>Refugees</h3>
+        <p>People who fled persecution and were screened outside the United States, then brought here. The President
+          sets a ceiling each year. A refugee applies for a green card after one year in the country.</p></div>
+      <div class="c"><span class="tag">Ask after arriving</span><h3>Asylees</h3>
+        <p>People who ask for protection at the border or from inside the country. Some apply to USCIS; others ask an
+          immigration judge while facing deportation. Someone granted asylum can apply for a green card after a year.</p></div>
+      <div class="c"><span class="tag">A 1966 law</span><h3>Cuban Adjustment Act</h3>
+        <p>Cubans who were admitted or paroled into the United States can apply for a green card after one year here,
+          with no yearly limit. DHS prints these under “refugees,” but the Act is separate from the refugee program,
+          so this site shows it on its own.</p></div>
+      <div class="c"><span class="tag">Children</span><h3>Special immigrant juveniles</h3>
+        <p>Children in the United States whom a state court has found abused, abandoned or neglected by a parent.
+          Their green cards come out of a small work category, EB-4, so approved children wait in a long line.</p></div>
+      <div class="c"><span class="tag">Victims</span><h3>U and T visas</h3>
+        <p>The U visa is for victims of serious crimes who help the police; the law allows {{ stats.u_cap }} victims a
+          year. The T visa is for victims of human trafficking, limited to {{ stats.t_cap }} a year. After about three
+          years the holder can apply for a green card.</p></div>
+      <div class="c"><span class="tag">Wartime allies and others</span><h3>Iraqi and Afghan allies, and relief from deportation</h3>
+        <p>Iraqis and Afghans who worked for the U.S. government or military, with their families, receive special
+          immigrant visas. Separately, an immigration judge can let certain long-time residents facing deportation
+          stay, up to {{ '{:,}'.format(cfg.humanitarian_limits.cancellation_of_removal) }} a year.</p></div>
+    </div>
+  </section>
+
+  <h2 id="h-cards-h">Green cards through humanitarian programs</h2>
+  <p class="sub">People who became permanent residents each {{ term("fiscal year") }}, fiscal {{ stats.first_fy }} to
+    {{ stats.fy }}. Most were already in the United States and changed status; a green card usually comes a year or
+    more after the person arrived or was granted protection.</p>
+  <section class="card" aria-labelledby="c-title">
+    <div class="chart-head"><p class="chart-title" id="c-title">Humanitarian green cards, by program</p></div>
+    <ul class="legend" id="c-legend"></ul>
+    <div class="plot"><svg id="c-chart" role="img" tabindex="0" aria-labelledby="c-title c-desc"></svg>
+      <div class="tip" id="c-tip" role="status"></div></div>
+    <p class="note" id="c-desc"></p>
+    <details><summary>Show every class as a table</summary><div class="scroll"><table id="c-table"></table></div></details>
+  </section>
+
+  <h2 id="h-ref-h">Refugees</h2>
+  <p class="sub">Refugees admitted each fiscal year and the ceiling the President set, fiscal {{ stats.refugee_first }} to
+    {{ stats.refugee_fy }}. The ceiling is a maximum, not a target.</p>
+  <section class="card" aria-labelledby="r-title">
+    <div class="chart-head"><p class="chart-title" id="r-title">Refugees admitted and the yearly ceiling</p></div>
+    <ul class="legend" id="r-legend"></ul>
+    <div class="plot"><svg id="r-chart" role="img" tabindex="0" aria-labelledby="r-title r-desc"></svg>
+      <div class="tip" id="r-tip" role="status"></div></div>
+    <p class="note" id="r-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="r-table"></table></div></details>
+  </section>
+  <div class="controls"><label>Fiscal year<select id="n-year"></select></label></div>
+  <section class="card" aria-labelledby="n-title">
+    <div class="chart-head"><p class="chart-title" id="n-title"></p></div>
+    <div class="barlist" id="n-list"></div>
+    <p class="note" id="n-desc"></p>
+  </section>
+
+  <h2 id="h-asy-h">Asylum</h2>
+  <p class="sub">People granted asylum each fiscal year, by where the decision was made: at USCIS
+    (called affirmative) or by an immigration judge during deportation proceedings (called defensive).</p>
+  <section class="card" aria-labelledby="a-title">
+    <div class="chart-head"><p class="chart-title" id="a-title">People granted asylum</p></div>
+    <ul class="legend" id="a-legend"></ul>
+    <div class="plot"><svg id="a-chart" role="img" tabindex="0" aria-labelledby="a-title a-desc"></svg>
+      <div class="tip" id="a-tip" role="status"></div></div>
+    <p class="note" id="a-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="a-table"></table></div></details>
+  </section>
+  <section class="card" aria-labelledby="an-title">
+    <div class="chart-head"><p class="chart-title" id="an-title"></p></div>
+    <ul class="legend" id="an-legend"></ul>
+    <div class="barlist" id="an-list"></div>
+    <p class="note" id="an-desc"></p>
+  </section>
+
+  <h3 id="h-asyb-h">The asylum backlog</h3>
+  <p class="sub">Applications filed and not yet decided, at the end of each fiscal year. One application can cover a
+    whole family.</p>
+  <section class="card" aria-labelledby="p-title">
+    <div class="chart-head"><p class="chart-title" id="p-title">Asylum applications waiting for a decision</p></div>
+    <ul class="legend" id="p-legend"></ul>
+    <div class="plot"><svg id="p-chart" role="img" tabindex="0" aria-labelledby="p-title p-desc"></svg>
+      <div class="tip" id="p-tip" role="status"></div></div>
+    <p class="note" id="p-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="p-table"></table></div></details>
+  </section>
+
+  <h2 id="h-cuba-h">The Cuban Adjustment Act</h2>
+  <p class="sub">Green cards under the Act each fiscal year, fiscal {{ stats.cuban_first }} to {{ stats.fy }}, including
+    the non-Cuban spouses and children of Cubans who qualify.</p>
+  <section class="card" aria-labelledby="k-title">
+    <div class="chart-head"><p class="chart-title" id="k-title">Green cards under the Cuban Adjustment Act</p></div>
+    <div class="plot"><svg id="k-chart" role="img" tabindex="0" aria-labelledby="k-title k-desc"></svg>
+      <div class="tip" id="k-tip" role="status"></div></div>
+    <p class="note" id="k-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="k-table"></table></div></details>
+  </section>
+
+  <h2 id="h-sij-h">Abused or abandoned children: special immigrant juveniles</h2>
+  <p class="sub">A child first needs an order from a state court, then an approved petition from USCIS, then a green
+    card from the EB-4 category. The first two steps have sped up; the third has a fixed yearly limit.</p>
+  <section class="card" aria-labelledby="s-title">
+    <div class="chart-head"><p class="chart-title" id="s-title">Juvenile petitions filed and approved, and green cards issued</p></div>
+    <ul class="legend" id="s-legend"></ul>
+    <div class="plot"><svg id="s-chart" role="img" tabindex="0" aria-labelledby="s-title s-desc"></svg>
+      <div class="tip" id="s-tip" role="status"></div></div>
+    <p class="note" id="s-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="s-table"></table></div></details>
+  </section>
+  <section class="explain" aria-labelledby="sl-title">
+    <h3 id="sl-title">The line they wait in</h3>
+    <p>Juveniles share the EB-4 category with religious workers and a few other groups. The law gives EB-4
+      {{ stats.eb4_limit }} green cards a year. As of {{ stats.line_as_of }}, <b>{{ stats.eb4_petitions }}</b> approved
+      EB-4 petitions were waiting for one. Giving a green card to everyone now in that line would take
+      <b>{{ stats.eb4_wait }}</b>. USCIS does not publish how many of those petitions are for juveniles. The chart
+      above shows that far more juvenile petitions have been approved than green cards issued to juveniles.</p>
+    <p class="small" id="sl-note"></p>
+  </section>
+  <section class="card" aria-labelledby="sc-title">
+    <div class="chart-head"><p class="chart-title" id="sc-title"></p></div>
+    <div class="barlist" id="sc-list"></div>
+    <p class="note" id="sc-desc"></p>
+  </section>
+
+  <h2 id="h-vic-h">Victims of crime and trafficking: U and T visas</h2>
+  <p class="sub">Petitions from victims each fiscal year, how many were approved, and how many are still waiting.
+    Family members are counted separately and do not use up the limit.</p>
+  <div class="controls"><label>Visa<select id="v-which">
+    <option value="u">U visa: victims of crime</option><option value="t">T visa: victims of trafficking</option></select></label></div>
+  <section class="card" aria-labelledby="v-title">
+    <div class="chart-head"><p class="chart-title" id="v-title"></p></div>
+    <ul class="legend" id="v-legend"></ul>
+    <div class="plot"><svg id="v-chart" role="img" tabindex="0" aria-labelledby="v-title v-desc"></svg>
+      <div class="tip" id="v-tip" role="status"></div></div>
+    <p class="note" id="v-desc"></p>
+  </section>
+  <section class="card" aria-labelledby="w-title">
+    <div class="chart-head"><p class="chart-title" id="w-title"></p></div>
+    <ul class="legend" id="w-legend"></ul>
+    <div class="plot"><svg id="w-chart" role="img" tabindex="0" aria-labelledby="w-title w-desc"></svg>
+      <div class="tip" id="w-tip" role="status"></div></div>
+    <p class="note" id="w-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="w-table"></table></div></details>
+  </section>
+{% endblock %}
+
+{% block coverage %}Green cards for fiscal years {{ stats.first_fy }}–{{ stats.fy }}; refugees through fiscal {{ stats.refugee_fy }}; asylum grants {{ stats.grants_first }}–{{ stats.grants_fy }}; pending counts as of {{ stats.asylum_uscis_as_of }} (USCIS) and the end of fiscal {{ stats.court_fy }} (immigration court).{% endblock %}
+{% block sources %}
+  <p>Green cards by class come from the detailed class-of-admission table in each DHS and INS yearbook, read by
+    <code>tools/extract_lpr_detailed_classes.py</code>; which class counts as humanitarian is decided in
+    <code>pipeline/categories.py</code>. Refugees admitted and ceilings are from the State Department's Refugee
+    Processing Center and the yearbooks' authorized-admissions tables (<code>tools/extract_refugees.py</code>).
+    Asylum grants are the yearbook's asylee tables (<code>tools/extract_asylum_grants.py</code>). Pending asylum
+    applications are from USCIS's asylum office reports and quarterly all-forms report
+    (<code>tools/extract_uscis_asylum.py</code>) and from the Executive Office for Immigration Review's adjudication
+    statistics (<code>tools/extract_eoir_asylum.py</code>). Juvenile petitions and U and T visa petitions are from
+    <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">USCIS's data library</a>
+    (<code>tools/extract_sij_petitions.py</code>, <code>tools/extract_u_t_visas.py</code>). The limits on U visas, T
+    visas and cancellation of removal are those stated in the {{ cfg.humanitarian_limits.stated_in }}.</p>
+{% endblock %}
+{% block downloads %}
+  <a class="dl" href="data/green_cards_detailed_classes.csv" download>Green cards by detailed class, {{ stats.first_fy }}–{{ stats.fy }} (CSV)</a>
+  <a class="dl" href="data/green_cards_cuban_adjustment.csv" download>Cuban Adjustment Act green cards and refugees without them (CSV)</a>
+  <a class="dl" href="data/refugee_ceilings_admissions.csv" download>Refugee ceilings and admissions (CSV)</a>
+  <a class="dl" href="data/refugee_admissions_by_nationality.csv" download>Refugees admitted by nationality (CSV)</a>
+  <a class="dl" href="data/asylum_grants_by_year.csv" download>Asylum grants by year and route (CSV)</a>
+  <a class="dl" href="data/asylum_grants_by_nationality.csv" download>Asylum grants by nationality (CSV)</a>
+  <a class="dl" href="data/uscis_affirmative_asylum.csv" download>Asylum applications at USCIS: received, decided, pending (CSV)</a>
+  <a class="dl" href="data/eoir_asylum.csv" download>Asylum in immigration court (CSV)</a>
+  <a class="dl" href="data/eoir_court_caseload.csv" download>Immigration court caseload (CSV)</a>
+  <a class="dl" href="data/uscis_sij_petitions.csv" download>Juvenile petitions: received, approved, pending (CSV)</a>
+  <a class="dl" href="data/uscis_sij_petitions_by_country.csv" download>Juvenile petitions by country (CSV)</a>
+  <a class="dl" href="data/green_cards_special_immigrant_juveniles.csv" download>Green cards to juveniles (CSV)</a>
+  <a class="dl" href="data/uscis_u_visa_petitions.csv" download>U visa petitions (CSV)</a>
+  <a class="dl" href="data/uscis_t_visa_petitions.csv" download>T visa petitions (CSV)</a>
+{% endblock %}
+
+{% block script %}
+{% raw %}
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const table = (t, head, rows) => { t.replaceChildren(); const h = el("tr"); head.forEach((x, i) => h.append(el("th", i ? { class: "num" } : {}, x))); t.append(h);
+  rows.forEach(r => { const tr = el("tr"); r.forEach((x, i) => tr.append(el("td", i ? { class: "num" } : {}, x))); t.append(tr); }); };
+const yearPeriods = Y => Y.map(y => ({ key: y, label: String(y), long: "Fiscal year " + y }));
+const everyNth = (Y, W) => { const step = yearStep(Y.length, W); return (i, p) => p.key % step === 0 ? p.label : null; };
+const num = v => v == null ? "—" : fmt(v);
+const width = id => $(id).parentElement.clientWidth;
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+const millions = n => (n / 1e6).toFixed(2) + " million";
+// A list of horizontal bars; each row is [name, small text, [segment values]].
+function bars(box, rows, colors, value) {
+  const top = Math.max(...rows.map(r => sum(r[2]))); box.replaceChildren();
+  rows.forEach(([name, small, parts]) => {
+    const label = el("div", { class: "name" }); label.append(document.createTextNode(name)); if (small) label.append(el("small", {}, small));
+    const track = el("div", { class: "track" });
+    parts.forEach((n, i) => { if (!n) return; const bar = el("span", { class: "bar" });
+      bar.style.width = Math.max(n / top * 68, 0.3).toFixed(1) + "%"; bar.style.background = colors[i]; if (parts.length > 1) bar.style.marginRight = "2px";
+      bar.title = name + ": " + fmt(n); track.append(bar); });
+    track.append(el("span", { class: "val" }, value(parts)));
+    box.append(label, track);
+  });
+}
+
+// ---- green cards by program ----
+function cards() {
+  const Y = D.years, last = Y.length - 1;
+  const S = D.chart.map((c, i) => ({ name: c.name, color: i === D.chart.length - 1 ? "var(--other)" : SLOT(i) }));
+  stackedBars({ svg: $("c-chart"), tip: $("c-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => D.chart.map(c => c.values[i])),
+    xLabel: everyNth(Y, width("c-chart")), totalName: "humanitarian green cards" });
+  renderLegend($("c-legend"), S);
+  const tot = i => sum(D.chart.map(c => c.values[i]));
+  $("c-desc").textContent = "In fiscal " + Y[last] + ": " + D.chart.map(c => c.name + " " + fmt(c.values[last])).join("; ") + ". Together " +
+    fmt(tot(last)) + ", or " + D.share[last].toFixed(0) + "% of all green cards. DHS's own tables count Cuban Adjustment Act green cards as refugees and the children as employment-based immigrants.";
+  table($("c-table"), ["Fiscal year", ...D.classes.map(c => c.name), "Total", "Share of all green cards"],
+    Y.map((y, i) => [y, ...D.classes.map(c => fmt(c.values[i])), fmt(tot(i)), D.share[i].toFixed(1) + "%"]));
+}
+
+// ---- refugees ----
+function refugees() {
+  const R = D.refugees, Y = R.years, last = Y.length - 1;
+  const S = [{ name: "Refugees admitted", color: SLOT(0) }, { name: "Ceiling", color: "var(--other)" }];
+  lineChart({ svg: $("r-chart"), tip: $("r-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => [R.admitted[i], R.ceiling[i]]),
+    xLabel: everyNth(Y, width("r-chart")), format: v => fmt(v), height: 300 });
+  renderLegend($("r-legend"), S, null, { line: true });
+  let hi = 0, lo = 0; R.admitted.forEach((v, i) => { if (v > R.admitted[hi]) hi = i; if (v < R.admitted[lo]) lo = i; });
+  const firstCeil = Y[R.ceiling.findIndex(v => v != null)];
+  $("r-desc").textContent = "Fiscal " + Y[last] + ": " + fmt(R.admitted[last]) + " admitted against a ceiling of " + num(R.ceiling[last]) +
+    ". The most was " + fmt(R.admitted[hi]) + " in " + Y[hi] + ", the fewest " + fmt(R.admitted[lo]) + " in " + Y[lo] + "." +
+    (R.partial ? " Fiscal " + R.partial.fy + " so far: " + fmt(R.partial.admitted) + " through " + R.partial.asOf + "." : "") +
+    " Ceilings before fiscal " + firstCeil + " are not in the files this site holds. Counts are the State Department's and include Amerasian immigrants through fiscal 2019.";
+  table($("r-table"), ["Fiscal year", "Admitted", "Ceiling"], Y.map((y, i) => [y, fmt(R.admitted[i]), num(R.ceiling[i])]));
+}
+const NY = Object.keys(D.refugees.nationality).map(Number).sort((a, b) => b - a);
+fillSelect($("n-year"), NY.map(y => [String(y), "Fiscal " + y]));
+function nationality() {
+  const y = $("n-year").value, N = D.refugees.nationality[y];
+  $("n-title").textContent = "Refugees admitted in fiscal " + y + ", by nationality";
+  bars($("n-list"), N.rows.map(([name, n]) => [name, "", [n]]), [SLOT(0)], p => fmt(p[0]) + " (" + (p[0] / N.total * 100).toFixed(0) + "%)");
+  $("n-desc").textContent = (N.rows.length < 8 ? "Every nationality" : "The " + N.rows.length + " largest nationalities") + " among the " +
+    fmt(N.total) + " refugees admitted that year.";
+}
+$("n-year").addEventListener("change", nationality);
+
+// ---- asylum ----
+const ROUTES = [{ name: "Granted by USCIS (affirmative)", color: SLOT(0) }, { name: "Granted by an immigration judge (defensive)", color: SLOT(1) }];
+function asylum() {
+  const A = D.asylum, Y = A.years, last = Y.length - 1;
+  stackedBars({ svg: $("a-chart"), tip: $("a-tip"), periods: yearPeriods(Y), series: ROUTES, values: Y.map((y, i) => [A.affirmative[i], A.defensive[i]]),
+    xLabel: everyNth(Y, width("a-chart")), totalName: "people granted asylum", height: 300 });
+  renderLegend($("a-legend"), ROUTES);
+  $("a-desc").textContent = "In fiscal " + Y[last] + ", " + fmt(A.affirmative[last] + A.defensive[last]) + " people were granted asylum: " +
+    fmt(A.affirmative[last]) + " by USCIS and " + fmt(A.defensive[last]) + " by immigration judges. DHS revises these figures in each yearbook, and no yearbook covers a later year yet.";
+  table($("a-table"), ["Fiscal year", "By USCIS", "By an immigration judge", "Total"],
+    Y.map((y, i) => [y, fmt(A.affirmative[i]), fmt(A.defensive[i]), fmt(A.affirmative[i] + A.defensive[i])]));
+}
+(() => {
+  const T = D.asylum.top;
+  $("an-title").textContent = "People granted asylum in fiscal " + T.fy + ", by nationality";
+  bars($("an-list"), T.rows.map(([name, a, d]) => [name, "", [a, d]]), ROUTES.map(r => r.color), p => fmt(p[0] + p[1]));
+  renderLegend($("an-legend"), ROUTES);
+  $("an-desc").textContent = "The " + T.rows.length + " largest nationalities. DHS rounds each figure to the nearest 10.";
+})();
+function pending() {
+  const P = D.asylum.pending, Y = P.years;
+  const S = [{ name: "At USCIS", color: SLOT(0) }, { name: "In immigration court", color: SLOT(1) }];
+  lineChart({ svg: $("p-chart"), tip: $("p-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => [P.uscis[i], P.court[i]]),
+    xLabel: everyNth(Y, width("p-chart")), format: v => compact(v), height: 300 });
+  renderLegend($("p-legend"), S, null, { line: true });
+  const firstCourt = Y[P.court.findIndex(v => v != null)];
+  $("p-desc").textContent = "USCIS had " + fmt(P.uscisLatest.n) + " asylum applications pending in " + P.uscisLatest.asOf + ". Immigration courts had " +
+    fmt(P.court[Y.length - 1]) + " at the end of fiscal " + P.court_fy + "; that year " + fmt(P.courtFiled) + " were filed in court, " +
+    fmt(P.courtGranted) + " granted and " + fmt(P.courtDenied) + " denied. The courts' count of pending asylum applications starts in fiscal " + firstCourt +
+    ". Asylum is one part of the courts' " + millions(P.allCases) + " pending cases of every kind.";
+  table($("p-table"), ["End of fiscal year", "At USCIS", "In immigration court"], Y.map((y, i) => [y, num(P.uscis[i]), num(P.court[i])]));
+}
+
+// ---- Cuban Adjustment Act ----
+function cuban() {
+  const C = D.cuban, Y = C.years, last = Y.length - 1;
+  stackedBars({ svg: $("k-chart"), tip: $("k-tip"), periods: yearPeriods(Y), series: [{ name: "Green cards", color: SLOT(1) }], values: Y.map((y, i) => [C.values[i]]),
+    xLabel: everyNth(Y, width("k-chart")), totalName: "green cards", height: 280 });
+  let hi = 0; C.values.forEach((v, i) => { if (v > C.values[hi]) hi = i; });
+  $("k-desc").textContent = fmt(C.values[last]) + " in fiscal " + Y[last] + (hi === last ? ", the most in any year shown" : "; the most was " + fmt(C.values[hi]) + " in " + Y[hi]) +
+    ". Since fiscal " + Y[0] + ": " + fmt(sum(C.values)) + ". A person must be in the country for a year before applying, so each bar reflects arrivals of earlier years.";
+  table($("k-table"), ["Fiscal year", "Green cards"], Y.map((y, i) => [y, fmt(C.values[i])]));
+}
+
+// ---- juveniles ----
+function juveniles() {
+  const J = D.juveniles, Y = J.years, last = Y.length - 1;
+  const S = [{ name: "Petitions filed", color: SLOT(0) }, { name: "Petitions approved", color: SLOT(1) }, { name: "Green cards issued", color: SLOT(2) }];
+  lineChart({ svg: $("s-chart"), tip: $("s-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => [J.received[i], J.approved[i], J.cards[i]]),
+    xLabel: everyNth(Y, width("s-chart")), format: v => fmt(v), height: 300 });
+  renderLegend($("s-legend"), S, null, { line: true });
+  $("s-desc").textContent = "In fiscal " + Y[last] + ", " + fmt(J.received[last]) + " petitions were filed and " + fmt(J.approved[last]) +
+    " approved. From fiscal " + J.sumYears[0] + " to " + J.sumYears[1] + ", USCIS approved " + fmt(J.sumApproved) + " petitions and " + fmt(J.sumCards) +
+    " juveniles received green cards. Green cards for the newest year are not yet published.";
+  table($("s-table"), ["Fiscal year", ...S.map(s => s.name)], Y.map((y, i) => [y, fmt(J.received[i]), fmt(J.approved[i]), num(J.cards[i])]));
+}
+(() => {
+  const J = D.juveniles, C = J.countries;
+  $("sl-note").textContent = "Counting the spouses and children who would immigrate with the workers in it, the line holds about " +
+    fmt(Math.round(J.line.people / 1000) * 1000) + " people. Separately, " +
+    fmt(J.pending.n) + " juvenile petitions had not yet been decided as of " + J.pending.asOf + ", " + fmt(J.pending.late) + " of them pending for 180 days or more.";
+  $("sc-title").textContent = "Juvenile petitions filed in fiscal " + C.fy + ", by country";
+  bars($("sc-list"), C.rows.map(([name, n]) => [name, "", [n]]), [SLOT(0)], p => fmt(p[0]) + " (" + (p[0] / C.total * 100).toFixed(0) + "%)");
+  $("sc-desc").textContent = "The ten largest countries, of " + fmt(C.total) + " petitions filed that year. USCIS publishes countries for petitions filed only, not for approvals or green cards.";
+})();
+
+// ---- U and T visas ----
+function victims() {
+  const V = D.victims[$("v-which").value], Y = V.years, last = Y.length - 1, who = V.name === "U visa" ? "crime victims" : "trafficking victims";
+  // the limit is drawn before approvals, so that where the two coincide the approvals line stays visible
+  const S = [{ name: "Petitions filed by victims", color: SLOT(0) }, { name: "Yearly limit", color: "var(--other)" }, { name: "Approved", color: SLOT(1) }];
+  $("v-title").textContent = V.name + ": petitions from " + who + ", filed and approved";
+  lineChart({ svg: $("v-chart"), tip: $("v-tip"), periods: yearPeriods(Y), series: S, values: Y.map((y, i) => [V.received[i], V.cap, V.approved[i]]),
+    xLabel: everyNth(Y, width("v-chart")), format: v => fmt(v), height: 280 });
+  renderLegend($("v-legend"), S, null, { line: true });
+  $("v-desc").textContent = "In fiscal " + Y[last] + ", " + fmt(V.lastReceived) + " victims filed and " + fmt(V.lastApproved) + " were approved, against a limit of " +
+    fmt(V.cap) + " a year." + (V.name === "U visa" ? " Approvals have hit the limit every year since fiscal 2010; petitions beyond it wait."
+      : " Approvals have stayed below the limit; the pile has grown because filings rose much faster than decisions.");
+  const W = [{ name: "Victims", color: SLOT(0) }, { name: "Family members", color: SLOT(3) }];
+  $("w-title").textContent = V.name + ": petitions waiting for a decision at the end of each fiscal year";
+  stackedBars({ svg: $("w-chart"), tip: $("w-tip"), periods: yearPeriods(Y), series: W, values: Y.map((y, i) => [V.pending[i] || 0, V.pendingFamily[i] || 0]),
+    xLabel: everyNth(Y, width("w-chart")), totalName: "petitions", height: 280 });
+  renderLegend($("w-legend"), W);
+  const L = V.latest, atCap = L.principal / V.cap, atPace = L.principal / V.lastApproved;
+  $("w-desc").textContent = "As of " + L.asOf + ", " + fmt(L.principal) + " petitions from victims and " + fmt(L.family) + " from family members were pending. " +
+    "If every one were approved, issuing " + fmt(V.cap) + " a year to the victims now waiting would take about " + atCap.toFixed(0) + " years" +
+    (atPace > atCap * 1.3 ? "; at last year's pace of " + fmt(V.lastApproved) + " approvals, about " + atPace.toFixed(0) + " years." : ".") +
+    " The newest quarter's filings are preliminary.";
+  table($("w-table"), ["Fiscal year", "Filed by victims", "Approved", "Victims pending", "Family members pending"],
+    Y.map((y, i) => [y, num(V.received[i]), num(V.approved[i]), num(V.pending[i]), num(V.pendingFamily[i])]));
+}
+$("v-which").addEventListener("change", victims);
+
+const all = () => { cards(); refugees(); asylum(); pending(); cuban(); juveniles(); victims(); };
+nationality(); all();
+onResize($("c-chart").parentElement, all);
+})();
+{% endraw %}
+{% endblock %}

@@ -1,0 +1,2077 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><script type="text/javascript" src="/CFIDE/scripts/cfform.js"></script>
+<script type="text/javascript" src="/CFIDE/scripts/masks.js"></script>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+	<title>Welcome to the iCERT Portal</title>	
+	<link rel="stylesheet" href="/includes/css/appMain.css?i=3020" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/appLogin.css?i=3130" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/themes/base.tabs.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/themes/jQueryUITabsPrelogin.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/themes/jQueryUITabsPortal.css" type="text/css" media="all" /> 
+	<link rel="stylesheet" href="/includes/css/themes/jQueryUITabsAccounts.css" type="text/css" media="all" />
+	<link rel="stylesheet" href="/includes/css/uni-form-iCERT.css" type="text/css" media="all" />
+	
+	<link rel="stylesheet" href="/includes/css/themes/jQueryUITabsInternalPortal.css" type="text/css" media="all">
+	<link rel="stylesheet" href="/includes/css/themes/jqGrid.css" type="text/css" media="all">
+	<link rel="stylesheet" href="/includes/css/uiTheme/ui.custom.css" type="text/css" media="all">    
+	<link rel="stylesheet" href="/includes/css/print.css" type="text/css" media="print" /> 
+	
+    <!--[if lte ie 7]><link rel="stylesheet" href="includes/css/ie.css" type="text/css" media="all" /><![endif]-->
+    <!--[if lte IE 6]><link rel="stylesheet" href="includes/css/ie6.css" type="text/css" media="all" /><![endif]--> 
+	<link rel="stylesheet" href="/includes/css/print.css" type="text/css" media="print" />   
+	
+		
+
+		<script type="text/javascript" src="includes/scripts/jquery-1.3.1.min.js"></script>
+		<script type="text/javascript" src="includes/scripts/jquery.min.js"></script>
+		<script type="text/javascript" src="includes/scripts/jquery.bxslider.min.js"></script>
+
+		<script type="text/javascript">
+				var $jq = $.noConflict(true);
+		</script>
+
+		<script type="text/javascript" src="includes/scripts/jquery-ui-1.6rc6.min.js"></script>
+		<script src="includes/scripts/uni-form.jquery.js" type="text/javascript"></script>
+		<script src="includes/scripts/autotab.jquery.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.validate.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.dimensions.js" type="text/javascript"></script>
+		<script src="includes/scripts/jquery.nyroModal-1.4.1.pack.js" type="text/javascript"></script>
+        <script src="includes/js/script-styles.js" type="text/javascript"></script>
+
+		
+
+		
+
+		
+		 
+	
+	<!-- 2/19/13 dfredericks: added css file for accounts management for common styles  -->
+	<link rel="stylesheet" href="/includes/css/passwordUpd.css" type="text/css" media="all" />   
+
+
+<script type="text/javascript">	
+$(document).ready(function(){
+		//var $mtabs = $('#tabs > ul').tabs();	
+	$("#jQueryUITabsPrelogin > ul").tabs();
+	$("#jQueryUITabsPortal > ul").tabs();
+	$("#jQueryUITabsRegister > ul").tabs();	
+	TJK_legend();
+		//startTimer();
+	$("#tabs > ul").tabs( 
+		defaults = {                    
+			 navClass: 'ui-tabs-nav-login',
+			 selectedClass: 'ui-tabs-selected-login',
+			 unselectClass: 'ui-tabs-unselect-login',
+			 disabledClass: 'ui-tabs-disabled-login',
+			 panelClass: 'ui-tabs-panel-login',
+			 hideClass: 'ui-tabs-hide-login',
+			 loadingClass: 'ui-tabs-loading-login'
+		 }	
+	,
+	{
+		select: function(e,ui) {
+			if ($(ui.tab).attr('href') == '#fragment-1') {				
+				//var selected = $mtabs.data('selected.tabs');				
+				//$('#tabs #systemAlert a').addClass("colorRedA");
+			} else {
+				//$('#tabs #systemAlert').removeClass("colorRedA");
+			}
+		}
+	});
+	/* $("#bodyContentMasterContainer, #containerBodyLogin, #containerFooter").fadeIn("slow");		
+	if ($("containerBodyLogin").is(':visible') == false)
+		$("containerBodyLogin").show();
+	*/
+});
+</script>
+
+
+
+
+<script type="text/javascript">	
+		$(document).ready(function(){$("#jQueryUITabsInternalPortal > ul").tabs();});
+	</script>
+
+<script type="text/javascript">
+<!--
+    _CF_checkfrmLogin = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            return true;
+        }
+    }
+//-->
+</script>
+
+<script type="text/javascript">/* <![CDATA[ */
+	if (window.ColdFusion) ColdFusion.required['caseNumbers']=true;
+/* ]]> */</script>
+<script type="text/javascript">
+<!--
+    _CF_checkcaseStatusSearch = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+        //form element caseNumbers required check
+        if( !_CF_hasValue(_CF_this['caseNumbers'], "TEXTAREA", false ) )
+        {
+            _CF_onError(_CF_this, "caseNumbers", _CF_this['caseNumbers'].value, "Please enter at least one Case Number");
+            _CF_error_exists = true;
+        }
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            return true;
+        }
+    }
+//-->
+</script>
+<script type="text/javascript">
+<!--
+    _CF_checkpwsearch_form = function(_CF_this)
+    {
+        //reset on submit
+        _CF_error_exists = false;
+        _CF_error_messages = new Array();
+        _CF_error_fields = new Object();
+        _CF_FirstErrorField = null;
+
+
+        //display error messages and return success
+        if( _CF_error_exists )
+        {
+            if( _CF_error_messages.length > 0 )
+            {
+                // show alert() message
+                _CF_onErrorAlert(_CF_error_messages);
+                // set focus to first form error, if the field supports js focus().
+                if( _CF_this[_CF_FirstErrorField].type == "text" )
+                { _CF_this[_CF_FirstErrorField].focus(); }
+
+            }
+            return false;
+        }else {
+            return true;
+        }
+    }
+//-->
+</script>
+</head>
+
+<body>
+
+
+
+
+<div id="wrapper">
+
+	<div id="mainContainer">
+	
+		
+
+<div style="display:none;"><a href="#content">Skip to content</a></div>
+<div id="header">
+
+  <div id="searchETA">
+      <form method="post" action="http://www.doleta.gov/gsearch.cfm" id="suggestion_form" name="suggestion_form">
+      
+	  <p>      	
+        <input type="text" id="q" name="q" value="Enter Search Term" onclick="this.value=''" style="padding-left:5px;" >
+        <label for="q" style="display:none;">search field</label>
+        <input type="hidden" name="site" value="Doleta_Whole">
+        <input type="hidden" name="client" value="doleta_frontend">
+        <input type="hidden" name="output" value="xml_no_dtd">
+        <input type="hidden" name="proxystylesheet" value="doleta_frontend">
+        <input style="
+" name="search" type="submit" value="Search" id="p" />
+      </p>
+    </form>
+  </div>
+  
+  <div id="dol_logo"><a href="http://www.dol.gov"><img src="/includes/images/Header/dol_sym.gif" alt="Seal of the United States Department of Labor" border="0" /></a></div>
+  <div id="headText"><span id="dol1"><a href="http://www.dol.gov">UNITED STATES DEPARTMENT OF LABOR</a></span><span id="phantomSpace"></span> <span id="dol2"><a href="http://www.dol.gov">Employment & Training Administration</a></span></div>
+  <div style="clear:both;"></div>
+  
+  <div id="headlinks"><a href="http://www.dol.gov/dol/siteindex.htm">A to Z</a> |  <a href="http://www.doleta.gov/sitemap.cfm">Site Map</a> |  <a href="http://webapps.dol.gov/dolfaq/dolfaq.asp">FAQs</a> |  <a href="http://webapps.dol.gov/libraryforms/">Forms</a> |  <a href="http://www.dol.gov/dol/aboutdol/main.htm">About DOL</a> |  <a href="http://www.doleta.gov/contact.cfm">Contact Us</a> |  <a href="http://www.dol.gov/dol/topic/Spanish-speakingTopic.htm">Espa&ntilde;ol</a></div>    
+
+  <div id="two">
+    <ul>
+      <li class="oneLine"><a href="http://www.doleta.gov/">ETA Home</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/jobseekers/">Find Job &amp;<br />
+        Career Info</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/business/">Business &amp;<br />
+        Industry</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/usworkforce/">Workforce<br />
+        Professionals</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/grants/">Grants &amp;<br />
+        Contracts</a></li>
+      <li class="oneLine"><a href="http://www.doleta.gov/tradeact/">TAA Program</a></li>
+      <li class="twoLines"><a href="http://www.foreignlaborcert.doleta.gov/">Foreign Labor<br />
+        Certification</a></li>
+      <li class="twoLines"><a href="http://www.doleta.gov/Performance/">Performance<br />
+      &amp; Results</a></li>
+      <li class="twoLines lastone"><a href="http://www.doleta.gov/regions/">Regions &amp;<br />
+        States</a></li>
+    </ul>
+  </div>
+  <div style="clear:both;"></div>
+  
+  
+
+</div>
+
+<div id="headSeparator"></div>
+
+	<div id="breadcrumbs">
+		<a href="http://www.doleta.gov">ETA Home</a>
+		            
+			&nbsp;&gt;&nbsp;<a href="index.cfm?event=ehGeneral.dspLogin">iCERT Portal</a>          
+
+			
+	</div>
+
+		<div id="containerBodyLogin">
+			<a name="content"></a>
+			
+
+
+
+
+
+<script>
+   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-42285881-7', 'auto');
+  ga('send', 'pageview');
+
+
+</script>
+
+<style>
+	.uniForm .topSearchForm .first .ctrlHolder label,
+	.uniForm .topSearchForm .first .ctrlHolder p.label {width: 155px;}
+	.uniForm .topSearchForm .last .ctrlHolder label,
+	.uniForm .topSearchForm .last .ctrlHolder p.label {width: 203px;}
+	.uniForm .topSearchForm .ctrlHolder .selectInput {width: 200px;}
+	.uniForm .topSearchForm .ctrlHolder .textInput {width: 200px; padding: 1px}
+	.uniForm .topSearchForm .first {width: 46%;}
+	.uniForm .topSearchForm .last {width: 52%;}
+	#jQueryUITabsInternalPortal ul li a span {font-size: 12px;}
+	.listSubNote {clear: both; font-size: 10px; padding-top: 5px;}
+	input.btnAction  {float: left; border: 1px solid #999999; height: 25px; margin: 5px 10px 0 0; padding: 0 15px;
+		background:url(/includes/images/buttons/buttonCenterBackground.gif) repeat-x scroll 0 0 transparent;}
+	.grid_bdiv {background-color: #fff}
+</style>
+
+
+
+
+<script type="text/javascript">
+$(document).ready(function() {
+	$("#frmLogin").validate({
+		errorClass: "validationError",
+		//errorContainer: $("#loginMessageBox"),
+		errorLabelContainer: $("#loginMessageBox ul"),
+        rules: {
+            loginUserEmail: {
+				required: true
+			},
+			loginUserPassword: {
+				required: true//,
+			//	minlength:8,
+			//	maxlength:15//,
+				//required: "password"
+			}
+		},
+        messages: {
+            loginUserEmail: "Please enter your Username",
+			loginUserPassword: {
+				required: "Please enter your Password"//,
+				//minlength: "Your password must be at least 8 characters long"
+			}
+		}
+    });
+	$("#containerBodyLogin, #footer").fadeIn("slow");
+
+	// dpf added for search page
+	$("form#searchForm input").keypress(function (e) {
+			if ((e.which && e.which == 13) || (e.keyCode && e.keyCode == 13))
+				gridReloadSearch(1);
+		});
+
+		$("#btnNaicSearch").click(function() {
+			popupNaicLookup();
+		});
+		
+	
+
+		$("#lnkIntroText").click(function() {
+			$(this).html($("#pageExtraIntro").is(":visible") ? "...MORE" : "...LESS");
+			$("#pageExtraIntro").slideToggle("slow");
+	    });
+
+		$("#resetForm").click(function() {
+			switchLocationSearch('state');
+			$(':input','#searchForm').not(':button, :submit, :reset').val('').removeAttr('checked').removeAttr('selected');
+			$("#naic_code_display").val("(NAICS Code)");
+			$("#naic_title_display").val("(NAICS Title)");
+			$("#create_date").val($("#defaultCreateDate").val());
+			$("#post_end_date").val($("#defaultEndDate").val());
+			switchLocationSearch('state');
+			// 8/21/12 dfredericks added to reset case type drop down back to ALL
+			//$('visa_class_id>option:nth-child(0)').attr('selected', true);
+			$('#visa_class_id').removeAttr('selected').find('option:first').attr('selected', 'selected');
+			//mystrSearch += '&status_id=' + $("#status_id").val();
+			$('#status_id').removeAttr('selected').find('option:first').attr('selected', 'selected');
+			// 9/19/12 dfredericks defaluting back to 10
+			$('#location_range').removeAttr('selected').find('option:first').attr('selected', 'selected');
+
+
+		});
+
+		$("#btnBackToHome").click(function(e) {
+			location.href = 'index.cfm';
+		});
+
+		if ($("#create_date").val() == "mm/dd/yyyy") $("#create_date").css("color", "#999");
+		if ($("#post_end_date").val() == "mm/dd/yyyy") $("#post_end_date").css("color", "#999");
+
+		// 9/17/2012 dfredericks split dates and validated create_date for dates > 4/15/2009
+		//$("#create_date, #post_end_date").datepicker({dateFormat:"mm/dd/yy"});
+		$("#post_end_date").datepicker({dateFormat:"mm/dd/yy"});
+		$("#create_date").datepicker({dateFormat:"mm/dd/yy", minDate: new Date(2009, 4 - 1, 15) });
+
+		$("#create_date").blur(function(){
+			var startDt = $("#create_date").val();
+			var endDt = '04/15/2009';
+			if( new Date(startDt).getTime() < new Date(endDt).getTime()){
+				alert('Only certifications issued on or after April 15, 2009 are available in LCJR.  Please select a date on or after April 15, 2009.');
+				$("#create_date").val('04/15/2009')
+			}
+		});
+		// end create_date validation
+	});
+
+	function checkDateFormat(){
+		var errorMsg1 = '';
+		var errorMsg2 = '';
+		var createDate = $("#create_date").val();
+		var postEndDate = $("#post_end_date").val();
+		//alert(createDate + '  ' + postEndDate); create_date  post_end_date
+		errorMsg2 += validateDate(createDate, 'Job Post Create Date');
+		errorMsg2 += validateDate(postEndDate, 'Job Post End Date');
+
+		if (errorMsg2 == '' && Date.parse(createDate) > Date.parse(postEndDate)) {
+			errorMsg2 += "Please enter the Job Post To Date greater than Job Post From Date.\n";
+		}
+		//errorMsg1 += errorMsg2;
+
+		if (errorMsg2 != '') {
+			alert(errorMsg2);
+			return false;
+		} else
+			return true;
+	}
+
+	function validateDate(fld, name) {
+		var RegExPattern = /^(?=\d)(?:(?:(?:(?:(?:0?[13578]|1[02])(\/|-|\.)31)\1|(?:(?:0?[1,3-9]|1[0-2])(\/|-|\.)(?:29|30)\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})|(?:0?2(\/|-|\.)29\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))|(?:(?:0?[1-9])|(?:1[0-2]))(\/|-|\.)(?:0?[1-9]|1\d|2[0-8])\4(?:(?:1[6-9]|[2-9]\d)?\d{4}))($|\ (?=\d)))?(((0?[1-9]|1[012])(:[0-5]\d){0,2}(\ [AP]M))|([01]\d|2[0-3])(:[0-5]\d){1,2})?$/;
+		var errorMsg = '';
+		if (fld != '' && fld != 'mm/dd/yyyy' && !fld.match(RegExPattern))
+			errorMsg = name + " should be in 'mm/dd/yyyy' format\n";
+		return errorMsg;
+	}
+
+	function popupNaicLookup() {
+		var codeName = 'naic_code';
+	  	var descName = 'naic_title';
+	  	var naicPopup = window.open("/views/common/popup_naics-lookup.cfm?codeName=" + codeName + "&descName=" + descName, "naicPopup",
+		  	findCenter(680,600) + ",screenx=0,screeny=0");
+	  	naicPopup.focus();
+  	}
+
+//});
+
+
+</script>
+
+<div id="bodyContentMasterContainer">
+    <h1>Welcome to the iCERT Visa Portal System</h1>
+	<div id="bodyContentMainContainer">
+		<fieldset id="frontPageLogin" style="padding-top: 5px">
+			
+				<div id="divideContainer50-50Left">
+					<form name="frmLogin" id="frmLogin" action="index.cfm?event=ehGeneral.doLogin" method="post" style="border-right: 0" class="uniForm loginForms" onsubmit="return _CF_checkfrmLogin(this)">
+						<fieldset class="inlineLabels">
+							<div class="ctrlHolder">
+                            	<label for="loginUserEmail" style="font-weight: bold;">Username:</label>
+								<input type="Text" maxlength="50" message="Username required." name="loginUserEmail" id="loginUserEmail" required="yes"
+									title="Login (your email address)" value="" style="width: 170px;">
+            				</div>
+                            <div class="ctrlHolder">
+								<label for="loginUserPassword" style="font-weight: bold; ">Password:</label>
+								<input type="password" maxlength="16" message="Password required." name="loginUserPassword" id="loginUserPassword" required="yes"
+									title="Password (8-16 characters)" value=""
+									style="width: 170px; ">
+                    		</div>
+                        	<input class="buttonStyle1" style="width:80px;margin-top:5px; margin-left: 178px;" type="submit" name="loginSubmit" value="Log In">
+     					</fieldset>
+                    </form>
+
+				</div>
+				<div id="divideContainer50-50Right">
+					<h4>New to the iCERT System? <a href="index.cfm?event=ehRegister.registerNotice" style="font-weight: normal"><br />
+				    Create Your Portal Account Today</a></h4>
+					<h4>Forgot your username or password?<a href="index.cfm?event=ehRegister.forgotPassword" style="font-weight: normal"><br />Click Here</a></h4>
+				</div>
+		</fieldset>
+
+		<div id="bodyMainTabs">
+			<div id="jQueryUITabsPrelogin">
+				<ul>
+					<li id="colorRED1" class="alertLoad"><a  href="#fragment-1" onClick="AlertLoad('includes/scripts/jquery.bxslider.min.js')" ><span>Alerts</span></a></li>
+					<li><a href="#fragment-2"><span>PERM & PW Processing Times</span></a></li>
+					<li><a href="#fragment-3"><span>Forms</span></a></li>
+					<li><a href="#fragment-4"><span>User Guides</span></a></li>
+                    <li><a href="#fragment-5"><span>Legacy Accounts</span></a></li>
+				</ul>
+				<div id="fragment-1" >
+					
+
+<head>
+<link rel="stylesheet" href="/includes/css/jquery.bxsliderHomepage.css" type="text/css" />
+<link rel="stylesheet" href="/includes/css/alerts.css" type="text/css" />
+<script type="text/javascript" src="includes/scripts/jquery.bxslider.min.js"></script>
+</head>
+
+<script type="text/javascript">
+	$jq(document).ready(function(){
+
+        var slider = $jq('.bxslider').bxSlider({
+            mode: 'horizontal', //mode: 'fade',
+            speed: 500,
+            auto: true,
+            infiniteLoop: true,
+            hideControlOnEnd: true,
+            useCSS: false,
+			autoControls: true
+        });
+
+	var windowHeight =  $(window).height();
+	var windowWidth = 	$(window).width();
+
+	
+	$('#sysAlert .mainText').hide();
+   	$('#sysAlert .topic a').click(function() {
+		var alertTopicID = this.id.charAt(this.id.indexOf('_') + 1);
+		$('#sysAlertText_' + alertTopicID).slideToggle("fast");
+		return false;
+    });
+
+	$('#sysAlert .moreText').hide();
+   	$('#sysAlert .mainText a.mainTextMore').click(function() {
+		var alertMoreID = this.id.charAt(this.id.indexOf('_') + 1);
+		$('#sysAlertMoreText_' + alertMoreID).slideToggle("fast");
+		$('#sysAlertMore_' + alertMoreID + ' span').toggle();
+		return false;
+    });
+
+	$('#viewAll').click(function() {
+		$('.bx-next, .bx-prev').hide();
+		$('#viewAll').nyroModalManual({
+			url: 'index.cfm?event=ehAlert.dspAlertRecords&alert_type=home' + '&cachebuster=' + Math.floor(Math.random()*10001), 
+			forceType: 'form',
+			modal: true,
+			bgColor: '#666666',
+			width: 700,
+			height: 410,
+			minWidth: 950, // Minimum width
+			minHeight: 705, // Minimum height
+			//resizeable: true, // Indicate if the content is resizable. Will be set to false for swf
+			autoSizable: false
+		});
+		return false;
+	});
+
+	});
+
+	function viewDoc(file_uploads_id) {
+		var element = document.createElement("iframe");
+		element.setAttribute('id', 'myframe');
+		element.style.display = "none";
+		document.body.appendChild(element);
+		element.setAttribute('src', '/index.cfm?event=ehAlert.dspPrintDoc&file_uploads_id=' + file_uploads_id);
+		return false;
+	};							// });
+
+	function AlertLoad(scriptName) {
+		var docHeadObj = document.getElementsByTagName("head")[0];
+		var dynamicScript = document.createElement("script");
+		dynamicScript.type = "text/javascript";
+		dynamicScript.src = scriptName;
+		docHeadObj.appendChild(newScript);
+	}
+</script>
+
+
+
+
+<style>
+	.headerText {line-height:25px;  font:Arial;  }
+	.blockText .text {color: grey; font-size:16px;}
+	span.bfont{color: black;}
+	.rline {border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #900;  font-family:Arial, Helvetica, sans-serif; color: black; font-size:11px;}
+
+	.bx-wrapper {
+		position: relative;
+		margin: 0 0 60px;
+		padding: 0;
+		*zoom: 1;
+	}
+
+	.links{  margin-bottom: 2px; margin-left:20px; font-size: 10px; width: 80px;}
+	.boldtext{font-weight:}
+</style>
+
+
+
+
+
+	<div id="sysAlertMain">
+		<div id="sysAlert">
+		    <div id="mySlider">
+	  			<ul class="bxslider">
+					
+						<form id="myform1" method="post" class="" action="" >
+							<script>
+								$('#moreButton1').click(function(e) {
+										$('.bx-next, .bx-prev').hide();
+									var currentAlertId = $('#alert_id1').val() ;
+									$('#moreButton').nyroModalManual({
+										url: 'index.cfm?event=ehAlert.dspAlertDetail&alert_id=' + currentAlertId,
+										forceType: 'form',
+										modal: true,
+										bgColor: '#666666',
+										width: 510,
+										height: 410,
+										minWidth: 500, // Minimum width
+										minHeight: 400, // Minimum height
+										//resizeable: true, // Indicate if the content is resizable. Will be set to false for swf
+										autoSizable: true
+									});
+									return false;
+								});
+							</script>
+							<input type="hidden" id="alert_id1" name="alert_id1" value="45"/>
+							<input type="hidden" id="alert_type" name="alert_type" value="home" >
+	                        
+
+			    			
+							<li>
+						    	
+						      	<div style="background-image:url(/includes/images/boxWide.png); background-repeat:repeat-x;">
+						        	<div id="textContainer" style="height:215px;">
+
+						            	<div class="headerText" style="float:left; width:230px; text-align:center; margin-left:10px;">
+						                	
+						              		<p class="topLeft"style="font-size:23px; color:#900; line-height:25px;font-weight:10px; font-weight: bold;">State Department's Update on Visa System Issues</p>
+						                   	
+						               		<p class="topLeft" style="font-size:12px;"><b>Posted Date:</b> <br/> 06/18/2015</p>
+						               		
+						               		<p class="topLeft" style="font-size:12px;"><b>Visa Classification:</b> <br/> 'H2A' 'H2B' 'LCA'  </p>
+						               		
+						           		</div>
+
+			               				
+			              				<div class="blockText" style="float:right; margin-right:30px; margin-top:15px; width:355px; margin-top:20px;  ">
+			                				<div class="text">
+			                  					
+													<p><b>On Wednesday, June 17, 2015 the U.S. Department of State (State Department) provided an update on the status of the worldwide Visa System Issues. The State Department is continuing to experience t ...  <a id="moreButton1" href="javascript:void()">More</a></b></p>
+												
+
+			                				</div>
+
+			                				
+			                					<div style="padding-top:5px;  width:315px; text-align:center; height:100px;"class="bottomLinks">
+			                					
+			                  					<div  style="float:left; margin-bottom:5px; position:absolute; top:112px; margin-left:15px;">
+			                  						<h3 style="font-size:12px; font-weight:bold;"class="rline">RELEVANT DOCUMENT(S)</h3>
+			                						
+			                    					<div  style="line-height:8px; font-size:10px;" class="boldtext">
+			                    						<ul style="list-style-type:none;">
+										                    <li>
+                                                            
+	                                                                <h3>None</h3>
+	                                                                
+
+															</li>
+			                    						</ul>
+			                    					</div>
+			                  					</div>
+
+			                					
+			                 					<div class="relUrls" style="float:right; position:absolute; top:112px; margin-left:203px;">
+			                                   		<h3 style="font-weight:bold; font-size:12px;" class="rline">RELEVANT URL LINK(S)</h3>
+			                                  		
+			                  						<div class="links" style="line-height:8px;">
+			                    						<ul style="list-style-type:none;">
+	                                                    
+															 <h3><a href="http://travel.state.gov/content/travel/english/news/technological-systems-issue.html" target="_new">Visa Syste ...</a></h3>
+	                                                         
+			                    						</ul>
+			                    					</div>
+			                 		 			</div>
+			                				</div>
+			              				</div>
+			        				</div>
+			      				</div>
+			    			</li>
+						</form>
+
+					
+		    	</ul>
+	    	</div>
+	     	
+
+		</div>
+
+	</div>
+	   <div  style="font-weight:bold; font-size:18px; position:relative; bottom:10px; ">
+		<p id="viewAll" style="  margin-left:415px; width:100px;"><a href="javascript:void()">View All</a></p>
+	</div>
+
+				</div>
+				<div id="fragment-2">
+
+                
+<style>
+
+#processingpost p {font-size:12px; padding-bottom:8px; padding-top:8px; }
+#processingpost div {font-size:12px;  }
+#processingpost th {font-size:12px;}
+#processingpost li{font-size:12px; margin-left:50px;}
+#processingpost ul{margin-bottom:10px; margin-top:10px;}
+#processingpost ol{margin-bottom:10px; margin-top:10px;}
+#processingpost td{font-size:12px;}
+
+</style>
+<div id="processingpost">
+<div><strong>NPWC&nbsp;Processing Times</strong> <em>(as of 06/10/2015)</em></div>
+
+<table border="0" cellspacing="1" style="height:173px; width:658px" summary="Prevailing Wage Processing Times">
+	<thead>
+		<tr>
+			<th rowspan="2" scope="col" style="background-color: rgb(0, 102, 204);"><span style="color:rgb(255, 255, 255)">Processing Queue</span></th>
+			<th style="background-color: rgb(0, 102, 204);"><span style="color:rgb(255, 255, 255)">Request Date</span></th>
+			<th style="background-color: rgb(0, 102, 204);"><span style="color:rgb(255, 255, 255)">Status*</span></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">H-1B</span></th>
+			<td style="text-align: center; background-color: rgb(238, 238, 244);">April&nbsp;- 2015</td>
+			<td style="text-align: center; background-color: rgb(238, 238, 244);">Current</td>
+		</tr>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">H-2B</span></th>
+			<td style="text-align: center; background-color: rgb(204, 204, 221);">May&nbsp;-&nbsp;2015</td>
+			<td style="text-align: center; background-color: rgb(204, 204, 221);">Current</td>
+		</tr>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">PERM</span></th>
+			<td style="text-align: center; background-color: rgb(238, 238, 244);">April- 2015</td>
+			<td style="text-align: center; background-color: rgb(238, 238, 244);">Current</td>
+		</tr>
+		<tr>
+			<th style="background-color: rgb(204, 204, 221);">&nbsp;</th>
+			<td style="text-align: center; background-color: rgb(0, 159, 236);">Submission Date</td>
+			<td style="background-color: rgb(204, 204, 221);">&nbsp;</td>
+		</tr>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">Redeterminations</span></th>
+			<td style="text-align: center; background-color: rgb(238, 238, 244);">PERM/H-1B&nbsp;April 2015<br />
+			H-2B -&nbsp;None</td>
+			<td style="text-align: center; background-color: rgb(238, 238, 244);">&nbsp; Current</td>
+		</tr>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">Center Director Reviews</span></th>
+			<td style="text-align: center; background-color: rgb(204, 204, 221);">
+			<p>PERM April 2015</p>
+
+			<p>H-1B None / H-2B&nbsp;-&nbsp;May 2015</p>
+			</td>
+			<td style="text-align: center; background-color: rgb(204, 204, 221);">
+			<p>&nbsp;&nbsp;Current</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>*Current:&nbsp;H-1B 60 days,&nbsp;H-2B in process, PERM 60 days.</p>
+
+<p>&nbsp;</p>
+
+<hr />
+<p><strong>PERM Processing Times</strong> <em>(as of 06/01/2015)</em></p>
+
+<table border="0" cellspacing="1" style="height:173px; width:658px" summary="Prevailing Wage Processing Times">
+	<thead>
+		<tr>
+			<th rowspan="2" scope="col" style="background-color: rgb(0, 102, 204);"><span style="color:rgb(255, 255, 255)">Processing Queue</span></th>
+			<th colspan="2" scope="col" style="height: 20px; background-color: rgb(0, 102, 204);"><span style="color:rgb(255, 255, 255)">Priority Dates</span></th>
+		</tr>
+		<tr>
+			<th style="height: 20px; background-color: rgb(0, 102, 204);"><span style="color:rgb(255, 255, 255)">Month</span></th>
+			<th style="height: 18px; background-color: rgb(0, 102, 204);"><span style="color:rgb(255, 255, 255)">Year</span></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">Analyst Review</span></th>
+			<td style="width: 200px; text-align: center; background-color: rgb(238, 238, 244);">November</td>
+			<td style="width: 200px; text-align: center; background-color: rgb(238, 238, 244);">&nbsp;&nbsp; 2014</td>
+		</tr>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">Audit Review</span></th>
+			<td style="text-align: center; background-color: rgb(204, 204, 221);">December</td>
+			<td style="text-align: center; background-color: rgb(204, 204, 221);">&nbsp;&nbsp;&nbsp;2013</td>
+		</tr>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">Reconsideration Requests to the CO</span></th>
+			<td style="text-align: center; background-color: rgb(238, 238, 244);">April</td>
+			<td style="text-align: center; background-color: rgb(238, 238, 244);">&nbsp;&nbsp;&nbsp;2015</td>
+		</tr>
+		<tr>
+			<th style="background-color: rgb(0, 159, 236);"><span style="color:rgb(255, 255, 255)">Gov&#39;t Error Reconsiderations</span></th>
+			<td colspan="2" style="text-align: center; background-color: rgb(204, 204, 221);">&nbsp;Current</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>The Analyst Review and Audit dates posted on iCERT above reflect the month and year in which cases were filed that are now being adjudicated at the Atlanta National Processing Center. *The Reconsideration Request to the CO dates posted on iCERT above reflect the month and year in which cases that are now being reviewed at the Atlanta National Processing Center were appealed. For various reasons, we may be completing the processing of applications filed prior to the month posted on iCERT. If your application was filed more than 3 months prior to the month posted, you may contact our Helpdesk for a status on the application at <a href="mailto:plc.atlanta@dol.gov">plc.atlanta@dol.gov</a>.</p>
+
+
+</div>
+
+
+
+
+                <br/>
+                <hr/>
+					
+
+
+				</div>
+				<div id="fragment-3">
+					
+<style>
+#newForm{background-position:center; font-size:24px; height:150px; padding-top:50px;}
+</style>
+
+
+
+<div class="secContent" id="newForm" align="center">
+
+	<p>All forms are available on the<br/> Office of Foreign Labor Certification website.</p>
+    <br/>
+    <p id="click"> Click <a href="http://www.foreignlaborcert.doleta.gov/form.cfm">here</a> to continue.</p>
+
+</div>
+
+<p class="formsInstructionsParagraph" style="margin-bottom: 0px; padding-bottom: 0px;"><a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank"><img src="/includes/images/get_adobe_reader.gif" alt="Get Adobe Reader Button" border="0" align="left" style="margin-right: 6px;"></a>
+PDF files require Adobe Reader. You can also <a href="http://www.adobe.com/products/acrobat/access_onlinetools.html" target="_blank">convert PDFs to HTML</a> with Adobe's conversion tool.</p> 
+				</div>
+				<div id="fragment-4">
+					
+
+<script language="JavaScript" type="text/javascript">
+	function popupUserGuide(appName) {
+		var docName;
+		switch (appName) {
+			case 'lca_external':
+				docName = 'iCERT_LCA_Mod_External_User_Guide.pdf';
+				break;
+			case 'portal':
+				docName = 'iCERT_Portal_User_Guide.pdf';
+				break;
+			case 'pw':
+				docName = 'iCERT_Prevailing_Wage_Quick_Start_Guide.pdf';
+				break;	
+			case 'pw_external':
+				docName = 'iCERT_Prevailing_Wage_External_User_Guide.pdf';
+				break;	
+			case 'pjr':
+				docName = 'External H-2A Public Job Registry User Guide.pdf';
+				break;
+			case 'H2B':
+				docName = 'H2-B_Quick_Start_Guide.pdf';
+				break;	
+			case 'H2B_external':
+				docName = 'H-2B_External_User_Manual.pdf';
+				break;
+			case 'H2A_external':
+				docName = 'H2A External User Manual.pdf';
+				break;
+			case 'H2A_Quick_Start':
+				docName = 'H2A Quick Start Guide.pdf';
+				break;
+			case 'H2A_external':
+				docName = 'H2A External User Manual.pdf';
+				break;
+			case 'H2A_Quick_Start':
+				docName = 'H2A Quick Start Guide.pdf';
+				break;
+			case 'LCR_Quick_Start':
+				docName = 'LCR - Quick Start Guide_FINAL.pdf';
+				break;
+		}
+		window.open('/library/user_guides/' + docName, 'win_' + appName);
+		if (window.opener != null && !window.opener.closed) 
+			window.close();
+	}
+</script>
+
+<div class="secContent">
+
+	<table class="secListing" border="0" cellspacing="1" summary="User Guides">
+		<colgroup>
+			<col width="100" />
+			<col />
+			<col width="130" />
+		</colgroup>
+		<thead>	
+			<tr>
+				<th scope="col">Program</th>
+				<th scope="col">Name of Document</th>
+				<th scope="col">Type of Document</th>
+			</tr>
+		</thead>
+		<tbody>	
+			<tr>
+            	<td>Portal</td>
+                <td><a href="javascript:void(0)" onclick="popupUserGuide('portal')">iCERT Portal User Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>LCA</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('lca_external')">LCA External User Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>PW</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('pw')">PW Quick Start Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>PW</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('pw_external')">PW External User Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+            <tr>
+				<td>PJR</td>
+				<td>
+                 <a href="javascript:void(0)" onclick="popupUserGuide('pjr')">iCERT H-2A Public Job Registry User Guide</a>
+                </td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>H2B</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('H2B')">H2B Quick Start Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>H2B</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('H2B_external')">H2B External User Guide</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>H2A</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('H2A_external')">H2A External User Manual</a></td>
+				<td class="icon">PDF</td>
+			</tr>
+			<tr>
+				<td>H2A</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('H2A_Quick_Start')">H2A Quick Start Guide</a></td>
+				<td class="icon">PDF</td>
+                </tr>
+                <tr>
+                <td>LCR</td>
+				<td><a href="javascript:void(0)" onclick="popupUserGuide('LCR_Quick_Start')">LCR Quick Start Guide</a></td>
+				<td class="icon">PDF</td>
+                </tr>
+			</tr>
+		</tbody>
+	</table>
+
+</div>
+
+<p class="formsInstructionsParagraph" style="margin-bottom: 0px; padding-bottom: 0px;"><a href="http://www.adobe.com/products/acrobat/readstep2.html" target="_blank"><img src="/includes/images/get_adobe_reader.gif" alt="Get Adobe Reader Button" border="0" align="left" style="margin-right: 6px;"></a>
+PDF files require Adobe Reader. You can also <a href="http://www.adobe.com/products/acrobat/access_onlinetools.html" target="_blank">convert PDFs to HTML</a> with Adobe's conversion tool.</p>
+				</div>
+                <div id="fragment-5">
+					
+
+<div class="secContent" style="margin: 0">
+
+	<table class="secListing" border="0" cellspacing="1" summary="Legacy Accounts">
+		<colgroup>
+			<col width="100" />
+			<col />
+		</colgroup>
+		<thead>	
+			<tr>
+				<th scope="col">Program</th>
+				<th scope="col">Name of Application</th>
+			</tr>
+		</thead>
+		<tbody>	
+			<tr>
+            	<td><a href="http://www.plc.doleta.gov" target="_blank">PERM</a></td>
+                <td>Foreign Labor Certification, Permanent Online System</td>				
+			</tr>
+			<tr>
+				<td><a href="http://www.lca.doleta.gov" target="_blank">LCA</a></td>
+				<td>Foreign Labor Certification, LCA Online System</a></td>				
+			</tr>
+			<tr>
+				<td><a href="http://www.h2a.doleta.gov" target="_blank">H-2A</a></td>
+				<td>Foreign Labor Certification, H-2A Online System</a></td>
+				
+			</tr>
+		</tbody>
+	</table>
+
+</div>
+            
+
+
+
+
+				</div>
+
+			</div>
+		</div>
+
+        
+
+<script>
+	function gotoUsMapSearchResult(state_param) {
+		if (state_param == 'dd') 
+			var selectedStateParam = $("#usMap_state_dropdown_id").val();
+		else 
+			var selectedStateParam = state_param;
+			
+		if (selectedStateParam != '') {
+			$("#usMap_state_param").val(selectedStateParam);
+			$("#usMap_search").submit();
+		}
+		return false;
+	}
+</script>
+
+<map name="usamapMap">
+    <area shape="POLY" alt="WYOMING" title="WYOMING" coords="169,84,228,91,223,137,158,130,166,84,169,84,169,84" href="javascript:gotoUsMapSearchResult('WY')" />
+    <area shape="POLY" alt="KENTUCKY" title="KENTUCKY" coords="382,178,399,171,403,173,405,164,410,163,411,158,424,163,429,160,435,163,441,176,428,187,370,193,372,189,371,185,376,185,382,178,382,178" href="javascript:gotoUsMapSearchResult('KY')" />
+    <area shape="POLY" alt="NEVADA" title="NEVADA" coords="81,102,135,116,120,185,111,181,110,195,71,136,81,102,81,102" href="javascript:gotoUsMapSearchResult('NV')" />
+    <area shape="POLY" alt="WASHINGTON" title="WASHINGTON" coords="82,15,128,27,122,63,88,58,87,62,79,56,74,57,61,43,64,17,85,17,91,18,82,15,82,15" href="javascript:gotoUsMapSearchResult('WA')" />
+    <area shape="RECT" alt="VERMONT" title="VERMONT" coords="520,135,548,148" href="javascript:gotoUsMapSearchResult('VT')" />
+    <area shape="RECT" alt="VIRGIN ISLANDS" title="VIRGIN ISLANDS" coords="405,346,442,382" href="javascript:gotoUsMapSearchResult('VI')" />
+    <area shape="POLY" alt="NORTH CAROLINA" title="NORTH CAROLINA" coords="418,208,426,198,432,198,435,193,441,194,444,185,501,178,506,187,501,199,485,213,480,214,466,204,458,207,451,202,435,206,431,208,418,208,418,208" href="javascript:gotoUsMapSearchResult('NC')" />
+    <area shape="POLY" alt="UTAH" title="UTAH" coords="135,115,160,119,158,131,178,136,169,184,121,174,135,115,135,115" href="javascript:gotoUsMapSearchResult('UT')" />
+    <area shape="POLY" alt="OREGON" title="OREGON" coords="46,91,49,74,62,41,69,49,75,56,90,59,122,61,126,67,114,76,115,83,109,106,82,101,46,91,46,91" href="javascript:gotoUsMapSearchResult('OR')" />
+    
+    <area shape="POLY" alt="TEXAS" title="TEXAS" coords="187,245,225,248,231,193,261,196,260,220,284,227,296,230,307,226,321,234,326,278,281,310,287,324,281,323,263,318,242,276,218,285,206,275,203,262,187,245,187,245" href="javascript:gotoUsMapSearchResult('TX')" />
+    <area shape="POLY" alt="VIRGINIA" title="VIRGINIA" coords="428,186,437,176,442,180,447,176,458,174,460,159,464,166,469,147,473,150,477,147,482,153,479,157,489,160,500,160,500,177,427,188,428,186,428,186" href="javascript:gotoUsMapSearchResult('VA')" />
+    <area shape="POLY" alt="MISSISSIPPI" title="MISSISSIPPI" coords="360,214,381,213,381,267,367,270,367,259,359,259,349,264,354,250,351,228,360,214,360,214" href="javascript:gotoUsMapSearchResult('MS')" />
+    <area shape="RECT" alt="NEW HAMPSHIRE" title="NEW HAMPSHIRE" coords="522,153,549,167" href="javascript:gotoUsMapSearchResult('NH')" />
+    <area shape="RECT" alt="PUERTO RICO" title="PUERTO RICO" coords="341,345,385,381" href="javascript:gotoUsMapSearchResult('PR')" />
+    <area shape="POLY" alt="OHIO" title="OHIO" coords="407,128,420,127,431,129,443,121,447,143,432,164,419,163,410,159,407,128,407,128" href="javascript:gotoUsMapSearchResult('OH')" />
+    <area shape="POLY" alt="OKLAHOMA" title="OKLAHOMA" coords="232,188,314,191,316,231,308,225,287,230,260,219,263,194,230,194,232,188,232,188" href="javascript:gotoUsMapSearchResult('OK')" />
+    <area shape="POLY" alt="LOUISIANA" title="LOUISIANA" coords="322,239,337,239,338,237,350,238,353,250,348,262,358,263,359,261,367,261,368,266,374,271,378,283,375,287,358,285,341,279,324,278,324,267,328,260,323,250,322,239,322,239" href="javascript:gotoUsMapSearchResult('LA')" />
+    <area shape="POLY" alt="SOUTH DAKOTA" title="SOUTH DAKOTA" coords="232,81,295,84,295,118,299,125,292,124,285,120,276,117,225,115,232,81,232,81" href="javascript:gotoUsMapSearchResult('SD')" />
+    
+    <area shape="POLY" alt="NORTH DAKOTA" title="NORTH DAKOTA" coords="234,43,292,46,296,83,230,79,234,43,234,43" href="javascript:gotoUsMapSearchResult('ND')" />
+    <area shape="POLY" alt="ARKANSAS" title="ARKANSAS" coords="315,197,325,198,327,196,352,197,352,195,360,197,360,202,365,204,366,208,359,212,350,230,352,241,323,240,322,232,316,232,316,219,318,207,315,197,315,197" href="javascript:gotoUsMapSearchResult('AR')" />
+    <area shape="RECT" alt="MASSACHUSETTS" title="MASSACHUSETTS" coords="521,171,544,182" href="javascript:gotoUsMapSearchResult('MA')" />
+    <area shape="RECT" alt="RHODE ISLAND" title="RHODE ISLAND" coords="522,187,540,200" href="javascript:gotoUsMapSearchResult('RI')" />
+    <area shape="POLY" alt="NEBRASKA" title="NEBRASKA" coords="225,115,276,117,280,121,289,121,296,126,305,155,241,151,243,140,221,137,225,115,225,115" href="javascript:gotoUsMapSearchResult('NE')" />
+    <area shape="POLY" alt="GEORGIA" title="GEORGIA" coords="408,213,417,245,416,251,417,259,424,263,428,261,448,260,451,263,451,257,457,259,461,242,428,210,410,210,408,213,408,213" href="javascript:gotoUsMapSearchResult('GA')" />
+    <area shape="POLY" alt="MINNESOTA" title="MINNESOTA" coords="291,47,308,47,309,41,315,47,319,51,356,56,335,72,328,85,331,99,341,103,348,114,297,111,297,88,293,87,295,74,291,47,291,47" href="javascript:gotoUsMapSearchResult('MN')" />
+    <area shape="POLY" alt="SOUTH CAROLINA" title="SOUTH CAROLINA" coords="458,241,439,220,429,209,448,203,460,208,466,205,482,216,475,225,458,241,458,241" href="javascript:gotoUsMapSearchResult('SC')" />
+    <area shape="POLY" alt="MICHIGAN" title="MICHIGAN" coords="370,89,379,89,376,132,415,127,419,108,397,71,363,61,342,73,363,81,370,89,370,89" href="javascript:gotoUsMapSearchResult('MI')" />
+    
+    <area shape="POLY" alt="IOWA" title="IOWA" coords="297,113,345,112,341,122,354,126,357,131,344,147,303,148,297,126,297,113,297,113" href="javascript:gotoUsMapSearchResult('IA')" />
+    <area shape="POLY" alt="INDIANA" title="INDIANA" coords="380,132,408,127,408,164,378,181,383,165,380,132,380,132" href="javascript:gotoUsMapSearchResult('IN')" />
+    <area shape="POLY" alt="KANSAS" title="KANSAS" coords="244,154,307,155,314,168,312,190,240,187,244,154,244,154" href="javascript:gotoUsMapSearchResult('KS')" />
+    <area shape="POLY" alt="FLORIDA" title="FLORIDA" coords="389,260,417,257,424,264,458,259,484,305,479,325,464,331,461,328,473,322,443,291,446,282,430,269,417,273,400,265,392,268,389,260,389,260" href="javascript:gotoUsMapSearchResult('FL')" />
+    <area shape="RECT" alt="CONNECTICUT" title="CONNECTICUT" coords="523,203,545,217" href="javascript:gotoUsMapSearchResult('CT')" />
+    <area shape="RECT" alt="NEW JERSEY" title="NEW JERSEY" coords="524,221,543,234" href="javascript:gotoUsMapSearchResult('NJ')" />
+    <area shape="POLY" alt="PENNSYLVANIA" title="PENNSYLVANIA" coords="441,121,447,147,493,139,500,135,501,131,496,127,497,119,488,112,453,120,447,114,441,121,441,121" href="javascript:gotoUsMapSearchResult('PA')" />
+    <area shape="POLY" alt="WEST VIRGINIA" title="WEST VIRGINIA" coords="432,165,434,172,441,179,457,173,461,159,465,162,470,147,461,151,459,145,448,147,446,134,444,149,435,158,432,165,432,165" href="javascript:gotoUsMapSearchResult('WV')" />
+    <area shape="POLY" alt="IDAHO" title="IDAHO" coords="129,27,139,29,132,42,139,53,142,65,138,70,144,76,147,82,153,90,164,90,161,118,109,109,117,85,114,78,125,67,123,61,122,52,131,26,131,27,129,27,129,27" href="javascript:gotoUsMapSearchResult('ID')" />
+    
+    <area shape="POLY" alt="CALIFORNIA" title="CALIFORNIA" coords="38,109,44,90,82,103,70,136,109,192,111,200,115,206,111,210,105,209,108,222,80,221,80,211,52,188,45,165,44,154,37,130,38,109,38,109" href="javascript:gotoUsMapSearchResult('CA')" />
+    <area shape="POLY" alt="ALABAMA" title="ALABAMA" coords="382,214,409,209,416,256,388,259,391,269,381,268,382,214,382,214" href="javascript:gotoUsMapSearchResult('AL')" />
+    <area shape="POLY" alt="COLORADO" title="COLORADO" coords="178,135,243,141,239,189,167,182,178,135,178,135" href="javascript:gotoUsMapSearchResult('CO')" />
+    <area shape="POLY" alt="MISSOURI" title="MISSOURI" coords="302,148,324,149,325,147,345,148,343,158,348,161,348,167,357,169,354,177,360,179,365,186,366,189,366,200,360,202,360,196,314,197,315,166,310,161,313,157,308,155,304,148,304,147,310,148,308,149,302,148,302,148" href="javascript:gotoUsMapSearchResult('MO')" />
+    <area shape="RECT" alt="HAWAII" title="HAWAII" coords="235,336,307,388" href="javascript:gotoUsMapSearchResult('HI')" />
+    <area shape="RECT" alt="GUAM" title="GUAM" coords="19,259,43,302" href="javascript:gotoUsMapSearchResult('GU')" />
+    <area shape="POLY" alt="TENNESSEE" title="TENNESSEE" coords="366,194,442,187,415,210,358,212,364,202,366,194,366,194" href="javascript:gotoUsMapSearchResult('TN')" />
+    <area shape="POLY" alt="MONTANA" title="MONTANA" coords="137,29,236,43,229,92,167,82,166,89,151,88,146,81,145,70,141,73,138,71,142,68,140,58,132,40,137,29,137,29" href="javascript:gotoUsMapSearchResult('MT')" />
+    <area shape="POLY" alt="MARYLAND" title="MARYLAND" coords="523,236,523,249,548,249,548,238,522,238,523,236,523,236" href="javascript:gotoUsMapSearchResult('MD')" />
+    
+    <area shape="RECT" alt="DELAWARE" title="DELAWARE" coords="522,255,547,268" href="javascript:gotoUsMapSearchResult('DE')" />
+    <area shape="RECT" alt="DISTRICT OF COLUMBIA" title="DISTRICT OF COLUMBIA" coords="521,271,549,286" href="javascript:gotoUsMapSearchResult('DC')" />
+	<area shape="POLY" alt="NEW MEXICO" title="NEW MEXICO" coords="169,183,231,189,226,248,185,243,184,249,168,245,168,252,159,249,169,183,169,183" href="javascript:gotoUsMapSearchResult('NM')" />
+    <area shape="POLY" alt="NEW YORK" title="NEW YORK" coords="499,72,505,96,506,123,497,119,491,115,489,111,452,119,448,115,454,101,488,73,499,72,499,72" href="javascript:gotoUsMapSearchResult('NY')" />
+    <area shape="POLY" alt="ARIZONA" title="ARIZONA" coords="119,174,168,183,158,250,116,240,100,225,102,212,111,204,107,201,109,183,117,185,119,174,119,174" href="javascript:gotoUsMapSearchResult('AZ')" />
+    <area shape="POLY" alt="MAINE" title="MAINE" coords="526,90,514,62,524,34,537,32,552,61,534,74,526,90,526,90" href="javascript:gotoUsMapSearchResult('ME')" />
+    <area shape="POLY" alt="WISCONSIN" title="WISCONSIN" coords="334,83,335,73,348,70,351,77,369,81,375,90,374,98,381,91,379,98,380,102,375,113,380,122,352,124,345,120,343,109,332,98,332,91,328,88,336,74,334,83,334,83" href="javascript:gotoUsMapSearchResult('WI')" />
+    <area shape="POLY" alt="ALASKA" title="ALASKA" coords="13,376,74,376,74,260,172,260,172,329,226,329,226,402,13,402,13,376,13,376" href="javascript:gotoUsMapSearchResult('AK')" />
+    <area shape="POLY" alt="ILLINOIS" title="ILLINOIS" coords="352,125,377,122,382,166,376,184,366,189,362,181,356,176,358,166,351,166,343,157,343,149,349,141,347,137,351,137,357,130,352,125,352,125" href="javascript:gotoUsMapSearchResult('IL')" />
+    <area shape="POLY" alt="NORTHERN MARIANA ISLANDS" title="NORTHERN MARIANA ISLANDS" coords="1,193,1,238,22,238,22,226,58,226,58,207,23,207,23,193" href="javascript:gotoUsMapSearchResult('MP')" />
+</map>
+
+
+<div id="usMap_wrapper" class="usMap_pjr">
+
+<style>
+/*---(main block - pjr)---*/
+#usMap_wrapper {width: 100%; background-color: #fff; margin: 0 0 10px; padding: 0 0 15px 0}
+#usMap_wrapper.usMap_pjr {border: 1px solid #b5cff0}
+#usMap_wrapper.usMap_pjr #usMap_header {margin: 0; padding: 0 15px}
+#usMap_wrapper.usMap_lcr #usMap_header {margin: 0; padding: 0 5px 0 5px}
+#usMap_wrapper.usMap_pjr #usMap_header h2 {float: left; width: 270px; color: #000; font-size: 18px; font-weight: bold; margin: 10px 0 15px}
+#usMap_wrapper.usMap_lcr #usMap_header p  {float: left; width: 65%; color: navy; font-size: 12px; font-weight: bold; margin: 0; line-height: 17px}
+#usMap_wrapper.usMap_pjr #usMap_header .options {float: right; width: 25%; padding: 5px 10px 0 0}
+#usMap_wrapper.usMap_lcr #usMap_header .options {float: right; width: 25%; padding: 0 10px 0 0}
+#usMap_content   {clear: both}
+#usMap_content p {font-size: 12px; padding: 0 15px}
+</style>
+
+	<div id="usMap_header">
+    	
+	    	<h2><img src="/includes/images/login/blkTitle_pjr.gif" width="223" height="17" alt="Public Job Registry" /></h2>
+            <div class="options">
+                <a href="index.cfm?event=ehLCJRExternal.dspAdvJobOrderSearch"><img src="/includes/images/buttons/btn_advSearch.gif" width="186" height="32" border="0" alt="Advanced Search for Job Orders" /></a>
+            </div>                 
+           
+    </div>
+    
+    <div id="usMap_content">
+    	
+	        <p>Click on a Specific State to Job Orders Posted in the Last 30 Days</p>
+         
+        
+        <img  ismap="ismap" usemap="#usamapMap"src="/includes/images/login/usamap_pjr.jpg" alt="" width="570" height="410" border="0" style="margin: 0 0 0 45px">    
+    
+        <p>
+            Or - Select a state/territory from the menu:             
+            
+       		<label for="usMap_state_dropdown_id">State:</label>
+            <select id="usMap_state_dropdown_id" name="usMap_state_dropdown_id" class="selectInput" onchange="gotoUsMapSearchResult('dd')" style="text-transform: capitalize; width: 200px">
+                <option value="">Select State</option>
+				
+                        <option value="1">alabama</option>
+                    
+                        <option value="2">alaska</option>
+                    
+                        <option value="3">arizona</option>
+                    
+                        <option value="4">arkansas</option>
+                    
+                        <option value="5">california</option>
+                    
+                        <option value="6">colorado</option>
+                    
+                        <option value="7">connecticut</option>
+                    
+                        <option value="8">delaware</option>
+                    
+                        <option value="9">district of columbia</option>
+                    
+                        <option value="10">florida</option>
+                    
+                        <option value="11">georgia</option>
+                    
+                        <option value="12">guam</option>
+                    
+                        <option value="13">hawaii</option>
+                    
+                        <option value="14">idaho</option>
+                    
+                        <option value="15">illinois</option>
+                    
+                        <option value="16">indiana</option>
+                    
+                        <option value="17">iowa</option>
+                    
+                        <option value="18">kansas</option>
+                    
+                        <option value="19">kentucky</option>
+                    
+                        <option value="20">louisiana</option>
+                    
+                        <option value="21">maine</option>
+                    
+                        <option value="22">maryland</option>
+                    
+                        <option value="23">massachusetts</option>
+                    
+                        <option value="24">michigan</option>
+                    
+                        <option value="25">minnesota</option>
+                    
+                        <option value="26">mississippi</option>
+                    
+                        <option value="27">missouri</option>
+                    
+                        <option value="28">montana</option>
+                    
+                        <option value="29">nebraska</option>
+                    
+                        <option value="30">nevada</option>
+                    
+                        <option value="31">new hampshire</option>
+                    
+                        <option value="32">new jersey</option>
+                    
+                        <option value="33">new mexico</option>
+                    
+                        <option value="34">new york</option>
+                    
+                        <option value="35">north carolina</option>
+                    
+                        <option value="36">north dakota</option>
+                    
+                        <option value="58">northern mariana islands</option>
+                    
+                        <option value="37">ohio</option>
+                    
+                        <option value="38">oklahoma</option>
+                    
+                        <option value="39">oregon</option>
+                    
+                        <option value="40">pennsylvania</option>
+                    
+                        <option value="41">puerto rico</option>
+                    
+                        <option value="42">rhode island</option>
+                    
+                        <option value="43">south carolina</option>
+                    
+                        <option value="44">south dakota</option>
+                    
+                        <option value="45">tennessee</option>
+                    
+                        <option value="46">texas</option>
+                    
+                        <option value="47">utah</option>
+                    
+                        <option value="48">vermont</option>
+                    
+                        <option value="49">virgin islands</option>
+                    
+                        <option value="50">virginia</option>
+                    
+                        <option value="51">washington</option>
+                    
+                        <option value="52">west virginia</option>
+                    
+                        <option value="53">wisconsin</option>
+                    
+                        <option value="54">wyoming</option>
+                    						
+            </select>       
+        </p>
+		<form id="usMap_search" name="usMap_search" action="index.cfm?event=ehLCJRExternal.dspQuickJobOrderSearch" method="post">
+        	<input type="hidden" name="usMap_state_param" id="usMap_state_param" value="" />    
+        </form>
+	</div>
+
+</div>     
+<div id="bodyBtmNotes">
+	<ul>
+		<li>The site is best viewed and supported on Microsoft Internet Explorer 10.</li>
+		<li><strong>NOTICE:</strong> To apply online and print Applications you must have Adobe Acrobat Reader 8.0 or higher installed on your computer. Click <a href="http://get.adobe.com/reader/" target="_blank">here</a> to download it now. Here's a <a href="http://www.plc.doleta.gov/QuickGuide.pdf" target="_blank">Quick Guide</a> to the Adobe Acrobat Reader. </li>
+		<li><strong>Disability Access:</strong> If you have a disability and are unable to access some of the information contained on this Website because of its format or other features, please email <a href="mailto:oflc.portal@dol.gov ">oflc.portal@dol.gov </a>. Your request will be referred to the appropriate Department of Labor office responsible for providing assistance to you in this regard. The office will respond promptly to you by providing you with alternate means to submit your applications. In order to help us serve you better, please provide us with a description of your disability and your contact information so we can reach you in the event questions arise while identifying or addressing a solution to your request.</li>
+		<li><strong>NOTICE:</strong> To apply online you will need to have the Adobe Flash Player 10.0 or higher installed on your computer. Click <a href="http://get.adobe.com/flashplayer/" target="_blank">here</a> to download it now.</li>
+	</ul>
+</div>
+	</div>
+	<div id="bodyContentRightContainer">
+
+    <style>/* login page only */
+	#boxLinkForLCR {
+		margin-bottom: 10px;
+	}
+	#boxLinkForLCR a {
+		display: block;
+		/*background: url(/includes/images/login/ico_big-lcr.gif) no-repeat 0 0;*/
+		background: url(/includes/images/login/ico_big-lcr2.jpg) no-repeat 0 0;
+		width: 270px;
+		height: 125px;
+	}
+	#boxLinkForLCR a span {
+		position: absolute;
+		left: -1500px;
+		top: -500px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+	</style>
+
+	
+	<div id="bodyContentRightContainer">
+		
+        
+		
+		
+		<div id="boxLinkForLCR">
+	        <a href="index.cfm?event=ehLCJRExternal.dspLCRLanding"><span>Link to LCR Main Page</span></a>
+        </div>
+		
+
+<script type="text/javascript" language="javascript">
+	function popupOpen(url, wname, width, height) {
+		w1=window.open (url, wname, findCenter(width, height) + ',,toolbar=0,menubar=0,scrollbars=1,resizable=1,location=0,directories=0,status=0,addressbar=0,navigation=0,personalbar=no');     
+		w1.focus();	
+	}
+	function findCenter(width, height) { 
+	   var str = "height=" + height + ",innerHeight=" + height; 
+	   str += ",width=" + width + ",innerWidth=" + width; 
+	   if (window.screen) { 				
+		   var ah = screen.availHeight - 30; 
+		   var aw = screen.availWidth - 10; 
+		   var xc = (aw - width) / 2; 
+		   var yc = (ah - height) / 2; 
+		   str += ",left=" + xc + ",screenX=" + xc; 
+		   str += ",top=" + yc + ",screenY=" + yc; 
+	   } 
+	   return str; 
+	}
+</script>
+
+<div class="sideBlockWrapper">
+    <div class="sblkHeader statusCheck"><span>iCERT Case Status Check</span></div>
+    <div class="sblkContent">
+        <p class="intro">
+	        <label for="caseNumbers">Enter up to 30 case numbers, one per line (e.g., G-100-12345-123456)</label>
+            <br/>
+			<a href="javascript:void(0)" onclick="popupOpen('includes/modules/boxCasePopUpCaseNumbers.htm', 'popupCaseNumber', 700, 400)">Case Numbers</a>
+        </p>
+        <form name="caseStatusSearch" id="caseStatusSearch" action="index.cfm?event=ehRegister.caseStatusSearch" method="post" class="uniForm searchForm loginForms" onsubmit="return _CF_checkcaseStatusSearch(this)">	
+            <fieldset class="blockLabels" style="border: none">
+
+                <textarea name="caseNumbers" style="margin-top: 5px; width: 245px; height: 75px;float:left;overflow:auto; overflow-x: hidden;" cols="1" id="caseNumbers" wrap="off" ></textarea> <input name="Searchcases" id="Searchcases"  type="submit" value="Check Status" style="float: right;"  class="buttonStyle1"  />
+
+            </fieldset>
+        </form>
+
+    </div>
+</div> 
+
+<div class="sideBlockWrapper">
+    <div class="sblkHeader searchFaqs"><span>Search for FAQs</span></div>
+    <div class="sblkContent">
+    	<p class="intro">To find the latest Frequently Asked Questions (FAQs) issued by the OFLC, <br/><a href="http://www.foreignlaborcert.doleta.gov/faqsanswers.cfm" target="_blank">Click Here</a></p>
+    </div>
+</div>
+
+
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+	$("#submitPWSearch").click(function() {
+		resetPWSearchForm();
+		$("#pwsearch_form").submit();
+	});
+	$("#resetPWSearch, #fakeResetForm").click(function() {
+		clearOccupationList();		
+		resetPWSearchForm();
+		hideExtendedBlock();	
+	});
+	$("#collectionType_I, #collectionType_E, #CountyTownBLS_B, #CountyTownBLS_C").click(function() {
+		updateAreaList();
+	});
+	$("#pwSearchState, #pwSearchYear").change(function() {
+		$("#pwSearchStateName").val($("#pwSearchState option:selected").text());
+		$("#pwSearchStateVal").val($("#pwSearchState option:selected").val());
+		$("#pwSearchYearVal").val($("#pwSearchYear option:selected").val());	
+		if ($("#pwSearchState").val() != '' && $("#pwSearchYear").val() != '')
+			updateAreaList();
+		else {
+			clearAreaList();
+			clearOccupationList();
+		}
+	});
+	$("#collectionType_I, #collectionType_E").change(function() {
+		$("#pwSearchCollectionVal").val($(this).val());
+	});
+	$("#CountyTownBLS_B, #CountyTownBLS_C").change(function() {
+		$("#pwSearchAreaBasedOnVal").val($(this).val());
+	});
+	$("#pwSearchKeyword").bind("keyup", function() {
+		if ($(this).val() != '') {
+			$("#submitPWSearch").attr("disabled", false);
+			$("#spn_pwSearchOccupation select").get(0).selectedIndex = 0;
+		} else {
+			if ($("#spn_pwSearchOccupation select").get(0).selectedIndex == 0)
+				$("#submitPWSearch").attr("disabled", true);
+		}
+	});
+});
+
+function updateAreaList() {
+	clearOccupationList();
+	$("#spn_pwSearchArea").html("<select name='pwSearchArea' id='pwSearchArea'><option>...retrieving data...</select>");
+	var selectedState = $("#pwSearchState option:selected").val();
+	var selectedYear = $("#pwSearchYear option:selected").val();	
+	var selectedAreaType = ($("input[name='pwSearchAreaBasedOn']:checked").val() == "C" ? 'tship' : 'area');	
+	var selectedCollectionType = $("input[name='pwSearchCollection']:checked").val();
+	if (selectedState != '' && selectedYear != '') {
+		showExtendedBlock();
+		$.ajax({
+			url: "/includes/modules/getPWAreaInfo.cfm?base=" + selectedAreaType + "&state=" + selectedState + "&year=" + selectedYear+ "&collection=" + selectedCollectionType + '&r=' + Math.random(),
+			dataType: "text",
+			success: function(retData){
+				$("#spn_pwSearchArea").html("<select name='pwSearchArea' id='pwSearchArea'>"+retData+"</select>");
+				$("#pwSearchArea").change(function() {
+					if ($(this).val() != '')									   
+						updateOccupationList();
+					else 
+						clearOccupationList();
+				});
+			}
+		});
+	}
+}
+
+function updateOccupationList() {
+	$("#spn_pwSearchOccupation").html("<select><option>...retrieving data...</select>");
+	var selectedYear = $("#pwSearchYear option:selected").val();	
+	var selectedCollection = $("input[name='pwSearchCollection']:checked").val();
+	var selectedArea = $("#pwSearchArea option:selected").val();	
+	$("#pwSearchKeyword").attr("disabled", false).removeClass("disabledField");		
+	
+	if (selectedYear != '' && selectedCollection != '' && selectedArea != '') {
+		var targetUrl = "/includes/modules/getPWOccupationInfo.cfm?year=" + selectedYear + "&collection=" + selectedCollection + "&area=" + selectedArea + '&r=' + + Math.random();
+		showExtendedBlock();
+		$.ajax({
+			url: targetUrl,
+			dataType: "text",
+			success: function(retData){
+				$("#spn_pwSearchOccupation").html("<select name='pwSearchOccupation' id='pwSearchOccupation'>"+retData+"</select>");
+				$("#pwSearchOccupation").change(function() {											
+					if ($(this).val() != '') {
+						$("#submitPWSearch").attr("disabled", false).removeClass("disabledField");				
+					} else {
+						$("#submitPWSearch").attr("disabled", true).addClass("disabledField");
+					}
+					$("#pwSearchKeyword").val("");
+				});
+			}
+		});
+	}
+}
+
+function showExtendedBlock() {
+	if (!$("#pwOverlayOptionBlock").is(":visible")) {
+		if ($.browser.msie && $.browser.version.substr(0,1) <7) {
+			$("#state, #fakePWArea, #fakePWOccupation").hide();
+			$("#spn_pwSearchArea:first-child, #spn_pwSearchOccupation:first-child").show();
+		}
+		$("#pwOverlayOptionBlock").show();
+	}
+}
+function hideExtendedBlock() {
+	if ($("#pwOverlayOptionBlock").is(":visible")) {
+		if ($.browser.msie && $.browser.version.substr(0,1) <7) {
+			$("#state, #fakePWArea, #fakePWOccupation").show();
+			$("#spn_pwSearchArea:first-child, #spn_pwSearchOccupation:first-child").hide();
+		}
+		$("#pwOverlayOptionBlock").hide();
+	}
+}
+function clearAreaList() {
+	$("#spn_pwSearchArea").html("<select name='pwSearchArea' id='pwSearchArea'></select>");
+	$("#spn_pwSearchArea select, #submitPWSearch").attr("disabled", true).addClass("disabledField");
+}
+function clearOccupationList() {
+	$("#spn_pwSearchOccupation").html("<select name='pwSearchOccupation' id='pwSearchOccupation'></select>");
+	$("#pwSearchKeyword").val("");
+	$("#spn_pwSearchOccupation select, #pwSearchKeyword, #submitPWSearch").attr("disabled", true).addClass("disabledField");
+}
+function resetPWSearchForm() {
+	$("#pwSearchState").get(0).selectedIndex = 0;
+	$("#pwSearchYear").get(0).selectedIndex = 0;
+	$("#collectionType_I, #CountyTownBLS_C").attr("checked", "checked");
+}
+</script>
+
+<style>
+.sblkContent .hideLabel label {
+	position: absolute;
+	left: -500px;
+	top: -500px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;	
+}
+.sblkContent {font-size: 11px;}
+#pwsearch_form select {width: 230px;}
+#pwsearch_form #pwOverlayOptionBlock select {width: 615px;}
+.sblkContent .rowOption {padding: 5px 0 0 5px;}
+#pwOverlayOptionBlock {
+	display: none;
+	background-color: #f9fafe;
+	position: absolute; 
+	top: 250px; 
+	left: -390px;
+	width: 630px;
+	height: 194px;
+	padding-left: 10px;
+	padding-top: 3px;
+	padding-right: 10px;
+	background: url(/includes/images/login/bg_pwExtended.gif) 0 0 no-repeat;
+	z-index: 999;
+}
+#searchPW .uniForm .blockLabels select {padding: 1px 0;}
+#searchPW .blkOptions {padding: 0;margin-top: 6px}
+#searchPW select.disabledField {border: 1px solid #b5b8bf;}
+#searchPW .pwKeyword {border: 1px solid #b5b8bf; padding: 2px 0}
+</style>
+
+<!--[if lte ie 7]>
+<style>
+#searchPW .uniForm .blockLabels label, 
+#searchPW .uniForm .blockLabels .label {padding-bottom: 0;}
+#searchPW .uniForm .blockLabels .ctrlHolder {padding: 5px 0 3px;}
+.sblkContent .rowOption {padding: 0 0 0 5px;}
+#searchPW .blkOptions {padding: 0; margin-top: 6px;}
+#pwOverlayOptionBlock {top: 235px; }
+</style>
+<![endif]-->
+
+<div id="searchPW" class="sideBlockWrapper">
+	<div class="sblkHeader searchPW"><span>Search for Prevailing Wages</span></div>
+	<div class="sblkContent">
+		<form name="pwsearch_form" id="pwsearch_form" action="index.cfm?event=ehRegister.PWSearch" method="post" class="uniForm" onsubmit="return _CF_checkpwsearch_form(this)">	
+				<fieldset class="blockLabels" style="border: none;">
+				<div class="ctrlHolder">
+					<label for="pwSearchState">State/Territory:</label>
+					<select id="pwSearchState" name="pwSearchState" style="text-transform: capitalize">
+						<option value="">Select State</option>
+									
+								<option value="AL">alabama</option>
+								
+								<option value="AK">alaska</option>
+								
+								<option value="AZ">arizona</option>
+								
+								<option value="AR">arkansas</option>
+								
+								<option value="CA">california</option>
+								
+								<option value="CO">colorado</option>
+								
+								<option value="CT">connecticut</option>
+								
+								<option value="DE">delaware</option>
+								
+								<option value="DC">district of columbia</option>
+								
+								<option value="FL">florida</option>
+								
+								<option value="GA">georgia</option>
+								
+								<option value="GU">guam</option>
+								
+								<option value="HI">hawaii</option>
+								
+								<option value="ID">idaho</option>
+								
+								<option value="IL">illinois</option>
+								
+								<option value="IN">indiana</option>
+								
+								<option value="IA">iowa</option>
+								
+								<option value="KS">kansas</option>
+								
+								<option value="KY">kentucky</option>
+								
+								<option value="LA">louisiana</option>
+								
+								<option value="ME">maine</option>
+								
+								<option value="MD">maryland</option>
+								
+								<option value="MA">massachusetts</option>
+								
+								<option value="MI">michigan</option>
+								
+								<option value="MN">minnesota</option>
+								
+								<option value="MS">mississippi</option>
+								
+								<option value="MO">missouri</option>
+								
+								<option value="MT">montana</option>
+								
+								<option value="NE">nebraska</option>
+								
+								<option value="NV">nevada</option>
+								
+								<option value="NH">new hampshire</option>
+								
+								<option value="NJ">new jersey</option>
+								
+								<option value="NM">new mexico</option>
+								
+								<option value="NY">new york</option>
+								
+								<option value="NC">north carolina</option>
+								
+								<option value="ND">north dakota</option>
+								
+								<option value="OH">ohio</option>
+								
+								<option value="OK">oklahoma</option>
+								
+								<option value="OR">oregon</option>
+								
+								<option value="PA">pennsylvania</option>
+								
+								<option value="PR">puerto rico</option>
+								
+								<option value="RI">rhode island</option>
+								
+								<option value="SC">south carolina</option>
+								
+								<option value="SD">south dakota</option>
+								
+								<option value="TN">tennessee</option>
+								
+								<option value="TX">texas</option>
+								
+								<option value="UT">utah</option>
+								
+								<option value="VT">vermont</option>
+								
+								<option value="VI">virgin islands</option>
+								
+								<option value="VA">virginia</option>
+								
+								<option value="WA">washington</option>
+								
+								<option value="WV">west virginia</option>
+								
+								<option value="WI">wisconsin</option>
+								
+								<option value="WY">wyoming</option>
+							
+					</select>
+					<input type="hidden" id="pwSearchStateName" name="pwSearchStateName" value="" />
+					<input type="hidden" id="pwSearchStateVal" name="pwSearchStateVal" value="" />
+				</div>
+				<div class="ctrlHolder">
+					<label for="pwSearchYear">Data Series and Source:</label>
+					<select id="pwSearchYear" name="pwSearchYear"> 
+						<option value="">Select Time Series</option>
+						
+								<option value="2012">July 2011 to June 2012</option>
+							
+								<option value="2013">July 2012 to June 2013</option>
+							
+								<option value="2014">July 2013 to June 2014</option>
+							
+								<option value="2015">July 2014 to June 2015</option>
+							
+					</select>
+					<input type="hidden" id="pwSearchYearVal" name="pwSearchYearVal" value="" />
+				</div>
+				<div class="ctrlHolder">
+					<p class="label">Collection Type:</p>
+					<div class="hideLabel">
+						<div class="rowOption">
+							<label for="collectionType_I">Choose a collection type: all industries</label>
+							<input name="pwSearchCollection" id="collectionType_I" type="radio" value="I" style="display: inline;vertical-align:middle;" checked>
+							All Industries
+						</div>
+						<div class="rowOption">
+							<label for="collectionType_E">ACWIA Higher Education</label>							
+							<input name="pwSearchCollection" id="collectionType_E" type="radio" value="E" style="display: inline;vertical-align:middle;">
+							ACWIA Higher Education
+						</div>
+						<input type="hidden" id="pwSearchCollectionVal" name="pwSearchCollectionVal" value="I" />
+					</div>
+				</div>
+
+				<div class="ctrlHolder" >
+					<p class="label">Area based on:</p>
+					<div class="hideLabel">
+						<div class="rowOption">
+							<label for="CountyTownBLS_C">Choose an area based on: County/Township</label>
+							<input name="pwSearchAreaBasedOn" id="CountyTownBLS_C" type="radio" value="C" style="display: inline;vertical-align:middle;" checked>
+							County/Township
+						</div>
+						<div class="rowOption">
+							<label for="CountyTownBLS_B">BLS Areas</label>
+							<input name="pwSearchAreaBasedOn" id="CountyTownBLS_B" type="radio" value="B" style="display: inline;vertical-align:middle;">
+							BLS Areas
+						</div>
+						<input type="hidden" id="pwSearchAreaBasedOnVal" name="pwSearchAreaBasedOnVal" value="C" />
+					</div>
+				</div>
+
+				<div class="ctrlHolder" >
+					<label for="fakePWArea">Area:</label>
+					<select id="fakePWArea" name="fakePWArea" class="disabledField" disabled="disabled" tabindex="1000"></select>
+				</div>
+
+				<div class="ctrlHolder" style="border: 0; padding-bottom: 0">
+					<label for="fakePWOccupation">Occupation:</label>
+					<select id="fakePWOccupation" name="fakePWOccupation" class="disabledField" disabled="disabled" tabindex="1000"></select>
+				</div>
+
+				<div class="ctrlHolder">
+					<label for="fakePWKeyword"><strong>OR</strong> Enter a Keyword or Phrase:</label>
+					<input type="text" id="fakePWKeyword" name="fakePWKeyword" value="" maxlength="50" class="pwKeyword disabledField" disabled="disabled" tabindex="1000" />
+				</div>
+
+				<div class="buttonHolder" style="padding: 0; margin-top: 10px">
+					<input type="button" id="fakePWSubmit" name="fakePWSubmit" value="Search Prevailing Wage" class="buttonStyle1" style="margin: 0; width: 162px" disabled="disabled" tabindex="1000" />
+					<input type="button" id="fakeResetForm" name="fakeResetForm" value="Reset" class="buttonStyle1" style="margin: 0; width: 70px" />
+				</div>
+
+				<div id="pwOverlayOptionBlock">
+
+					<div class="ctrlHolder" >
+						<label for="pwSearchArea">Area:</label>
+						<span id="spn_pwSearchArea">
+							<select id="pwSearchArea" name="pwSearchArea"></select>
+						</span>
+					</div>
+
+					<div class="ctrlHolder" style="border: 0; padding-bottom: 0">
+						<label for="pwSearchOccupation">Occupation:</label>
+						<span id="spn_pwSearchOccupation">
+									<select id="pwSearchOccupation" name="pwSearchOccupation" class="selectInput disabledField" disabled="disabled"></select>
+						</span>
+					</div>
+
+					<div class="ctrlHolder">
+						<label for="pwSearchKeyword"><strong>OR</strong> Enter a Keyword or Phrase:</label>
+						<input type="text" id="pwSearchKeyword" name="pwSearchKeyword" value="" maxlength="50" class="pwKeyword" style="padding: 2px" disabled="disabled" />
+					</div>
+
+					<div class="buttonHolder blkOptions">
+						<input type="button" id="submitPWSearch" name="submitPWSearch" value="Search Prevailing Wage" class="buttonStyle1 disabledField" style="margin: 0; width: 162px" disabled="disabled" />
+						<input type="button" id="resetPWSearch" name="resetPWSearch" value="Reset" class="buttonStyle1" style="margin: 0; width: 70px" />
+					</div>
+
+			</div>
+
+			</fieldset>
+		</form>
+ 
+
+	</div>
+</div>
+
+	</div>
+
+</div>
+
+
+<style>
+.topSearchFormWrapper  {width:100%}
+</style>
+<div id="bottomContent" style="clear: both;">
+		<div id="jQueryUITabsInternalPortal" class="topSearchFormWrapper" style="margin-bottom: 15px;">
+        <ul>
+            <li id=""><a href="#PublicJobRegistry"><span>Quick Search</span></a></li>
+        </ul>
+
+        <div id="PublicJobRegistry" style="background-color:#f3f7ff">
+			
+                <input type="hidden" id="defaultCreateDate" name="defaultCreateDate" value="06/01/2015" />
+                <input type="hidden" id="defaultEndDate" name="defaultEndDate" value="06/30/2015" />
+            
+		    
+			<form action="index.cfm?event=ehLCJRExternal.dspQuickJobOrderSearch" method="post" id="searchForm" class="uniForm">
+
+            <fieldset class="inlineLabels topSearchForm">
+
+                <div class="col first">
+
+                    <div class="ctrlHolder">
+                        <label for="case_number">ETA Case Number:</label>
+						
+                        <input type="text" id="case_number" name="case_number" class="textInput" style="width: 200px;" maxlength="18" >
+                    </div>
+
+					
+					
+                    <div class="ctrlHolder">
+                        <label for="visa_class_id">Case Type:</label>
+                        <select id="visa_class_id" name="visa_class_id" class="selectInput">
+                        	
+                        	<option value="8" selected="selected">H-2A</option>
+                        	
+                        </select>
+                    </div>
+
+					<div class="ctrlHolder lastFormField">
+					
+					
+					
+                    <label for="status_id">Status:</label>
+                    <select id="status_id" name="status_id" class="selectInput">
+                        <option value="All">All</option>
+						
+                                <option value="51">Active</option>
+                            
+                                <option value="52">Inactive</option>
+                            
+                    </select>
+                </div>
+
+                    
+
+					
+
+<style>	
+	.uniForm .topSearchForm .locationGroup {background-color: #e8eaf0}
+	.uniForm .topSearchForm .locationGroup .ctrlHolder {margin-top: 3px; border-bottom: 0}
+	.uniForm .topSearchForm .locationGroup .ctrlHolder label.leadLabel {line-height: 16px; position: relative; top: -4px; width: 155px}
+	.uniForm .topSearchForm .locationGroup .ctrlHolder .txtOr {position: relative; top: 28px; left: -180px; font-weight: bold}
+	.uniForm .topSearchForm .locationGroup .ctrlHolder input.selectRadio {float: left; width: 15px; margin: 1px 4px 0 0}	
+</style>                    
+
+<script type="text/javascript">
+	$(document).ready(function() {
+
+		$("#jobLocation_state").click(function() {
+			switchLocationSearch('state');
+			// 9/26/12 dfredericks reset job location mile drop down
+			$('#location_range').removeAttr('selected').find('option:first').attr('selected', 'selected');
+		});						
+		
+		$("#jobLocation_zipcode").click(function() {
+			switchLocationSearch('zipcode');
+			$("#location_range").get(0).selectedIndex = 0;	
+			$("#location_zipcode").val("");	
+		});		
+
+		if ($("#jobLocation_zipcode").attr("checked")) {		
+			switchLocationSearch('zipcode');
+				
+						
+		}
+			
+		$("#location_zipcode").autotab({format: 'numeric'});	// requires jquery.autocomplete.min.js
+	});	
+	
+	function switchLocationSearch(type) {
+		$("#location_state_id").get(0).selectedIndex = 0;		
+		if (type == 'zipcode') {										   	
+			$("#location_state_id").attr("disabled", true).addClass("disabledField");
+			$("#location_range, #location_zipcode").attr("disabled", false).removeClass("disabledField");			
+			$("#jobLocation_zipcode").attr("checked", true);			
+		} else {
+			$("#location_state_id").attr("disabled", false).removeClass("disabledField");
+			$("#location_range, #location_zipcode").attr("disabled", true).addClass("disabledField");
+			$("#location_zipcode").val("");	// 7/11/12 dfredericks added this to clear out zip code field when state selected
+			$("#jobLocation_state").attr("checked", true);
+		}
+	}
+</script>
+                    
+<input type="hidden" id="jobLoctionVal" name="jobLoctionVal" value="state"/>
+<div class="locationGroup">
+    <div class="ctrlHolder" style="padding: 8px 0 0 7px">
+		
+        <input type="radio" id="jobLocation_state" name="jobLocation" checked value="state" class="selectRadio" />
+        <label for="jobLocation_state" class="leadLabel">
+            State or Territory of Intended Employment:                                
+        </label>
+        <div class="hideLabel">
+            <label for="location_state_id">state</label>
+            <select id="location_state_id" name="location_state_id" class="selectInput">
+                <option value="all" selected="selected">All</option>
+                
+                        <option value="1" >alabama</option>                        
+                    
+                        <option value="2" >alaska</option>                        
+                    
+                        <option value="3" >arizona</option>                        
+                    
+                        <option value="4" >arkansas</option>                        
+                    
+                        <option value="5" >california</option>                        
+                    
+                        <option value="6" >colorado</option>                        
+                    
+                        <option value="7" >connecticut</option>                        
+                    
+                        <option value="8" >delaware</option>                        
+                    
+                        <option value="9" >district of columbia</option>                        
+                    
+                        <option value="10" >florida</option>                        
+                    
+                        <option value="11" >georgia</option>                        
+                    
+                        <option value="12" >guam</option>                        
+                    
+                        <option value="13" >hawaii</option>                        
+                    
+                        <option value="14" >idaho</option>                        
+                    
+                        <option value="15" >illinois</option>                        
+                    
+                        <option value="16" >indiana</option>                        
+                    
+                        <option value="17" >iowa</option>                        
+                    
+                        <option value="18" >kansas</option>                        
+                    
+                        <option value="19" >kentucky</option>                        
+                    
+                        <option value="20" >louisiana</option>                        
+                    
+                        <option value="21" >maine</option>                        
+                    
+                        <option value="22" >maryland</option>                        
+                    
+                        <option value="23" >massachusetts</option>                        
+                    
+                        <option value="24" >michigan</option>                        
+                    
+                        <option value="25" >minnesota</option>                        
+                    
+                        <option value="26" >mississippi</option>                        
+                    
+                        <option value="27" >missouri</option>                        
+                    
+                        <option value="28" >montana</option>                        
+                    
+                        <option value="29" >nebraska</option>                        
+                    
+                        <option value="30" >nevada</option>                        
+                    
+                        <option value="31" >new hampshire</option>                        
+                    
+                        <option value="32" >new jersey</option>                        
+                    
+                        <option value="33" >new mexico</option>                        
+                    
+                        <option value="34" >new york</option>                        
+                    
+                        <option value="35" >north carolina</option>                        
+                    
+                        <option value="36" >north dakota</option>                        
+                    
+                        <option value="58" >northern mariana islands</option>                        
+                    
+                        <option value="37" >ohio</option>                        
+                    
+                        <option value="38" >oklahoma</option>                        
+                    
+                        <option value="39" >oregon</option>                        
+                    
+                        <option value="40" >pennsylvania</option>                        
+                    
+                        <option value="41" >puerto rico</option>                        
+                    
+                        <option value="42" >rhode island</option>                        
+                    
+                        <option value="43" >south carolina</option>                        
+                    
+                        <option value="44" >south dakota</option>                        
+                    
+                        <option value="45" >tennessee</option>                        
+                    
+                        <option value="46" >texas</option>                        
+                    
+                        <option value="47" >utah</option>                        
+                    
+                        <option value="48" >vermont</option>                        
+                    
+                        <option value="49" >virgin islands</option>                        
+                    
+                        <option value="50" >virginia</option>                        
+                    
+                        <option value="51" >washington</option>                        
+                    
+                        <option value="52" >west virginia</option>                        
+                    
+                        <option value="53" >wisconsin</option>                        
+                    
+                        <option value="54" >wyoming</option>                        
+                    
+            </select>                                
+        </div>
+         <div class="txtOr">- OR -</div>
+    </div>
+               
+    <div class="ctrlHolder">
+    	
+        <input type="radio" id="jobLocation_zipcode" name="jobLocation"  value="zipcode" class="selectRadio" />
+        <label for="jobLocation_zipcode" class="leadLabel">
+            Job Location within:
+        </label> 
+		  
+        <div class="hideLabel">
+            <label for="location_range">job location range</label>
+            <select id="location_range" name="location_range" class="selectInput disabledField" style="width: 85px;" disabled="disabled">
+                <option value="10" >10 miles</option>	
+                <option value="20" >20 miles</option>				
+                <option value="30" >30 miles</option>				                        
+            </select>
+            <label for="location_zipcode">job location zipcode</label>					
+            of ZIP Code:
+            <input type="text" id="location_zipcode" name="location_zipcode" maxlength="5" value=""  class="textInput disabledField" style=" float: none; width: 50px " disabled="disabled" /> 
+        </div>       
+    </div>   
+
+</div>       
+
+                </div>
+
+                <div class="col last">
+                    <div class="ctrlHolder">
+                        <label for="job_title">Job Title:</label>
+                        <input type="text" id="job_title" name="job_title" class="textInput" style="width: 250px" maxlength="50" />
+                    </div>
+
+                    <div class="ctrlHolder">
+                        <label for="employer_business_name">Employer Name:</label>
+                        <input type="text" id="employer_business_name" name="employer_business_name" class="textInput" style="width: 250px" maxlength="50" />
+                    </div>
+
+                    <div class="ctrlHolder">
+                        <p class="label">Job Order Posting Date Range:</p>
+                        <div class="hideLabel">
+                            <label for="create_date">From:</label>
+                            From:
+                            <input type="text" id="create_date" name="create_date" class="rangeDate" value="06/01/2015"  size="10" />
+                            <label for="post_end_date">To:</label>		
+                            To:
+                            <input type="text" name="post_end_date" id="post_end_date" class="rangeDate" value="06/30/2015"  size="10" />
+                        </div>
+                    </div>
+
+                    <div class="ctrlHolder">
+                        <p class="label" style="padding-right: 0">Industry:</p>
+                        <div class="hideLabel">
+                            <label for="naic_code_display">NAICS code</label>
+                            <input type="hidden" id="naic_code" name="naic_code" value="" />
+                            <input type="hidden" id="naic_title" name="naic_title" value="" />
+                            <input type="text" id="naic_code_display" name="naic_code_display" class="textInput disabledField" value="(NAICS Code)"  style="width: 100px; margin-top: 2px" disabled="true" />
+                            <input type="button" id="btnNaicSearch" name="btnNaicSearch" value="Search NAICS Code" class="buttonStyle1" style="margin: 0 0 5px 10px; padding: 0; width: 150px" />
+							<input type="hidden" id="alert_type" name="alert_type" value="" />
+							
+							
+							
+							
+                            <br/>
+                            <label for="naic_title">NAICS title</label>
+                            <input type="text" id="naic_title_display" name="naic_title_display" class="textInput  disabledField" value="(NAICS Title)" style="width: 270px; margin-left: 202px" disabled="true" />
+                        </div>
+                    </div>
+                    <div class="buttonHolder" style="margin-top: 10px">
+                        <input type="submit" id="submitButton" name="submitButton" class="buttonStyle1 btnSearch" value="Search" onClick="return checkDateFormat();" /> 
+                        <input type="button" name="Reset" id="resetForm" value="Reset" class="buttonStyle1" />
+                    </div>
+                </div>
+
+            </fieldset>
+
+            </form>
+</div>
+		
+
+
+<div id="pageInfo" style="clear: both;">
+	<div style="float: left">
+		<p>Created: March 10, 2009</p>
+	</div>
+	<div style="float: right">
+		<p>Updated: January 07, 2015</p>
+	</div>
+</div> 
+		</div>
+		
+
+<div id="footer">
+	<div style="clear:both;"></div>
+	<div id="fone">
+		<a href="http://www.dol.gov/dol/faqs/index.htm">Frequently Asked Questions</a> | 
+		<a href="http://www.dol.gov/dol/foia/main.htm">Freedom of Information Act</a> | 
+		<a href="http://www.doleta.gov/privacy.cfm">Privacy &amp; Security Statement</a> | 
+		<a href="http://www.dol.gov/dol/disclaim.htm">Disclaimers</a> |
+		<a href="http://www.dol.gov/dol/aboutdol/website-policies.htm">Important Web Site Notices</a>
+	</div>
+	<div id="ftwo"> 
+		<strong>Employment and Training Administration</strong>
+		<br />
+		U.S. Department of Labor | Frances Perkins Building, 200 Constitution Ave., NW, Washington, DC 20210
+		<br /><a  href="http://www.doleta.gov/">www.doleta.gov</a> | Telephone: 1-877-US-2JOBS| 1-877-872-5627 | TTY: 1-877-889-5627 | Fax: 1-202-693-2726 | <a href="http://www.doleta.gov/contact.cfm">Contact Us</a>
+	</div>
+</div> 
+		
+	</div>
+	
+</div>
+
+
+</body>
+</html> 

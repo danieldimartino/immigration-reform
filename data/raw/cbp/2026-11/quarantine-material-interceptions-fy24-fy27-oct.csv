@@ -1,0 +1,797 @@
+Fiscal Year,Month (abbv),Ag Passenger Interceptions,AK9 Passenger Interceptions,Commodity Grouping,Commodity Categorization,Month Grouping
+2024,APR,9,0,Animal Carrier,Miscellaneous,Remaining
+2024,APR,4399,499,Avian,Animal,Remaining
+2024,APR,12,0,Biological,Miscellaneous,Remaining
+2024,APR,31,2,CITES Product,Miscellaneous,Remaining
+2024,APR,3,0,Canine,Animal,Remaining
+2024,APR,16,0,Carrier,Miscellaneous,Remaining
+2024,APR,979,28,Egg Product,Animal,Remaining
+2024,APR,42,0,Equine,Animal,Remaining
+2024,APR,10,0,Equipment,Miscellaneous,Remaining
+2024,APR,696,56,Flowers and Greenery,Plant,Remaining
+2024,APR,532,2,Footwear,Miscellaneous,Remaining
+2024,APR,64981,12732,Fruits and Vegetables,Plant,Remaining
+2024,APR,391,87,Milk Product,Miscellaneous,Remaining
+2024,APR,5238,977,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,APR,488,78,Other Animal Product,Animal,Remaining
+2024,APR,4710,763,Propagative Plant,Plant,Remaining
+2024,APR,5887,1167,Ruminant,Animal,Remaining
+2024,APR,354,29,Soil,Miscellaneous,Remaining
+2024,APR,20137,3698,Swine,Animal,Remaining
+2024,APR,189,13,Wildlife Product,Animal,Remaining
+2024,APR,998,136,Wood,Miscellaneous,Remaining
+2024,AUG,2,0,Animal Carrier,Miscellaneous,Remaining
+2024,AUG,5678,678,Avian,Animal,Remaining
+2024,AUG,11,1,Biological,Miscellaneous,Remaining
+2024,AUG,29,1,CITES Product,Miscellaneous,Remaining
+2024,AUG,10,0,Canine,Animal,Remaining
+2024,AUG,25,0,Carrier,Miscellaneous,Remaining
+2024,AUG,2214,50,Egg Product,Animal,Remaining
+2024,AUG,45,0,Equine,Animal,Remaining
+2024,AUG,34,0,Equipment,Miscellaneous,Remaining
+2024,AUG,538,37,Flowers and Greenery,Plant,Remaining
+2024,AUG,747,5,Footwear,Miscellaneous,Remaining
+2024,AUG,69904,13441,Fruits and Vegetables,Plant,Remaining
+2024,AUG,496,163,Milk Product,Miscellaneous,Remaining
+2024,AUG,6036,1045,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,AUG,429,47,Other Animal Product,Animal,Remaining
+2024,AUG,4175,629,Propagative Plant,Plant,Remaining
+2024,AUG,7632,1482,Ruminant,Animal,Remaining
+2024,AUG,434,59,Soil,Miscellaneous,Remaining
+2024,AUG,23280,4342,Swine,Animal,Remaining
+2024,AUG,164,8,Wildlife Product,Animal,Remaining
+2024,AUG,1267,270,Wood,Miscellaneous,Remaining
+2024,DEC,4,0,Animal Carrier,Miscellaneous,Remaining
+2024,DEC,4294,565,Avian,Animal,Remaining
+2024,DEC,13,0,Biological,Miscellaneous,Remaining
+2024,DEC,20,0,CITES Product,Miscellaneous,Remaining
+2024,DEC,3,0,Canine,Animal,Remaining
+2024,DEC,23,0,Carrier,Miscellaneous,Remaining
+2024,DEC,597,27,Egg Product,Animal,Remaining
+2024,DEC,28,0,Equine,Animal,Remaining
+2024,DEC,8,0,Equipment,Miscellaneous,Remaining
+2024,DEC,588,48,Flowers and Greenery,Plant,Remaining
+2024,DEC,84,6,Footwear,Miscellaneous,Remaining
+2024,DEC,58045,12312,Fruits and Vegetables,Plant,Remaining
+2024,DEC,363,83,Milk Product,Miscellaneous,Remaining
+2024,DEC,4736,848,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,DEC,456,80,Other Animal Product,Animal,Remaining
+2024,DEC,2739,433,Propagative Plant,Plant,Remaining
+2024,DEC,6029,1286,Ruminant,Animal,Remaining
+2024,DEC,274,38,Soil,Miscellaneous,Remaining
+2024,DEC,19720,3830,Swine,Animal,Remaining
+2024,DEC,187,22,Wildlife Product,Animal,Remaining
+2024,DEC,824,146,Wood,Miscellaneous,Remaining
+2024,FEB,6,0,Animal Carrier,Miscellaneous,Remaining
+2024,FEB,4463,593,Avian,Animal,Remaining
+2024,FEB,12,1,Biological,Miscellaneous,Remaining
+2024,FEB,63,4,CITES Product,Miscellaneous,Remaining
+2024,FEB,5,1,Canine,Animal,Remaining
+2024,FEB,26,0,Carrier,Miscellaneous,Remaining
+2024,FEB,833,42,Egg Product,Animal,Remaining
+2024,FEB,42,3,Equine,Animal,Remaining
+2024,FEB,12,1,Equipment,Miscellaneous,Remaining
+2024,FEB,1016,57,Flowers and Greenery,Plant,Remaining
+2024,FEB,182,4,Footwear,Miscellaneous,Remaining
+2024,FEB,58530,11738,Fruits and Vegetables,Plant,Remaining
+2024,FEB,317,72,Milk Product,Miscellaneous,Remaining
+2024,FEB,4803,867,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,FEB,387,79,Other Animal Product,Animal,Remaining
+2024,FEB,3547,655,Propagative Plant,Plant,Remaining
+2024,FEB,5914,1288,Ruminant,Animal,Remaining
+2024,FEB,329,46,Soil,Miscellaneous,Remaining
+2024,FEB,17784,3604,Swine,Animal,Remaining
+2024,FEB,176,25,Wildlife Product,Animal,Remaining
+2024,FEB,1065,186,Wood,Miscellaneous,Remaining
+2024,JAN,3,0,Animal Carrier,Miscellaneous,Remaining
+2024,JAN,5121,665,Avian,Animal,Remaining
+2024,JAN,11,1,Biological,Miscellaneous,Remaining
+2024,JAN,32,2,CITES Product,Miscellaneous,Remaining
+2024,JAN,12,1,Canine,Animal,Remaining
+2024,JAN,20,0,Carrier,Miscellaneous,Remaining
+2024,JAN,675,30,Egg Product,Animal,Remaining
+2024,JAN,84,13,Equine,Animal,Remaining
+2024,JAN,5,0,Equipment,Miscellaneous,Remaining
+2024,JAN,644,48,Flowers and Greenery,Plant,Remaining
+2024,JAN,141,23,Footwear,Miscellaneous,Remaining
+2024,JAN,60990,12751,Fruits and Vegetables,Plant,Remaining
+2024,JAN,354,93,Milk Product,Miscellaneous,Remaining
+2024,JAN,5433,929,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,JAN,520,93,Other Animal Product,Animal,Remaining
+2024,JAN,3607,521,Propagative Plant,Plant,Remaining
+2024,JAN,7272,1576,Ruminant,Animal,Remaining
+2024,JAN,387,45,Soil,Miscellaneous,Remaining
+2024,JAN,20978,4063,Swine,Animal,Remaining
+2024,JAN,214,16,Wildlife Product,Animal,Remaining
+2024,JAN,1139,253,Wood,Miscellaneous,Remaining
+2024,JUL,6,0,Animal Carrier,Miscellaneous,Remaining
+2024,JUL,5475,617,Avian,Animal,Remaining
+2024,JUL,9,0,Biological,Miscellaneous,Remaining
+2024,JUL,55,3,CITES Product,Miscellaneous,Remaining
+2024,JUL,4,0,Canine,Animal,Remaining
+2024,JUL,17,0,Carrier,Miscellaneous,Remaining
+2024,JUL,2396,57,Egg Product,Animal,Remaining
+2024,JUL,25,0,Equine,Animal,Remaining
+2024,JUL,47,1,Equipment,Miscellaneous,Remaining
+2024,JUL,611,59,Flowers and Greenery,Plant,Remaining
+2024,JUL,721,5,Footwear,Miscellaneous,Remaining
+2024,JUL,72824,13046,Fruits and Vegetables,Plant,Remaining
+2024,JUL,520,121,Milk Product,Miscellaneous,Remaining
+2024,JUL,5788,868,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,JUL,438,78,Other Animal Product,Animal,Remaining
+2024,JUL,4290,691,Propagative Plant,Plant,Remaining
+2024,JUL,7624,1378,Ruminant,Animal,Remaining
+2024,JUL,419,39,Soil,Miscellaneous,Remaining
+2024,JUL,24174,4347,Swine,Animal,Remaining
+2024,JUL,206,8,Wildlife Product,Animal,Remaining
+2024,JUL,1301,270,Wood,Miscellaneous,Remaining
+2024,JUN,8,0,Animal Carrier,Miscellaneous,Remaining
+2024,JUN,4905,587,Avian,Animal,Remaining
+2024,JUN,12,0,Biological,Miscellaneous,Remaining
+2024,JUN,40,3,CITES Product,Miscellaneous,Remaining
+2024,JUN,5,0,Canine,Animal,Remaining
+2024,JUN,27,0,Carrier,Miscellaneous,Remaining
+2024,JUN,1745,32,Egg Product,Animal,Remaining
+2024,JUN,41,3,Equine,Animal,Remaining
+2024,JUN,13,0,Equipment,Miscellaneous,Remaining
+2024,JUN,652,53,Flowers and Greenery,Plant,Remaining
+2024,JUN,831,5,Footwear,Miscellaneous,Remaining
+2024,JUN,66321,12617,Fruits and Vegetables,Plant,Remaining
+2024,JUN,450,114,Milk Product,Miscellaneous,Remaining
+2024,JUN,5490,918,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,JUN,455,98,Other Animal Product,Animal,Remaining
+2024,JUN,4218,698,Propagative Plant,Plant,Remaining
+2024,JUN,7072,1351,Ruminant,Animal,Remaining
+2024,JUN,364,47,Soil,Miscellaneous,Remaining
+2024,JUN,21967,3915,Swine,Animal,Remaining
+2024,JUN,173,18,Wildlife Product,Animal,Remaining
+2024,JUN,1055,198,Wood,Miscellaneous,Remaining
+2024,MAR,5,0,Animal Carrier,Miscellaneous,Remaining
+2024,MAR,4759,547,Avian,Animal,Remaining
+2024,MAR,15,0,Biological,Miscellaneous,Remaining
+2024,MAR,43,5,CITES Product,Miscellaneous,Remaining
+2024,MAR,2,0,Canine,Animal,Remaining
+2024,MAR,29,0,Carrier,Miscellaneous,Remaining
+2024,MAR,1267,36,Egg Product,Animal,Remaining
+2024,MAR,30,5,Equine,Animal,Remaining
+2024,MAR,12,1,Equipment,Miscellaneous,Remaining
+2024,MAR,908,50,Flowers and Greenery,Plant,Remaining
+2024,MAR,358,8,Footwear,Miscellaneous,Remaining
+2024,MAR,68566,13028,Fruits and Vegetables,Plant,Remaining
+2024,MAR,374,96,Milk Product,Miscellaneous,Remaining
+2024,MAR,5139,910,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,MAR,485,63,Other Animal Product,Animal,Remaining
+2024,MAR,4364,847,Propagative Plant,Plant,Remaining
+2024,MAR,6244,1358,Ruminant,Animal,Remaining
+2024,MAR,368,52,Soil,Miscellaneous,Remaining
+2024,MAR,20446,3665,Swine,Animal,Remaining
+2024,MAR,211,17,Wildlife Product,Animal,Remaining
+2024,MAR,984,144,Wood,Miscellaneous,Remaining
+2024,MAY,3,0,Animal Carrier,Miscellaneous,Remaining
+2024,MAY,4952,663,Avian,Animal,Remaining
+2024,MAY,10,0,Biological,Miscellaneous,Remaining
+2024,MAY,33,1,CITES Product,Miscellaneous,Remaining
+2024,MAY,6,1,Canine,Animal,Remaining
+2024,MAY,20,0,Carrier,Miscellaneous,Remaining
+2024,MAY,1381,36,Egg Product,Animal,Remaining
+2024,MAY,47,2,Equine,Animal,Remaining
+2024,MAY,8,1,Equipment,Miscellaneous,Remaining
+2024,MAY,1122,82,Flowers and Greenery,Plant,Remaining
+2024,MAY,820,11,Footwear,Miscellaneous,Remaining
+2024,MAY,68017,12858,Fruits and Vegetables,Plant,Remaining
+2024,MAY,413,98,Milk Product,Miscellaneous,Remaining
+2024,MAY,5745,967,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,MAY,430,63,Other Animal Product,Animal,Remaining
+2024,MAY,4852,772,Propagative Plant,Plant,Remaining
+2024,MAY,6267,1200,Ruminant,Animal,Remaining
+2024,MAY,406,40,Soil,Miscellaneous,Remaining
+2024,MAY,20545,3672,Swine,Animal,Remaining
+2024,MAY,167,19,Wildlife Product,Animal,Remaining
+2024,MAY,1073,156,Wood,Miscellaneous,Remaining
+2024,NOV,7,1,Animal Carrier,Miscellaneous,Remaining
+2024,NOV,3826,476,Avian,Animal,Remaining
+2024,NOV,9,1,Biological,Miscellaneous,Remaining
+2024,NOV,31,4,CITES Product,Miscellaneous,Remaining
+2024,NOV,1,0,Canine,Animal,Remaining
+2024,NOV,28,0,Carrier,Miscellaneous,Remaining
+2024,NOV,751,30,Egg Product,Animal,Remaining
+2024,NOV,23,1,Equine,Animal,Remaining
+2024,NOV,5,1,Equipment,Miscellaneous,Remaining
+2024,NOV,642,65,Flowers and Greenery,Plant,Remaining
+2024,NOV,196,11,Footwear,Miscellaneous,Remaining
+2024,NOV,51913,11954,Fruits and Vegetables,Plant,Remaining
+2024,NOV,359,95,Milk Product,Miscellaneous,Remaining
+2024,NOV,4637,918,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,NOV,355,72,Other Animal Product,Animal,Remaining
+2024,NOV,3168,612,Propagative Plant,Plant,Remaining
+2024,NOV,5342,1225,Ruminant,Animal,Remaining
+2024,NOV,313,48,Soil,Miscellaneous,Remaining
+2024,NOV,17789,3541,Swine,Animal,Remaining
+2024,NOV,131,8,Wildlife Product,Animal,Remaining
+2024,NOV,818,161,Wood,Miscellaneous,Remaining
+2024,OCT,2,0,Animal Carrier,Miscellaneous,FYTD
+2024,OCT,3887,469,Avian,Animal,FYTD
+2024,OCT,10,1,Biological,Miscellaneous,FYTD
+2024,OCT,43,8,CITES Product,Miscellaneous,FYTD
+2024,OCT,7,0,Canine,Animal,FYTD
+2024,OCT,21,0,Carrier,Miscellaneous,FYTD
+2024,OCT,1166,27,Egg Product,Animal,FYTD
+2024,OCT,33,2,Equine,Animal,FYTD
+2024,OCT,11,0,Equipment,Miscellaneous,FYTD
+2024,OCT,745,86,Flowers and Greenery,Plant,FYTD
+2024,OCT,365,13,Footwear,Miscellaneous,FYTD
+2024,OCT,59206,13539,Fruits and Vegetables,Plant,FYTD
+2024,OCT,313,69,Milk Product,Miscellaneous,FYTD
+2024,OCT,4291,855,Miscellaneous and Processed Product,Miscellaneous,FYTD
+2024,OCT,392,65,Other Animal Product,Animal,FYTD
+2024,OCT,3334,641,Propagative Plant,Plant,FYTD
+2024,OCT,5501,1401,Ruminant,Animal,FYTD
+2024,OCT,327,48,Soil,Miscellaneous,FYTD
+2024,OCT,18953,3718,Swine,Animal,FYTD
+2024,OCT,126,10,Wildlife Product,Animal,FYTD
+2024,OCT,886,203,Wood,Miscellaneous,FYTD
+2024,SEP,4,0,Animal Carrier,Miscellaneous,Remaining
+2024,SEP,4529,511,Avian,Animal,Remaining
+2024,SEP,4,0,Biological,Miscellaneous,Remaining
+2024,SEP,46,6,CITES Product,Miscellaneous,Remaining
+2024,SEP,10,0,Canine,Animal,Remaining
+2024,SEP,42,1,Carrier,Miscellaneous,Remaining
+2024,SEP,1951,32,Egg Product,Animal,Remaining
+2024,SEP,36,0,Equine,Animal,Remaining
+2024,SEP,19,1,Equipment,Miscellaneous,Remaining
+2024,SEP,686,44,Flowers and Greenery,Plant,Remaining
+2024,SEP,585,1,Footwear,Miscellaneous,Remaining
+2024,SEP,61185,12457,Fruits and Vegetables,Plant,Remaining
+2024,SEP,446,157,Milk Product,Miscellaneous,Remaining
+2024,SEP,4489,738,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2024,SEP,370,85,Other Animal Product,Animal,Remaining
+2024,SEP,3644,718,Propagative Plant,Plant,Remaining
+2024,SEP,6336,1367,Ruminant,Animal,Remaining
+2024,SEP,291,33,Soil,Miscellaneous,Remaining
+2024,SEP,19855,3724,Swine,Animal,Remaining
+2024,SEP,185,17,Wildlife Product,Animal,Remaining
+2024,SEP,1071,223,Wood,Miscellaneous,Remaining
+2025,APR,5,0,Animal Carrier,Miscellaneous,Remaining
+2025,APR,4826,546,Avian,Animal,Remaining
+2025,APR,19,0,Biological,Miscellaneous,Remaining
+2025,APR,58,1,CITES Product,Miscellaneous,Remaining
+2025,APR,16,1,Canine,Animal,Remaining
+2025,APR,38,0,Carrier,Miscellaneous,Remaining
+2025,APR,1506,64,Egg Product,Animal,Remaining
+2025,APR,47,0,Equine,Animal,Remaining
+2025,APR,12,0,Equipment,Miscellaneous,Remaining
+2025,APR,715,36,Flowers and Greenery,Plant,Remaining
+2025,APR,684,3,Footwear,Miscellaneous,Remaining
+2025,APR,68079,12379,Fruits and Vegetables,Plant,Remaining
+2025,APR,557,118,Milk Product,Miscellaneous,Remaining
+2025,APR,5068,671,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,APR,408,79,Other Animal Product,Animal,Remaining
+2025,APR,4301,561,Propagative Plant,Plant,Remaining
+2025,APR,6344,1325,Ruminant,Animal,Remaining
+2025,APR,416,45,Soil,Miscellaneous,Remaining
+2025,APR,20537,3396,Swine,Animal,Remaining
+2025,APR,184,12,Wildlife Product,Animal,Remaining
+2025,APR,1088,211,Wood,Miscellaneous,Remaining
+2025,AUG,3,0,Animal Carrier,Miscellaneous,Remaining
+2025,AUG,5795,712,Avian,Animal,Remaining
+2025,AUG,17,0,Biological,Miscellaneous,Remaining
+2025,AUG,28,0,CITES Product,Miscellaneous,Remaining
+2025,AUG,14,0,Canine,Animal,Remaining
+2025,AUG,34,0,Carrier,Miscellaneous,Remaining
+2025,AUG,1924,52,Egg Product,Animal,Remaining
+2025,AUG,41,1,Equine,Animal,Remaining
+2025,AUG,31,1,Equipment,Miscellaneous,Remaining
+2025,AUG,664,56,Flowers and Greenery,Plant,Remaining
+2025,AUG,738,7,Footwear,Miscellaneous,Remaining
+2025,AUG,70425,12659,Fruits and Vegetables,Plant,Remaining
+2025,AUG,820,156,Milk Product,Miscellaneous,Remaining
+2025,AUG,5385,624,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,AUG,463,124,Other Animal Product,Animal,Remaining
+2025,AUG,3520,526,Propagative Plant,Plant,Remaining
+2025,AUG,7623,1402,Ruminant,Animal,Remaining
+2025,AUG,371,55,Soil,Miscellaneous,Remaining
+2025,AUG,23746,4143,Swine,Animal,Remaining
+2025,AUG,184,15,Wildlife Product,Animal,Remaining
+2025,AUG,1186,248,Wood,Miscellaneous,Remaining
+2025,DEC,5,1,Animal Carrier,Miscellaneous,Remaining
+2025,DEC,4608,603,Avian,Animal,Remaining
+2025,DEC,6,0,Biological,Miscellaneous,Remaining
+2025,DEC,46,2,CITES Product,Miscellaneous,Remaining
+2025,DEC,8,0,Canine,Animal,Remaining
+2025,DEC,21,1,Carrier,Miscellaneous,Remaining
+2025,DEC,818,45,Egg Product,Animal,Remaining
+2025,DEC,47,3,Equine,Animal,Remaining
+2025,DEC,5,1,Equipment,Miscellaneous,Remaining
+2025,DEC,615,61,Flowers and Greenery,Plant,Remaining
+2025,DEC,164,1,Footwear,Miscellaneous,Remaining
+2025,DEC,59364,11786,Fruits and Vegetables,Plant,Remaining
+2025,DEC,545,159,Milk Product,Miscellaneous,Remaining
+2025,DEC,4400,671,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,DEC,394,54,Other Animal Product,Animal,Remaining
+2025,DEC,2993,401,Propagative Plant,Plant,Remaining
+2025,DEC,6287,1236,Ruminant,Animal,Remaining
+2025,DEC,318,42,Soil,Miscellaneous,Remaining
+2025,DEC,21071,3605,Swine,Animal,Remaining
+2025,DEC,171,11,Wildlife Product,Animal,Remaining
+2025,DEC,985,185,Wood,Miscellaneous,Remaining
+2025,FEB,6,0,Animal Carrier,Miscellaneous,Remaining
+2025,FEB,4479,563,Avian,Animal,Remaining
+2025,FEB,11,1,Biological,Miscellaneous,Remaining
+2025,FEB,21,0,CITES Product,Miscellaneous,Remaining
+2025,FEB,9,0,Canine,Animal,Remaining
+2025,FEB,19,0,Carrier,Miscellaneous,Remaining
+2025,FEB,1946,141,Egg Product,Animal,Remaining
+2025,FEB,31,1,Equine,Animal,Remaining
+2025,FEB,10,0,Equipment,Miscellaneous,Remaining
+2025,FEB,951,46,Flowers and Greenery,Plant,Remaining
+2025,FEB,260,2,Footwear,Miscellaneous,Remaining
+2025,FEB,55538,10542,Fruits and Vegetables,Plant,Remaining
+2025,FEB,499,145,Milk Product,Miscellaneous,Remaining
+2025,FEB,4171,604,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,FEB,319,53,Other Animal Product,Animal,Remaining
+2025,FEB,3087,463,Propagative Plant,Plant,Remaining
+2025,FEB,5764,1157,Ruminant,Animal,Remaining
+2025,FEB,286,37,Soil,Miscellaneous,Remaining
+2025,FEB,17301,3198,Swine,Animal,Remaining
+2025,FEB,192,14,Wildlife Product,Animal,Remaining
+2025,FEB,1090,181,Wood,Miscellaneous,Remaining
+2025,JAN,8,0,Animal Carrier,Miscellaneous,Remaining
+2025,JAN,5504,720,Avian,Animal,Remaining
+2025,JAN,12,0,Biological,Miscellaneous,Remaining
+2025,JAN,31,3,CITES Product,Miscellaneous,Remaining
+2025,JAN,16,1,Canine,Animal,Remaining
+2025,JAN,16,0,Carrier,Miscellaneous,Remaining
+2025,JAN,1314,90,Egg Product,Animal,Remaining
+2025,JAN,23,3,Equine,Animal,Remaining
+2025,JAN,8,0,Equipment,Miscellaneous,Remaining
+2025,JAN,622,54,Flowers and Greenery,Plant,Remaining
+2025,JAN,159,4,Footwear,Miscellaneous,Remaining
+2025,JAN,60500,12537,Fruits and Vegetables,Plant,Remaining
+2025,JAN,559,148,Milk Product,Miscellaneous,Remaining
+2025,JAN,5059,725,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,JAN,414,50,Other Animal Product,Animal,Remaining
+2025,JAN,3417,542,Propagative Plant,Plant,Remaining
+2025,JAN,7656,1471,Ruminant,Animal,Remaining
+2025,JAN,375,51,Soil,Miscellaneous,Remaining
+2025,JAN,22009,4046,Swine,Animal,Remaining
+2025,JAN,170,8,Wildlife Product,Animal,Remaining
+2025,JAN,1266,230,Wood,Miscellaneous,Remaining
+2025,JUL,3,0,Animal Carrier,Miscellaneous,Remaining
+2025,JUL,5599,659,Avian,Animal,Remaining
+2025,JUL,13,1,Biological,Miscellaneous,Remaining
+2025,JUL,36,0,CITES Product,Miscellaneous,Remaining
+2025,JUL,19,0,Canine,Animal,Remaining
+2025,JUL,27,0,Carrier,Miscellaneous,Remaining
+2025,JUL,2201,58,Egg Product,Animal,Remaining
+2025,JUL,48,2,Equine,Animal,Remaining
+2025,JUL,13,0,Equipment,Miscellaneous,Remaining
+2025,JUL,569,33,Flowers and Greenery,Plant,Remaining
+2025,JUL,920,10,Footwear,Miscellaneous,Remaining
+2025,JUL,73063,12563,Fruits and Vegetables,Plant,Remaining
+2025,JUL,829,196,Milk Product,Miscellaneous,Remaining
+2025,JUL,5735,677,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,JUL,552,139,Other Animal Product,Animal,Remaining
+2025,JUL,3825,582,Propagative Plant,Plant,Remaining
+2025,JUL,7331,1405,Ruminant,Animal,Remaining
+2025,JUL,347,46,Soil,Miscellaneous,Remaining
+2025,JUL,23824,3974,Swine,Animal,Remaining
+2025,JUL,163,16,Wildlife Product,Animal,Remaining
+2025,JUL,1313,242,Wood,Miscellaneous,Remaining
+2025,JUN,9,0,Animal Carrier,Miscellaneous,Remaining
+2025,JUN,4990,549,Avian,Animal,Remaining
+2025,JUN,15,1,Biological,Miscellaneous,Remaining
+2025,JUN,47,2,CITES Product,Miscellaneous,Remaining
+2025,JUN,22,0,Canine,Animal,Remaining
+2025,JUN,37,0,Carrier,Miscellaneous,Remaining
+2025,JUN,1844,37,Egg Product,Animal,Remaining
+2025,JUN,31,0,Equine,Animal,Remaining
+2025,JUN,15,1,Equipment,Miscellaneous,Remaining
+2025,JUN,613,45,Flowers and Greenery,Plant,Remaining
+2025,JUN,913,6,Footwear,Miscellaneous,Remaining
+2025,JUN,66153,12478,Fruits and Vegetables,Plant,Remaining
+2025,JUN,834,194,Milk Product,Miscellaneous,Remaining
+2025,JUN,5174,664,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,JUN,451,87,Other Animal Product,Animal,Remaining
+2025,JUN,3636,458,Propagative Plant,Plant,Remaining
+2025,JUN,7230,1367,Ruminant,Animal,Remaining
+2025,JUN,374,44,Soil,Miscellaneous,Remaining
+2025,JUN,21663,3872,Swine,Animal,Remaining
+2025,JUN,173,9,Wildlife Product,Animal,Remaining
+2025,JUN,1193,205,Wood,Miscellaneous,Remaining
+2025,MAR,8,0,Animal Carrier,Miscellaneous,Remaining
+2025,MAR,5007,565,Avian,Animal,Remaining
+2025,MAR,10,0,Biological,Miscellaneous,Remaining
+2025,MAR,50,1,CITES Product,Miscellaneous,Remaining
+2025,MAR,13,0,Canine,Animal,Remaining
+2025,MAR,18,1,Carrier,Miscellaneous,Remaining
+2025,MAR,1740,108,Egg Product,Animal,Remaining
+2025,MAR,43,2,Equine,Animal,Remaining
+2025,MAR,19,0,Equipment,Miscellaneous,Remaining
+2025,MAR,867,63,Flowers and Greenery,Plant,Remaining
+2025,MAR,642,7,Footwear,Miscellaneous,Remaining
+2025,MAR,66772,12803,Fruits and Vegetables,Plant,Remaining
+2025,MAR,608,149,Milk Product,Miscellaneous,Remaining
+2025,MAR,4943,607,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,MAR,414,68,Other Animal Product,Animal,Remaining
+2025,MAR,4293,655,Propagative Plant,Plant,Remaining
+2025,MAR,6298,1307,Ruminant,Animal,Remaining
+2025,MAR,336,37,Soil,Miscellaneous,Remaining
+2025,MAR,21233,3669,Swine,Animal,Remaining
+2025,MAR,227,13,Wildlife Product,Animal,Remaining
+2025,MAR,1204,193,Wood,Miscellaneous,Remaining
+2025,MAY,2,0,Animal Carrier,Miscellaneous,Remaining
+2025,MAY,5206,653,Avian,Animal,Remaining
+2025,MAY,10,0,Biological,Miscellaneous,Remaining
+2025,MAY,47,1,CITES Product,Miscellaneous,Remaining
+2025,MAY,9,1,Canine,Animal,Remaining
+2025,MAY,37,0,Carrier,Miscellaneous,Remaining
+2025,MAY,1448,57,Egg Product,Animal,Remaining
+2025,MAY,31,1,Equine,Animal,Remaining
+2025,MAY,19,0,Equipment,Miscellaneous,Remaining
+2025,MAY,1398,101,Flowers and Greenery,Plant,Remaining
+2025,MAY,1094,6,Footwear,Miscellaneous,Remaining
+2025,MAY,67855,13432,Fruits and Vegetables,Plant,Remaining
+2025,MAY,844,165,Milk Product,Miscellaneous,Remaining
+2025,MAY,5479,693,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,MAY,447,93,Other Animal Product,Animal,Remaining
+2025,MAY,4549,664,Propagative Plant,Plant,Remaining
+2025,MAY,6584,1228,Ruminant,Animal,Remaining
+2025,MAY,421,46,Soil,Miscellaneous,Remaining
+2025,MAY,21295,3834,Swine,Animal,Remaining
+2025,MAY,193,21,Wildlife Product,Animal,Remaining
+2025,MAY,1297,245,Wood,Miscellaneous,Remaining
+2025,NOV,4,2,Animal Carrier,Miscellaneous,Remaining
+2025,NOV,4099,532,Avian,Animal,Remaining
+2025,NOV,27,0,Biological,Miscellaneous,Remaining
+2025,NOV,53,3,CITES Product,Miscellaneous,Remaining
+2025,NOV,15,1,Canine,Animal,Remaining
+2025,NOV,20,1,Carrier,Miscellaneous,Remaining
+2025,NOV,701,49,Egg Product,Animal,Remaining
+2025,NOV,33,1,Equine,Animal,Remaining
+2025,NOV,2,0,Equipment,Miscellaneous,Remaining
+2025,NOV,705,63,Flowers and Greenery,Plant,Remaining
+2025,NOV,261,3,Footwear,Miscellaneous,Remaining
+2025,NOV,56107,13189,Fruits and Vegetables,Plant,Remaining
+2025,NOV,533,166,Milk Product,Miscellaneous,Remaining
+2025,NOV,4553,701,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,NOV,377,69,Other Animal Product,Animal,Remaining
+2025,NOV,3159,591,Propagative Plant,Plant,Remaining
+2025,NOV,5806,1320,Ruminant,Animal,Remaining
+2025,NOV,355,50,Soil,Miscellaneous,Remaining
+2025,NOV,19209,3877,Swine,Animal,Remaining
+2025,NOV,176,14,Wildlife Product,Animal,Remaining
+2025,NOV,944,194,Wood,Miscellaneous,Remaining
+2025,OCT,1,0,Animal Carrier,Miscellaneous,FYTD
+2025,OCT,3931,499,Avian,Animal,FYTD
+2025,OCT,11,4,Biological,Miscellaneous,FYTD
+2025,OCT,27,2,CITES Product,Miscellaneous,FYTD
+2025,OCT,7,0,Canine,Animal,FYTD
+2025,OCT,19,0,Carrier,Miscellaneous,FYTD
+2025,OCT,798,43,Egg Product,Animal,FYTD
+2025,OCT,29,3,Equine,Animal,FYTD
+2025,OCT,15,0,Equipment,Miscellaneous,FYTD
+2025,OCT,788,62,Flowers and Greenery,Plant,FYTD
+2025,OCT,422,1,Footwear,Miscellaneous,FYTD
+2025,OCT,62040,13798,Fruits and Vegetables,Plant,FYTD
+2025,OCT,528,184,Milk Product,Miscellaneous,FYTD
+2025,OCT,4565,749,Miscellaneous and Processed Product,Miscellaneous,FYTD
+2025,OCT,332,75,Other Animal Product,Animal,FYTD
+2025,OCT,3399,486,Propagative Plant,Plant,FYTD
+2025,OCT,6092,1395,Ruminant,Animal,FYTD
+2025,OCT,351,42,Soil,Miscellaneous,FYTD
+2025,OCT,20433,3856,Swine,Animal,FYTD
+2025,OCT,162,13,Wildlife Product,Animal,FYTD
+2025,OCT,1088,223,Wood,Miscellaneous,FYTD
+2025,SEP,6,2,Animal Carrier,Miscellaneous,Remaining
+2025,SEP,4456,582,Avian,Animal,Remaining
+2025,SEP,13,0,Biological,Miscellaneous,Remaining
+2025,SEP,37,2,CITES Product,Miscellaneous,Remaining
+2025,SEP,14,0,Canine,Animal,Remaining
+2025,SEP,30,0,Carrier,Miscellaneous,Remaining
+2025,SEP,1545,49,Egg Product,Animal,Remaining
+2025,SEP,31,0,Equine,Animal,Remaining
+2025,SEP,13,0,Equipment,Miscellaneous,Remaining
+2025,SEP,790,70,Flowers and Greenery,Plant,Remaining
+2025,SEP,635,10,Footwear,Miscellaneous,Remaining
+2025,SEP,61258,12574,Fruits and Vegetables,Plant,Remaining
+2025,SEP,671,130,Milk Product,Miscellaneous,Remaining
+2025,SEP,4518,622,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2025,SEP,336,67,Other Animal Product,Animal,Remaining
+2025,SEP,3206,549,Propagative Plant,Plant,Remaining
+2025,SEP,6353,1262,Ruminant,Animal,Remaining
+2025,SEP,323,38,Soil,Miscellaneous,Remaining
+2025,SEP,19752,3622,Swine,Animal,Remaining
+2025,SEP,154,11,Wildlife Product,Animal,Remaining
+2025,SEP,1029,209,Wood,Miscellaneous,Remaining
+2026,APR,3,0,Animal Carrier,Miscellaneous,Remaining
+2026,APR,4395,658,Avian,Animal,Remaining
+2026,APR,15,0,Biological,Miscellaneous,Remaining
+2026,APR,23,1,CITES Product,Miscellaneous,Remaining
+2026,APR,8,0,Canine,Animal,Remaining
+2026,APR,17,0,Carrier,Miscellaneous,Remaining
+2026,APR,911,54,Egg Product,Animal,Remaining
+2026,APR,35,0,Equine,Animal,Remaining
+2026,APR,18,1,Equipment,Miscellaneous,Remaining
+2026,APR,802,68,Flowers and Greenery,Plant,Remaining
+2026,APR,584,6,Footwear,Miscellaneous,Remaining
+2026,APR,64370,13787,Fruits and Vegetables,Plant,Remaining
+2026,APR,706,136,Milk Product,Miscellaneous,Remaining
+2026,APR,4050,709,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,APR,422,109,Other Animal Product,Animal,Remaining
+2026,APR,3810,571,Propagative Plant,Plant,Remaining
+2026,APR,5745,1279,Ruminant,Animal,Remaining
+2026,APR,346,59,Soil,Miscellaneous,Remaining
+2026,APR,20039,3866,Swine,Animal,Remaining
+2026,APR,147,21,Wildlife Product,Animal,Remaining
+2026,APR,1057,220,Wood,Miscellaneous,Remaining
+2026,AUG,9,0,Animal Carrier,Miscellaneous,Remaining
+2026,AUG,4681,620,Avian,Animal,Remaining
+2026,AUG,20,0,Biological,Miscellaneous,Remaining
+2026,AUG,15,3,CITES Product,Miscellaneous,Remaining
+2026,AUG,20,0,Canine,Animal,Remaining
+2026,AUG,25,1,Carrier,Miscellaneous,Remaining
+2026,AUG,1294,69,Egg Product,Animal,Remaining
+2026,AUG,39,3,Equine,Animal,Remaining
+2026,AUG,44,1,Equipment,Miscellaneous,Remaining
+2026,AUG,728,59,Flowers and Greenery,Plant,Remaining
+2026,AUG,903,12,Footwear,Miscellaneous,Remaining
+2026,AUG,66063,12616,Fruits and Vegetables,Plant,Remaining
+2026,AUG,756,112,Milk Product,Miscellaneous,Remaining
+2026,AUG,4669,601,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,AUG,479,88,Other Animal Product,Animal,Remaining
+2026,AUG,3187,435,Propagative Plant,Plant,Remaining
+2026,AUG,7163,1480,Ruminant,Animal,Remaining
+2026,AUG,328,36,Soil,Miscellaneous,Remaining
+2026,AUG,22132,4008,Swine,Animal,Remaining
+2026,AUG,148,14,Wildlife Product,Animal,Remaining
+2026,AUG,1064,226,Wood,Miscellaneous,Remaining
+2026,DEC,4,1,Animal Carrier,Miscellaneous,Remaining
+2026,DEC,4017,491,Avian,Animal,Remaining
+2026,DEC,17,9,Biological,Miscellaneous,Remaining
+2026,DEC,19,0,CITES Product,Miscellaneous,Remaining
+2026,DEC,12,0,Canine,Animal,Remaining
+2026,DEC,20,0,Carrier,Miscellaneous,Remaining
+2026,DEC,505,42,Egg Product,Animal,Remaining
+2026,DEC,56,2,Equine,Animal,Remaining
+2026,DEC,11,1,Equipment,Miscellaneous,Remaining
+2026,DEC,652,41,Flowers and Greenery,Plant,Remaining
+2026,DEC,130,1,Footwear,Miscellaneous,Remaining
+2026,DEC,56981,11328,Fruits and Vegetables,Plant,Remaining
+2026,DEC,730,159,Milk Product,Miscellaneous,Remaining
+2026,DEC,4056,464,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,DEC,438,115,Other Animal Product,Animal,Remaining
+2026,DEC,2389,328,Propagative Plant,Plant,Remaining
+2026,DEC,6150,1232,Ruminant,Animal,Remaining
+2026,DEC,269,21,Soil,Miscellaneous,Remaining
+2026,DEC,19766,3402,Swine,Animal,Remaining
+2026,DEC,133,14,Wildlife Product,Animal,Remaining
+2026,DEC,875,176,Wood,Miscellaneous,Remaining
+2026,FEB,5,0,Animal Carrier,Miscellaneous,Remaining
+2026,FEB,3824,494,Avian,Animal,Remaining
+2026,FEB,24,0,Biological,Miscellaneous,Remaining
+2026,FEB,13,0,CITES Product,Miscellaneous,Remaining
+2026,FEB,18,2,Canine,Animal,Remaining
+2026,FEB,13,0,Carrier,Miscellaneous,Remaining
+2026,FEB,649,48,Egg Product,Animal,Remaining
+2026,FEB,23,3,Equine,Animal,Remaining
+2026,FEB,7,0,Equipment,Miscellaneous,Remaining
+2026,FEB,1305,72,Flowers and Greenery,Plant,Remaining
+2026,FEB,110,0,Footwear,Miscellaneous,Remaining
+2026,FEB,52218,10604,Fruits and Vegetables,Plant,Remaining
+2026,FEB,729,133,Milk Product,Miscellaneous,Remaining
+2026,FEB,3688,478,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,FEB,339,79,Other Animal Product,Animal,Remaining
+2026,FEB,2499,343,Propagative Plant,Plant,Remaining
+2026,FEB,5351,1246,Ruminant,Animal,Remaining
+2026,FEB,260,17,Soil,Miscellaneous,Remaining
+2026,FEB,16469,3057,Swine,Animal,Remaining
+2026,FEB,181,25,Wildlife Product,Animal,Remaining
+2026,FEB,917,162,Wood,Miscellaneous,Remaining
+2026,JAN,6,0,Animal Carrier,Miscellaneous,Remaining
+2026,JAN,4811,598,Avian,Animal,Remaining
+2026,JAN,27,0,Biological,Miscellaneous,Remaining
+2026,JAN,20,1,CITES Product,Miscellaneous,Remaining
+2026,JAN,15,0,Canine,Animal,Remaining
+2026,JAN,23,1,Carrier,Miscellaneous,Remaining
+2026,JAN,642,64,Egg Product,Animal,Remaining
+2026,JAN,44,2,Equine,Animal,Remaining
+2026,JAN,13,0,Equipment,Miscellaneous,Remaining
+2026,JAN,669,77,Flowers and Greenery,Plant,Remaining
+2026,JAN,166,5,Footwear,Miscellaneous,Remaining
+2026,JAN,56219,12102,Fruits and Vegetables,Plant,Remaining
+2026,JAN,611,135,Milk Product,Miscellaneous,Remaining
+2026,JAN,4540,595,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,JAN,452,111,Other Animal Product,Animal,Remaining
+2026,JAN,2837,476,Propagative Plant,Plant,Remaining
+2026,JAN,7245,1478,Ruminant,Animal,Remaining
+2026,JAN,317,30,Soil,Miscellaneous,Remaining
+2026,JAN,20180,3471,Swine,Animal,Remaining
+2026,JAN,170,11,Wildlife Product,Animal,Remaining
+2026,JAN,1087,253,Wood,Miscellaneous,Remaining
+2026,JUL,5,0,Animal Carrier,Miscellaneous,Remaining
+2026,JUL,5286,683,Avian,Animal,Remaining
+2026,JUL,24,2,Biological,Miscellaneous,Remaining
+2026,JUL,23,1,CITES Product,Miscellaneous,Remaining
+2026,JUL,8,0,Canine,Animal,Remaining
+2026,JUL,25,0,Carrier,Miscellaneous,Remaining
+2026,JUL,1898,61,Egg Product,Animal,Remaining
+2026,JUL,29,1,Equine,Animal,Remaining
+2026,JUL,28,0,Equipment,Miscellaneous,Remaining
+2026,JUL,659,55,Flowers and Greenery,Plant,Remaining
+2026,JUL,959,7,Footwear,Miscellaneous,Remaining
+2026,JUL,69153,13500,Fruits and Vegetables,Plant,Remaining
+2026,JUL,950,141,Milk Product,Miscellaneous,Remaining
+2026,JUL,4894,752,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,JUL,514,115,Other Animal Product,Animal,Remaining
+2026,JUL,3638,568,Propagative Plant,Plant,Remaining
+2026,JUL,6840,1480,Ruminant,Animal,Remaining
+2026,JUL,317,44,Soil,Miscellaneous,Remaining
+2026,JUL,22036,4201,Swine,Animal,Remaining
+2026,JUL,158,15,Wildlife Product,Animal,Remaining
+2026,JUL,1125,253,Wood,Miscellaneous,Remaining
+2026,JUN,3,0,Animal Carrier,Miscellaneous,Remaining
+2026,JUN,4509,625,Avian,Animal,Remaining
+2026,JUN,18,1,Biological,Miscellaneous,Remaining
+2026,JUN,35,2,CITES Product,Miscellaneous,Remaining
+2026,JUN,6,1,Canine,Animal,Remaining
+2026,JUN,26,0,Carrier,Miscellaneous,Remaining
+2026,JUN,1496,43,Egg Product,Animal,Remaining
+2026,JUN,45,0,Equine,Animal,Remaining
+2026,JUN,18,0,Equipment,Miscellaneous,Remaining
+2026,JUN,663,40,Flowers and Greenery,Plant,Remaining
+2026,JUN,846,13,Footwear,Miscellaneous,Remaining
+2026,JUN,61471,12013,Fruits and Vegetables,Plant,Remaining
+2026,JUN,860,121,Milk Product,Miscellaneous,Remaining
+2026,JUN,3998,623,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,JUN,429,106,Other Animal Product,Animal,Remaining
+2026,JUN,3487,535,Propagative Plant,Plant,Remaining
+2026,JUN,6427,1394,Ruminant,Animal,Remaining
+2026,JUN,323,31,Soil,Miscellaneous,Remaining
+2026,JUN,19654,3660,Swine,Animal,Remaining
+2026,JUN,180,13,Wildlife Product,Animal,Remaining
+2026,JUN,1134,256,Wood,Miscellaneous,Remaining
+2026,MAR,9,0,Animal Carrier,Miscellaneous,Remaining
+2026,MAR,4500,575,Avian,Animal,Remaining
+2026,MAR,14,0,Biological,Miscellaneous,Remaining
+2026,MAR,32,1,CITES Product,Miscellaneous,Remaining
+2026,MAR,15,0,Canine,Animal,Remaining
+2026,MAR,27,0,Carrier,Miscellaneous,Remaining
+2026,MAR,809,63,Egg Product,Animal,Remaining
+2026,MAR,31,2,Equine,Animal,Remaining
+2026,MAR,6,0,Equipment,Miscellaneous,Remaining
+2026,MAR,928,62,Flowers and Greenery,Plant,Remaining
+2026,MAR,351,6,Footwear,Miscellaneous,Remaining
+2026,MAR,63584,12765,Fruits and Vegetables,Plant,Remaining
+2026,MAR,856,162,Milk Product,Miscellaneous,Remaining
+2026,MAR,3760,503,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,MAR,394,97,Other Animal Product,Animal,Remaining
+2026,MAR,3523,458,Propagative Plant,Plant,Remaining
+2026,MAR,5959,1359,Ruminant,Animal,Remaining
+2026,MAR,313,42,Soil,Miscellaneous,Remaining
+2026,MAR,20551,3665,Swine,Animal,Remaining
+2026,MAR,189,20,Wildlife Product,Animal,Remaining
+2026,MAR,1055,204,Wood,Miscellaneous,Remaining
+2026,MAY,12,0,Animal Carrier,Miscellaneous,Remaining
+2026,MAY,4626,554,Avian,Animal,Remaining
+2026,MAY,14,0,Biological,Miscellaneous,Remaining
+2026,MAY,23,1,CITES Product,Miscellaneous,Remaining
+2026,MAY,8,0,Canine,Animal,Remaining
+2026,MAY,18,0,Carrier,Miscellaneous,Remaining
+2026,MAY,1103,44,Egg Product,Animal,Remaining
+2026,MAY,44,1,Equine,Animal,Remaining
+2026,MAY,21,0,Equipment,Miscellaneous,Remaining
+2026,MAY,1557,84,Flowers and Greenery,Plant,Remaining
+2026,MAY,934,6,Footwear,Miscellaneous,Remaining
+2026,MAY,64400,13189,Fruits and Vegetables,Plant,Remaining
+2026,MAY,852,150,Milk Product,Miscellaneous,Remaining
+2026,MAY,3984,566,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,MAY,454,102,Other Animal Product,Animal,Remaining
+2026,MAY,3797,472,Propagative Plant,Plant,Remaining
+2026,MAY,5702,1194,Ruminant,Animal,Remaining
+2026,MAY,390,39,Soil,Miscellaneous,Remaining
+2026,MAY,19922,3525,Swine,Animal,Remaining
+2026,MAY,183,20,Wildlife Product,Animal,Remaining
+2026,MAY,1070,203,Wood,Miscellaneous,Remaining
+2026,NOV,3,0,Animal Carrier,Miscellaneous,Remaining
+2026,NOV,3855,598,Avian,Animal,Remaining
+2026,NOV,13,0,Biological,Miscellaneous,Remaining
+2026,NOV,20,3,CITES Product,Miscellaneous,Remaining
+2026,NOV,5,0,Canine,Animal,Remaining
+2026,NOV,18,0,Carrier,Miscellaneous,Remaining
+2026,NOV,636,58,Egg Product,Animal,Remaining
+2026,NOV,21,0,Equine,Animal,Remaining
+2026,NOV,3,1,Equipment,Miscellaneous,Remaining
+2026,NOV,809,79,Flowers and Greenery,Plant,Remaining
+2026,NOV,304,4,Footwear,Miscellaneous,Remaining
+2026,NOV,53553,12258,Fruits and Vegetables,Plant,Remaining
+2026,NOV,678,156,Milk Product,Miscellaneous,Remaining
+2026,NOV,3965,581,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,NOV,365,81,Other Animal Product,Animal,Remaining
+2026,NOV,2572,374,Propagative Plant,Plant,Remaining
+2026,NOV,5402,1253,Ruminant,Animal,Remaining
+2026,NOV,261,28,Soil,Miscellaneous,Remaining
+2026,NOV,17944,3304,Swine,Animal,Remaining
+2026,NOV,164,13,Wildlife Product,Animal,Remaining
+2026,NOV,823,188,Wood,Miscellaneous,Remaining
+2026,OCT,3,0,Animal Carrier,Miscellaneous,FYTD
+2026,OCT,3947,568,Avian,Animal,FYTD
+2026,OCT,14,0,Biological,Miscellaneous,FYTD
+2026,OCT,27,2,CITES Product,Miscellaneous,FYTD
+2026,OCT,13,0,Canine,Animal,FYTD
+2026,OCT,21,0,Carrier,Miscellaneous,FYTD
+2026,OCT,1001,36,Egg Product,Animal,FYTD
+2026,OCT,36,0,Equine,Animal,FYTD
+2026,OCT,13,1,Equipment,Miscellaneous,FYTD
+2026,OCT,874,64,Flowers and Greenery,Plant,FYTD
+2026,OCT,403,3,Footwear,Miscellaneous,FYTD
+2026,OCT,62826,13899,Fruits and Vegetables,Plant,FYTD
+2026,OCT,829,189,Milk Product,Miscellaneous,FYTD
+2026,OCT,4182,597,Miscellaneous and Processed Product,Miscellaneous,FYTD
+2026,OCT,325,56,Other Animal Product,Animal,FYTD
+2026,OCT,2869,465,Propagative Plant,Plant,FYTD
+2026,OCT,6026,1295,Ruminant,Animal,FYTD
+2026,OCT,300,34,Soil,Miscellaneous,FYTD
+2026,OCT,20468,3951,Swine,Animal,FYTD
+2026,OCT,145,8,Wildlife Product,Animal,FYTD
+2026,OCT,961,266,Wood,Miscellaneous,FYTD
+2026,SEP,6,0,Animal Carrier,Miscellaneous,Remaining
+2026,SEP,3449,495,Avian,Animal,Remaining
+2026,SEP,9,1,Biological,Miscellaneous,Remaining
+2026,SEP,17,1,CITES Product,Miscellaneous,Remaining
+2026,SEP,44,1,Canine,Animal,Remaining
+2026,SEP,35,0,Carrier,Miscellaneous,Remaining
+2026,SEP,635,31,Egg Product,Animal,Remaining
+2026,SEP,22,0,Equine,Animal,Remaining
+2026,SEP,19,1,Equipment,Miscellaneous,Remaining
+2026,SEP,922,33,Flowers and Greenery,Plant,Remaining
+2026,SEP,576,13,Footwear,Miscellaneous,Remaining
+2026,SEP,57687,11705,Fruits and Vegetables,Plant,Remaining
+2026,SEP,698,120,Milk Product,Miscellaneous,Remaining
+2026,SEP,3883,554,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2026,SEP,385,61,Other Animal Product,Animal,Remaining
+2026,SEP,2850,446,Propagative Plant,Plant,Remaining
+2026,SEP,5977,1313,Ruminant,Animal,Remaining
+2026,SEP,273,28,Soil,Miscellaneous,Remaining
+2026,SEP,17759,3350,Swine,Animal,Remaining
+2026,SEP,175,16,Wildlife Product,Animal,Remaining
+2026,SEP,883,177,Wood,Miscellaneous,Remaining
+2027 (FYTD),NOV,249,37,Avian,Animal,Remaining
+2027 (FYTD),NOV,1,0,Biological,Miscellaneous,Remaining
+2027 (FYTD),NOV,1,0,CITES Product,Miscellaneous,Remaining
+2027 (FYTD),NOV,2,0,Canine,Animal,Remaining
+2027 (FYTD),NOV,3,0,Carrier,Miscellaneous,Remaining
+2027 (FYTD),NOV,52,3,Egg Product,Animal,Remaining
+2027 (FYTD),NOV,1,0,Equine,Animal,Remaining
+2027 (FYTD),NOV,112,8,Flowers and Greenery,Plant,Remaining
+2027 (FYTD),NOV,30,0,Footwear,Miscellaneous,Remaining
+2027 (FYTD),NOV,4196,1113,Fruits and Vegetables,Plant,Remaining
+2027 (FYTD),NOV,40,10,Milk Product,Miscellaneous,Remaining
+2027 (FYTD),NOV,294,55,Miscellaneous and Processed Product,Miscellaneous,Remaining
+2027 (FYTD),NOV,23,4,Other Animal Product,Animal,Remaining
+2027 (FYTD),NOV,186,13,Propagative Plant,Plant,Remaining
+2027 (FYTD),NOV,423,115,Ruminant,Animal,Remaining
+2027 (FYTD),NOV,19,1,Soil,Miscellaneous,Remaining
+2027 (FYTD),NOV,1324,268,Swine,Animal,Remaining
+2027 (FYTD),NOV,6,0,Wildlife Product,Animal,Remaining
+2027 (FYTD),NOV,43,12,Wood,Miscellaneous,Remaining
+2027 (FYTD),OCT,8,0,Animal Carrier,Miscellaneous,FYTD
+2027 (FYTD),OCT,3741,489,Avian,Animal,FYTD
+2027 (FYTD),OCT,14,0,Biological,Miscellaneous,FYTD
+2027 (FYTD),OCT,16,1,CITES Product,Miscellaneous,FYTD
+2027 (FYTD),OCT,17,0,Canine,Animal,FYTD
+2027 (FYTD),OCT,18,0,Carrier,Miscellaneous,FYTD
+2027 (FYTD),OCT,819,26,Egg Product,Animal,FYTD
+2027 (FYTD),OCT,38,0,Equine,Animal,FYTD
+2027 (FYTD),OCT,14,0,Equipment,Miscellaneous,FYTD
+2027 (FYTD),OCT,887,33,Flowers and Greenery,Plant,FYTD
+2027 (FYTD),OCT,405,10,Footwear,Miscellaneous,FYTD
+2027 (FYTD),OCT,60303,13857,Fruits and Vegetables,Plant,FYTD
+2027 (FYTD),OCT,702,141,Milk Product,Miscellaneous,FYTD
+2027 (FYTD),OCT,3712,504,Miscellaneous and Processed Product,Miscellaneous,FYTD
+2027 (FYTD),OCT,470,127,Other Animal Product,Animal,FYTD
+2027 (FYTD),OCT,2732,457,Propagative Plant,Plant,FYTD
+2027 (FYTD),OCT,5696,1360,Ruminant,Animal,FYTD
+2027 (FYTD),OCT,312,60,Soil,Miscellaneous,FYTD
+2027 (FYTD),OCT,18452,3760,Swine,Animal,FYTD
+2027 (FYTD),OCT,111,10,Wildlife Product,Animal,FYTD
+2027 (FYTD),OCT,873,202,Wood,Miscellaneous,FYTD

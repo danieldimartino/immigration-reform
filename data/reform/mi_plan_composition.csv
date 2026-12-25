@@ -1,0 +1,13 @@
+dimension,category,status_quo_pct,mi_plan_pct,source
+education,Less than high school,19.03,12.25,"Table 34, p.62"
+education,High school diploma,25.49,15.88,"Table 34, p.62"
+education,Some college,13.56,12.93,"Table 34, p.62"
+education,Bachelor's degree,23.76,30.78,"Table 34, p.62"
+education,Advanced degree,18.16,28.16,"Table 34, p.62"
+age,Under 18,17.42,18.05,"Table 35, p.62"
+age,18 to 24,11.06,10.38,"Table 35, p.62"
+age,25 to 34,24.52,29.29,"Table 35, p.62"
+age,35 to 44,19.79,27.54,"Table 35, p.62"
+age,45 to 54,13.78,10.76,"Table 35, p.62"
+age,55 to 64,8.06,2.7,"Table 35, p.62"
+age,65 and over,5.37,1.29,"Table 35, p.62"
