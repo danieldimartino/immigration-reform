@@ -1,6 +1,6 @@
 {
-  "updated": "December 28, 2026",
-  "updated_iso": "2026-12-28T21:04:46+00:00",
+  "updated": "December 29, 2026",
+  "updated_iso": "2026-12-29T18:15:56+00:00",
   "previous_rows": {
     "border": 20784,
     "legal": 39840
@@ -1357,8 +1357,8 @@
       "edition": 2024
     },
     "yearbook_enforcement": {
-      "url": "https://ohss.dhs.gov/system/files/2026-08/2026_0806_ohss_yearbook_enforcement_fy2023.xlsx",
-      "edition": 2023
+      "url": "https://ohss.dhs.gov/system/files/2026-12/2026_1223_ohss_yearbook_enforcement_fy2024.xlsx",
+      "edition": 2024
     }
   }
 }
