@@ -1,0 +1,101 @@
+as_of,fiscal_year,quarter,row_type,length_of_time_pending,days_min,days_max,petitions,source_file
+2022-12-31,2023,1,total,TOTAL,,,25671,data/I360_SIJ_Congressional_FY23Q1.csv
+2022-12-31,2023,1,bucket,60 or fewer days,0,60,6759,data/I360_SIJ_Congressional_FY23Q1.csv
+2022-12-31,2023,1,bucket,61 - 90 days,61,90,3545,data/I360_SIJ_Congressional_FY23Q1.csv
+2022-12-31,2023,1,bucket,91 - 120 days,91,120,3059,data/I360_SIJ_Congressional_FY23Q1.csv
+2022-12-31,2023,1,bucket,121 - 179 days,121,179,5929,data/I360_SIJ_Congressional_FY23Q1.csv
+2022-12-31,2023,1,bucket,180 or more days,180,,6379,data/I360_SIJ_Congressional_FY23Q1.csv
+2023-03-31,2023,2,total,TOTAL,,,27750,data/I360_SIJ_Pending_FY23Q2.csv
+2023-03-31,2023,2,bucket,60 or fewer days,0,60,9219,data/I360_SIJ_Pending_FY23Q2.csv
+2023-03-31,2023,2,bucket,61 - 90 days,61,90,3115,data/I360_SIJ_Pending_FY23Q2.csv
+2023-03-31,2023,2,bucket,91 - 120 days,91,120,3903,data/I360_SIJ_Pending_FY23Q2.csv
+2023-03-31,2023,2,bucket,121 - 179 days,121,179,6750,data/I360_SIJ_Pending_FY23Q2.csv
+2023-03-31,2023,2,bucket,180 or more days,180,,4763,data/I360_SIJ_Pending_FY23Q2.csv
+2023-06-30,2023,3,total,TOTAL,,,26743,data/i360_sij_pending_fy23q3.csv
+2023-06-30,2023,3,bucket,60 or fewer days,0,60,10276,data/i360_sij_pending_fy23q3.csv
+2023-06-30,2023,3,bucket,61 - 90 days,61,90,4328,data/i360_sij_pending_fy23q3.csv
+2023-06-30,2023,3,bucket,91 - 120 days,91,120,4767,data/i360_sij_pending_fy23q3.csv
+2023-06-30,2023,3,bucket,121 - 179 days,121,179,4929,data/i360_sij_pending_fy23q3.csv
+2023-06-30,2023,3,bucket,180 or more days,180,,2443,data/i360_sij_pending_fy23q3.csv
+2023-09-30,2023,4,total,TOTAL,,,23144,data/i360_sij_pending_fy23q4.csv
+2023-09-30,2023,4,bucket,60 or fewer days,0,60,10386,data/i360_sij_pending_fy23q4.csv
+2023-09-30,2023,4,bucket,61 - 90 days,61,90,4508,data/i360_sij_pending_fy23q4.csv
+2023-09-30,2023,4,bucket,91 - 120 days,91,120,3582,data/i360_sij_pending_fy23q4.csv
+2023-09-30,2023,4,bucket,121 - 179 days,121,179,3047,data/i360_sij_pending_fy23q4.csv
+2023-09-30,2023,4,bucket,180 or more days,180,,1621,data/i360_sij_pending_fy23q4.csv
+2023-12-31,2024,1,total,TOTAL,,,19191,data/i360_sij_congressional_fy2024_q1.xlsx
+2023-12-31,2024,1,bucket,60 or fewer days,0,60,10482,data/i360_sij_congressional_fy2024_q1.xlsx
+2023-12-31,2024,1,bucket,61 - 90 days,61,90,4711,data/i360_sij_congressional_fy2024_q1.xlsx
+2023-12-31,2024,1,bucket,91 - 120 days,91,120,1641,data/i360_sij_congressional_fy2024_q1.xlsx
+2023-12-31,2024,1,bucket,121 - 179 days,121,179,1278,data/i360_sij_congressional_fy2024_q1.xlsx
+2023-12-31,2024,1,bucket,180 or more days,180,,1079,data/i360_sij_congressional_fy2024_q1.xlsx
+2024-03-31,2024,2,total,TOTAL,,,14522,reports/i360_sij_congressional_fy2024_q2.xlsx
+2024-03-31,2024,2,bucket,30 or fewer days,0,30,5969,reports/i360_sij_congressional_fy2024_q2.xlsx
+2024-03-31,2024,2,bucket,31 - 60 days,31,60,4765,reports/i360_sij_congressional_fy2024_q2.xlsx
+2024-03-31,2024,2,bucket,61 - 90 days,61,90,1886,reports/i360_sij_congressional_fy2024_q2.xlsx
+2024-03-31,2024,2,bucket,91 - 120 days,91,120,680,reports/i360_sij_congressional_fy2024_q2.xlsx
+2024-03-31,2024,2,bucket,121 - 179 days,121,179,681,reports/i360_sij_congressional_fy2024_q2.xlsx
+2024-03-31,2024,2,bucket,180 or more days,180,,541,reports/i360_sij_congressional_fy2024_q2.xlsx
+2024-06-30,2024,3,total,TOTAL,,,15887,data/i360_sij_congressional_fy2024_q3.xlsx
+2024-06-30,2024,3,bucket,30 or fewer days,0,30,6408,data/i360_sij_congressional_fy2024_q3.xlsx
+2024-06-30,2024,3,bucket,31 - 60 days,31,60,5679,data/i360_sij_congressional_fy2024_q3.xlsx
+2024-06-30,2024,3,bucket,61 - 90 days,61,90,2249,data/i360_sij_congressional_fy2024_q3.xlsx
+2024-06-30,2024,3,bucket,91 - 120 days,91,120,620,data/i360_sij_congressional_fy2024_q3.xlsx
+2024-06-30,2024,3,bucket,121 - 179 days,121,179,550,data/i360_sij_congressional_fy2024_q3.xlsx
+2024-06-30,2024,3,bucket,180 or more days,180,,381,data/i360_sij_congressional_fy2024_q3.xlsx
+2024-09-30,2024,4,total,TOTAL,,,18688,data/i360_sij_congressional_fy2024_q4.xlsx
+2024-09-30,2024,4,bucket,30 or fewer days,0,30,17658,data/i360_sij_congressional_fy2024_q4.xlsx
+2024-09-30,2024,4,bucket,31 - 60 days,31,60,499,data/i360_sij_congressional_fy2024_q4.xlsx
+2024-09-30,2024,4,bucket,61 - 90 days,61,90,153,data/i360_sij_congressional_fy2024_q4.xlsx
+2024-09-30,2024,4,bucket,91 - 120 days,91,120,83,data/i360_sij_congressional_fy2024_q4.xlsx
+2024-09-30,2024,4,bucket,121 - 179 days,121,179,81,data/i360_sij_congressional_fy2024_q4.xlsx
+2024-09-30,2024,4,bucket,180 or more days,180,,214,data/i360_sij_congressional_fy2024_q4.xlsx
+2024-12-31,2025,1,total,TOTAL,,,22575,data/i360_sij_congressional_fy2025_q1.xlsx
+2024-12-31,2025,1,bucket,30 or fewer days,0,30,5672,data/i360_sij_congressional_fy2025_q1.xlsx
+2024-12-31,2025,1,bucket,31 - 60 days,31,60,6265,data/i360_sij_congressional_fy2025_q1.xlsx
+2024-12-31,2025,1,bucket,61 - 90 days,61,90,6329,data/i360_sij_congressional_fy2025_q1.xlsx
+2024-12-31,2025,1,bucket,91 - 120 days,91,120,2858,data/i360_sij_congressional_fy2025_q1.xlsx
+2024-12-31,2025,1,bucket,121 - 179 days,121,179,1097,data/i360_sij_congressional_fy2025_q1.xlsx
+2024-12-31,2025,1,bucket,180 or more days,180,,354,data/i360_sij_congressional_fy2025_q1.xlsx
+2025-03-31,2025,2,total,TOTAL,,,25046,data/i360_sij_congressional_fy2025_q2.xlsx
+2025-03-31,2025,2,bucket,30 or fewer days,0,30,5927,data/i360_sij_congressional_fy2025_q2.xlsx
+2025-03-31,2025,2,bucket,31 - 60 days,31,60,7013,data/i360_sij_congressional_fy2025_q2.xlsx
+2025-03-31,2025,2,bucket,61 - 90 days,61,90,5347,data/i360_sij_congressional_fy2025_q2.xlsx
+2025-03-31,2025,2,bucket,91 - 120 days,91,120,4755,data/i360_sij_congressional_fy2025_q2.xlsx
+2025-03-31,2025,2,bucket,121 - 179 days,121,179,1566,data/i360_sij_congressional_fy2025_q2.xlsx
+2025-03-31,2025,2,bucket,180 or more days,180,,438,data/i360_sij_congressional_fy2025_q2.xlsx
+2025-06-30,2025,3,total,TOTAL,,,30858,data/i360_sij_congressional_fy2025_q3.xlsx
+2025-06-30,2025,3,bucket,30 or fewer days,0,30,5352,data/i360_sij_congressional_fy2025_q3.xlsx
+2025-06-30,2025,3,bucket,31 - 60 days,31,60,7309,data/i360_sij_congressional_fy2025_q3.xlsx
+2025-06-30,2025,3,bucket,61 - 90 days,61,90,6819,data/i360_sij_congressional_fy2025_q3.xlsx
+2025-06-30,2025,3,bucket,91 - 120 days,91,120,6737,data/i360_sij_congressional_fy2025_q3.xlsx
+2025-06-30,2025,3,bucket,121 - 179 days,121,179,3811,data/i360_sij_congressional_fy2025_q3.xlsx
+2025-06-30,2025,3,bucket,180 or more days,180,,830,data/i360_sij_congressional_fy2025_q3.xlsx
+2025-09-30,2025,4,total,TOTAL,,,33693,data/i360_sij_congressional_fy2025_q4_v1.xlsx
+2025-09-30,2025,4,bucket,30 or fewer days,0,30,4807,data/i360_sij_congressional_fy2025_q4_v1.xlsx
+2025-09-30,2025,4,bucket,31 - 60 days,31,60,5869,data/i360_sij_congressional_fy2025_q4_v1.xlsx
+2025-09-30,2025,4,bucket,61 - 90 days,61,90,6424,data/i360_sij_congressional_fy2025_q4_v1.xlsx
+2025-09-30,2025,4,bucket,91 - 120 days,91,120,6287,data/i360_sij_congressional_fy2025_q4_v1.xlsx
+2025-09-30,2025,4,bucket,121 - 179 days,121,179,8834,data/i360_sij_congressional_fy2025_q4_v1.xlsx
+2025-09-30,2025,4,bucket,180 or more days,180,,1472,data/i360_sij_congressional_fy2025_q4_v1.xlsx
+2025-12-31,2026,1,total,TOTAL,,,34446,reports/i360_sij_congressional_fy2026_q1_v1.1.xlsx
+2025-12-31,2026,1,bucket,30 or fewer days,0,30,4795,reports/i360_sij_congressional_fy2026_q1_v1.1.xlsx
+2025-12-31,2026,1,bucket,31 - 60 days,31,60,4496,reports/i360_sij_congressional_fy2026_q1_v1.1.xlsx
+2025-12-31,2026,1,bucket,61 - 90 days,61,90,6093,reports/i360_sij_congressional_fy2026_q1_v1.1.xlsx
+2025-12-31,2026,1,bucket,91 - 120 days,91,120,5309,reports/i360_sij_congressional_fy2026_q1_v1.1.xlsx
+2025-12-31,2026,1,bucket,121 - 179 days,121,179,11061,reports/i360_sij_congressional_fy2026_q1_v1.1.xlsx
+2025-12-31,2026,1,bucket,180 or more days,180,,2692,reports/i360_sij_congressional_fy2026_q1_v1.1.xlsx
+2026-03-31,2026,2,total,TOTAL,,,33270,data/i360_sij_congressional_fy2026_q2_v1.xlsx
+2026-03-31,2026,2,bucket,30 or fewer days,0,30,4286,data/i360_sij_congressional_fy2026_q2_v1.xlsx
+2026-03-31,2026,2,bucket,31 - 60 days,31,60,4778,data/i360_sij_congressional_fy2026_q2_v1.xlsx
+2026-03-31,2026,2,bucket,61 - 90 days,61,90,3879,data/i360_sij_congressional_fy2026_q2_v1.xlsx
+2026-03-31,2026,2,bucket,91 - 120 days,91,120,4927,data/i360_sij_congressional_fy2026_q2_v1.xlsx
+2026-03-31,2026,2,bucket,121 - 179 days,121,179,10178,data/i360_sij_congressional_fy2026_q2_v1.xlsx
+2026-03-31,2026,2,bucket,180 or more days,180,,5222,data/i360_sij_congressional_fy2026_q2_v1.xlsx
+2026-06-30,2026,3,total,TOTAL,,,33643,data/i360_sij_congressional_fy2026_q3_v1.xlsx
+2026-06-30,2026,3,bucket,30 or fewer days,0,30,3492,data/i360_sij_congressional_fy2026_q3_v1.xlsx
+2026-06-30,2026,3,bucket,31 - 60 days,31,60,5652,data/i360_sij_congressional_fy2026_q3_v1.xlsx
+2026-06-30,2026,3,bucket,61 - 90 days,61,90,4722,data/i360_sij_congressional_fy2026_q3_v1.xlsx
+2026-06-30,2026,3,bucket,91 - 120 days,91,120,4727,data/i360_sij_congressional_fy2026_q3_v1.xlsx
+2026-06-30,2026,3,bucket,121 - 179 days,121,179,8347,data/i360_sij_congressional_fy2026_q3_v1.xlsx
+2026-06-30,2026,3,bucket,180 or more days,180,,6703,data/i360_sij_congressional_fy2026_q3_v1.xlsx

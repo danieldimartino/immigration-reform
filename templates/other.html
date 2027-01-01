@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} — Other immigration{% endblock %}
+{% block path %}other.html{% endblock %}
+{% block kicker %}Other immigration{% endblock %}
+
+{% block content %}
+  <div class="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Green cards outside family, work and humanitarian, fiscal {{ stats.fy }}</div><div class="v">{{ stats.other }}</div>
+      <div class="d">{{ stats.other_share }}% of all green cards that year</div></div>
+    <div class="tile"><div class="k">Of those, through the diversity lottery</div><div class="v">{{ stats.lottery }}</div>
+      <div class="d">{{ stats.lottery_share }}% of the green cards on this page</div></div>
+    <div class="tile"><div class="k">Entries in the lottery for {{ stats.dv_year }}</div><div class="v">{{ stats.entries }}</div>
+      <div class="d">{{ stats.selected }} people selected, about {{ stats.chance }} for every 100 entries</div></div>
+    <div class="tile"><div class="k">Lottery visas available for {{ stats.dv_year }}</div><div class="v">{{ stats.dv_limit }}</div>
+      <div class="d">as stated by the State Department</div></div>
+  </div>
+
+  <section class="explain" aria-labelledby="o-what">
+    <h2 id="o-what">What is on this page?</h2>
+    <p>Almost every {{ term("green card") }} is given through a relative, a job or a humanitarian program. Those have
+      their own pages: <a href="family.html">Family</a>, <a href="employment.html">Employment-based</a> and
+      <a href="humanitarian.html">Humanitarian</a>. This page holds what is left. Nearly all of it is the
+      <b>diversity lottery</b>. The rest is a handful of small classes written into the law over the years, most of
+      which now give out a few dozen green cards a year.</p>
+  </section>
+
+  <h2 id="o-trend-h">How many, and through what</h2>
+  <p class="sub">People who became permanent residents each {{ term("fiscal year") }} outside family, work and
+    humanitarian immigration, fiscal {{ stats.first_fy }} to {{ stats.fy }}.</p>
+  <section class="card" aria-labelledby="t-title">
+    <div class="chart-head"><p class="chart-title" id="t-title">Green cards outside family, work and humanitarian immigration</p></div>
+    <ul class="legend" id="t-legend"></ul>
+    <div class="plot"><svg id="t-chart" role="img" tabindex="0" aria-labelledby="t-title t-desc"></svg>
+      <div class="tip" id="t-tip" role="status"></div></div>
+    <p class="note" id="t-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="t-table"></table></div></details>
+  </section>
+
+  <h2 id="o-small-h">Every class on this page, fiscal {{ stats.fy }}</h2>
+  <p class="sub">Each class that gave out at least one green card, largest first.</p>
+  <div class="scroll"><table id="s-table"></table></div>
+
+  <h2 id="o-dv-h">The diversity lottery</h2>
+  <section class="explain" aria-labelledby="dv-how">
+    <h3 id="dv-how">How it works</h3>
+    <p>Each fall the State Department opens a free online lottery. It is open to people born in countries that have
+      sent fewer than 50,000 immigrants to the United States through family and work in the previous five years, so
+      people born in Mexico, India, China and other large sending countries cannot enter. An entrant needs a high
+      school education or two years of experience in a skilled job.</p>
+    <p>A computer then picks winners at random. Being <b>selected</b> is not a visa. The State Department selects
+      far more people than there are visas, because many never apply or do not qualify. A selected person must apply,
+      pass an interview and background checks, and receive the visa before the fiscal year ends on September 30.
+      After that date the chance is gone.</p>
+    <p>The law sets 55,000 visas a year and later laws set some of them aside for other purposes; the State Department
+      states how many are available for each lottery. A lottery is named for the fiscal year in which its visas are
+      issued, about two years after people enter: entries for DV-{{ stats.dv_year }} were collected in the fall of
+      {{ stats.dv_year - 2 }}.</p>
+  </section>
+
+  <section class="card" aria-labelledby="e-title">
+    <div class="chart-head"><p class="chart-title" id="e-title">Entries received in each lottery</p></div>
+    <div class="plot"><svg id="e-chart" role="img" tabindex="0" aria-labelledby="e-title e-desc"></svg>
+      <div class="tip" id="e-tip" role="status"></div></div>
+    <p class="note" id="e-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="e-table"></table></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="v-title">
+    <div class="chart-head"><p class="chart-title" id="v-title">People selected, visas available and visas issued</p></div>
+    <ul class="legend" id="v-legend"></ul>
+    <div class="plot"><svg id="v-chart" role="img" tabindex="0" aria-labelledby="v-title v-desc"></svg>
+      <div class="tip" id="v-tip" role="status"></div></div>
+    <p class="note" id="v-desc"></p>
+  </section>
+
+  <h2 id="o-where-h">Where lottery immigrants come from</h2>
+  <p class="sub">Diversity visas issued abroad plus green cards approved inside the United States, by the region the
+    person is counted under, usually the country of birth.</p>
+  <section class="card" aria-labelledby="r-title">
+    <div class="chart-head"><p class="chart-title" id="r-title">Diversity visas by region</p></div>
+    <ul class="legend" id="r-legend"></ul>
+    <div class="plot"><svg id="r-chart" role="img" tabindex="0" aria-labelledby="r-title r-desc"></svg>
+      <div class="tip" id="r-tip" role="status"></div></div>
+    <p class="note" id="r-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="r-table"></table></div></details>
+  </section>
+
+  <div class="controls"><label>Show<select id="c-view">
+    <option value="topVisas">Visas issued, by country</option>
+    <option value="topSelected">People selected in the newest lottery, by country</option></select></label></div>
+  <section class="card" aria-labelledby="c-title">
+    <div class="chart-head"><p class="chart-title" id="c-title"></p></div>
+    <div class="barlist" id="c-list"></div>
+    <p class="note" id="c-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="c-table"></table></div></details>
+  </section>
+{% endblock %}
+
+{% block coverage %}Green cards by class for fiscal years {{ stats.first_fy }}–{{ stats.fy }}; lottery entries and people selected for DV-{{ data.dv.years[0] }} to DV-{{ stats.dv_year }}; diversity visas issued for fiscal years {{ data.dv.visaYears[0] }}–{{ stats.state_fy }}.{% endblock %}
+{% block sources %}
+  <p>Green cards by class come from the detailed class-of-admission table in each DHS and INS yearbook
+    ({{ stats.first_fy }}–{{ stats.fy }}), read by <code>tools/extract_lpr_detailed_classes.py</code>; which class
+    belongs on which page is decided in <code>pipeline/categories.py</code>. Lottery entries and people selected are
+    from the results notice the State Department prints in the Visa Bulletin for each lottery; visas issued are the
+    Report of the Visa Office, Table VII. Both are read by <code>tools/extract_diversity_visas.py</code>.</p>
+  <p>The State Department counts a diversity visa in the year it is issued or approved; DHS counts the person in the
+    year they become a resident. A visa issued late in one year is often used to arrive in the next, so the two counts
+    differ for the same year (fiscal {{ stats.state_fy }}: {{ stats.state_visas }} by the State Department's count).</p>
+{% endblock %}
+{% block downloads %}
+  <a class="dl" href="data/green_cards_detailed_classes.csv" download>Green cards by detailed class, {{ stats.first_fy }}–{{ stats.fy }} (CSV)</a>
+  <a class="dl" href="data/diversity_visa_program.csv" download>Diversity lottery: entries, selected, limit and visas by year (CSV)</a>
+  <a class="dl" href="data/diversity_visa_by_country.csv" download>Diversity lottery by country: selected and visas issued (CSV)</a>
+{% endblock %}
+
+{% block script %}
+{% raw %}
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent), V = D.dv;
+const $ = id => document.getElementById(id);
+const table = (t, head, rows) => { t.replaceChildren(); const h = el("tr"); head.forEach((x, i) => h.append(el("th", i ? { class: "num" } : {}, x))); t.append(h);
+  rows.forEach(r => { const tr = el("tr"); r.forEach((x, i) => tr.append(el("td", i ? { class: "num" } : {}, x))); t.append(tr); }); };
+const yearPeriods = (Y, word) => Y.map(y => ({ key: y, label: String(y), long: word + y }));
+const everyNth = (Y, W) => { const step = yearStep(Y.length, W); return (i, p) => p.key % step === 0 ? p.label : null; };
+const millions = n => (n / 1e6).toFixed(1) + " million";
+
+// ---- green cards by class ----
+function trend() {
+  const Y = D.years, W = $("t-chart").parentElement.clientWidth, last = Y.length - 1;
+  const S = D.classes.map((c, i) => ({ name: c.name, color: i === D.classes.length - 1 ? "var(--other)" : SLOT(i) }));
+  stackedBars({ svg: $("t-chart"), tip: $("t-tip"), periods: yearPeriods(Y, "Fiscal year "), series: S,
+    values: Y.map((y, i) => D.classes.map(c => c.values[i])), xLabel: everyNth(Y, W), totalName: "green cards" });
+  renderLegend($("t-legend"), S);
+  const tot = i => D.classes.reduce((a, c) => a + c.values[i], 0);
+  $("t-desc").textContent = "In fiscal " + Y[last] + ": " + D.classes.map(c => c.name + " " + fmt(c.values[last])).join("; ") +
+    ". That was " + D.share[last].toFixed(1) + "% of all green cards. The total was " + fmt(tot(0)) + " in fiscal " + Y[0] +
+    ", when the last of the people legalized under the 1986 Immigration Reform and Control Act were still being processed.";
+  table($("t-table"), ["Fiscal year", ...D.classes.map(c => c.name), "Total", "Share of all green cards"],
+    Y.map((y, i) => [y, ...D.classes.map(c => fmt(c.values[i])), fmt(tot(i)), D.share[i].toFixed(1) + "%"]));
+}
+
+// ---- every class, latest year ----
+(() => {
+  const t = $("s-table"); t.replaceChildren();
+  const h = el("tr"); ["Class", "Green cards", "Who it is for"].forEach((x, i) => h.append(el("th", i === 1 ? { class: "num" } : {}, x))); t.append(h);
+  D.small.rows.forEach(([name, n, what]) => { const tr = el("tr");
+    tr.append(el("td", {}, name), el("td", { class: "num" }, fmt(n)), el("td", {}, what)); t.append(tr); });
+})();
+
+// ---- lottery entries ----
+function entries() {
+  const Y = V.years, W = $("e-chart").parentElement.clientWidth, last = Y.length - 1;
+  const S = [{ name: "Entries", color: SLOT(0) }];
+  stackedBars({ svg: $("e-chart"), tip: $("e-tip"), periods: yearPeriods(Y, "DV-"), series: S, values: Y.map((y, i) => [V.entries[i] || 0]),
+    xLabel: everyNth(Y, W), totalName: "entries", height: 280 });
+  let hi = 0; V.entries.forEach((v, i) => { if (v > V.entries[hi]) hi = i; });
+  const fam = V.withFamily.map((v, i) => v ? i : -1).filter(i => i >= 0), f = fam[fam.length - 1];
+  $("e-desc").textContent = "The lottery for " + Y[last] + " drew " + millions(V.entries[last]) + " entries for " + fmt(V.limit[last]) +
+    " visas. The most was " + millions(V.entries[hi]) + ", for " + Y[hi] + ". An entry is one person; spouses and children named on it are not counted. " +
+    (f >= 0 ? "Counting them, the lottery for " + Y[f] + " covered " + millions(V.withFamily[f]) + " people on " + millions(V.entries[f]) + " entries. " : "") +
+    "Before DV-2012 the State Department printed a rounded figure.";
+  table($("e-table"), ["Lottery", "Entries", "Entries with family members", "Selected", "Visas available", "Visas issued"],
+    Y.map((y, i) => ["DV-" + y, fmt(V.entries[i]), V.withFamily[i] ? fmt(V.withFamily[i]) : "—", fmt(V.selected[i]),
+      V.limit[i] ? fmt(V.limit[i]) : "—", V.visas[i] == null ? "—" : fmt(V.visas[i])]));
+}
+
+// ---- selected, available, issued ----
+function visas() {
+  const Y = V.years, W = $("v-chart").parentElement.clientWidth;
+  const S = [{ name: "People selected", color: SLOT(0) }, { name: "Visas issued", color: SLOT(1) }, { name: "Visas available", color: "var(--other)" }];
+  lineChart({ svg: $("v-chart"), tip: $("v-tip"), periods: yearPeriods(Y, "DV-"), series: S,
+    values: Y.map((y, i) => [V.selected[i], V.visas[i], V.limit[i]]), xLabel: everyNth(Y, W), format: v => fmt(v), height: 300 });
+  renderLegend($("v-legend"), S, null, { line: true });
+  const done = Y.map((y, i) => V.visas[i] == null ? -1 : i).filter(i => i >= 0), k = done[done.length - 1];
+  const over = Y.filter((y, i) => V.visas[i] != null && V.limit[i] && V.visas[i] > V.limit[i]);
+  const listed = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : String(a[0]);
+  $("v-desc").textContent = "For the " + Y[k] + " lottery, " + fmt(V.selected[k]) + " people were selected and " + fmt(V.visas[k]) +
+    " visas were issued. Visas for the two newest lotteries are not yet published. Fiscal 2020 and 2021 fell below 20,000, when " +
+    "consulates were closed for much of the pandemic. From DV-2023 the selected figure counts spouses and children; earlier notices " +
+    "say only “applicants,” so the two lines are not counted alike." +
+    (over.length ? " Visas issued passed the stated number in fiscal " + listed(over) + "; the State Department's table notes that visa numbers recovered from other uses can raise the total." : "");
+}
+
+// ---- by region ----
+function regions() {
+  const R = V.regions, Y = R.years, W = $("r-chart").parentElement.clientWidth, last = Y.length - 1;
+  const S = R.names.map((n, i) => ({ name: n, color: SLOT(i) }));
+  stackedBars({ svg: $("r-chart"), tip: $("r-tip"), periods: yearPeriods(Y, "Fiscal year "), series: S, values: R.values,
+    xLabel: everyNth(Y, W), totalName: "visas" });
+  renderLegend($("r-legend"), S);
+  const tot = R.values[last].reduce((a, b) => a + b, 0);
+  $("r-desc").textContent = "In fiscal " + Y[last] + ": " + R.names.map((n, i) => n + " " + fmt(R.values[last][i]) + " (" +
+    (R.values[last][i] / tot * 100).toFixed(0) + "%)").join("; ") + ". The law divides the visas among six regions by a formula that " +
+    "favors regions sending fewer immigrants, and no country may receive more than 7% of them.";
+  table($("r-table"), ["Fiscal year", ...R.names, "Total"], Y.map((y, i) => [y, ...R.values[i].map(fmt), fmt(R.values[i].reduce((a, b) => a + b, 0))]));
+}
+
+// ---- by country ----
+function countries() {
+  const view = $("c-view").value, T = V[view], box = $("c-list"), top = Math.max(...T.rows.map(r => r[2]));
+  const what = view === "topVisas" ? "diversity visas issued in fiscal " + T.year : "people selected in the DV-" + T.year + " lottery";
+  $("c-title").textContent = "Top countries: " + what;
+  box.replaceChildren();
+  T.rows.forEach(([name, region, n]) => {
+    const label = el("div", { class: "name" }); label.append(document.createTextNode(name), el("small", {}, region));
+    const track = el("div", { class: "track" }), bar = el("span", { class: "bar" });
+    bar.style.width = Math.max(n / top * 70, 0.3).toFixed(1) + "%"; bar.title = name + ": " + fmt(n);
+    track.append(bar, el("span", { class: "val" }, fmt(n) + " (" + (n / T.total * 100).toFixed(1) + "%)"));
+    box.append(label, track);
+  });
+  $("c-desc").textContent = "The " + T.rows.length + " countries shown account for " +
+    (T.rows.reduce((a, r) => a + r[2], 0) / T.total * 100).toFixed(0) + "% of the " + fmt(T.total) + " " + what + "." +
+    (view === "topSelected" ? " Being selected is not a visa: a selected person still has to apply and qualify before the fiscal year ends." : "");
+  table($("c-table"), ["Country", "Region", view === "topVisas" ? "Visas" : "Selected"], T.rows.map(([a, b, n]) => [a, b, fmt(n)]));
+}
+$("c-view").addEventListener("change", countries);
+
+const all = () => { trend(); entries(); visas(); regions(); };
+countries(); all();
+onResize($("t-chart").parentElement, all);
+})();
+{% endraw %}
+{% endblock %}

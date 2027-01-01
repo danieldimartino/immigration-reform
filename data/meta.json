@@ -22,8 +22,8 @@
   },
   "legal": {
     "annual_rows": 486,
-    "class_rows": 210,
-    "country_rows": 39840,
+    "class_rows": 220,
+    "country_rows": 45216,
     "nonimmigrant_rows": 664,
     "first_year": 1820,
     "latest_fiscal_year": 2024,
@@ -1331,9 +1331,20 @@
       "pct_europe": 10.25,
       "pct_africa": 5.83,
       "pct_limited_english": 46.42,
+      "pct_less_hs": 24.97,
+      "pct_hs_only": 22.01,
+      "pct_some_college": 18.31,
       "pct_bachelors": 34.71,
+      "pct_graduate": 15.62,
       "pct_poverty": 13.88,
-      "median_income": 38883.0
+      "median_income": 38883.0,
+      "pct_under_18": 5.89,
+      "pct_18_to_29": 12.21,
+      "pct_30_to_39": 18.37,
+      "pct_40_to_49": 20.55,
+      "pct_50_to_59": 18.19,
+      "pct_60_plus": 24.8,
+      "median_age": 46.5
     }
   },
   "sources": {

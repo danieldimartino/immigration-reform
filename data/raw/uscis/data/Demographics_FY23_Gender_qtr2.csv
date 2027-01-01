@@ -1,0 +1,20 @@
+﻿"Count of Active DACA Recipients
+",
+By Gender,
+"As of March 31, 2023",
+Gender,Count (Rounded)1
+TOTAL,"578,680"
+Female,"310,950"
+Male,"267,050"
+Not available,680
+Reference:,
+1 Totals may not sum due to rounding.,
+Notes:,
+1) The report reflects the most up-to-date estimate available at the time the database is queried.,
+2) Counts may differ from previous periods due to system updates and post-adjudicative outcomes.,
+"3) This report reflects the number of individuals with DACA expiration on or after Mar. 31, 2023 as of Mar. 31, 2023.",
+4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are ,
+"5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms",
+Source:,
+"Department of Homeland Security, U.S. Citizenship and Immigration Services, Office of Performance and Quality",
+"ELIS, CLAIMS3, queried 04/2023, TRK 11857",

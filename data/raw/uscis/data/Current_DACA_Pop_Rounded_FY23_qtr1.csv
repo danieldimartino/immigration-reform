@@ -1,0 +1,41 @@
+﻿"Count of Active DACA Recipients
+",
+By Month of Current DACA Expiration,
+"As of December 31, 2022",
+Month of Current DACA Expiration,Active DACA Recipients (Rounded)
+TOTAL 1,"580,310"
+23-Jan,"7,630"
+23-Feb,"10,780"
+23-Mar,"24,290"
+23-Apr,"14,290"
+23-May,"25,140"
+23-Jun,"24,440"
+23-Jul,"31,740"
+23-Aug,"54,170"
+23-Sep,"43,210"
+23-Oct,"32,750"
+23-Nov,"19,860"
+23-Dec,"20,870"
+24-Jan,"26,830"
+24-Feb,"29,640"
+24-Mar,"39,650"
+24-Apr,"22,310"
+24-May,"19,060"
+24-Jun,"16,710"
+24-Jul,"16,250"
+24-Aug,"20,870"
+24-Sep,"20,050"
+24-Oct,"23,450"
+24-Nov,"21,770"
+24-Dec,"14,540"
+Reference:,
+1 Totals may not sum due to rounding.,
+Notes:,
+1) The report reflects the most up-to-date estimate available at the time the database is queried.,
+2) Counts may differ from previous periods due to system updates and post-adjudicative outcomes.,
+"3) This report reflects the number of individuals with DACA expiration on or after Dec. 31, 2022 as of Dec. 31, 2022.",
+4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are excluded.,
+"5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms",
+Source:,
+"Department of Homeland Security, U.S. Citizenship and Immigration Services, Office of Performance and Quality",
+"ELIS, CLAIMS3, queried 01/2023, TRK 11210",

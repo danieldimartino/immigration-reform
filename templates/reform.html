@@ -1,0 +1,459 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} — Reform options{% endblock %}
+{% block path %}reform.html{% endblock %}
+{% block kicker %}Reform options{% endblock %}
+
+{% block content %}
+  <div class="tiles" aria-live="polite">
+    <div class="tile"><div class="k">Options compared</div><div class="v">{{ stats.n_options }}</div>
+      <div class="d">single changes to the law, plus {{ stats.n_plans }} full plans, all from one report</div></div>
+    <div class="tile"><div class="k">Lowers the federal debt most over 30 years</div><div class="v">{{ stats.best_value }}</div>
+      <div class="d">{{ stats.best_name }}</div></div>
+    <div class="tile"><div class="k">Raises it most</div><div class="v">{{ stats.worst_value }}</div>
+      <div class="d">{{ stats.worst_name }}</div></div>
+    <div class="tile"><div class="k">The Manhattan Institute plan</div><div class="v">{{ stats.plan_debt30 }}</div>
+      <div class="d">less federal debt after 30 years, by the report's estimate</div></div>
+  </div>
+
+  <section class="explain" aria-labelledby="what-h">
+    <h2 id="what-h">What this page does</h2>
+    <p>It sets proposals for changing immigration law side by side, in two parts. <b>First</b>, what each would do to
+      the federal debt and the size of the economy, as estimated in
+      <a href="{{ data.report.url }}">{{ data.report.title }}</a> by {{ data.report.author }}
+      ({{ data.report.publisher }}, {{ data.report.date }}). <b>Second</b>, what changes to the yearly limits would do
+      to the <a href="waits.html">green card backlog</a>, worked out from the people in line on {{ stats.as_of }}.</p>
+    <p>The dollar figures are that report's model estimates, not official statistics. They cover the federal budget
+      only: taxes paid minus benefits and services received, added up over 10 and 30 years in the dollars of each
+      year, and compared with leaving the law as it is. Use them to rank options against each other.</p>
+  </section>
+
+  <h2 id="per-h">Start with the person: what one immigrant adds or costs</h2>
+  <p class="sub">The report's estimate for one more immigrant of each kind: federal taxes paid minus federal benefits
+    received, over 30 years, counting the immigrant's descendants. A bar to the right means the person pays in more
+    than they receive, which lowers the federal debt. The options further down follow from these differences.</p>
+  <section class="card" aria-labelledby="pi-title">
+    <div class="chart-head"><p class="chart-title" id="pi-title">Taxes paid minus benefits received by one immigrant, over 30 years</p></div>
+    <ul class="legend" id="pi-legend"></ul>
+    <div class="dv" id="pi-list"></div>
+    <p class="note" id="pi-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="pi-table"></table></div></details>
+  </section>
+  <section class="card" aria-labelledby="mx-title">
+    <div class="chart-head"><p class="chart-title" id="mx-title">The same figure by age at arrival and schooling</p></div>
+    <div class="scroll"><table class="heat" id="mx-table"></table></div>
+    <p class="note" id="mx-desc"></p>
+  </section>
+
+  <h2 id="rank-h">The options, ranked</h2>
+  <p class="sub">Every single change to the law that the report models. Pick a group and what to measure. Each bar is
+    the change compared with leaving the law as it is.</p>
+  <div class="scope">{# the bar below stays in view only while this part of the page is on screen #}
+  <div class="filters" role="group" aria-label="Choose which options to show">
+    <label>Options<select id="o-group"></select></label>
+    <label>Measure<select id="o-measure"></select></label>
+    <label>Order<select id="o-order"><option value="size">By size of the effect</option><option value="report">As in the report</option></select></label>
+    <label class="check"><input type="checkbox" id="o-plan"> Only those in the Manhattan Institute plan</label>
+  </div>
+  <section class="card" aria-labelledby="o-title">
+    <div class="chart-head"><p class="chart-title" id="o-title"></p></div>
+    <ul class="legend" id="o-legend"></ul>
+    <div class="dv" id="o-list"></div>
+    <p class="note" id="o-desc"></p>
+    <details open><summary>What each option changes, with every figure</summary>
+      <div class="scroll"><table id="o-table"></table></div></details>
+    <details><summary>Assumptions behind these figures</summary>
+      <ul class="small">
+        <li>Ranking H-1B visas by salary is assumed, not estimated, to double the program's effect on the budget.</li>
+        <li>Giving legal status to people already here is counted as adding half of them, because many would have stayed anyway.
+          Recapturing unused green cards for people already here is counted the same way.</li>
+        <li>Each deportation is assumed to cost $12,600.</li>
+        <li>Thirty years is not a lifetime. A child's working years and an older worker's retirement fall partly outside the window.</li>
+        <li>Only the federal budget is counted. Effects on state and local budgets, and on other workers' wages, are not.</li>
+      </ul></details>
+  </section>
+  </div>
+
+  <h2 id="plan-h">The Manhattan Institute plan</h2>
+  <p class="sub">The package the report recommends combines {{ stats.n_parts }} changes. It keeps the number of new
+    immigrants close to today's and changes who is selected: fewer older and less-schooled relatives, more younger
+    and more-schooled workers.</p>
+  <div class="cards" id="plan-cards"></div>
+  <section class="result" id="plan-result" aria-live="polite"></section>
+  <section class="card" aria-labelledby="fl-title">
+    <div class="chart-head"><p class="chart-title" id="fl-title">Who would get a green card each year: today and under the plan</p></div>
+    <ul class="legend" id="fl-legend"></ul>
+    <div class="barlist" id="fl-list"></div>
+    <p class="note" id="fl-desc"></p>
+    <details><summary>Show these numbers as a table</summary><div class="scroll"><table id="fl-table"></table></div></details>
+  </section>
+  <div class="two">
+    <section class="card" aria-labelledby="ed-title">
+      <div class="chart-head"><p class="chart-title" id="ed-title">Schooling of new immigrants</p></div>
+      <ul class="legend" id="ed-legend"></ul>
+      <div class="barlist" id="ed-list"></div>
+    </section>
+    <section class="card" aria-labelledby="ag-title">
+      <div class="chart-head"><p class="chart-title" id="ag-title">Age of new immigrants</p></div>
+      <ul class="legend" id="ag-legend"></ul>
+      <div class="barlist" id="ag-list"></div>
+    </section>
+  </div>
+  <p class="small">Share of each year's new permanent immigrants, from the report's Tables 34 and 35.</p>
+
+  <h2 id="cmp-h">Other plans, by the same yardstick</h2>
+  <p class="sub">The report runs other well-known proposals through the same model. The descriptions of what each
+    plan does are the report's own approximations.</p>
+  <section class="card" aria-labelledby="cmp-title">
+    <div class="chart-head"><p class="chart-title" id="cmp-title">Federal debt as a share of the economy after 30 years: change under each plan</p></div>
+    <ul class="legend" id="cmp-legend"></ul>
+    <div class="dv" id="cmp-list"></div>
+    <p class="note" id="cmp-desc"></p>
+    <details open><summary>What each plan does, with every figure the report states</summary>
+      <div class="scroll"><table id="cmp-table"></table></div></details>
+  </section>
+
+  <h2 id="opt-h">The backlog: three changes to the limits</h2>
+  <p class="sub">The rest of this page is a different kind of arithmetic. The <a href="waits.html">green card backlog</a>
+    exists because more people are approved each year than the law lets in. This part takes the people already
+    waiting on {{ stats.as_of }} and asks how long the lines would be under different rules. It uses official counts,
+    holds the lines fixed, and says nothing about cost. It is an illustration, not a forecast.</p>
+  <div class="cards">
+    <div class="c"><span class="tag">More green cards</span><h3>Raise the yearly limits</h3>
+      <p>The limits of {{ stats.family_limit }} for extended family and {{ stats.employment_limit }} for work were set
+        in the 1990 Immigration Act. A higher limit gives every line more green cards a year, in the same proportions as now.</p></div>
+    <div class="c"><span class="tag">Who counts</span><h3>Count only the main applicant</h3>
+      <p>A spouse and children who immigrate with the applicant each use one of the limited slots. Exempting them
+        would let the same limit reach more families without changing the number in the law.</p></div>
+    <div class="c"><span class="tag">How they are divided</span><h3>Raise or remove the per-country limit</h3>
+      <p>No country may receive more than 7% of a category. A higher ceiling gives the largest countries more each
+        year. With no ceiling everyone in a category waits in one line, oldest {{ term("priority date") }} first:
+        shorter for the largest countries, longer for the rest.</p></div>
+  </div>
+
+  <h2 id="if-h">Try them on any line</h2>
+  <p class="sub">Pick a line, then switch the changes on, alone or together.</p>
+  <div class="controls"><div class="seg" role="group" aria-label="Kind of green card" id="q-kind">
+    <button type="button" data-kind="employment" aria-pressed="true">Through work</button>
+    <button type="button" data-kind="family" aria-pressed="false">Through family</button></div></div>
+  <div class="ask" role="group" aria-label="Choose a line">
+    <label>Who is applying?<select id="q-cat"></select></label>
+    <label>Where were they born?<select id="q-area"></select></label>
+  </div>
+  <div class="ask" role="group" aria-label="Choose changes to the law">
+    <label>The yearly limit<select id="if-limit"><option value="1">Stays as it is</option>
+      <option value="1.5">Rises by half</option><option value="2">Doubles</option><option value="3">Triples</option></select></label>
+    <label>The limit per country<select id="if-country"><option value="7">Stays at 7%</option>
+      <option value="15">Rises to 15%</option><option value="0">Is removed</option></select></label>
+    <label class="check"><input type="checkbox" id="if-family">Count only the main applicant, not spouses and children</label>
+  </div>
+  <section class="result" id="if-result" aria-live="polite"></section>
+
+  <h2 id="all-h">Every line under the rules you picked</h2>
+  <p class="sub" id="all-sub"></p>
+  <h3 class="chart-title" style="margin:1rem 0 .4rem">Through work</h3>
+  <div class="scroll"><table class="heat" id="r-employment"></table></div>
+  <h3 class="chart-title" style="margin:1.25rem 0 .4rem">Through family</h3>
+  <div class="scroll"><table class="heat" id="r-family"></table></div>
+  <p class="note">Years to give a green card to everyone now in the line, at the legal limit. EB-4 is mostly
+    special immigrant juveniles (children a court has found abused, abandoned or neglected), not workers; USCIS does
+    not count them apart, and the <a href="humanitarian.html">Humanitarian</a> page covers them. Where a cell shows two
+    figures, the first is today's rules and the second the rules you picked. A star marks a line where USCIS's count of
+    approved petitions is incomplete, so both figures are too low; compare them with each other.</p>
+
+  <section class="explain" aria-labelledby="left-h">
+    <h3 id="left-h">What the arithmetic leaves out</h3>
+    <p>Each figure divides the people in line by the green cards the line would receive each year. It holds the line
+      fixed: it ignores people who would newly apply if waits were shorter, petitions USCIS has not yet decided
+      ({{ stats.undecided }} family petitions in {{ stats.undecided_as_of }}), and slots that go unused in one category
+      and pass to another. The <a href="waits.html">backlog page</a> explains how the people in line are counted.</p>
+  </section>
+{% endblock %}
+
+{% block coverage %}Fiscal estimates from a report published in {{ data.report.date }}; backlog counts as of {{ stats.as_of }}; legal limits as stated in the {{ cfg.visa_limits.stated_in }}.{% endblock %}
+{% block sources %}
+  <p>Fiscal and economic estimates are from {{ data.report.author }},
+    <a href="{{ data.report.url }}">{{ data.report.title }}</a>, {{ data.report.publisher }}, {{ data.report.date }}.
+    They were typed from the report into the files below, each figure with the page it came from. Where the
+    report's text and one of its tables give different numbers, this page uses the table and says so in a note.
+    They are model estimates for the federal budget, compared with the Congressional Budget Office's 2024 to 2054
+    projections; they are not official statistics.</p>
+  <p>The people in each line and the legal limits are the same as on the <a href="waits.html">Green card backlog</a>
+    page, computed in <code>pipeline/visa_queue.py</code>; the changes are applied in the browser.</p>
+{% endblock %}
+{% block downloads %}
+  <a class="dl" href="data/fiscal_impact_options.csv" download>Reform options and their estimated effects (CSV)</a>
+  <a class="dl" href="data/fiscal_impact_per_immigrant.csv" download>Estimated effect of one immigrant, by kind (CSV)</a>
+  <a class="dl" href="data/mi_plan_flow.csv" download>Green cards by category, today and under the plan (CSV)</a>
+  <a class="dl" href="data/mi_plan_composition.csv" download>Schooling and age of new immigrants, today and under the plan (CSV)</a>
+  <a class="dl" href="data/green_card_wait_estimates.csv" download>Projected wait for every line, with its inputs (CSV)</a>
+  <a class="dl" href="data/uscis_petitions_awaiting_visa.csv" download>Approved petitions awaiting a visa, every report (CSV)</a>
+{% endblock %}
+
+{% block script %}
+{% raw %}
+(() => {
+const R = JSON.parse(document.getElementById("data").textContent);
+const O = R.outlook;
+const $ = id => document.getElementById(id);
+
+// ---- the report's estimates ----------------------------------------------------------------
+const trim = s => s.replace(/\.0$/, "");
+const dollars = v => { const a = Math.abs(v);
+  return a >= 1e12 ? "$" + trim((a / 1e12).toFixed(1)) + " trillion" : a >= 1e9 ? "$" + trim((a / 1e9).toFixed(a >= 1e10 ? 0 : 1)) + " billion"
+    : a >= 1e6 ? "$" + trim((a / 1e6).toFixed(1)) + " million" : "$" + fmt(a); };
+const capital = s => s[0].toUpperCase() + s.slice(1);
+const simpleTable = (t, head, rows) => { t.replaceChildren();
+  const h = el("tr"); head.forEach((x, i) => h.append(el("th", i ? { class: "num" } : {}, x))); t.append(h);
+  rows.forEach(r => { const tr = el("tr"); r.forEach((x, i) => { const td = el("td", i ? { class: "num" } : {});
+    if (x instanceof Node) td.append(x); else td.textContent = x; tr.append(td); }); t.append(tr); }); };
+const UP = SLOT(0), DOWN = SLOT(1), NOW_C = "var(--other)", PLAN_C = SLOT(6);
+
+// Bars that grow left or right from a zero line. rows: {name, small, value | range, text, good}
+function diverge(box, rows) {
+  box.replaceChildren();
+  const ends = rows.flatMap(r => r.value != null ? [r.value] : r.range || []);
+  const lo = Math.min(0, ...ends), hi = Math.max(0, ...ends), span = (hi - lo) || 1, at = v => (v - lo) / span * 100;
+  rows.forEach(r => {
+    const name = el("div", { class: "name" }); name.append(document.createTextNode(r.name)); if (r.small) name.append(el("small", {}, r.small));
+    const track = el("div", { class: "track" });
+    const put = (a, b, cls) => { const bar = el("span", { class: "bar " + cls }); bar.style.left = at(Math.min(a, b)).toFixed(2) + "%";
+      bar.style.width = Math.max(Math.abs(at(b) - at(a)), 0.5).toFixed(2) + "%"; bar.style.background = r.good ? UP : DOWN;
+      bar.title = r.name + ": " + r.text; track.append(bar); };
+    if (r.value != null) put(0, r.value, r.value < 0 ? "neg" : "pos");
+    else if (r.range) put(r.range[0], r.range[1], "range");
+    const z = el("span", { class: "zero" }); z.style.left = at(0).toFixed(2) + "%"; track.append(z);
+    box.append(name, track, el("div", { class: "val" }, r.text));
+  });
+}
+// Two bars for each row: today and under the plan. rows: [name, now, plan]
+function pairs(box, legend, rows, text) {
+  box.replaceChildren();
+  const max = Math.max(...rows.flatMap(r => [r[1], r[2]])) || 1;
+  rows.forEach(r => {
+    const track = el("div", { class: "track pair" });
+    [[r[1], NOW_C, "Today"], [r[2], PLAN_C, "Under the plan"]].forEach(([v, color, label]) => {
+      const line = el("span"), bar = el("span", { class: "bar" });
+      bar.style.width = (v / max * 68).toFixed(1) + "%"; bar.style.background = color; bar.title = r[0] + ", " + label.toLowerCase() + ": " + text(v);
+      line.append(bar, el("span", { class: "val" }, text(v))); track.append(line); });
+    box.append(el("div", { class: "name" }, r[0]), track);
+  });
+  renderLegend(legend, [{ name: "Today", color: NOW_C }, { name: "Under the plan", color: PLAN_C }]);
+}
+
+// one immigrant, by kind
+(() => {
+  const P = R.perImmigrant.filter(p => p.fiscal30 != null).sort((a, b) => b.fiscal30 - a.fiscal30);
+  const text = v => (v < 0 ? "−" : "+") + dollars(v);
+  diverge($("pi-list"), P.map(p => ({ name: p.name, value: p.fiscal30, text: text(p.fiscal30), good: p.fiscal30 >= 0 })));
+  renderLegend($("pi-legend"), [{ name: "Pays in more than receives (debt lower)", color: UP }, { name: "Receives more than pays in (debt higher)", color: DOWN }]);
+  const top = P[0], bottom = P[P.length - 1];
+  $("pi-desc").textContent = "Highest: " + top.name + ", " + text(top.fiscal30) + ". Lowest: " + bottom.name + ", " + text(bottom.fiscal30) +
+    ". Rounded figures from the report's text. Federal budget only: state and local taxes and spending, such as schools, are not included.";
+  simpleTable($("pi-table"), ["Kind of immigrant", "Taxes minus benefits, 30 years", "Added to the economy in year 30"],
+    P.map(p => [p.name, text(p.fiscal30), p.gdp30 == null ? "not stated" : dollars(p.gdp30)]));
+
+  const M = R.matrix, t = $("mx-table"), flat = M.values.flat(), big = Math.max(...flat.map(Math.abs));
+  const short = v => (v < 0 ? "−$" : "+$") + (Math.abs(v) >= 1e6 ? (Math.abs(v) / 1e6).toFixed(1) + "M" : Math.round(Math.abs(v) / 1e3) + "k");
+  const head = el("tr"); head.append(el("th", {}, "Age at arrival")); M.schooling.forEach(s => head.append(el("th", { class: "num" }, s))); t.append(head);
+  M.ages.forEach((a, i) => { const tr = el("tr"); tr.append(el("td", {}, "Age " + a));
+    M.values[i].forEach(v => { const td = el("td", {}, short(v));
+      td.style.background = "color-mix(in srgb, " + (v < 0 ? DOWN : UP) + " " + (5 + Math.abs(v) / big * 40).toFixed(0) + "%, transparent)"; tr.append(td); });
+    t.append(tr); });
+  $("mx-desc").textContent = "Taxes paid minus benefits received over 30 years by one immigrant and their descendants. M is millions of dollars, k is thousands. " +
+    "The report uses one age to stand for each group: " + M.ages.map((a, i) => a + " for " + M.brackets[i].replace("-", " to ")).join(", ") + ". " +
+    "Blue cells lower the federal debt and orange cells raise it; darker means larger. Thirty years is not a lifetime: a child's working years, and an older worker's retirement, fall partly outside it.";
+})();
+
+// every option
+const MEASURES = [
+  { key: "debt30", name: "Federal debt after 30 years", unit: "$", lowGood: true, lo: "lower", hi: "higher", what: "federal debt" },
+  { key: "debt10", name: "Federal debt after 10 years", unit: "$", lowGood: true, lo: "lower", hi: "higher", what: "federal debt" },
+  { key: "gdp30", name: "Size of the economy in year 30", unit: "$", lowGood: false, lo: "smaller", hi: "larger", what: "economy" },
+  { key: "ratio30", name: "Debt as a share of the economy after 30 years", unit: "pts", lowGood: true, lo: "lower", hi: "higher", what: "debt share" },
+  { key: "pop30", name: "Population after 30 years", unit: "n", lowGood: null, lo: "fewer", hi: "more", what: "population" },
+];
+const BY = Object.fromEntries(MEASURES.map(m => [m.key, m]));
+const amount = (v, m) => m.unit === "$" ? dollars(v * 1e9) : m.unit === "pts" ? trim(Math.abs(v).toFixed(1)) + " points"
+  : Math.abs(v) >= 1e6 ? trim((Math.abs(v) / 1e6).toFixed(1)) + " million" : fmt(Math.abs(v));
+const say = (v, m) => v == null ? "not stated" : v === 0 ? "no change" : amount(v, m) + " " + (v < 0 ? m.lo : m.hi);
+const good = (v, m) => m.lowGood == null ? v >= 0 : m.lowGood ? v <= 0 : v >= 0;
+const sides = m => m.lowGood == null ? [{ name: "More people", color: UP }, { name: "Fewer people", color: DOWN }]
+  : [{ name: capital(m.what) + " " + (m.lowGood ? m.lo : m.hi), color: UP }, { name: capital(m.what) + " " + (m.lowGood ? m.hi : m.lo), color: DOWN }];
+const inPlan = o => o.plan === "yes" ? "Yes" : o.plan === "partly" ? "In part" : "No";
+const describe = o => { const s = el("span"); s.append(el("b", {}, o.name), el("br"), document.createTextNode(o.what));
+  if (o.plan === "partly" && o.planNote) s.append(el("br"), el("small", {}, "In the plan: " + o.planNote));
+  if (o.notes) s.append(el("br"), el("small", {}, "Note: " + o.notes)); return s; };
+fillSelect($("o-group"), R.groups.map(g => [g, g]), "All " + R.options.filter(o => !o.package).length + " options");
+fillSelect($("o-measure"), MEASURES.map(m => [m.key, m.name]));
+function ranked() {
+  const g = $("o-group").value, m = BY[$("o-measure").value], planOnly = $("o-plan").checked;
+  let rows = R.options.filter(o => !o.package && (!g || o.group === g) && (!planOnly || o.plan === "yes"));
+  if ($("o-order").value === "size") rows = [...rows].sort((a, b) => (a[m.key] == null) - (b[m.key] == null) || (m.lowGood === false ? b[m.key] - a[m.key] : a[m.key] - b[m.key]));
+  diverge($("o-list"), rows.map(o => ({ name: o.name, small: [o.people, o.plan === "yes" ? "in the plan" : ""].filter(Boolean).join(" · "),
+    value: o[m.key], text: say(o[m.key], m), good: o[m.key] != null && good(o[m.key], m) })));
+  renderLegend($("o-legend"), sides(m));
+  $("o-title").textContent = m.name + ": change under each option" + (g ? " (" + g.toLowerCase() + ")" : "");
+  $("o-desc").textContent = (rows.length ? "" : "No option matches these choices. ") +
+    (m.unit === "$" && m.key !== "gdp30" ? "Debt figures add up every year's effect on the federal budget, with interest, in the dollars of each year. "
+      : m.key === "gdp30" ? "The change in the size of the economy (GDP) in the 30th year, not a running total. " : "") +
+    "Compared with leaving the law as it is. The effects of two options together are not the sum of each alone.";
+  const t = $("o-table"); t.replaceChildren();
+  const head = el("tr"); ["Option", "People", "Debt, 10 years", "Debt, 30 years", "Economy, year 30", "Debt share of economy, 30 years", "In the plan"]
+    .forEach((x, i) => head.append(el("th", i ? { class: "num" } : {}, x))); t.append(head);
+  rows.forEach(o => { const tr = el("tr"), td = el("td"); td.append(describe(o));
+    tr.append(td, el("td", { class: "num" }, o.people || "not stated"), el("td", { class: "num" }, say(o.debt10, BY.debt10)), el("td", { class: "num" }, say(o.debt30, BY.debt30)),
+      el("td", { class: "num" }, say(o.gdp30, BY.gdp30)), el("td", { class: "num" }, say(o.ratio30, BY.ratio30)), el("td", { class: "num" }, inPlan(o))); t.append(tr); });
+}
+
+// the report's own plan, and the plans it is compared with
+function plans() {
+  const mine = R.options.find(o => o.own), others = R.options.filter(o => o.package && !o.own), P = R.plan;
+  const cards = $("plan-cards"); cards.replaceChildren();
+  [...new Set(P.components.map(c => c.theme))].forEach(theme => {
+    const d = el("div", { class: "c" }), ul = el("ul", { class: "plain" });
+    P.components.filter(c => c.theme === theme).forEach(c => ul.append(el("li", {}, c.what)));
+    d.append(el("h3", {}, theme), ul); cards.append(d); });
+  const box = $("plan-result"); box.replaceChildren();
+  box.append(el("p", { class: "lead" }, "All the changes together, by the report's estimate"),
+             el("p", { class: "big" }, "Federal debt " + say(mine.debt30, BY.debt30) + " after 30 years"));
+  const list = el("div", { class: "measures" });
+  [["Federal debt", "after 10 years", say(mine.debt10, BY.debt10)], ["Federal debt", "after 30 years", say(mine.debt30, BY.debt30)],
+   ["Size of the economy", "in year 30", say(mine.gdp30, BY.gdp30)], ["Debt as a share of the economy", "after 30 years", say(mine.ratio30, BY.ratio30)],
+   ["Population", "after 30 years", say(mine.pop30, BY.pop30)]].forEach(([a, b, c]) => {
+    const row = el("div", { class: "m" }), left = el("div"); left.append(el("b", {}, a), el("span", {}, b)); row.append(left, el("strong", {}, c)); list.append(row); });
+  box.append(list);
+  if (mine.notes) box.append(el("p", { class: "small" }, mine.notes));
+
+  const groups = [...new Set(P.flow.map(r => r[0]))];
+  const flow = groups.map(g => [g, ...[2, 3].map(k => P.flow.filter(r => r[0] === g).reduce((s, r) => s + r[k], 0))]);
+  pairs($("fl-list"), $("fl-legend"), flow, fmt);
+  $("fl-desc").textContent = "New permanent immigrants a year: " + fmt(P.flowTotal[0]) + " today and " + fmt(P.flowTotal[1]) +
+    " under the plan, from the report's Table 33. The report groups special immigrant juveniles with refugees and asylees.";
+  simpleTable($("fl-table"), ["Category", "Today", "Under the plan"],
+    [...P.flow.map(r => [r[0] === r[1] ? r[1] : r[0] + ": " + r[1], fmt(r[2]), fmt(r[3])]), ["Total", fmt(P.flowTotal[0]), fmt(P.flowTotal[1])]]);
+  const share = v => v.toFixed(0) + "%";
+  pairs($("ed-list"), $("ed-legend"), P.composition.education, share);
+  pairs($("ag-list"), $("ag-legend"), P.composition.age, share);
+
+  const m = BY.ratio30, all = [mine, ...others];
+  diverge($("cmp-list"), all.map(o => o.ratio30 != null
+    ? { name: o.name, small: o.own ? "the report's own plan" : "", value: o.ratio30, text: say(o.ratio30, m), good: o.ratio30 <= 0 }
+    : o.ratio30range ? { name: o.name, range: o.ratio30range, good: true,
+        text: trim(Math.abs(o.ratio30range[1]).toFixed(1)) + " to " + trim(Math.abs(o.ratio30range[0]).toFixed(1)) + " points lower" }
+    : { name: o.name, text: "not stated" }));
+  renderLegend($("cmp-legend"), sides(m));
+  $("cmp-desc").textContent = "In percentage points, compared with leaving the law as it is. For three of the plans the report gives only one range that covers all three, drawn here as a paler bar.";
+  simpleTable($("cmp-table"), ["Plan", "New immigrants", "Debt, 30 years", "Economy, year 30", "Debt share of economy, 30 years"],
+    all.map(o => [describe(o), o.people || "see note", say(o.debt30, BY.debt30), say(o.gdp30, BY.gdp30),
+      o.ratio30 != null ? say(o.ratio30, m) : o.ratio30range ? "within a shared range" : "not stated"]));
+}
+const ROW = "Rest of the World";
+const areaName = Object.fromEntries(O.areas);
+const place = a => a === "Philippines" ? "the Philippines" : areaName[a];
+const catOf = Object.fromEntries(O.cats.map(c => [c.key, c]));
+const yearsWords = y => y < 0.75 ? "less than a year" : y < 1.5 ? "about a year" : fmt(y) + " years";
+const list = names => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+
+// People ahead of a newcomer and green cards a year at the legal limit. With every switch off this
+// repeats the line assignment in pipeline/visa_queue.py.
+function ruled(cat, area, opt) {
+  const per = c => opt.principals ? 1 : O.per[c], lim = c => O.limit[c] * opt.mult;
+  const all = O.areas.map(([a]) => a), sum = (c, areas) => areas.reduce((s, a) => s + O.count[c][a], 0);
+  if (opt.noCountry) return { people: Math.round(sum(cat, all) * per(cat)), cap: Math.round(lim(cat)) };
+  if (O.joined.includes(area) && (cat === "EB3" || cat === "EW"))
+    return { people: Math.round(O.count.EB3[area] * per("EB3") + O.count.EW[area] * per("EW")), cap: Math.round((lim("EB3") + lim("EW")) * opt.share) };
+  const own = O.own[cat], each = Math.round(lim(cat) * opt.share);
+  if (own.includes(area)) return { people: Math.round(O.count[cat][area] * per(cat)), cap: each };
+  return { people: Math.round(sum(cat, all.filter(a => !own.includes(a))) * per(cat)), cap: Math.round(lim(cat)) - each * own.length };
+}
+const NOW = { mult: 1, principals: false, noCountry: false, share: O.share };
+const ruledWords = r => r.people === 0 ? "No line" : capital(yearsWords(r.people / r.cap));
+const ruledShort = r => r.people === 0 ? "—" : r.people / r.cap < 0.75 ? "< 1" : fmt(r.people / r.cap);
+
+let kind = "employment";
+const catSel = $("q-cat");
+function fillCats() {
+  fillSelect(catSel, O.cats.filter(c => c.kind === kind).map(c => [c.key, c.name + " (" + c.code + ")"]));
+  catSel.value = kind === "employment" ? "EB2" : "F4";
+}
+fillSelect($("q-area"), O.areas.map(([a, name]) => [a, a === ROW ? "Any other country" : name]));
+fillCats(); $("q-area").value = "India";
+const options = () => { const pc = +$("if-country").value;
+  return { mult: +$("if-limit").value, principals: $("if-family").checked, noCountry: pc === 0, share: pc ? pc / 100 : O.share }; };
+const isChanged = o => o.mult !== 1 || o.principals || o.noCountry || o.share !== O.share;
+
+function whatIf() {
+  const cat = catSel.value, area = $("q-area").value, c = catOf[cat], box = $("if-result");
+  const opt = options(), changed = isChanged(opt);
+  const now = ruled(cat, area, NOW), then = ruled(cat, area, opt);
+  box.replaceChildren();
+  box.append(el("p", { class: "lead" }, c.name + " (" + c.code + "), " + (area === ROW ? "born in any other country" : "born in " + place(area))));
+  const math = el("div", { class: "math" });
+  const cell = (value, label) => { const d = el("div"); d.append(el("b", {}, value), el("span", {}, label)); return d; };
+  math.append(cell(ruledWords(now), "Today's rules, at the legal limit"));
+  if (changed) math.append(el("i", { "aria-hidden": "true" }, "→"), cell(ruledWords(then), "With the changes you picked"));
+  box.append(math);
+  if (!changed) box.append(el("p", { class: "line" }, "Pick a change above to see the wait under different rules."));
+  else {
+    box.append(el("p", { class: "line" }, "Today: " + fmt(now.people) + " people ÷ " + fmt(now.cap) + " green cards a year. With the changes: " +
+      fmt(then.people) + " people ÷ " + fmt(then.cap) + " green cards a year."));
+    if (opt.mult !== 1) box.append(el("p", { class: "line" }, "A higher limit gives every line more green cards each year, in the same proportions as now."));
+    if (opt.principals) box.append(el("p", { class: "line" }, "Today a family in this category uses " + O.per[cat].toFixed(1) +
+      " slots on average: one for the main applicant and the rest for a spouse and children. Counting only the main applicant lets each year's limit reach more families."));
+    if (opt.noCountry) box.append(el("p", { class: "line" }, O.shared.includes(cat)
+      ? "This category is already one worldwide line, so removing the per-country limit changes nothing here."
+      : O.own[cat].length ? "Without the per-country limit everyone in the category waits in one line, oldest priority date first. People born in " +
+        list(O.own[cat].map(place)) + " would wait less, and people born everywhere else would wait more."
+      : "No country has reached the limit in this category, so removing it changes nothing here."));
+    else if (opt.share !== O.share) box.append(el("p", { class: "line" }, O.shared.includes(cat)
+      ? "This category is already one worldwide line, so a higher per-country limit changes nothing here."
+      : O.own[cat].length ? "With a ceiling of " + (opt.share * 100).toFixed(0) + "% instead of " + (O.share * 100).toFixed(0) + "%, each country at its limit (" +
+        list(O.own[cat].map(place)) + ") receives about " + (opt.share / O.share).toFixed(1) + " times as many green cards a year. They come out of the line every other country shares. " +
+        "Which countries have a line of their own is held as it is today."
+      : "No country has reached the limit in this category, so raising it changes nothing here."));
+  }
+  box.append(el("p", { class: "small" }, "Both figures divide USCIS's count of approved petitions (" + O.asOf[c.kind] + ") by the legal limit. The backlog page also shows the wait at the pace of " +
+    O.recentLabel + ", so its range can differ from the first figure. " + (O.wait[cat][area].basis === "front" ? "For this line that count is incomplete, so both figures are too low; compare them with each other. " : "")));
+}
+
+// Every line, today and under the chosen rules.
+function allLines() {
+  const opt = options(), changed = isChanged(opt);
+  $("all-sub").textContent = changed
+    ? "Today's rules, then the rules you picked. Darker cells are longer waits under the rules you picked."
+    : "Today's rules at the legal limit. Switch a change on above to see every line move.";
+  ["employment", "family"].forEach(k => {
+    const t = $("r-" + k); t.replaceChildren();
+    const head = el("tr"); head.append(el("th", {}, "Category"), ...O.areas.map(([, n]) => el("th", {}, n))); t.append(head);
+    O.cats.filter(c => c.kind === k).forEach(c => {
+      const tr = el("tr"); tr.append(el("td", {}, c.name + " (" + c.code + ")"));
+      O.areas.forEach(([a]) => {
+        const now = ruled(c.key, a, NOW), then = ruled(c.key, a, opt), star = O.wait[c.key][a].basis === "front" ? " *" : "";
+        const yrs = then.people ? then.people / then.cap : 0;
+        const td = el("td", {}, (changed ? ruledShort(now) + " → " + ruledShort(then) : ruledShort(now)) + (yrs >= 0.75 || (now.people && now.people / now.cap >= 0.75) ? " yrs" : "") + star);
+        const shade = yrs ? Math.min(1, Math.log10(1 + yrs) / 2.3) : 0;
+        if (shade) td.style.background = "color-mix(in srgb, var(--s1) " + (6 + shade * 44).toFixed(0) + "%, transparent)";
+        td.title = (changed ? "Today: " + fmt(now.people) + " people ÷ " + fmt(now.cap) + " a year. With the changes: " : "") +
+          fmt(then.people) + " people ÷ " + fmt(then.cap) + " a year";
+        tr.append(td);
+      });
+      t.append(tr);
+    });
+  });
+}
+
+["o-group", "o-measure", "o-order", "o-plan"].forEach(id => $(id).addEventListener("change", ranked));
+ranked(); plans();
+
+const redraw = () => { whatIf(); allLines(); };
+["if-limit", "if-family", "if-country"].forEach(id => $(id).addEventListener("change", redraw));
+[catSel, $("q-area")].forEach(s => s.addEventListener("change", whatIf));
+for (const b of document.querySelectorAll("#q-kind button")) b.addEventListener("click", () => {
+  kind = b.dataset.kind;
+  for (const x of document.querySelectorAll("#q-kind button")) x.setAttribute("aria-pressed", String(x === b));
+  fillCats(); whatIf();
+});
+redraw();
+})();
+{% endraw %}
+{% endblock %}

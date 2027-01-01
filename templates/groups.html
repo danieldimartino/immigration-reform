@@ -8,6 +8,8 @@
   .profile{width:100%; border-collapse:collapse}
   .profile th, .profile td{vertical-align:middle}
   .profile td.bar{width:38%; min-width:12rem; text-align:left}
+  .profile tr.sec th{text-align:left; padding-top:1rem; font-size:.75rem; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--ink-2); border-bottom:1px solid var(--rule)}
   .bars{display:grid; gap:3px}
   .bars span{display:block; height:.7rem; border-radius:0 2px 2px 0; position:relative}
   .bars .a{background:var(--s1)} .bars .b{background:var(--s2)}
@@ -134,7 +136,11 @@ groupSel.addEventListener("change", () => { S.group = groupSel.value; render(); 
 cmpSel.addEventListener("change", () => { S.compare = cmpSel.value; render(); });
 geoSel.addEventListener("change", () => { S.geo = geoSel.value; render(); });
 document.getElementById("reset").addEventListener("click", () => { S = { ...DEFAULT }; render(); });
-fillSelect(document.getElementById("rank-measure"), MEASURES.map(m => [m.key, m.label]));
+for (const sec of [...new Set(MEASURES.map(m => m.section))]) {
+  const og = el("optgroup", { label: sec });
+  for (const m of MEASURES) if (m.section === sec) og.append(el("option", { value: m.key }, m.label + (m.who && m.who !== "of the group" ? " (" + m.who + ")" : "")));
+  document.getElementById("rank-measure").append(og);
+}
 document.getElementById("rank-measure").addEventListener("change", e => { S.rank = e.target.value; renderRank(); writeHash(); });
 window.addEventListener("hashchange", () => { S = readHash(); render(); });
 
@@ -153,7 +159,12 @@ function renderProfile() {
   setTiles(a, geoName);
   const hr = el("tr"); ["Measure", S.group, S.compare, "", "Difference"].forEach((h, i) => hr.append(el("th", { scope: "col", class: i === 3 ? "bar" : "" }, h)));
   const th = el("thead"); th.append(hr); const tb = el("tbody");
+  let section = null;
   for (const m of MEASURES) {
+    if (m.section !== section) {
+      section = m.section;
+      const sec = el("tr", { class: "sec" }); sec.append(el("th", { colspan: 5, scope: "colgroup" }, section)); tb.append(sec);
+    }
     const va = get(a, m.key), vb = get(b, m.key);
     const tr = el("tr");
     const td0 = el("td", {}, m.label); if (m.who) td0.append(el("div", { class: "who" }, m.who)); tr.append(td0);
@@ -170,7 +181,7 @@ function renderProfile() {
   t.append(th, tb);
   note.textContent = `${fmt(get(a, "population"))} immigrants from ${S.group} in ${geoName} (${fmt(get(a, "n"))} survey records)` +
     (b ? `, compared with ${fmt(get(b, "population"))} ${S.compare === NATIVE ? "U.S.-born residents" : S.compare === ALL ? "immigrants of all origins" : "immigrants from " + S.compare} (${fmt(get(b, "n"))} records).` : ".") +
-    " Differences of a point or two can be sampling error.";
+    " Differences of a point or two can be sampling error. The six age rows add to 100%, and so do the five education rows from no diploma to graduate degree.";
 }
 function setTiles(a, geoName) {
   const set = (n, k, v, d) => { document.getElementById(`t${n}k`).textContent = k; document.getElementById(`t${n}v`).textContent = v; document.getElementById(`t${n}d`).textContent = d; };

@@ -1,0 +1,27 @@
+﻿"Count of Active DACA Recipients
+",
+"By Age on March 31, 2023",
+"As of March 31, 2023",
+Age,Count (Rounded)1
+TOTAL,"578,680"
+Under 16,10
+16-20,"4,730"
+21-25,"153,090"
+26-30,"204,790"
+31-35,"142,150"
+36-40,"68,840"
+Not available,"5,070"
+Average Age,29.2
+Median Age,29
+Interquartile Range,25 to 33
+Reference:,
+1 Totals may not sum due to rounding.,
+Notes:,
+1) The report reflects the most up-to-date estimate available at the time the database is queried.,
+2) Counts may differ from previous periods due to system updates and post-adjudicative outcomes.,
+"3) This report reflects the number of individuals with DACA expiration on or after Mar. 31, 2023 as of Mar. 31, 2023.",
+4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are excluded.,
+"5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms",
+Source:,
+"Department of Homeland Security, U.S. Citizenship and Immigration Services, Office of Performance and Quality",
+"ELIS, CLAIMS3, queried 04/2023, TRK 11857",

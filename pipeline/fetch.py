@@ -103,47 +103,66 @@ def find_yearbook_urls(index_url):
 
 
 def acs_is_current(cfg):
-    """True when data/acs_areas.csv already holds the configured ACS vintage."""
+    """
+    True when data/acs_areas.csv already holds the configured ACS vintage and
+    every column acs.py defines. A measure added to acs.py is a column the
+    file does not have yet, so the tables are downloaded again to compute it.
+    """
     if not ACS_OUT.exists():
         return False
     with open(ACS_OUT, newline="") as f:
-        row = next(csv.DictReader(f), None)
-    return bool(row) and row.get("vintage") == str(cfg["vintage"])
+        reader = csv.DictReader(f)
+        row = next(reader, None)
+        have = reader.fieldnames or []
+    return (bool(row) and row.get("vintage") == str(cfg["vintage"])
+            and all(c in have for c in acs.COLUMNS))
 
 
 def fetch_acs(cfg):
     """
     Stream each ACS table and keep only the national, state, metro and PUMA
     rows. The files are large (tens of MB each) and change once a year, so
-    this runs only when the configured vintage is not yet in
-    data/acs_areas.csv.
+    this runs only when data/acs_areas.csv does not yet hold the configured
+    vintage or lacks a column that acs.py defines (a newly added measure).
     """
     if acs_is_current(cfg):
         print(f"ACS {cfg['vintage']} already processed - skipping the Census download")
         return None
-    ACS_DIR.mkdir(parents=True, exist_ok=True)
+    urls = {table: fetch_acs_table(cfg, table) for table in acs.TABLES}
     base = cfg["base_url"].format(vintage=cfg["vintage"])
-    prefixes = tuple(acs.LEVELS.values())
-    urls = {}
-    for table in acs.TABLES:
-        url = acs.DATA_URL.format(base=base, vintage=cfg["vintage"], table=table.lower())
-        print(f"fetching {url}")
-        kept = 0
-        with requests.get(url, headers=HEADERS, timeout=600, stream=True) as r, \
-                open(ACS_DIR / f"{table}.csv", "w", encoding="utf-8") as out:
-            r.raise_for_status()
-            for i, raw in enumerate(r.iter_lines()):
-                line = raw.decode("utf-8", "replace")
-                if i == 0 or line.startswith(prefixes):
-                    out.write(line + "\n")
-                    kept += i > 0
-        if kept < 1000:
-            raise SystemExit(f"FAIL: only {kept} geographies found in {table} - wrong file?")
-        urls[table] = url
     url = acs.SHELLS_URL.format(base=base, vintage=cfg["vintage"])
     download(url, ACS_DIR / "shells.txt", b"Table ID")
     urls["shells"] = url
     return urls
+
+
+def fetch_acs_table(cfg, table):
+    """
+    Stream one ACS table into data/raw/acs/<table>.csv, keeping only the
+    national, state, metro and PUMA rows, and return the URL it came from.
+    The rows go to a .part file first, so a download that fails or returns
+    the wrong thing never stands in for a table the transform would read.
+    """
+    ACS_DIR.mkdir(parents=True, exist_ok=True)
+    base = cfg["base_url"].format(vintage=cfg["vintage"])
+    prefixes = tuple(acs.LEVELS.values())
+    url = acs.DATA_URL.format(base=base, vintage=cfg["vintage"], table=table.lower())
+    dest = ACS_DIR / f"{table}.csv"
+    part = ACS_DIR / f"{table}.csv.part"
+    print(f"fetching {url}")
+    kept = 0
+    with requests.get(url, headers=HEADERS, timeout=600, stream=True) as r, \
+            open(part, "w", encoding="utf-8") as out:
+        r.raise_for_status()
+        for i, raw in enumerate(r.iter_lines()):
+            line = raw.decode("utf-8", "replace")
+            if i == 0 or line.startswith(prefixes):
+                out.write(line + "\n")
+                kept += i > 0
+    if kept < 1000:
+        raise SystemExit(f"FAIL: only {kept} geographies found in {table} - wrong file?")
+    part.replace(dest)
+    return url
 
 
 def download(url, dest, magic):

@@ -1,0 +1,77 @@
+fiscal_year,minimum_education,certified
+2015,Master's,35998
+2015,Bachelor's,31349
+2015,None,4828
+2015,Doctorate,2934
+2015,Other,2545
+2015,High School,780
+2015,Associate's,504
+2016,Master's,50767
+2016,Bachelor's,45423
+2016,None,10096
+2016,Doctorate,3939
+2016,Other,3657
+2016,High School,1399
+2016,Associate's,650
+2016,(BLANK),2
+2017,Master's,37513
+2017,Bachelor's,34577
+2017,None,7845
+2017,Doctorate,2742
+2017,Other,2732
+2017,High School,1619
+2017,Associate's,580
+2017,(BLANK),1
+2018,Master's,46737
+2018,Bachelor's,43570
+2018,None,9655
+2018,Doctorate,3539
+2018,Other,3107
+2018,High School,2155
+2018,Associate's,782
+2018,(BLANK),5
+2019,Bachelor's,38542
+2019,Master's,37979
+2019,None,9388
+2019,Other,2797
+2019,Doctorate,2794
+2019,High School,1759
+2019,Associate's,606
+2020,Master's,36034
+2020,Bachelor's,33901
+2020,None,8846
+2020,Doctorate,2794
+2020,Other,2099
+2020,High School,1779
+2020,Associate's,602
+2020,(BLANK),1
+2021,Master's,42825
+2021,Bachelor's,39393
+2021,None,9808
+2021,Doctorate,3217
+2021,Other,2399
+2021,High School,2201
+2021,Associate's,709
+2022,Master's,40012
+2022,Bachelor's,37081
+2022,None,9809
+2022,High School,2867
+2022,Doctorate,2105
+2022,Other,1955
+2022,Associate's,656
+2023,Master's,41610
+2023,Bachelor's,37543
+2023,None,15088
+2023,High School,3437
+2023,Doctorate,2121
+2023,Other,1892
+2023,Associate's,595
+2024,Bachelor's,32482
+2024,Master's,29746
+2024,None,15817
+2024,(NOT IN SOURCE FILE),15717
+2024,High School,4263
+2024,Doctorate,1911
+2024,Other,1383
+2024,Associate's,715
+2024,(BLANK),2

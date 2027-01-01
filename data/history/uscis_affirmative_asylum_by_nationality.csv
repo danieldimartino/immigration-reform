@@ -1,0 +1,298 @@
+fiscal_year,nationality,level,cases_filed,cases_granted,cases_denied,cases_referred,cases_closed,cases_filed_still_pending,pending_as_of,rounding,source_file
+2014,Total,total,56920,9850,430,11710,5090,3260,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Afghanistan,nationality,240,100,0,10,10,0,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Brazil,nationality,370,20,0,60,40,30,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Burma,nationality,100,30,0,30,10,0,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,"China, People's Republic",nationality,11740,2810,190,4270,350,100,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Colombia,nationality,600,100,10,90,50,80,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Cuba,nationality,80,10,0,10,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Dominican Republic,nationality,80,0,0,10,20,0,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Ecuador,nationality,2210,10,0,550,500,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Egypt,nationality,1650,1250,0,130,40,30,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,El Salvador,nationality,2440,170,0,290,420,80,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Guatemala,nationality,3750,290,0,380,420,270,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Guinea,nationality,170,20,0,50,0,0,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Haiti,nationality,1480,370,10,310,50,330,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Honduras,nationality,1640,80,0,160,240,100,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,India,nationality,1320,80,10,280,40,170,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Indonesia,nationality,180,20,0,40,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Mauritania,nationality,230,30,0,50,0,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Mexico,nationality,7670,420,0,1650,2310,140,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Nicaragua,nationality,90,10,0,10,0,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Nigeria,nationality,270,40,0,40,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Peru,nationality,230,10,0,30,50,0,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Russia,nationality,930,150,10,120,30,80,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Senegal,nationality,90,10,0,30,0,0,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Turkey,nationality,60,10,0,10,0,0,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,Venezuela,nationality,2210,140,10,90,30,1000,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2014,All other nationalities,other,17110,3660,170,3030,460,790,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Total,total,83410,13510,280,16680,4930,15520,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Afghanistan,nationality,310,130,0,20,10,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Brazil,nationality,690,20,0,60,60,270,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Burma,nationality,140,40,0,20,0,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,"China, People's Republic",nationality,13900,1930,90,3280,570,2430,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Colombia,nationality,830,120,10,80,30,380,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Cuba,nationality,30,10,0,10,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Dominican Republic,nationality,60,10,0,10,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Ecuador,nationality,2980,130,0,690,260,70,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Egypt,nationality,980,720,10,170,50,90,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,El Salvador,nationality,7210,1810,10,2610,550,660,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Guatemala,nationality,8280,1630,0,2350,560,1130,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Guinea,nationality,230,60,0,40,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Haiti,nationality,1930,280,10,340,50,1010,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Honduras,nationality,5220,1050,0,1630,420,520,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,India,nationality,2280,130,0,320,60,470,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Indonesia,nationality,250,10,0,50,20,80,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Mauritania,nationality,310,50,0,50,0,50,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Mexico,nationality,8820,550,0,1450,1380,480,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Nicaragua,nationality,120,30,0,30,10,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Nigeria,nationality,500,60,0,50,10,140,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Peru,nationality,300,20,0,40,30,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Russia,nationality,1420,200,0,150,50,390,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Senegal,nationality,100,10,0,30,0,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Turkey,nationality,110,10,0,20,10,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,Venezuela,nationality,5690,220,10,60,30,3570,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2015,All other nationalities,other,20740,4300,140,3160,750,3660,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Total,total,116110,8900,80,13260,5780,50920,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Afghanistan,nationality,290,60,0,20,20,50,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Brazil,nationality,900,10,0,40,70,430,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Burma,nationality,180,10,0,10,10,110,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,"China, People's Republic",nationality,16530,1010,10,1500,750,9070,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Colombia,nationality,1400,40,0,60,40,890,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Cuba,nationality,30,0,0,0,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Dominican Republic,nationality,120,0,0,10,10,40,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Ecuador,nationality,3160,80,0,920,140,770,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Egypt,nationality,1090,340,10,100,60,320,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,El Salvador,nationality,9630,1350,0,2270,600,2180,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Guatemala,nationality,10820,1220,0,2220,690,2740,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Guinea,nationality,220,30,0,30,10,90,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Haiti,nationality,3020,80,10,100,170,2090,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Honduras,nationality,5780,820,0,1480,490,1310,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,India,nationality,3240,110,0,320,80,1860,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Indonesia,nationality,360,20,0,20,10,200,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Mauritania,nationality,230,30,0,20,10,100,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Mexico,nationality,14680,410,0,1710,1490,3440,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Nicaragua,nationality,180,20,0,30,20,60,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Nigeria,nationality,920,50,0,30,10,530,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Peru,nationality,500,10,0,60,30,110,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Russia,nationality,1930,140,0,90,60,1170,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Senegal,nationality,120,10,0,10,0,40,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Turkey,nationality,350,10,0,10,10,100,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,Venezuela,nationality,14850,140,0,70,70,11300,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2016,All other nationalities,other,25620,2920,50,2150,930,11930,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Total,total,141770,12170,100,24570,8300,75370,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Afghanistan,nationality,140,80,0,30,30,30,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Brazil,nationality,1080,20,0,150,130,520,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Burma,nationality,280,20,0,20,10,210,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,"China, People's Republic",nationality,16840,1980,10,2750,1310,10740,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Colombia,nationality,2680,50,0,100,60,1940,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Cuba,nationality,40,0,0,0,20,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Dominican Republic,nationality,140,0,0,30,10,50,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Ecuador,nationality,2260,60,0,1780,220,410,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Egypt,nationality,1410,490,0,100,110,560,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,El Salvador,nationality,12540,2060,10,3890,920,3400,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Guatemala,nationality,12510,1910,0,3970,990,3850,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Guinea,nationality,260,50,0,70,10,130,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Haiti,nationality,3880,40,0,50,160,2540,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Honduras,nationality,7340,1020,0,2010,610,2020,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,India,nationality,4170,140,0,670,150,2870,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Indonesia,nationality,600,30,0,90,20,390,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Mauritania,nationality,120,30,0,40,20,60,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Mexico,nationality,12040,420,0,4620,1630,2810,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Nicaragua,nationality,260,30,0,50,10,80,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Nigeria,nationality,2240,70,0,80,30,1570,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Peru,nationality,470,20,0,170,50,110,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Russia,nationality,2670,190,0,180,130,1810,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Senegal,nationality,90,20,0,40,0,50,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Turkey,nationality,1590,10,0,10,10,280,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,Venezuela,nationality,27620,230,0,90,150,22540,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2017,All other nationalities,other,28510,3210,70,3580,1510,16390,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Total,total,107810,16460,590,43030,13320,43720,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Afghanistan,nationality,100,60,0,20,20,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Brazil,nationality,820,80,0,390,180,240,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Burma,nationality,300,60,0,90,20,80,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,"China, People's Republic",nationality,8140,2670,80,4570,1610,1820,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Colombia,nationality,2580,150,10,630,90,1290,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Cuba,nationality,60,0,0,10,30,30,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Dominican Republic,nationality,70,10,0,50,20,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Ecuador,nationality,1050,50,0,1470,300,120,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Egypt,nationality,1160,700,0,250,110,200,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,El Salvador,nationality,9710,1090,60,4490,1270,4430,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Guatemala,nationality,10590,1230,10,4970,1610,4970,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Guinea,nationality,130,70,0,100,20,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Haiti,nationality,2960,140,20,500,520,1560,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Honduras,nationality,6520,740,20,2810,1240,2820,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,India,nationality,3050,210,20,1600,280,1100,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Indonesia,nationality,390,50,0,230,50,70,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Mauritania,nationality,90,70,0,80,30,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Mexico,nationality,6750,590,10,7200,2460,1030,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Nicaragua,nationality,390,30,0,110,40,150,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Nigeria,nationality,3320,230,30,930,110,1250,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Peru,nationality,300,20,0,250,80,50,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Russia,nationality,1890,460,10,570,190,610,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Senegal,nationality,70,30,0,50,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Turkey,nationality,1120,280,10,140,30,120,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,Venezuela,nationality,28460,3010,50,3850,440,16270,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2018,All other nationalities,other,17810,4460,270,7670,2560,5460,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Total,total,100250,16980,590,41180,11900,45840,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Afghanistan,nationality,90,60,0,20,10,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Brazil,nationality,1020,140,0,410,280,370,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Burma,nationality,480,90,10,120,10,200,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,"China, People's Republic",nationality,9670,2700,60,3720,1070,2950,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Colombia,nationality,2860,160,10,880,150,1590,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Cuba,nationality,320,0,0,20,40,110,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Dominican Republic,nationality,50,10,0,60,20,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Ecuador,nationality,870,30,0,1870,310,120,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Egypt,nationality,1420,990,10,230,80,270,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,El Salvador,nationality,6570,770,70,2580,830,3490,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Guatemala,nationality,10500,950,10,3610,1610,5660,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Guinea,nationality,130,50,0,90,10,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Haiti,nationality,3290,150,40,700,240,1900,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Honduras,nationality,6330,450,20,1910,940,3170,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,India,nationality,3320,200,20,1440,330,1580,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Indonesia,nationality,270,60,0,290,40,80,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Mauritania,nationality,210,60,0,70,30,50,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Mexico,nationality,4810,660,10,8040,2520,950,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Nicaragua,nationality,1440,180,10,270,100,730,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Nigeria,nationality,2760,330,20,1060,90,1180,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Peru,nationality,160,20,0,300,70,50,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Russia,nationality,1950,610,10,580,190,660,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Senegal,nationality,60,10,0,60,10,10,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Turkey,nationality,1370,890,10,160,60,140,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,Venezuela,nationality,25370,3180,60,5920,740,14800,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2019,All other nationalities,other,14950,4220,220,6770,2120,5750,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Total,total,97910,9820,270,26890,14680,68120,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Afghanistan,nationality,100,30,0,30,30,30,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Brazil,nationality,1140,90,0,230,270,740,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Burma,nationality,880,70,0,130,20,670,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,"China, People's Republic",nationality,9730,1870,30,2280,1360,6240,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Colombia,nationality,3670,130,0,650,160,2870,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Cuba,nationality,1650,10,0,40,500,660,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Dominican Republic,nationality,60,10,0,30,20,40,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Ecuador,nationality,780,20,0,990,260,390,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Egypt,nationality,1100,590,0,160,120,550,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,El Salvador,nationality,6220,210,30,2020,1220,4370,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Guatemala,nationality,9490,380,0,2550,1670,7070,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Guinea,nationality,100,40,0,40,10,60,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Haiti,nationality,5050,100,20,620,600,3680,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Honduras,nationality,7100,210,10,1530,1470,4620,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,India,nationality,3300,90,10,1210,450,2480,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Indonesia,nationality,230,20,0,120,50,150,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Mauritania,nationality,200,60,0,90,10,110,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Mexico,nationality,4270,410,0,4270,1330,2250,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Nicaragua,nationality,1100,110,0,140,140,750,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Nigeria,nationality,2310,180,10,710,150,1720,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Peru,nationality,170,10,0,180,60,100,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Russia,nationality,2260,400,0,360,280,1580,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Senegal,nationality,60,20,0,40,10,30,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Turkey,nationality,1200,740,0,110,100,450,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,Venezuela,nationality,22830,1630,30,3980,1190,17690,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2020,All other nationalities,other,12930,2420,120,4380,3180,8800,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Total,total,64980,5820,200,16790,13440,44990,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Afghanistan,nationality,140,70,0,20,20,40,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Brazil,nationality,890,50,0,220,220,580,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Burma,nationality,500,60,0,90,10,340,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,"China, People's Republic",nationality,3520,700,20,1330,2190,2440,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Colombia,nationality,4110,80,0,610,140,2910,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Cuba,nationality,2870,20,0,90,660,1740,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Dominican Republic,nationality,130,0,0,40,10,80,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Ecuador,nationality,1200,10,0,830,190,620,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Egypt,nationality,690,260,0,110,120,450,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,El Salvador,nationality,4100,220,30,1210,1020,3040,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Guatemala,nationality,7050,380,0,1380,1340,5710,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Guinea,nationality,80,30,0,30,10,30,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Haiti,nationality,5080,70,10,610,960,3760,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Honduras,nationality,4920,310,10,1000,1440,3620,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,India,nationality,2130,40,10,610,310,1410,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Indonesia,nationality,140,10,0,40,40,100,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Mauritania,nationality,50,20,0,40,10,30,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Mexico,nationality,4230,240,0,2480,790,2390,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Nicaragua,nationality,710,50,0,90,160,510,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Nigeria,nationality,1380,130,0,460,80,900,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Peru,nationality,160,10,0,110,30,90,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Russia,nationality,1280,220,0,340,260,820,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Senegal,nationality,50,0,0,30,10,20,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Turkey,nationality,660,390,0,70,90,380,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,Venezuela,nationality,9220,790,10,1990,1020,6770,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2021,All other nationalities,other,9730,1650,100,2980,2320,6230,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Total,total,245230,8010,190,16140,13030,188710,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Afghanistan,nationality,9380,680,0,10,70,340,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Brazil,nationality,2040,40,0,120,120,1810,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Burma,nationality,740,120,0,40,10,640,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,"China, People's Republic",nationality,5050,900,10,1460,1430,4130,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Colombia,nationality,10790,210,0,1200,270,9020,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Cuba,nationality,65420,80,0,200,1400,42370,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Dominican Republic,nationality,200,0,0,30,20,170,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Ecuador,nationality,2790,30,0,660,170,2240,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Egypt,nationality,780,300,0,150,130,590,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,El Salvador,nationality,8040,240,20,940,570,7260,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Guatemala,nationality,13790,250,0,1240,790,12770,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Guinea,nationality,170,30,0,50,20,140,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Haiti,nationality,18810,150,20,490,720,16750,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Honduras,nationality,10510,220,10,810,710,9380,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,India,nationality,5400,60,10,600,270,4670,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Indonesia,nationality,360,20,0,50,30,310,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Mauritania,nationality,110,30,0,20,30,90,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Mexico,nationality,6260,230,0,1920,450,5290,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Nicaragua,nationality,6330,70,0,80,140,5460,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Nigeria,nationality,1860,120,0,450,130,1540,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Peru,nationality,680,10,0,80,30,560,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Russia,nationality,4890,250,0,200,380,3560,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Senegal,nationality,230,10,0,30,10,180,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Turkey,nationality,1570,430,0,80,90,1250,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,Venezuela,nationality,48940,1210,60,2520,2200,41990,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2022,All other nationalities,other,20100,2340,70,2710,2840,16200,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Total,total,461120,11470,240,5330,31700,359410,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Afghanistan,nationality,11540,7340,30,0,250,760,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Brazil,nationality,5420,20,0,40,170,5060,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Burma,nationality,1530,40,0,10,10,1520,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,"China, People's Republic",nationality,12320,760,0,1470,1440,11020,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Colombia,nationality,38190,80,0,300,1720,32670,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Cuba,nationality,78890,20,0,50,9490,30650,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Dominican Republic,nationality,1330,0,0,10,60,1160,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Ecuador,nationality,6590,10,0,170,270,6030,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Egypt,nationality,1310,170,0,70,70,1260,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,El Salvador,nationality,8980,80,0,180,320,8710,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Guatemala,nationality,17790,150,0,270,460,17500,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Guinea,nationality,380,20,0,10,20,350,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Haiti,nationality,30300,70,50,100,3720,22540,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Honduras,nationality,13510,90,0,180,530,12910,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,India,nationality,13130,40,0,150,480,12140,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Indonesia,nationality,1600,10,0,10,20,1590,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Mauritania,nationality,1390,10,0,10,50,1100,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Mexico,nationality,10430,70,0,500,350,10040,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Nicaragua,nationality,34770,30,0,40,2260,30150,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Nigeria,nationality,2380,50,0,50,80,2320,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Peru,nationality,8450,0,0,30,410,6830,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Russia,nationality,9160,130,0,100,1030,7340,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Senegal,nationality,770,0,0,10,40,690,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Turkey,nationality,5490,400,0,40,160,4870,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,Venezuela,nationality,100290,410,120,630,5090,90280,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2023,All other nationalities,other,45190,1460,30,910,3230,39940,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Total,total,420590,18040,420,5430,105200,372950,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Afghanistan,nationality,3250,12200,80,10,710,1220,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Brazil,nationality,9180,20,0,60,810,8600,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Burma,nationality,4030,70,0,20,20,3940,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,"China, People's Republic",nationality,19280,890,10,1710,3130,16340,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Colombia,nationality,43650,60,0,320,9340,36260,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Cuba,nationality,5540,10,0,20,37010,3460,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Dominican Republic,nationality,3520,0,0,10,520,3000,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Ecuador,nationality,17940,10,0,100,1320,16180,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Egypt,nationality,2650,230,0,80,180,2540,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,El Salvador,nationality,9850,70,0,210,970,9590,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Guatemala,nationality,23450,100,0,360,890,23010,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Guinea,nationality,2560,30,0,10,160,2250,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Haiti,nationality,25640,50,50,50,9230,20740,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Honduras,nationality,21210,80,0,190,1540,20290,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,India,nationality,16660,60,0,210,1140,15760,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Indonesia,nationality,4690,10,0,20,50,4640,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Mauritania,nationality,2790,20,0,10,420,2280,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Mexico,nationality,27120,80,0,410,1050,26210,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Nicaragua,nationality,35750,30,0,30,5550,32210,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Nigeria,nationality,3050,100,0,80,290,2980,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Peru,nationality,11280,10,0,20,2440,9470,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Russia,nationality,3590,180,0,80,1720,3120,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Senegal,nationality,3750,0,0,0,480,3120,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Turkey,nationality,5110,470,0,40,740,4480,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,Venezuela,nationality,62030,510,220,230,17580,51540,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx
+2024,All other nationalities,other,53030,2770,40,1170,7910,49720,2025-01-31,nearest 10,ohss/2026-08/2026_0805_ohss_asylum_workload_fy2014-fy2024.xlsx

@@ -1,0 +1,802 @@
+as_of,table,row,month,calendar_days,remaining_requests,period,source
+2020-04-30,perm_queue,Analyst Review,2019-12,,,,https://web.archive.org/web/20200507031758/https://flag.dol.gov/processingtimes
+2020-04-30,perm_queue,Audit Review,2019-07,,,,https://web.archive.org/web/20200507031758/https://flag.dol.gov/processingtimes
+2020-04-30,perm_queue,Reconsideration Request to the CO,2020-03,,,,https://web.archive.org/web/20200507031758/https://flag.dol.gov/processingtimes
+2020-04-30,perm_average_days,Analyst Review,2020-03,150,,,https://web.archive.org/web/20200507031758/https://flag.dol.gov/processingtimes
+2020-04-30,perm_average_days,Audit Review,2020-03,279,,,https://web.archive.org/web/20200507031758/https://flag.dol.gov/processingtimes
+2020-05-31,perm_queue,Analyst Review,2020-01,,,,https://web.archive.org/web/20200606095752/https://flag.dol.gov/processingtimes
+2020-05-31,perm_queue,Audit Review,2019-08,,,,https://web.archive.org/web/20200606095752/https://flag.dol.gov/processingtimes
+2020-05-31,perm_queue,Reconsideration Request to the CO,2020-04,,,,https://web.archive.org/web/20200606095752/https://flag.dol.gov/processingtimes
+2020-05-31,perm_average_days,Analyst Review,2020-05,129,,,https://web.archive.org/web/20200606095752/https://flag.dol.gov/processingtimes
+2020-05-31,perm_average_days,Audit Review,2020-05,302,,,https://web.archive.org/web/20200606095752/https://flag.dol.gov/processingtimes
+2020-06-30,perm_queue,Analyst Review,2020-03,,,,https://web.archive.org/web/20200707133327/https://flag.dol.gov/processingtimes
+2020-06-30,perm_queue,Audit Review,2019-09,,,,https://web.archive.org/web/20200707133327/https://flag.dol.gov/processingtimes
+2020-06-30,perm_queue,Reconsideration Request to the CO,2020-05,,,,https://web.archive.org/web/20200707133327/https://flag.dol.gov/processingtimes
+2020-06-30,perm_average_days,Analyst Review,2020-06,121,,,https://web.archive.org/web/20200707133327/https://flag.dol.gov/processingtimes
+2020-06-30,perm_average_days,Audit Review,2020-06,298,,,https://web.archive.org/web/20200707133327/https://flag.dol.gov/processingtimes
+2020-08-31,perm_queue,Analyst Review,2020-04,,,,https://web.archive.org/web/20200920004843/https://flag.dol.gov/processingtimes
+2020-08-31,perm_queue,Audit Review,2019-11,,,,https://web.archive.org/web/20200920004843/https://flag.dol.gov/processingtimes
+2020-08-31,perm_queue,Reconsideration Request to the CO,2020-06,,,,https://web.archive.org/web/20200920004843/https://flag.dol.gov/processingtimes
+2020-08-31,perm_average_days,Analyst Review,2020-08,140,,,https://web.archive.org/web/20200920004843/https://flag.dol.gov/processingtimes
+2020-08-31,perm_average_days,Audit Review,2020-08,308,,,https://web.archive.org/web/20200920004843/https://flag.dol.gov/processingtimes
+2020-09-30,perm_queue,Analyst Review,2020-04,,,,https://web.archive.org/web/20201016211202/https://flag.dol.gov/processingtimes
+2020-09-30,perm_queue,Audit Review,2019-12,,,,https://web.archive.org/web/20201016211202/https://flag.dol.gov/processingtimes
+2020-09-30,perm_queue,Reconsideration Request to the CO,2020-06,,,,https://web.archive.org/web/20201016211202/https://flag.dol.gov/processingtimes
+2020-09-30,perm_average_days,Analyst Review,2020-09,148,,,https://web.archive.org/web/20201016211202/https://flag.dol.gov/processingtimes
+2020-09-30,perm_average_days,Audit Review,2020-09,308,,,https://web.archive.org/web/20201016211202/https://flag.dol.gov/processingtimes
+2020-10-31,perm_queue,Analyst Review,2020-05,,,,https://web.archive.org/web/20201105060517/https://flag.dol.gov/processingtimes
+2020-10-31,perm_queue,Audit Review,2019-12,,,,https://web.archive.org/web/20201105060517/https://flag.dol.gov/processingtimes
+2020-10-31,perm_queue,Reconsideration Request to the CO,2020-07,,,,https://web.archive.org/web/20201105060517/https://flag.dol.gov/processingtimes
+2020-10-31,perm_average_days,Analyst Review,2020-10,164,,,https://web.archive.org/web/20201105060517/https://flag.dol.gov/processingtimes
+2020-10-31,perm_average_days,Audit Review,2020-10,308,,,https://web.archive.org/web/20201105060517/https://flag.dol.gov/processingtimes
+2020-11-30,perm_queue,Analyst Review,2020-06,,,,https://web.archive.org/web/20201214131851/https://flag.dol.gov/processingtimes
+2020-11-30,perm_queue,Audit Review,2020-01,,,,https://web.archive.org/web/20201214131851/https://flag.dol.gov/processingtimes
+2020-11-30,perm_queue,Reconsideration Request to the CO,2020-08,,,,https://web.archive.org/web/20201214131851/https://flag.dol.gov/processingtimes
+2020-11-30,perm_average_days,Analyst Review,2020-10,164,,,https://web.archive.org/web/20201214131851/https://flag.dol.gov/processingtimes
+2020-11-30,perm_average_days,Audit Review,2020-10,308,,,https://web.archive.org/web/20201214131851/https://flag.dol.gov/processingtimes
+2020-12-31,perm_queue,Analyst Review,2020-06,,,,https://web.archive.org/web/20210113222831/https://flag.dol.gov/processingtimes
+2020-12-31,perm_queue,Audit Review,2020-02,,,,https://web.archive.org/web/20210113222831/https://flag.dol.gov/processingtimes
+2020-12-31,perm_queue,Reconsideration Request to the CO,2020-08,,,,https://web.archive.org/web/20210113222831/https://flag.dol.gov/processingtimes
+2020-12-31,perm_average_days,Analyst Review,2020-12,175,,,https://web.archive.org/web/20210113222831/https://flag.dol.gov/processingtimes
+2020-12-31,perm_average_days,Audit Review,2020-12,317,,,https://web.archive.org/web/20210113222831/https://flag.dol.gov/processingtimes
+2021-01-31,perm_queue,Analyst Review,2020-07,,,,https://web.archive.org/web/20210202192743/https://flag.dol.gov/processingtimes
+2021-01-31,perm_queue,Audit Review,2020-03,,,,https://web.archive.org/web/20210202192743/https://flag.dol.gov/processingtimes
+2021-01-31,perm_queue,Reconsideration Request to the CO,2020-09,,,,https://web.archive.org/web/20210202192743/https://flag.dol.gov/processingtimes
+2021-01-31,perm_average_days,Analyst Review,2021-01,207,,,https://web.archive.org/web/20210202192743/https://flag.dol.gov/processingtimes
+2021-01-31,perm_average_days,Audit Review,2021-01,339,,,https://web.archive.org/web/20210202192743/https://flag.dol.gov/processingtimes
+2021-02-28,perm_queue,Analyst Review,2020-07,,,,https://web.archive.org/web/20210308132133/https://flag.dol.gov/processingtimes
+2021-02-28,perm_queue,Audit Review,2020-03,,,,https://web.archive.org/web/20210308132133/https://flag.dol.gov/processingtimes
+2021-02-28,perm_queue,Reconsideration Request to the CO,2020-10,,,,https://web.archive.org/web/20210308132133/https://flag.dol.gov/processingtimes
+2021-02-28,perm_average_days,Analyst Review,2021-02,219,,,https://web.archive.org/web/20210308132133/https://flag.dol.gov/processingtimes
+2021-02-28,perm_average_days,Audit Review,2021-02,341,,,https://web.archive.org/web/20210308132133/https://flag.dol.gov/processingtimes
+2021-03-31,perm_queue,Analyst Review,2020-08,,,,https://web.archive.org/web/20210421080702/https://flag.dol.gov/processingtimes
+2021-03-31,perm_queue,Audit Review,2020-04,,,,https://web.archive.org/web/20210421080702/https://flag.dol.gov/processingtimes
+2021-03-31,perm_queue,Reconsideration Request to the CO,2020-11,,,,https://web.archive.org/web/20210421080702/https://flag.dol.gov/processingtimes
+2021-03-31,perm_average_days,Analyst Review,2021-03,226,,,https://web.archive.org/web/20210421080702/https://flag.dol.gov/processingtimes
+2021-03-31,perm_average_days,Audit Review,2021-03,352,,,https://web.archive.org/web/20210421080702/https://flag.dol.gov/processingtimes
+2021-04-30,perm_queue,Analyst Review,2020-10,,,,https://web.archive.org/web/20210507062524/https://flag.dol.gov/processingtimes
+2021-04-30,perm_queue,Audit Review,2020-06,,,,https://web.archive.org/web/20210507062524/https://flag.dol.gov/processingtimes
+2021-04-30,perm_queue,Reconsideration Request to the CO,2020-11,,,,https://web.archive.org/web/20210507062524/https://flag.dol.gov/processingtimes
+2021-04-30,perm_average_days,Analyst Review,2021-04,221,,,https://web.archive.org/web/20210507062524/https://flag.dol.gov/processingtimes
+2021-04-30,perm_average_days,Audit Review,2021-04,348,,,https://web.archive.org/web/20210507062524/https://flag.dol.gov/processingtimes
+2021-05-31,perm_queue,Analyst Review,2020-12,,,,https://web.archive.org/web/20210607165240/https://flag.dol.gov/processingtimes
+2021-05-31,perm_queue,Audit Review,2020-07,,,,https://web.archive.org/web/20210607165240/https://flag.dol.gov/processingtimes
+2021-05-31,perm_queue,Reconsideration Request to the CO,2021-02,,,,https://web.archive.org/web/20210607165240/https://flag.dol.gov/processingtimes
+2021-05-31,perm_average_days,Analyst Review,2021-05,199,,,https://web.archive.org/web/20210607165240/https://flag.dol.gov/processingtimes
+2021-05-31,perm_average_days,Audit Review,2021-05,339,,,https://web.archive.org/web/20210607165240/https://flag.dol.gov/processingtimes
+2021-08-31,perm_queue,Analyst Review,2021-04,,,,https://web.archive.org/web/20210908080639/https://flag.dol.gov/processingtimes
+2021-08-31,perm_queue,Audit Review,2020-10,,,,https://web.archive.org/web/20210908080639/https://flag.dol.gov/processingtimes
+2021-08-31,perm_queue,Reconsideration Request to the CO,2021-04,,,,https://web.archive.org/web/20210908080639/https://flag.dol.gov/processingtimes
+2021-08-31,perm_average_days,Analyst Review,2021-08,156,,,https://web.archive.org/web/20210908080639/https://flag.dol.gov/processingtimes
+2021-08-31,perm_average_days,Audit Review,2021-08,334,,,https://web.archive.org/web/20210908080639/https://flag.dol.gov/processingtimes
+2021-09-30,perm_queue,Analyst Review,2021-05,,,,https://web.archive.org/web/20211008190844/https://flag.dol.gov/processingtimes
+2021-09-30,perm_queue,Audit Review,2020-11,,,,https://web.archive.org/web/20211008190844/https://flag.dol.gov/processingtimes
+2021-09-30,perm_queue,Reconsideration Request to the CO,2021-05,,,,https://web.archive.org/web/20211008190844/https://flag.dol.gov/processingtimes
+2021-09-30,perm_average_days,Analyst Review,2021-09,153,,,https://web.archive.org/web/20211008190844/https://flag.dol.gov/processingtimes
+2021-09-30,perm_average_days,Audit Review,2021-09,322,,,https://web.archive.org/web/20211008190844/https://flag.dol.gov/processingtimes
+2021-10-31,perm_queue,Analyst Review,2021-06,,,,https://web.archive.org/web/20211111190253/https://flag.dol.gov/processingtimes
+2021-10-31,perm_queue,Audit Review,2021-01,,,,https://web.archive.org/web/20211111190253/https://flag.dol.gov/processingtimes
+2021-10-31,perm_queue,Reconsideration Request to the CO,2021-06,,,,https://web.archive.org/web/20211111190253/https://flag.dol.gov/processingtimes
+2021-10-31,perm_average_days,Analyst Review,2021-10,159,,,https://web.archive.org/web/20211111190253/https://flag.dol.gov/processingtimes
+2021-10-31,perm_average_days,Audit Review,2021-10,316,,,https://web.archive.org/web/20211111190253/https://flag.dol.gov/processingtimes
+2021-11-30,perm_queue,Analyst Review,2021-06,,,,https://web.archive.org/web/20211204113613/https://flag.dol.gov/processingtimes
+2021-11-30,perm_queue,Audit Review,2021-02,,,,https://web.archive.org/web/20211204113613/https://flag.dol.gov/processingtimes
+2021-11-30,perm_queue,Reconsideration Request to the CO,2021-06,,,,https://web.archive.org/web/20211204113613/https://flag.dol.gov/processingtimes
+2021-11-30,perm_average_days,Analyst Review,2021-11,158,,,https://web.archive.org/web/20211204113613/https://flag.dol.gov/processingtimes
+2021-11-30,perm_average_days,Audit Review,2021-11,310,,,https://web.archive.org/web/20211204113613/https://flag.dol.gov/processingtimes
+2021-12-31,perm_queue,Analyst Review,2021-07,,,,https://web.archive.org/web/20220115025825/https://flag.dol.gov/processingtimes
+2021-12-31,perm_queue,Audit Review,2021-03,,,,https://web.archive.org/web/20220115025825/https://flag.dol.gov/processingtimes
+2021-12-31,perm_queue,Reconsideration Request to the CO,2021-07,,,,https://web.archive.org/web/20220115025825/https://flag.dol.gov/processingtimes
+2021-12-31,perm_average_days,Analyst Review,2021-11,158,,,https://web.archive.org/web/20220115025825/https://flag.dol.gov/processingtimes
+2021-12-31,perm_average_days,Audit Review,2021-11,310,,,https://web.archive.org/web/20220115025825/https://flag.dol.gov/processingtimes
+2022-01-31,perm_queue,Analyst Review,2021-08,,,,https://web.archive.org/web/20220205235507/https://flag.dol.gov/processingtimes
+2022-01-31,perm_queue,Audit Review,2021-04,,,,https://web.archive.org/web/20220205235507/https://flag.dol.gov/processingtimes
+2022-01-31,perm_queue,Reconsideration Request to the CO,2021-08,,,,https://web.archive.org/web/20220205235507/https://flag.dol.gov/processingtimes
+2022-01-31,perm_average_days,Analyst Review,2022-01,169,,,https://web.archive.org/web/20220205235507/https://flag.dol.gov/processingtimes
+2022-01-31,perm_average_days,Audit Review,2022-01,301,,,https://web.archive.org/web/20220205235507/https://flag.dol.gov/processingtimes
+2022-02-28,perm_queue,Analyst Review,2021-09,,,,https://web.archive.org/web/20220331112629/https://flag.dol.gov/processingtimes
+2022-02-28,perm_queue,Audit Review,2021-06,,,,https://web.archive.org/web/20220331112629/https://flag.dol.gov/processingtimes
+2022-02-28,perm_queue,Reconsideration Request to the CO,2021-09,,,,https://web.archive.org/web/20220331112629/https://flag.dol.gov/processingtimes
+2022-02-28,perm_average_days,Analyst Review,2022-02,178,,,https://web.archive.org/web/20220331112629/https://flag.dol.gov/processingtimes
+2022-02-28,perm_average_days,Audit Review,2022-02,292,,,https://web.archive.org/web/20220331112629/https://flag.dol.gov/processingtimes
+2022-03-31,perm_queue,Analyst Review,2021-09,,,,https://web.archive.org/web/20220404213223/https://flag.dol.gov/processingtimes
+2022-03-31,perm_queue,Audit Review,2021-07,,,,https://web.archive.org/web/20220404213223/https://flag.dol.gov/processingtimes
+2022-03-31,perm_queue,Reconsideration Request to the CO,2021-10,,,,https://web.archive.org/web/20220404213223/https://flag.dol.gov/processingtimes
+2022-03-31,perm_average_days,Analyst Review,2022-02,178,,,https://web.archive.org/web/20220404213223/https://flag.dol.gov/processingtimes
+2022-03-31,perm_average_days,Audit Review,2022-02,292,,,https://web.archive.org/web/20220404213223/https://flag.dol.gov/processingtimes
+2022-04-30,perm_queue,Analyst Review,2021-10,,,,https://web.archive.org/web/20220505155851/https://flag.dol.gov/processingtimes
+2022-04-30,perm_queue,Audit Review,2021-08,,,,https://web.archive.org/web/20220505155851/https://flag.dol.gov/processingtimes
+2022-04-30,perm_queue,Reconsideration Request to the CO,2021-12,,,,https://web.archive.org/web/20220505155851/https://flag.dol.gov/processingtimes
+2022-04-30,perm_average_days,Analyst Review,2022-04,192,,,https://web.archive.org/web/20220505155851/https://flag.dol.gov/processingtimes
+2022-04-30,perm_average_days,Audit Review,2022-04,283,,,https://web.archive.org/web/20220505155851/https://flag.dol.gov/processingtimes
+2022-05-31,perm_queue,Analyst Review,2021-11,,,,https://web.archive.org/web/20220606171047/https://flag.dol.gov/processingtimes
+2022-05-31,perm_queue,Audit Review,2021-09,,,,https://web.archive.org/web/20220606171047/https://flag.dol.gov/processingtimes
+2022-05-31,perm_queue,Reconsideration Request to the CO,2022-01,,,,https://web.archive.org/web/20220606171047/https://flag.dol.gov/processingtimes
+2022-05-31,perm_average_days,Analyst Review,2022-05,191,,,https://web.archive.org/web/20220606171047/https://flag.dol.gov/processingtimes
+2022-05-31,perm_average_days,Audit Review,2022-05,278,,,https://web.archive.org/web/20220606171047/https://flag.dol.gov/processingtimes
+2022-06-30,perm_queue,Analyst Review,2021-12,,,,https://web.archive.org/web/20220712083926/https://flag.dol.gov/processingtimes
+2022-06-30,perm_queue,Audit Review,2021-09,,,,https://web.archive.org/web/20220712083926/https://flag.dol.gov/processingtimes
+2022-06-30,perm_queue,Reconsideration Request to the CO,2022-02,,,,https://web.archive.org/web/20220712083926/https://flag.dol.gov/processingtimes
+2022-06-30,perm_average_days,Analyst Review,2022-06,204,,,https://web.archive.org/web/20220712083926/https://flag.dol.gov/processingtimes
+2022-06-30,perm_average_days,Audit Review,2022-06,279,,,https://web.archive.org/web/20220712083926/https://flag.dol.gov/processingtimes
+2022-07-31,perm_queue,Analyst Review,2021-12,,,,https://web.archive.org/web/20220803172958/https://flag.dol.gov/processingtimes
+2022-07-31,perm_queue,Audit Review,2021-10,,,,https://web.archive.org/web/20220803172958/https://flag.dol.gov/processingtimes
+2022-07-31,perm_queue,Reconsideration Request to the CO,2022-03,,,,https://web.archive.org/web/20220803172958/https://flag.dol.gov/processingtimes
+2022-07-31,perm_average_days,Analyst Review,2022-07,221,,,https://web.archive.org/web/20220803172958/https://flag.dol.gov/processingtimes
+2022-07-31,perm_average_days,Audit Review,2022-07,296,,,https://web.archive.org/web/20220803172958/https://flag.dol.gov/processingtimes
+2022-08-31,perm_queue,Analyst Review,2022-01,,,,https://web.archive.org/web/20220909173005/https://flag.dol.gov/processingtimes
+2022-08-31,perm_queue,Audit Review,2021-11,,,,https://web.archive.org/web/20220909173005/https://flag.dol.gov/processingtimes
+2022-08-31,perm_queue,Reconsideration Request to the CO,2022-04,,,,https://web.archive.org/web/20220909173005/https://flag.dol.gov/processingtimes
+2022-08-31,perm_average_days,Analyst Review,2022-08,234,,,https://web.archive.org/web/20220909173005/https://flag.dol.gov/processingtimes
+2022-08-31,perm_average_days,Audit Review,2022-08,319,,,https://web.archive.org/web/20220909173005/https://flag.dol.gov/processingtimes
+2022-09-30,perm_queue,Analyst Review,2022-02,,,,https://web.archive.org/web/20221011183919/https://flag.dol.gov/processingtimes
+2022-09-30,perm_queue,Audit Review,2021-11,,,,https://web.archive.org/web/20221011183919/https://flag.dol.gov/processingtimes
+2022-09-30,perm_queue,Reconsideration Request to the CO,2022-05,,,,https://web.archive.org/web/20221011183919/https://flag.dol.gov/processingtimes
+2022-09-30,perm_average_days,Analyst Review,2022-09,242,,,https://web.archive.org/web/20221011183919/https://flag.dol.gov/processingtimes
+2022-09-30,perm_average_days,Audit Review,2022-09,358,,,https://web.archive.org/web/20221011183919/https://flag.dol.gov/processingtimes
+2022-10-31,perm_queue,Analyst Review,2022-02,,,,https://web.archive.org/web/20221104173059/https://flag.dol.gov/processingtimes
+2022-10-31,perm_queue,Audit Review,2021-12,,,,https://web.archive.org/web/20221104173059/https://flag.dol.gov/processingtimes
+2022-10-31,perm_queue,Reconsideration Request to the CO,2022-05,,,,https://web.archive.org/web/20221104173059/https://flag.dol.gov/processingtimes
+2022-10-31,perm_average_days,Analyst Review,2022-10,249,,,https://web.archive.org/web/20221104173059/https://flag.dol.gov/processingtimes
+2022-10-31,perm_average_days,Audit Review,2022-10,368,,,https://web.archive.org/web/20221104173059/https://flag.dol.gov/processingtimes
+2022-11-30,perm_queue,Analyst Review,2022-03,,,,https://web.archive.org/web/20221213202134/https://flag.dol.gov/processingtimes
+2022-11-30,perm_queue,Audit Review,2022-01,,,,https://web.archive.org/web/20221213202134/https://flag.dol.gov/processingtimes
+2022-11-30,perm_queue,Reconsideration Request to the CO,2022-05,,,,https://web.archive.org/web/20221213202134/https://flag.dol.gov/processingtimes
+2022-11-30,perm_average_days,Analyst Review,2022-10,249,,,https://web.archive.org/web/20221213202134/https://flag.dol.gov/processingtimes
+2022-11-30,perm_average_days,Audit Review,2022-10,368,,,https://web.archive.org/web/20221213202134/https://flag.dol.gov/processingtimes
+2022-12-31,perm_queue,Analyst Review,2022-04,,,,https://web.archive.org/web/20230106090823/https://flag.dol.gov/processingtimes
+2022-12-31,perm_queue,Audit Review,2022-01,,,,https://web.archive.org/web/20230106090823/https://flag.dol.gov/processingtimes
+2022-12-31,perm_queue,Reconsideration Request to the CO,2022-06,,,,https://web.archive.org/web/20230106090823/https://flag.dol.gov/processingtimes
+2022-12-31,perm_average_days,Analyst Review,2022-12,255,,,https://web.archive.org/web/20230106090823/https://flag.dol.gov/processingtimes
+2022-12-31,perm_average_days,Audit Review,2022-12,356,,,https://web.archive.org/web/20230106090823/https://flag.dol.gov/processingtimes
+2023-01-31,perm_queue,Analyst Review,2022-05,,,,https://web.archive.org/web/20230210173005/https://flag.dol.gov/processingtimes
+2023-01-31,perm_queue,Audit Review,2022-03,,,,https://web.archive.org/web/20230210173005/https://flag.dol.gov/processingtimes
+2023-01-31,perm_queue,Reconsideration Request to the CO,2022-06,,,,https://web.archive.org/web/20230210173005/https://flag.dol.gov/processingtimes
+2023-01-31,perm_average_days,Analyst Review,2023-01,264,,,https://web.archive.org/web/20230210173005/https://flag.dol.gov/processingtimes
+2023-01-31,perm_average_days,Audit Review,2023-01,383,,,https://web.archive.org/web/20230210173005/https://flag.dol.gov/processingtimes
+2023-03-09,perm_queue,Analyst Review,2022-06,,,,https://web.archive.org/web/20230310033338/https://flag.dol.gov/processingtimes
+2023-03-09,perm_queue,Audit Review,2022-03,,,,https://web.archive.org/web/20230310033338/https://flag.dol.gov/processingtimes
+2023-03-09,perm_queue,Reconsideration Request to the CO,2022-07,,,,https://web.archive.org/web/20230310033338/https://flag.dol.gov/processingtimes
+2023-03-09,perm_average_days,Analyst Review,2023-01,264,,,https://web.archive.org/web/20230310033338/https://flag.dol.gov/processingtimes
+2023-03-09,perm_average_days,Audit Review,2023-01,383,,,https://web.archive.org/web/20230310033338/https://flag.dol.gov/processingtimes
+2023-03-31,perm_queue,Analyst Review,2022-07,,,,https://web.archive.org/web/20230410173350/https://flag.dol.gov/processingtimes
+2023-03-31,perm_queue,Audit Review,2022-04,,,,https://web.archive.org/web/20230410173350/https://flag.dol.gov/processingtimes
+2023-03-31,perm_queue,Reconsideration Request to the CO,2022-07,,,,https://web.archive.org/web/20230410173350/https://flag.dol.gov/processingtimes
+2023-03-31,perm_average_days,Analyst Review,2023-03,271,,,https://web.archive.org/web/20230410173350/https://flag.dol.gov/processingtimes
+2023-03-31,perm_average_days,Audit Review,2023-03,402,,,https://web.archive.org/web/20230410173350/https://flag.dol.gov/processingtimes
+2023-04-30,perm_queue,Analyst Review,2022-07,,,,https://web.archive.org/web/20230510173005/https://flag.dol.gov/processingtimes
+2023-04-30,perm_queue,Audit Review,2022-04,,,,https://web.archive.org/web/20230510173005/https://flag.dol.gov/processingtimes
+2023-04-30,perm_queue,Reconsideration Request to the CO,2022-08,,,,https://web.archive.org/web/20230510173005/https://flag.dol.gov/processingtimes
+2023-04-30,perm_average_days,Analyst Review,2023-04,279,,,https://web.archive.org/web/20230510173005/https://flag.dol.gov/processingtimes
+2023-04-30,perm_average_days,Audit Review,2023-04,383,,,https://web.archive.org/web/20230510173005/https://flag.dol.gov/processingtimes
+2023-05-31,perm_queue,Analyst Review,2022-07,,,,https://web.archive.org/web/20230609173010/https://flag.dol.gov/processingtimes
+2023-05-31,perm_queue,Audit Review,2022-04,,,,https://web.archive.org/web/20230609173010/https://flag.dol.gov/processingtimes
+2023-05-31,perm_queue,Reconsideration Request to the CO,2022-08,,,,https://web.archive.org/web/20230609173010/https://flag.dol.gov/processingtimes
+2023-05-31,perm_average_days,Analyst Review,2023-04,279,,,https://web.archive.org/web/20230609173010/https://flag.dol.gov/processingtimes
+2023-05-31,perm_average_days,Audit Review,2023-04,383,,,https://web.archive.org/web/20230609173010/https://flag.dol.gov/processingtimes
+2023-06-30,perm_queue,Analyst Review,2022-09,,,,https://web.archive.org/web/20230712173006/https://flag.dol.gov/processingtimes
+2023-06-30,perm_queue,Audit Review,2022-05,,,,https://web.archive.org/web/20230712173006/https://flag.dol.gov/processingtimes
+2023-06-30,perm_queue,Reconsideration Request to the CO,2022-08,,,,https://web.archive.org/web/20230712173006/https://flag.dol.gov/processingtimes
+2023-06-30,perm_average_days,Analyst Review,2023-05,285,,,https://web.archive.org/web/20230712173006/https://flag.dol.gov/processingtimes
+2023-06-30,perm_average_days,Audit Review,2023-05,436,,,https://web.archive.org/web/20230712173006/https://flag.dol.gov/processingtimes
+2023-07-31,perm_queue,Analyst Review,2022-09,,,,https://web.archive.org/web/20230809173006/https://flag.dol.gov/processingtimes
+2023-07-31,perm_queue,Audit Review,2022-06,,,,https://web.archive.org/web/20230809173006/https://flag.dol.gov/processingtimes
+2023-07-31,perm_queue,Reconsideration Request to the CO,2022-09,,,,https://web.archive.org/web/20230809173006/https://flag.dol.gov/processingtimes
+2023-07-31,perm_average_days,Analyst Review,2023-07,311,,,https://web.archive.org/web/20230809173006/https://flag.dol.gov/processingtimes
+2023-07-31,perm_average_days,Audit Review,2023-07,498,,,https://web.archive.org/web/20230809173006/https://flag.dol.gov/processingtimes
+2023-08-31,perm_queue,Analyst Review,2022-10,,,,https://web.archive.org/web/20230915173006/https://flag.dol.gov/processingtimes
+2023-08-31,perm_queue,Audit Review,2022-06,,,,https://web.archive.org/web/20230915173006/https://flag.dol.gov/processingtimes
+2023-08-31,perm_queue,Reconsideration Request to the CO,2022-12,,,,https://web.archive.org/web/20230915173006/https://flag.dol.gov/processingtimes
+2023-08-31,perm_average_days,Analyst Review,2023-08,323,,,https://web.archive.org/web/20230915173006/https://flag.dol.gov/processingtimes
+2023-08-31,perm_average_days,Audit Review,2023-08,513,,,https://web.archive.org/web/20230915173006/https://flag.dol.gov/processingtimes
+2023-09-30,perm_queue,Analyst Review,2022-09,,,,https://web.archive.org/web/20231011173031/https://flag.dol.gov/processingtimes
+2023-09-30,perm_queue,Audit Review,2022-07,,,,https://web.archive.org/web/20231011173031/https://flag.dol.gov/processingtimes
+2023-09-30,perm_queue,Reconsideration Request to the CO,2022-08,,,,https://web.archive.org/web/20231011173031/https://flag.dol.gov/processingtimes
+2023-09-30,perm_average_days,Analyst Review,2023-08,326,,,https://web.archive.org/web/20231011173031/https://flag.dol.gov/processingtimes
+2023-09-30,perm_average_days,Audit Review,2023-08,489,,,https://web.archive.org/web/20231011173031/https://flag.dol.gov/processingtimes
+2023-10-31,perm_queue,Analyst Review,2022-12,,,,https://web.archive.org/web/20231108173009/https://flag.dol.gov/processingtimes
+2023-10-31,perm_queue,Audit Review,2022-07,,,,https://web.archive.org/web/20231108173009/https://flag.dol.gov/processingtimes
+2023-10-31,perm_queue,Reconsideration Request to the CO,2023-01,,,,https://web.archive.org/web/20231108173009/https://flag.dol.gov/processingtimes
+2023-10-31,perm_average_days,Analyst Review,2023-10,338,,,https://web.archive.org/web/20231108173009/https://flag.dol.gov/processingtimes
+2023-10-31,perm_average_days,Audit Review,2023-10,255,,,https://web.archive.org/web/20231108173009/https://flag.dol.gov/processingtimes
+2023-11-30,perm_queue,Analyst Review,2022-12,,,,https://web.archive.org/web/20231206173119/https://flag.dol.gov/processingtimes
+2023-11-30,perm_queue,Audit Review,2022-08,,,,https://web.archive.org/web/20231206173119/https://flag.dol.gov/processingtimes
+2023-11-30,perm_queue,Reconsideration Request to the CO,2023-02,,,,https://web.archive.org/web/20231206173119/https://flag.dol.gov/processingtimes
+2023-11-30,perm_average_days,Analyst Review,2023-11,346,,,https://web.archive.org/web/20231206173119/https://flag.dol.gov/processingtimes
+2023-11-30,perm_average_days,Audit Review,2023-11,496,,,https://web.archive.org/web/20231206173119/https://flag.dol.gov/processingtimes
+2023-12-31,perm_queue,Analyst Review,2023-01,,,,https://web.archive.org/web/20240119004435/https://flag.dol.gov/processingtimes
+2023-12-31,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240119004435/https://flag.dol.gov/processingtimes
+2023-12-31,perm_queue,Reconsideration Request to the CO,2023-03,,,,https://web.archive.org/web/20240119004435/https://flag.dol.gov/processingtimes
+2023-12-31,perm_average_days,Analyst Review,2023-12,363,,,https://web.archive.org/web/20240119004435/https://flag.dol.gov/processingtimes
+2023-12-31,perm_average_days,Audit Review,2023-12,504,,,https://web.archive.org/web/20240119004435/https://flag.dol.gov/processingtimes
+2024-01-31,perm_queue,Analyst Review,2023-01,,,,https://web.archive.org/web/20240209172350/https://flag.dol.gov/processingtimes
+2024-01-31,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240209172350/https://flag.dol.gov/processingtimes
+2024-01-31,perm_queue,Reconsideration Request to the CO,2023-03,,,,https://web.archive.org/web/20240209172350/https://flag.dol.gov/processingtimes
+2024-01-31,perm_average_days,Analyst Review,2024-01,393,,,https://web.archive.org/web/20240209172350/https://flag.dol.gov/processingtimes
+2024-01-31,perm_average_days,Audit Review,2024-01,480,,,https://web.archive.org/web/20240209172350/https://flag.dol.gov/processingtimes
+2024-02-29,perm_queue,Analyst Review,2023-02,,,,https://web.archive.org/web/20240301174124/https://flag.dol.gov/processingtimes
+2024-02-29,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240301174124/https://flag.dol.gov/processingtimes
+2024-02-29,perm_queue,Reconsideration Request to the CO,2023-04,,,,https://web.archive.org/web/20240301174124/https://flag.dol.gov/processingtimes
+2024-02-29,perm_average_days,Analyst Review,2024-02,401,,,https://web.archive.org/web/20240301174124/https://flag.dol.gov/processingtimes
+2024-02-29,perm_average_days,Audit Review,2024-02,505,,,https://web.archive.org/web/20240301174124/https://flag.dol.gov/processingtimes
+2024-03-31,perm_queue,Analyst Review,2023-03,,,,https://web.archive.org/web/20240412173111/https://flag.dol.gov/processingtimes
+2024-03-31,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240412173111/https://flag.dol.gov/processingtimes
+2024-03-31,perm_queue,Reconsideration Request to the CO,2023-05,,,,https://web.archive.org/web/20240412173111/https://flag.dol.gov/processingtimes
+2024-03-31,perm_average_days,Analyst Review,2024-03,397,,,https://web.archive.org/web/20240412173111/https://flag.dol.gov/processingtimes
+2024-03-31,perm_average_days,Audit Review,2024-03,477,,,https://web.archive.org/web/20240412173111/https://flag.dol.gov/processingtimes
+2024-05-01,perm_queue,Analyst Review,2023-04,,,,https://web.archive.org/web/20240506173841/https://flag.dol.gov/processingtimes
+2024-05-01,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240506173841/https://flag.dol.gov/processingtimes
+2024-05-01,perm_queue,Reconsideration Request to the CO,2023-04,,,,https://web.archive.org/web/20240506173841/https://flag.dol.gov/processingtimes
+2024-05-01,perm_average_days,Analyst Review,2024-03,387,,,https://web.archive.org/web/20240506173841/https://flag.dol.gov/processingtimes
+2024-05-01,perm_average_days,Audit Review,2024-03,478,,,https://web.archive.org/web/20240506173841/https://flag.dol.gov/processingtimes
+2024-06-01,perm_queue,Analyst Review,2023-05,,,,https://web.archive.org/web/20240607203004/https://flag.dol.gov/processingtimes
+2024-06-01,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240607203004/https://flag.dol.gov/processingtimes
+2024-06-01,perm_queue,Reconsideration Request to the CO,2023-08,,,,https://web.archive.org/web/20240607203004/https://flag.dol.gov/processingtimes
+2024-06-01,perm_average_days,Analyst Review,2024-03,387,,,https://web.archive.org/web/20240607203004/https://flag.dol.gov/processingtimes
+2024-06-01,perm_average_days,Audit Review,2024-03,478,,,https://web.archive.org/web/20240607203004/https://flag.dol.gov/processingtimes
+2024-06-30,perm_queue,Analyst Review,2023-06,,,,https://web.archive.org/web/20240702203114/https://flag.dol.gov/processingtimes
+2024-06-30,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240702203114/https://flag.dol.gov/processingtimes
+2024-06-30,perm_queue,Reconsideration Request to the CO,2023-09,,,,https://web.archive.org/web/20240702203114/https://flag.dol.gov/processingtimes
+2024-06-30,perm_average_days,Analyst Review,2024-06,388,,,https://web.archive.org/web/20240702203114/https://flag.dol.gov/processingtimes
+2024-06-30,perm_average_days,Audit Review,2024-06,493,,,https://web.archive.org/web/20240702203114/https://flag.dol.gov/processingtimes
+2024-07-01,perm_queue,Analyst Review,2023-06,,,,https://web.archive.org/web/20240709203005/https://flag.dol.gov/processingtimes
+2024-07-01,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240709203005/https://flag.dol.gov/processingtimes
+2024-07-01,perm_queue,Reconsideration Request to the CO,2023-09,,,,https://web.archive.org/web/20240709203005/https://flag.dol.gov/processingtimes
+2024-07-01,perm_average_days,Analyst Review,2024-06,388,,,https://web.archive.org/web/20240709203005/https://flag.dol.gov/processingtimes
+2024-07-01,perm_average_days,Audit Review,2024-06,493,,,https://web.archive.org/web/20240709203005/https://flag.dol.gov/processingtimes
+2024-08-01,perm_queue,Analyst Review,2023-07,,,,https://web.archive.org/web/20240812203119/https://flag.dol.gov/processingtimes
+2024-08-01,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240812203119/https://flag.dol.gov/processingtimes
+2024-08-01,perm_queue,Reconsideration Request to the CO,2023-11,,,,https://web.archive.org/web/20240812203119/https://flag.dol.gov/processingtimes
+2024-08-01,perm_average_days,Analyst Review,2024-06,407,,,https://web.archive.org/web/20240812203119/https://flag.dol.gov/processingtimes
+2024-08-01,perm_average_days,Audit Review,2024-06,565,,,https://web.archive.org/web/20240812203119/https://flag.dol.gov/processingtimes
+2024-09-01,perm_queue,Analyst Review,2023-08,,,,https://web.archive.org/web/20240922203010/https://flag.dol.gov/processingtimes
+2024-09-01,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20240922203010/https://flag.dol.gov/processingtimes
+2024-09-01,perm_queue,Reconsideration Request to the CO,2024-02,,,,https://web.archive.org/web/20240922203010/https://flag.dol.gov/processingtimes
+2024-09-01,perm_average_days,Analyst Review,2024-08,430,,,https://web.archive.org/web/20240922203010/https://flag.dol.gov/processingtimes
+2024-09-01,perm_average_days,Audit Review,2024-08,453,,,https://web.archive.org/web/20240922203010/https://flag.dol.gov/processingtimes
+2024-10-15,perm_queue,Analyst Review,2023-08,,,,https://web.archive.org/web/20241122103603/https://flag.dol.gov/processingtimes
+2024-10-15,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20241122103603/https://flag.dol.gov/processingtimes
+2024-10-15,perm_queue,Reconsideration Request to the CO,2024-04,,,,https://web.archive.org/web/20241122103603/https://flag.dol.gov/processingtimes
+2024-10-15,perm_average_days,Analyst Review,2024-09,428,,,https://web.archive.org/web/20241122103603/https://flag.dol.gov/processingtimes
+2024-10-15,perm_average_days,Audit Review,2024-09,492,,,https://web.archive.org/web/20241122103603/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_queue_oews,CW-1,2024-09,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_queue_oews,H-1B,2024-04,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_queue_non_oews,H-1B,2024-04,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_queue_oews,H-2B,2024-08,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_queue_non_oews,H-2B,2024-08,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_queue_oews,PERM,2024-04,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_queue_non_oews,PERM,2024-04,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2023-10,,8,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2023-11,,0,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2023-12,,3,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-01,,12,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-02,,18,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-03,,302,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-04,,9015,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-05,,15018,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-06,,14705,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-07,,15559,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-08,,13118,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-10-15,pwd_perm_backlog,PERM,2024-09,,12875,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-11-01,perm_queue,Analyst Review,2023-08,,,,https://web.archive.org/web/20241107073348/https://flag.dol.gov/processingtimes
+2024-11-01,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20241107073348/https://flag.dol.gov/processingtimes
+2024-11-01,perm_queue,Reconsideration Request to the CO,2024-06,,,,https://web.archive.org/web/20241107073348/https://flag.dol.gov/processingtimes
+2024-11-01,perm_average_days,Analyst Review,2024-10,439,,,https://web.archive.org/web/20241107073348/https://flag.dol.gov/processingtimes
+2024-11-01,perm_average_days,Audit Review,2024-10,496,,,https://web.archive.org/web/20241107073348/https://flag.dol.gov/processingtimes
+2024-11-26,perm_queue,Analyst Review,2023-08,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-11-26,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-11-26,perm_queue,Reconsideration Request to the CO,2024-04,,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-11-26,perm_average_days,Analyst Review,2024-10,439,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-11-26,perm_average_days,Audit Review,2024-10,496,,,https://web.archive.org/web/20241201234738/https://flag.dol.gov/processingtimes
+2024-12-01,perm_queue,Analyst Review,2023-09,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,perm_queue,Audit Review,2022-12,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,perm_queue,Reconsideration Request to the CO,2024-07,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,perm_average_days,Analyst Review,2024-11,468,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,perm_average_days,Audit Review,2024-11,496,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_queue_oews,CW-1,2024-10,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_queue_oews,H-1B,2024-05,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_queue_non_oews,H-1B,2024-05,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_queue_oews,H-2B,2024-10,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_queue_non_oews,H-2B,2024-10,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_queue_oews,PERM,2024-05,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_queue_non_oews,PERM,2024-05,,,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_perm_backlog,PERM,2024-05,,7574,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_perm_backlog,PERM,2024-06,,14554,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_perm_backlog,PERM,2024-07,,15388,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_perm_backlog,PERM,2024-08,,13088,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_perm_backlog,PERM,2024-09,,12830,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_perm_backlog,PERM,2024-10,,13706,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2024-12-01,pwd_perm_backlog,PERM,2024-11,,12753,,https://web.archive.org/web/20241209084932/https://flag.dol.gov/processingtimes
+2025-01-01,perm_queue,Analyst Review,2023-09,,,,https://web.archive.org/web/20250114203040/https://flag.dol.gov/processingtimes
+2025-01-01,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250114203040/https://flag.dol.gov/processingtimes
+2025-01-01,perm_queue,Reconsideration Request to the CO,2024-07,,,,https://web.archive.org/web/20250114203040/https://flag.dol.gov/processingtimes
+2025-01-01,perm_average_days,Analyst Review,2024-12,462,,,https://web.archive.org/web/20250114203040/https://flag.dol.gov/processingtimes
+2025-01-01,perm_average_days,Audit Review,2024-12,,,,https://web.archive.org/web/20250114203040/https://flag.dol.gov/processingtimes
+2025-02-01,perm_queue,Analyst Review,2023-09,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,perm_queue,Reconsideration Request to the CO,2024-07,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,perm_average_days,Analyst Review,2025-01,489,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_queue_oews,CW-1,2024-12,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_queue_oews,H-1B,2024-07,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_queue_non_oews,H-1B,2024-07,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_queue_oews,H-2B,2025-01,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_queue_non_oews,H-2B,2025-01,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_queue_oews,PERM,2024-07,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_queue_non_oews,PERM,2024-07,,,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-04,,2,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-05,,13,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-06,,108,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-07,,6776,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-08,,13050,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-09,,12800,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-10,,13660,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-11,,12671,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2024-12,,13119,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-02-01,pwd_perm_backlog,PERM,2025-01,,15590,,https://web.archive.org/web/20250205192916/https://flag.dol.gov/processingtimes
+2025-03-01,perm_queue,Analyst Review,2023-10,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,perm_queue,Reconsideration Request to the CO,2025-01,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,perm_average_days,Analyst Review,2025-02,497,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_queue_oews,CW-1,2025-01,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_queue_oews,H-1B,2024-09,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_queue_non_oews,H-1B,2024-09,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_queue_oews,H-2B,2025-02,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_queue_non_oews,H-2B,,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_queue_oews,PERM,2024-09,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_queue_non_oews,PERM,2024-09,,,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2024-05,,7,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2024-06,,15,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2024-07,,29,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2024-08,,499,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2024-09,,8564,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2024-10,,13507,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2024-11,,12645,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2024-12,,13100,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2025-01,,15531,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-03-01,pwd_perm_backlog,PERM,2025-02,,17360,,https://web.archive.org/web/20250305203004/https://flag.dol.gov/processingtimes
+2025-04-01,perm_queue,Analyst Review,2023-12,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,perm_queue,Reconsideration Request to the CO,2025-02,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,perm_average_days,Analyst Review,2025-03,497,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_queue_oews,CW-1,2025-02,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_queue_oews,H-1B,2024-11,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_queue_non_oews,H-1B,2024-10,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_queue_oews,H-2B,2025-03,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_queue_non_oews,H-2B,2025-03,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_queue_oews,PERM,2024-11,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_queue_non_oews,PERM,2024-10,,,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2024-06,,2,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2024-07,,1,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2024-08,,5,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2024-09,,109,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2024-10,,819,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2024-11,,11002,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2024-12,,13083,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2025-01,,15502,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2025-02,,17297,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-01,pwd_perm_backlog,PERM,2025-03,,17576,,https://web.archive.org/web/20250417203009/https://flag.dol.gov/processingtimes
+2025-04-30,perm_queue,Analyst Review,2023-12,,,,https://web.archive.org/web/20250502203012/https://flag.dol.gov/processingtimes
+2025-04-30,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250502203012/https://flag.dol.gov/processingtimes
+2025-04-30,perm_queue,Reconsideration Request to the CO,2025-03,,,,https://web.archive.org/web/20250502203012/https://flag.dol.gov/processingtimes
+2025-04-30,perm_average_days,Analyst Review,2025-03,499,,,https://web.archive.org/web/20250502203012/https://flag.dol.gov/processingtimes
+2025-04-30,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250502203012/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_queue_oews,CW-1,2025-03,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_queue_oews,H-1B,2024-12,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_queue_non_oews,H-1B,2024-12,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_queue_oews,H-2B,2025-03,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_queue_non_oews,H-2B,2025-03,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_queue_oews,PERM,2024-12,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_queue_non_oews,PERM,2024-11,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2024-07,,1,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2024-08,,0,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2024-09,,54,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2024-10,,147,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2024-11,,583,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2024-12,,5664,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2025-01,,15473,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2025-02,,17276,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2025-03,,17497,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-04-30,pwd_perm_backlog,PERM,2025-04,,16973,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-05-08,perm_queue,Analyst Review,2024-01,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-05-08,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-05-08,perm_queue,Reconsideration Request to the CO,2025-03,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-05-08,perm_average_days,Analyst Review,2025-04,499,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-05-08,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250509203006/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_queue_oews,CW-1,2025-04,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_queue_oews,H-1B,2025-02,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_queue_non_oews,H-1B,2025-01,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_queue_oews,H-2B,2025-05,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_queue_non_oews,H-2B,2025-04,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_queue_oews,PERM,2025-02,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_queue_non_oews,PERM,2024-12,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2024-09,,2,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2024-10,,12,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2024-11,,55,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2024-12,,618,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2025-01,,2035,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2025-02,,16029,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2025-03,,17461,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2025-04,,16900,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-05-31,pwd_perm_backlog,PERM,2025-05,,13108,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-06-09,perm_queue,Analyst Review,2024-02,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-06-09,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-06-09,perm_queue,Reconsideration Request to the CO,2025-03,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-06-09,perm_average_days,Analyst Review,2025-05,500,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-06-09,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250610203057/https://flag.dol.gov/processingtimes
+2025-07-01,perm_queue,Analyst Review,2024-03,,,,https://web.archive.org/web/20250703203006/https://flag.dol.gov/processingtimes
+2025-07-01,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250703203006/https://flag.dol.gov/processingtimes
+2025-07-01,perm_queue,Reconsideration Request to the CO,2025-05,,,,https://web.archive.org/web/20250703203006/https://flag.dol.gov/processingtimes
+2025-07-01,perm_average_days,Analyst Review,2025-06,496,,,https://web.archive.org/web/20250703203006/https://flag.dol.gov/processingtimes
+2025-07-01,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250703203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_queue_oews,CW-1,2025-05,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_queue_oews,H-1B,2025-03,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_queue_non_oews,H-1B,2025-01,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_queue_oews,H-2B,2025-06,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_queue_non_oews,H-2B,2025-06,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_queue_oews,PERM,2025-03,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_queue_non_oews,PERM,2025-01,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2024-10,,4,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2024-11,,19,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2024-12,,60,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2025-01,,1188,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2025-02,,1698,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2025-03,,16447,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2025-04,,16877,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2025-05,,13069,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-01,pwd_perm_backlog,PERM,2025-06,,14419,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-23,perm_queue,Analyst Review,2024-04,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-23,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-23,perm_queue,Reconsideration Request to the CO,2025-05,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-23,perm_average_days,Analyst Review,2025-06,496,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-07-23,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250728203006/https://flag.dol.gov/processingtimes
+2025-08-01,perm_queue,Analyst Review,2024-04,,,,https://web.archive.org/web/20250806203105/https://flag.dol.gov/processingtimes
+2025-08-01,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250806203105/https://flag.dol.gov/processingtimes
+2025-08-01,perm_queue,Reconsideration Request to the CO,2025-06,,,,https://web.archive.org/web/20250806203105/https://flag.dol.gov/processingtimes
+2025-08-01,perm_average_days,Analyst Review,2025-07,483,,,https://web.archive.org/web/20250806203105/https://flag.dol.gov/processingtimes
+2025-08-01,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250806203105/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_queue_oews,CW-1,2025-06,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_queue_oews,H-1B,2025-04,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_queue_non_oews,H-1B,2025-02,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_queue_oews,H-2B,2025-06,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_queue_non_oews,H-2B,2025-06,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_queue_oews,PERM,2025-04,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_queue_non_oews,PERM,2025-02,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2024-11,,1,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2024-12,,14,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2025-01,,62,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2025-02,,1046,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2025-03,,2433,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2025-04,,13098,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2025-05,,13047,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2025-06,,14347,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-01,pwd_perm_backlog,PERM,2025-07,,14264,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-14,perm_queue,Analyst Review,2024-05,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-14,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-14,perm_queue,Reconsideration Request to the CO,2025-06,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-14,perm_average_days,Analyst Review,2025-07,483,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-08-14,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250814215904/https://flag.dol.gov/processingtimes
+2025-09-01,perm_queue,Analyst Review,2024-06,,,,https://web.archive.org/web/20250904203005/https://flag.dol.gov/processingtimes
+2025-09-01,perm_queue,Audit Review,,,,,https://web.archive.org/web/20250904203005/https://flag.dol.gov/processingtimes
+2025-09-01,perm_queue,Reconsideration Request to the CO,2025-07,,,,https://web.archive.org/web/20250904203005/https://flag.dol.gov/processingtimes
+2025-09-01,perm_average_days,Analyst Review,2025-08,472,,,https://web.archive.org/web/20250904203005/https://flag.dol.gov/processingtimes
+2025-09-01,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20250904203005/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_queue_oews,CW-1,2025-11,,,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_queue_oews,H-1B,2025-07,,,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_queue_non_oews,H-1B,2025-05,,,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_queue_oews,H-2B,2025-11,,,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_queue_non_oews,H-2B,2025-11,,,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_queue_oews,PERM,2025-07,,,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_queue_non_oews,PERM,2025-04,,,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-03,,38,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-04,,685,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-05,,522,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-06,,882,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-07,,5717,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-08,,13039,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-09,,1453,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-10,,358,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-09-01,pwd_perm_backlog,PERM,2025-11,,16918,,https://web.archive.org/web/20251203203049/https://flag.dol.gov/processingtimes
+2025-12-01,perm_queue,Analyst Review,2024-07,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,perm_queue,Audit Review,2024-11,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,perm_queue,Reconsideration Request to the CO,2025-08,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,perm_average_days,Analyst Review,2025-11,496,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_queue_oews,CW-1,2025-11,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_queue_oews,H-1B,2025-07,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_queue_non_oews,H-1B,2025-05,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_queue_oews,H-2B,2025-11,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_queue_non_oews,H-2B,2025-11,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_queue_oews,PERM,2025-07,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_queue_non_oews,PERM,2025-04,,,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-03,,38,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-04,,685,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-05,,522,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-06,,882,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-07,,5717,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-08,,13039,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-09,,1453,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-10,,358,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2025-12-01,pwd_perm_backlog,PERM,2025-11,,16918,,https://web.archive.org/web/20251209203006/https://flag.dol.gov/processingtimes
+2026-01-05,perm_queue,Analyst Review,2024-08,,,,https://web.archive.org/web/20260114203113/https://flag.dol.gov/processingtimes
+2026-01-05,perm_queue,Audit Review,2024-12,,,,https://web.archive.org/web/20260114203113/https://flag.dol.gov/processingtimes
+2026-01-05,perm_queue,Reconsideration Request to the CO,2025-08,,,,https://web.archive.org/web/20260114203113/https://flag.dol.gov/processingtimes
+2026-01-05,perm_average_days,Analyst Review,2025-12,500,,,https://web.archive.org/web/20260114203113/https://flag.dol.gov/processingtimes
+2026-01-05,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20260114203113/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_queue_oews,CW-1,2025-11,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_queue_oews,H-1B,2025-08,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_queue_non_oews,H-1B,2025-06,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_queue_oews,H-2B,2025-12,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_queue_non_oews,H-2B,2025-12,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_queue_oews,PERM,2025-08,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_queue_non_oews,PERM,2025-06,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-03,,2,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-04,,1,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-05,,21,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-06,,252,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-07,,822,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-08,,3465,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-09,,14518,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-10,,357,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-11,,16835,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-05,pwd_perm_backlog,PERM,2025-12,,14068,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-22,perm_queue,Analyst Review,2024-09,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-22,perm_queue,Audit Review,2024-12,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-22,perm_queue,Reconsideration Request to the CO,2025-08,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-22,perm_average_days,Analyst Review,2025-12,500,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-01-22,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20260123202914/https://flag.dol.gov/processingtimes
+2026-02-09,perm_queue,Analyst Review,2024-09,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,perm_queue,Audit Review,2025-06,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,perm_queue,Reconsideration Request to the CO,2025-09,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,perm_average_days,Analyst Review,2026-01,512,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_queue_oews,CW-1,2026-01,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_queue_oews,H-1B,2025-11,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_queue_non_oews,H-1B,2025-11,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_queue_oews,H-2B,2026-01,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_queue_non_oews,H-2B,,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_queue_oews,PERM,2025-11,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_queue_non_oews,PERM,2025-10,,,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_perm_backlog,PERM,2025-06,,2,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_perm_backlog,PERM,2025-07,,31,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_perm_backlog,PERM,2025-08,,69,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_perm_backlog,PERM,2025-09,,379,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_perm_backlog,PERM,2025-10,,20,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_perm_backlog,PERM,2025-11,,8447,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_perm_backlog,PERM,2025-12,,14019,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-02-09,pwd_perm_backlog,PERM,2026-01,,16636,,https://web.archive.org/web/20260211203023/https://flag.dol.gov/processingtimes
+2026-03-05,perm_queue,Analyst Review,2024-10,,,,https://web.archive.org/web/20260305203033/https://flag.dol.gov/processingtimes
+2026-03-05,perm_queue,Audit Review,2025-06,,,,https://web.archive.org/web/20260305203033/https://flag.dol.gov/processingtimes
+2026-03-05,perm_queue,Reconsideration Request to the CO,2025-09,,,,https://web.archive.org/web/20260305203033/https://flag.dol.gov/processingtimes
+2026-03-05,perm_average_days,Analyst Review,2026-02,503,,,https://web.archive.org/web/20260305203033/https://flag.dol.gov/processingtimes
+2026-03-05,perm_average_days,Audit Review,,,,,https://web.archive.org/web/20260305203033/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_queue_oews,CW-1,2026-01,,,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_queue_oews,H-1B,2025-12,,,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_queue_non_oews,H-1B,2025-12,,,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_queue_oews,H-2B,2026-02,,,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_queue_non_oews,H-2B,2026-02,,,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_queue_oews,PERM,2025-12,,,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_queue_non_oews,PERM,2025-12,,,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_perm_backlog,PERM,2025-07,,1,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_perm_backlog,PERM,2025-08,,17,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_perm_backlog,PERM,2025-09,,79,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_perm_backlog,PERM,2025-10,,2,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_perm_backlog,PERM,2025-11,,277,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_perm_backlog,PERM,2025-12,,10748,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_perm_backlog,PERM,2026-01,,16601,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-05,pwd_perm_backlog,PERM,2026-02,,12147,,https://web.archive.org/web/20260312203010/https://flag.dol.gov/processingtimes
+2026-03-12,perm_queue,Analyst Review,2024-11,,,,https://web.archive.org/web/20260410202902/https://flag.dol.gov/processingtimes
+2026-03-12,perm_queue,Audit Review,2025-06,,,,https://web.archive.org/web/20260410202902/https://flag.dol.gov/processingtimes
+2026-03-12,perm_queue,Reconsideration Request to the CO,2025-09,,,,https://web.archive.org/web/20260410202902/https://flag.dol.gov/processingtimes
+2026-03-12,perm_average_days,Analyst Review,2026-03,501,,,https://web.archive.org/web/20260410202902/https://flag.dol.gov/processingtimes
+2026-03-12,perm_average_days,Audit Review,2026-03,343,,,https://web.archive.org/web/20260410202902/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_queue_oews,CW-1,2026-03,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_queue_oews,H-1B,2026-01,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_queue_non_oews,H-1B,2026-01,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_queue_oews,H-2B,2026-03,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_queue_non_oews,H-2B,2026-03,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_queue_oews,PERM,2026-01,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_queue_non_oews,PERM,2026-01,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_perm_backlog,PERM,2025-09,,7,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_perm_backlog,PERM,2025-10,,0,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_perm_backlog,PERM,2025-11,,71,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_perm_backlog,PERM,2025-12,,287,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_perm_backlog,PERM,2026-01,,7843,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_perm_backlog,PERM,2026-02,,12096,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-09,pwd_perm_backlog,PERM,2026-03,,15617,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-23,perm_queue,Analyst Review,2025-01,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-23,perm_queue,Audit Review,2025-12,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-23,perm_queue,Reconsideration Request to the CO,2025-11,,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-23,perm_average_days,Analyst Review,2026-03,501,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-23,perm_average_days,Audit Review,2026-03,343,,,https://web.archive.org/web/20260423202857/https://flag.dol.gov/processingtimes
+2026-04-30,perm_queue,Analyst Review,2025-02,,,,https://web.archive.org/web/20260512202859/https://flag.dol.gov/processingtimes
+2026-04-30,perm_queue,Audit Review,2025-11,,,,https://web.archive.org/web/20260512202859/https://flag.dol.gov/processingtimes
+2026-04-30,perm_queue,Reconsideration Request to the CO,2025-12,,,,https://web.archive.org/web/20260512202859/https://flag.dol.gov/processingtimes
+2026-04-30,perm_average_days,Analyst Review,2026-03,501,,,https://web.archive.org/web/20260512202859/https://flag.dol.gov/processingtimes
+2026-04-30,perm_average_days,Audit Review,2026-03,343,,,https://web.archive.org/web/20260512202859/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_queue_oews,CW-1,2026-03,,,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_queue_oews,H-1B,2026-02,,,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_queue_non_oews,H-1B,2026-02,,,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_queue_oews,H-2B,2026-04,,,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_queue_non_oews,H-2B,2026-04,,,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_queue_oews,PERM,2026-02,,,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_queue_non_oews,PERM,2026-01,,,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_perm_backlog,PERM,2025-09,,3,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_perm_backlog,PERM,2025-10,,0,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_perm_backlog,PERM,2025-11,,14,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_perm_backlog,PERM,2025-12,,71,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_perm_backlog,PERM,2026-01,,568,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_perm_backlog,PERM,2026-02,,6868,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_perm_backlog,PERM,2026-03,,15569,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-04-30,pwd_perm_backlog,PERM,2026-04,,16189,,https://web.archive.org/web/20260609205922/https://flag.dol.gov/processingtimes
+2026-05-31,perm_queue,Analyst Review,2025-04,,,,https://web.archive.org/web/20260610203129/https://flag.dol.gov/processingtimes
+2026-05-31,perm_queue,Audit Review,2025-11,,,,https://web.archive.org/web/20260610203129/https://flag.dol.gov/processingtimes
+2026-05-31,perm_queue,Reconsideration Request to the CO,2026-01,,,,https://web.archive.org/web/20260610203129/https://flag.dol.gov/processingtimes
+2026-05-31,perm_average_days,Analyst Review,2026-03,501,,,https://web.archive.org/web/20260610203129/https://flag.dol.gov/processingtimes
+2026-05-31,perm_average_days,Audit Review,2026-03,343,,,https://web.archive.org/web/20260610203129/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_queue_oews,CW-1,2026-04,,,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_queue_non_oews,CW-1,,,,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_queue_oews,H-1B,2026-03,,,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_queue_non_oews,H-1B,2026-03,,,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_queue_oews,H-2B,2026-04,,,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_queue_non_oews,H-2B,2026-04,,,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_queue_oews,PERM,2026-03,,,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_queue_non_oews,PERM,2026-03,,,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_perm_backlog,PERM,2025-11,,4,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_perm_backlog,PERM,2025-12,,32,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_perm_backlog,PERM,2026-01,,163,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_perm_backlog,PERM,2026-02,,273,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_perm_backlog,PERM,2026-03,,7739,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_perm_backlog,PERM,2026-04,,16070,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-08,pwd_perm_backlog,PERM,2026-05,,18524,,https://web.archive.org/web/20260701202858/https://flag.dol.gov/processingtimes
+2026-06-30,perm_queue,Analyst Review,2025-06,,,,https://web.archive.org/web/20260702203004/https://flag.dol.gov/processingtimes
+2026-06-30,perm_queue,Audit Review,2025-12,,,,https://web.archive.org/web/20260702203004/https://flag.dol.gov/processingtimes
+2026-06-30,perm_queue,Reconsideration Request to the CO,2026-02,,,,https://web.archive.org/web/20260702203004/https://flag.dol.gov/processingtimes
+2026-06-30,perm_average_days,Analyst Review,2026-06,403,,,https://web.archive.org/web/20260702203004/https://flag.dol.gov/processingtimes
+2026-06-30,perm_average_days,Audit Review,2026-06,290,,,https://web.archive.org/web/20260702203004/https://flag.dol.gov/processingtimes
+2026-06-30,pwd_queue_oews,CW-1,2026-05,,,,
+2026-06-30,pwd_queue_non_oews,CW-1,,,,,
+2026-06-30,pwd_queue_oews,H-1B,2026-04,,,,
+2026-06-30,pwd_queue_non_oews,H-1B,2026-03,,,,
+2026-06-30,pwd_queue_oews,H-2B,2026-06,,,,
+2026-06-30,pwd_queue_non_oews,H-2B,2026-05,,,,
+2026-06-30,pwd_queue_oews,PERM,2026-04,,,,
+2026-06-30,pwd_queue_non_oews,PERM,2026-03,,,,
+2026-06-30,pwd_perm_backlog,PERM,2025-12,,11,,
+2026-06-30,pwd_perm_backlog,PERM,2026-01,,63,,
+2026-06-30,pwd_perm_backlog,PERM,2026-02,,106,,
+2026-06-30,pwd_perm_backlog,PERM,2026-03,,627,,
+2026-06-30,pwd_perm_backlog,PERM,2026-04,,14386,,
+2026-06-30,pwd_perm_backlog,PERM,2026-05,,18310,,
+2026-06-30,pwd_perm_backlog,PERM,2026-06,,16797,,
+2026-07-09,perm_queue,Analyst Review,2025-07,,,,https://web.archive.org/web/20260710204211/https://flag.dol.gov/processingtimes
+2026-07-09,perm_queue,Audit Review,2025-12,,,,https://web.archive.org/web/20260710204211/https://flag.dol.gov/processingtimes
+2026-07-09,perm_queue,Reconsideration Request to the CO,2026-02,,,,https://web.archive.org/web/20260710204211/https://flag.dol.gov/processingtimes
+2026-07-09,perm_average_days,Analyst Review,2026-06,403,,,https://web.archive.org/web/20260710204211/https://flag.dol.gov/processingtimes
+2026-07-09,perm_average_days,Audit Review,2026-06,290,,,https://web.archive.org/web/20260710204211/https://flag.dol.gov/processingtimes
+2026-07-17,perm_queue,Analyst Review,2025-07,,,,https://web.archive.org/web/20260717202858/https://flag.dol.gov/processingtimes
+2026-07-17,perm_queue,Audit Review,2025-12,,,,https://web.archive.org/web/20260717202858/https://flag.dol.gov/processingtimes
+2026-07-17,perm_queue,Reconsideration Request to the CO,2026-03,,,,https://web.archive.org/web/20260717202858/https://flag.dol.gov/processingtimes
+2026-07-17,perm_average_days,Analyst Review,2026-06,403,,,https://web.archive.org/web/20260717202858/https://flag.dol.gov/processingtimes
+2026-07-17,perm_average_days,Audit Review,2026-06,290,,,https://web.archive.org/web/20260717202858/https://flag.dol.gov/processingtimes
+2026-08-07,perm_queue,Analyst Review,2025-09,,,,https://web.archive.org/web/20260807202902/https://flag.dol.gov/processingtimes
+2026-08-07,perm_queue,Audit Review,2025-12,,,,https://web.archive.org/web/20260807202902/https://flag.dol.gov/processingtimes
+2026-08-07,perm_queue,Reconsideration Request to the CO,2026-03,,,,https://web.archive.org/web/20260807202902/https://flag.dol.gov/processingtimes
+2026-08-07,perm_average_days,Analyst Review,2026-07,372,,,https://web.archive.org/web/20260807202902/https://flag.dol.gov/processingtimes
+2026-08-07,perm_average_days,Audit Review,2026-07,,,,https://web.archive.org/web/20260807202902/https://flag.dol.gov/processingtimes
+2026-08-20,perm_queue,Analyst Review,2025-09,,,,
+2026-08-20,perm_queue,Audit Review,2025-12,,,,
+2026-08-20,perm_queue,Reconsideration Request to the CO,2026-04,,,,
+2026-08-20,perm_average_days,Analyst Review,2026-07,372,,,
+2026-08-20,perm_average_days,Audit Review,2026-07,,,,
+2026-08-27,perm_queue,Analyst Review,2025-10,,,,
+2026-08-27,perm_queue,Audit Review,2025-12,,,,
+2026-08-27,perm_queue,Reconsideration Request to the CO,2026-04,,,,
+2026-08-27,perm_average_days,Analyst Review,2026-07,372,,,
+2026-08-27,perm_average_days,Audit Review,2026-07,,,,
+2026-08-28,perm_queue,Analyst Review,2025-11,,,,
+2026-08-28,perm_queue,Audit Review,2025-12,,,,
+2026-08-28,perm_queue,Reconsideration Request to the CO,2026-04,,,,
+2026-08-28,perm_average_days,Analyst Review,2026-08,336,,,
+2026-08-28,perm_average_days,Audit Review,2026-08,,,,
+2026-08-31,perm_queue,Analyst Review,2025-11,,,,
+2026-08-31,perm_queue,Audit Review,2025-12,,,,
+2026-08-31,perm_queue,Reconsideration Request to the CO,2026-04,,,,
+2026-08-31,perm_average_days,Analyst Review,2026-08,336,,,
+2026-08-31,perm_average_days,Audit Review,2026-08,,,,
+2026-08-31,pwd_queue_oews,CW-1,2026-05,,,,
+2026-08-31,pwd_queue_non_oews,CW-1,,,,,
+2026-08-31,pwd_queue_oews,H-1B,2026-05,,,,
+2026-08-31,pwd_queue_non_oews,H-1B,2026-05,,,,
+2026-08-31,pwd_queue_oews,H-2B,2026-07,,,,
+2026-08-31,pwd_queue_non_oews,H-2B,,,,,
+2026-08-31,pwd_queue_oews,PERM,2026-05,,,,
+2026-08-31,pwd_queue_non_oews,PERM,2026-05,,,,
+2026-08-31,pwd_perm_backlog,PERM,2026-02,,1,,
+2026-08-31,pwd_perm_backlog,PERM,2026-03,,17,,
+2026-08-31,pwd_perm_backlog,PERM,2026-04,,85,,
+2026-08-31,pwd_perm_backlog,PERM,2026-05,,2683,,
+2026-08-31,pwd_perm_backlog,PERM,2026-06,,15781,,
+2026-08-31,pwd_perm_backlog,PERM,2026-07,,15185,,
+2026-08-31,pwd_perm_backlog,PERM,2026-08,,14189,,
+2026-09-22,perm_queue,Analyst Review,2025-12,,,,
+2026-09-22,perm_queue,Audit Review,2025-12,,,,
+2026-09-22,perm_queue,Reconsideration Request to the CO,2026-04,,,,
+2026-09-22,perm_average_days,Analyst Review,2026-08,336,,,
+2026-09-22,perm_average_days,Audit Review,2026-08,,,,
+2026-09-30,pwd_queue_oews,CW-1,2026-08,,,,
+2026-09-30,pwd_queue_non_oews,CW-1,,,,,
+2026-09-30,pwd_queue_oews,H-1B,2026-06,,,,
+2026-09-30,pwd_queue_non_oews,H-1B,2026-06,,,,
+2026-09-30,pwd_queue_oews,H-2B,2026-08,,,,
+2026-09-30,pwd_queue_non_oews,H-2B,,,,,
+2026-09-30,pwd_queue_oews,PERM,2026-06,,,,
+2026-09-30,pwd_queue_non_oews,PERM,2026-06,,,,
+2026-09-30,pwd_perm_backlog,PERM,2026-04,,8,,
+2026-09-30,pwd_perm_backlog,PERM,2026-05,,36,,
+2026-09-30,pwd_perm_backlog,PERM,2026-06,,3532,,
+2026-09-30,pwd_perm_backlog,PERM,2026-07,,15959,,
+2026-09-30,pwd_perm_backlog,PERM,2026-08,,14980,,
+2026-09-30,pwd_perm_backlog,PERM,2026-09,,14519,,
+2026-10-05,perm_queue,Analyst Review,2026-01,,,,
+2026-10-05,perm_queue,Audit Review,2025-12,,,,
+2026-10-05,perm_queue,Reconsideration Request to the CO,2026-05,,,,
+2026-10-05,perm_average_days,Analyst Review,2026-08,336,,,
+2026-10-05,perm_average_days,Audit Review,2026-08,,,,
+2026-10-21,perm_queue,Analyst Review,2026-01,,,,
+2026-10-21,perm_queue,Audit Review,2025-12,,,,
+2026-10-21,perm_queue,Reconsideration Request to the CO,2026-05,,,,
+2026-10-21,perm_average_days,Analyst Review,2026-08,303,,,
+2026-10-21,perm_average_days,Audit Review,2026-08,,,,
+2026-10-31,perm_average_days,Analyst Review,,300,,Last 30 Days,
+2026-10-31,perm_average_days,Analyst Review,,315,,Last 90 Days,
+2026-10-31,perm_average_days,Analyst Review,,360,,Last 180 Days,
+2026-10-31,pwd_queue_oews,CW-1,2026-09,,,,
+2026-10-31,pwd_queue_non_oews,CW-1,,,,,
+2026-10-31,pwd_queue_oews,H-1B,2026-07,,,,
+2026-10-31,pwd_queue_non_oews,H-1B,2026-07,,,,
+2026-10-31,pwd_queue_oews,H-2B,2026-09,,,,
+2026-10-31,pwd_queue_non_oews,H-2B,,,,,
+2026-10-31,pwd_queue_oews,PERM,2026-08,,,,
+2026-10-31,pwd_queue_non_oews,PERM,2026-07,,,,
+2026-10-31,pwd_perm_backlog,PERM,2026-05,,12,,
+2026-10-31,pwd_perm_backlog,PERM,2026-06,,30,,
+2026-10-31,pwd_perm_backlog,PERM,2026-07,,1346,,
+2026-10-31,pwd_perm_backlog,PERM,2026-08,,14925,,
+2026-10-31,pwd_perm_backlog,PERM,2026-09,,14400,,
+2026-10-31,pwd_perm_backlog,PERM,2026-10,,13179,,
+2026-11-30,perm_average_days,Analyst Review,,300,,Last 30 Days,
+2026-11-30,perm_average_days,Analyst Review,,315,,Last 90 Days,
+2026-11-30,perm_average_days,Analyst Review,,360,,Last 180 Days,
+2026-11-30,pwd_queue_oews,CW-1,2026-10,,,,
+2026-11-30,pwd_queue_non_oews,CW-1,,,,,
+2026-11-30,pwd_queue_oews,H-1B,2026-08,,,,
+2026-11-30,pwd_queue_non_oews,H-1B,2026-07,,,,
+2026-11-30,pwd_queue_oews,H-2B,2026-10,,,,
+2026-11-30,pwd_queue_non_oews,H-2B,,,,,
+2026-11-30,pwd_queue_oews,PERM,2026-08,,,,
+2026-11-30,pwd_queue_non_oews,PERM,2026-07,,,,
+2026-11-30,pwd_perm_backlog,PERM,2026-06,,7,,
+2026-11-30,pwd_perm_backlog,PERM,2026-07,,100,,
+2026-11-30,pwd_perm_backlog,PERM,2026-08,,5090,,
+2026-11-30,pwd_perm_backlog,PERM,2026-09,,14365,,
+2026-11-30,pwd_perm_backlog,PERM,2026-10,,13123,,
+2026-11-30,pwd_perm_backlog,PERM,2026-11,,11199,,

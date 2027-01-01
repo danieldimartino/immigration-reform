@@ -123,7 +123,7 @@
   <p>Birthplace layers and the 1994–{{ data.cps.years[-1] }} trend are aggregated from IPUMS USA (ACS 2020–2024 five-year) and IPUMS CPS
     (March supplement) microdata by <code>tools/extract_microdata.py</code>; see the <a href="groups.html">groups page</a> for citations.</p>
   <p>Tables used (ACS summary file, {{ stats.vintage }} 5-year): B05002 nativity, citizenship and region of birth; B05005 period of entry;
-    B16005 English ability; B06009 educational attainment; B06012 poverty; B06011 median income. Boundaries: Census Bureau
+    B16005 English ability; B06009 educational attainment; B06012 poverty; B06011 median income; B05013 and B06001 age; B06002 median age. Boundaries: Census Bureau
     <a href="https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_main.html">TIGERweb</a>.</p>
 {% endblock %}
 {% block downloads %}
@@ -180,7 +180,16 @@ function groupRows(group) {
 const MIN_FB = 1000;
 const ofImmigrants = key => key !== "pct_foreign_born" && key !== "foreign_born";
 const val = (r, key) => !r ? null : (ofImmigrants(key) && !key.startsWith("group_") && r[IDX.foreign_born] < MIN_FB) ? null : r[IDX[key]];
-const fmtVal = (v, m) => v == null ? "n/a" : m.unit === "%" ? v.toFixed(1) + "%" : m.unit === "$" ? "$" + fmt(v) : fmt(v);
+const fmtVal = (v, m) => v == null ? "n/a" : m.unit === "%" ? v.toFixed(1) + "%" : m.unit === "$" ? "$" + fmt(v)
+  : m.unit === "years" ? v.toFixed(1) + " years" : fmt(v);
+// The Measure menu, grouped so a newcomer can find a topic. A measure not listed here goes under "Other".
+const MEASURE_MENU = [
+  ["How many", ["pct_foreign_born", "foreign_born", "pct_naturalized", "pct_recent"]],
+  ["Where they were born", ["pct_latin_america", "pct_asia", "pct_europe", "pct_africa"]],
+  ["Education (age 25 and older)", ["pct_less_hs", "pct_hs_only", "pct_some_college", "pct_bachelors", "pct_graduate"]],
+  ["Age", ["median_age", "pct_under_18", "pct_18_to_29", "pct_30_to_39", "pct_40_to_49", "pct_50_to_59", "pct_60_plus"]],
+  ["Language and income", ["pct_limited_english", "pct_poverty", "median_income"]],
+];
 
 let S = { measure: "pct_foreign_born", level: "state", group: "" };
 const hash = new URLSearchParams(location.hash.slice(1));
@@ -192,16 +201,18 @@ const groupHasLevel = (g, lvl) => !!((GROUP_AREAS[g] || {})[lvl] || []).length;
 
 // ---- color scale: one hue, light to dark, with a power transform so a few
 // very high areas do not wash out the rest --------------------------------------
-let scale = { max: 1, gamma: 1 };
+let scale = { min: 0, max: 1, gamma: 1 };
 function fitScale() {
   const m = BY_KEY[S.measure];
   const vals = [...rows[S.level].values()].map(r => val(r, S.measure)).filter(v => v != null).sort((a, b) => a - b);
   const q = p => vals[Math.min(vals.length - 1, Math.floor(p * vals.length))] || 0;
   const max = m.unit === "%" && S.measure !== "pct_foreign_born" && !S.measure.startsWith("group_") ? Math.min(100, q(0.98) || 100) : q(0.98) || 1;
-  const median = q(0.5);
+  // a median age is never near zero, so its scale starts at the low end of the areas instead
+  const min = m.unit === "years" ? Math.min(q(0.02), max) : 0;
+  const median = q(0.5), mid = max > min ? (median - min) / (max - min) : 0;
   // pick gamma so the median lands near the middle of the ramp
-  const gamma = max > 0 && median > 0 ? Math.min(1, Math.max(0.3, Math.log(0.5) / Math.log(median / max))) : 1;
-  scale = { max: Math.max(max, 1e-9), gamma };
+  const gamma = mid > 0 && mid < 1 ? Math.min(1, Math.max(0.3, Math.log(0.5) / Math.log(mid))) : 1;
+  scale = { min, max: Math.max(max, min + 1e-9), gamma };
 }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function rampColor(t) {
@@ -209,7 +220,8 @@ function rampColor(t) {
   const a = hex(RAMP[i]), b = hex(RAMP[i + 1]);
   return `rgb(${a.map((c, k) => Math.round(c + (b[k] - c) * f)).join(",")})`;
 }
-const colorFor = v => v == null ? NODATA : rampColor(Math.pow(v / scale.max, scale.gamma));
+const unitPos = v => Math.min(1, Math.max(0, (v - scale.min) / (scale.max - scale.min)));
+const colorFor = v => v == null ? NODATA : rampColor(Math.pow(unitPos(v), scale.gamma));
 
 // ---- map ------------------------------------------------------------------------
 // No basemap: a choropleth of the country reads better on a plain ground,
@@ -357,14 +369,14 @@ let bins = [], binMax = 1;
 function buildHist() {
   const vals = [...rows[S.level].values()].map(r => val(r, S.measure)).filter(v => v != null);
   binMax = scale.max; bins = new Array(NBINS).fill(0);
-  for (const v of vals) bins[Math.min(NBINS - 1, Math.floor(v / binMax * NBINS))]++;
+  for (const v of vals) bins[Math.min(NBINS - 1, Math.floor(unitPos(v) * NBINS))]++;
 }
 function drawHist(marker) {
   const svg = document.getElementById("hist"), W = 272, H = 56, bw = W / NBINS, peak = Math.max(...bins, 1);
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   let s = "";
   bins.forEach((b, i) => { const h = Math.max(1, b / peak * (H - 10)); s += `<rect x="${(i * bw).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 1).toFixed(1)}" height="${h.toFixed(1)}" opacity=".85"/>`; });
-  if (marker != null) { const x = Math.min(W - 1, marker / binMax * W); s += `<rect class="mark" x="${(x - 1).toFixed(1)}" y="0" width="2" height="${H}"/>`; }
+  if (marker != null) { const x = Math.min(W - 1, unitPos(marker) * W); s += `<rect class="mark" x="${(x - 1).toFixed(1)}" y="0" width="2" height="${H}"/>`; }
   svg.innerHTML = s;
   document.getElementById("hist-title").textContent = `Where it sits among ${LEVELS[S.level].label}s`;
 }
@@ -374,8 +386,9 @@ function drawLegend() {
   document.getElementById("legend-bar").style.background = `linear-gradient(90deg, ${stops.join(",")})`;
   const ticks = document.getElementById("legend-ticks"); ticks.replaceChildren();
   [0, 0.25, 0.5, 0.75, 1].forEach(t => {
-    const v = scale.max * Math.pow(t, 1 / scale.gamma);
-    const sp = el("span", {}, m.unit === "%" ? v.toFixed(scale.max < 2 ? 2 : v < 10 ? 1 : 0) + "%" : (m.unit === "$" ? "$" : "") + compact(v));
+    const v = scale.min + (scale.max - scale.min) * Math.pow(t, 1 / scale.gamma);
+    const sp = el("span", {}, m.unit === "%" ? v.toFixed(scale.max < 2 ? 2 : v < 10 ? 1 : 0) + "%" : m.unit === "years" ? v.toFixed(0)
+      : (m.unit === "$" ? "$" : "") + compact(v));
     sp.style.left = (t * 100) + "%"; ticks.append(sp);
   });
   document.getElementById("legend-title").textContent = (S.group ? S.group + ": " : "") + m.label + (m.unit === "%" && S.measure !== "pct_foreign_born" && !S.measure.startsWith("group_") ? " (of immigrants)" : "");
@@ -413,7 +426,17 @@ const measureSel = document.getElementById("measure"), levelSel = document.getEl
 fillSelect(groupSel, GROUP_NAMES.map(g => [g, g]), "All immigrants");
 function syncMeasures() {
   const list = S.group ? GROUP_MEASURES : D.measures;
-  fillSelect(measureSel, list.map(m => [m.key, m.label]));
+  if (S.group) fillSelect(measureSel, list.map(m => [m.key, m.label]));
+  else {
+    measureSel.replaceChildren();
+    const listed = new Set(MEASURE_MENU.flatMap(([, keys]) => keys));
+    const menu = MEASURE_MENU.concat([["Other", list.filter(m => !listed.has(m.key)).map(m => m.key)]]);
+    for (const [label, keys] of menu) {
+      const g = el("optgroup", { label });
+      for (const k of keys) if (BY_KEY[k] && list.some(m => m.key === k)) g.append(el("option", { value: k }, BY_KEY[k].label));
+      if (g.children.length) measureSel.append(g);
+    }
+  }
   if (!list.some(m => m.key === S.measure)) S.measure = list[0].key;
   measureSel.value = S.measure;
   for (const o of levelSel.options) o.disabled = !!S.group && !groupHasLevel(S.group, o.value);
@@ -427,6 +450,7 @@ function update() {
   writeHash(); fitScale(); buildHist(); restyle(); drawLegend(); drawHist(null); showLevel();
   if (pinned) readout(pinned.feature.properties, true); else resetReadout();
   document.getElementById("map-desc").textContent = BY_KEY[S.measure].desc + ". Colors run from light to dark on a single scale; the darkest step is set at the 98th percentile so a handful of extreme areas do not flatten the rest." +
+    (BY_KEY[S.measure].unit === "years" ? " For an age the lightest step is the 2nd percentile rather than zero." : "") +
     (S.group ? " Areas with fewer than 200 residents from this country are left gray." + (!groupHasLevel(S.group, "puma") ? " Metro and PUMA detail is available only for the 25 largest groups." : "")
              : ofImmigrants(S.measure) ? ` Areas with fewer than ${fmt(MIN_FB)} immigrants are left gray because their survey samples are too small.` : "");
   renderRank();
@@ -475,7 +499,7 @@ function renderCps() {
     onPick: s => { if (cpsState.off.has(s.name)) cpsState.off.delete(s.name); else if (cpsState.off.size < series.length - 1) cpsState.off.add(s.name); renderCps(); } });
   const last = years.length - 1, fb = CPS.series.foreign_born;
   document.getElementById("cps-desc").textContent = `March ${years[last]}: ${fmt(fb[last])} immigrants, ${CPS.series.pct_foreign_born[last].toFixed(1)}% of the population` +
-    (fb[last - 1] ? ` (${pctText(pct(fb[last], fb[last - 1]))} from a year earlier)` : "") + ". Survey estimates; the Census Bureau's population controls change over time.";
+    (fb[last - 1] ? ` (${pctText(pct(fb[last], fb[last - 1]))} from a year earlier)` : "") + ". Survey estimates. The step up from 2000 to 2001 is a break in the survey (a larger sample and new population totals), not that much growth.";
   const t = document.getElementById("cps-table"); t.replaceChildren();
   const hr = el("tr"); ["Year", ...on.map(s => s.name), "Share of population"].forEach(h => hr.append(el("th", { scope: "col" }, h)));
   const th = el("thead"); th.append(hr); const tb = el("tbody");

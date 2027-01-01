@@ -1,0 +1,42 @@
+﻿"Number of Form I-821, Application for Temporary Protected Status",,,,,,,,,,,,,,,,,,,,
+"By Country of Designation, Quarter, and Case Status",,,,,,,,,,,,,,,,,,,,
+"October 1, 2022 - December 31, 2022",,,,,,,,,,,,,,,,,,,,
+,1st Quarter,,,,2nd Quarter,,,,3rd Quarter,,,,4th Quarter,,,,Fiscal Year Total,,,
+Country of Designation,Received1,Approved2,Denied3,Pending4,Received1,Approved2,Denied3,Pending4,Received1,Approved2,Denied3,Pending4,Received1,Approved2,Denied3,Pending4,Received1,Approved2,Denied3,Pending4
+TOTAL,"124,225","58,953","1,355","311,206",,,,,,,,,,,,,"124,225","58,953","1,355","311,206"
+Afghanistan,"2,052",565, D ,"3,727",,,,,,,,,,,,,"2,052",565, D ,"3,727"
+Burma,"1,261",113,17,"1,379",,,,,,,,,,,,,"1,261",113,17,"1,379"
+Cameroon,656,829, D ,"1,326",,,,,,,,,,,,,656,829, D ,"1,326"
+El Salvador,"1,815",396,100,"2,786",,,,,,,,,,,,,"1,815",396,100,"2,786"
+Ethiopia,660, - , - ,581,,,,,,,,,,,,,660, - , - ,581
+Haiti,"3,308","26,957",409,"42,200",,,,,,,,,,,,,"3,308","26,957",409,"42,200"
+Honduras,"1,691",263,145,"1,914",,,,,,,,,,,,,"1,691",263,145,"1,914"
+Nepal,140,292,18,715,,,,,,,,,,,,,140,292,18,715
+Nicaragua,80, D , D ,160,,,,,,,,,,,,,80, D , D ,160
+Somalia,12,86, D ,151,,,,,,,,,,,,,12,86, D ,151
+South Sudan,10, D , - ,74,,,,,,,,,,,,,10, D , - ,74
+Sudan,83,128, - ,175,,,,,,,,,,,,,83,128, - ,175
+Syria,309,"1,494",31,"1,243",,,,,,,,,,,,,309,"1,494",31,"1,243"
+Ukraine,"3,714","9,248",277,"13,698",,,,,,,,,,,,,"3,714","9,248",277,"13,698"
+Venezuela,"106,338","18,469",316,"238,313",,,,,,,,,,,,,"106,338","18,469",316,"238,313"
+Yemen,49,99,15,449,,,,,,,,,,,,,49,99,15,449
+Unknown,"2,047", D , D ,"2,315",,,,,,,,,,,,,"2,047", D , D ,"2,315"
+Table Key:,,,,,,,,,,,,,,,,,,,,
+D Disclosure standards not met,,,,,,,,,,,,,,,,,,,,
+H Replaces the value from which one could deduce the value of D,,,,,,,,,,,,,,,,,,,,
+- Represents zero or rounds to 0.0,,,,,,,,,,,,,,,,,,,,
+References:,,,,,,,,,,,,,,,,,,,,
+1 The number of new applications received and entered into a case-tracking system during the reporting period.,,,,,,,,,,,,,,,,,,,,
+2 The number of applications approved during the reporting period.,,,,,,,,,,,,,,,,,,,,
+3 The number of applications denied during the reporting period.,,,,,,,,,,,,,,,,,,,,
+4 The number of applications awaiting a decision as of the end of the reporting period. Some actions taken on cases are not reflected in this report such as administrative closures and transfers between offices;,,,,,,,,,,,,,,,,,,,,
+ thus the total pending counts cannot be calculated using data from previous reporting periods.,,,,,,,,,,,,,,,,,,,,
+Notes:,,,,,,,,,,,,,,,,,,,,
+"1) Some applications approved, denied, or pending a decision may have been received in previous reporting periods.",,,,,,,,,,,,,,,,,,,,
+2) The report reflects the most up-to-date estimate available at the time the database is queried.,,,,,,,,,,,,,,,,,,,,
+3) Counts may differ from previous periods due to system updates and post-adjudicative outcomes.,,,,,,,,,,,,,,,,,,,,
+5) Country of Designation is based on Country of Citizenship or Country of Birth at the time the application was filed.,,,,,,,,,,,,,,,,,,,,
+"4) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms",,,,,,,,,,,,,,,,,,,,
+Source:,,,,,,,,,,,,,,,,,,,,
+"Department of Homeland Security, U.S. Citizenship and Immigration Services, Office of Performance and Quality",,,,,,,,,,,,,,,,,,,,
+"CLAIMS3, ELIS, NPD, queried 2/2023, TRK 11213",,,,,,,,,,,,,,,,,,,,
